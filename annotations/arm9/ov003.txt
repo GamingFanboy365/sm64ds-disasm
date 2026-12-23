@@ -1,0 +1,64 @@
+# Overlay 3: the stage select, the star select and the game over screen.
+
+# dScTitle_c: the menu for choosing a stage that nothing opens, see
+# docs/unused.md. It writes letters straight into a background screen.
+ov003:020a7c50 StageSelectEntries
+    54 entries: text and level; the last two have -1 for the versus mode and
+    -2 for the minigames.
+main:020933f4 StageSelectCursor
+main:020933f8 StageSelectFirstLine
+ov003:020a44cc dScTitle_c__drawList
+    Moves the first line so that the cursor stays in view.
+ov003:020a45f4 -
+    A, Start or a touch chooses. Up and Down repeat when held, after 8 frames
+    and then every 2; the cursor wraps around at 54.
+ov003:020a4a54 DrawStageSelectText
+    r0 text, r1 row, r2 column.
+ov003:020a4a9c DrawStageSelectEntry
+    r0 entry, r1 row, r2 column. Writes its number and its name.
+
+# dScStarSel_c: +64 two star models, +114 number of stars shown, +115 chosen
+# star, +119 frames until the level starts, +11a x of each star, +121 digits,
+# +124 x, +128 y and +12c sprite of each cap, +130 number of characters free
+# to play, +131 bit for each star that can be chosen, +133 marked line,
+# +134 marked cap, +139 which marked picture moves.
+ov003:020a4ca0 dScStarSel_c__placeOfCharacter
+    r1 character. Its place in the row of caps.
+ov003:020a4d30 dScStarSel_c__markedCharacter
+    The character of the marked cap.
+ov003:020a4da8 dScStarSel_c__drawCoinRecord
+ov003:020a4e90 dScStarSel_c__drawStarCount
+ov003:020a4f84 dScStarSel_c__splitDigits
+    r1 number. Three digits to +121; -1 for a leading zero.
+ov003:020a5018 dScStarSel_c__drawLives
+ov003:020a5138 dScStarSel_c__chooseCharacter
+    Touching the picture in the middle keeps the present character, touching
+    a cap takes that one, for Yoshi only. Left and Right mark a cap.
+ov003:020a817c CharactersInRow
+    Order of the caps when all four characters are free to play.
+ov003:020a8180 FirstCapY
+    By the number of characters free to play less one.
+ov003:020a8184 FirstCapSprite
+    By the number of characters free to play less one.
+ov003:020a8188 FirstCapX
+    By the number of characters free to play less one.
+ov003:020a818c DecimalPlaces
+    100, 10, 1.
+ov003:020a7e00 StarSelectCameraPosition
+ov003:020a7e0c StarSelectCameraUp
+ov003:020a7e18 StarSelectCameraTarget
+
+# dScGameOver_c: +50 x and +60 y of the eight letters, +70 frames a letter
+# waits, +90 1 once chosen, +91 marked button, +92 frames until the scene
+# changes, +93 frames a button stays lit, +94 0 letters move, 1 pause,
+# 2 buttons shown.
+ov003:020a71d8 dScGameOver_c__moveLetters
+    Four letters come from the left and four from the right.
+ov003:020a72fc dScGameOver_c__colourButtons
+    r1 = 0 lights the marked button while +93 is 0.
+ov003:020a822c GameOverButtonPlaces
+    First entry of each button in the screen.
+ov003:020a8244 GameOverLetterStarts
+ov003:020a8254 GameOverLetterEnds
+ov003:020a8304 GameOverLetters
+    Sprites.

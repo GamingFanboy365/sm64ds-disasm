@@ -21,14 +21,14 @@ ARM9 functions, by `python3 tools/match.py A B`:
 
 | | identical | changed | only in the first | only in the second |
 |---|---:|---:|---:|---:|
-| `us` to `jp` | 11061 | 324 | 32 | 38 |
-| `us` to `us1` | 10976 | 406 | 35 | 43 |
-| `jp` to `jp1` | 11225 | 193 | 5 | 12 |
-| `us1` to `jp1` | 11312 | 110 | 3 | 8 |
-| `us1` to `demo` | 11315 | 98 | 12 | 27 |
-| `us1` to `eu` | 10850 | 551 | 24 | 53 |
-| `eu` to `cn` | 11056 | 335 | 63 | 45 |
-| `eu` to `kr` | 8110 | 987 | 2357 | 79 |
+| `us` to `jp` | 11017 | 324 | 32 | 38 |
+| `us` to `us1` | 10932 | 406 | 35 | 43 |
+| `jp` to `jp1` | 11181 | 193 | 5 | 12 |
+| `us1` to `jp1` | 11268 | 110 | 3 | 8 |
+| `us1` to `demo` | 11271 | 98 | 12 | 27 |
+| `us1` to `eu` | 10806 | 551 | 24 | 53 |
+| `eu` to `cn` | 11012 | 335 | 63 | 45 |
+| `eu` to `kr` | 8089 | 979 | 2342 | 68 |
 
 ## The first USA release
 
@@ -57,7 +57,14 @@ differs from them in:
 - **`jp` to `jp1`:** only three files changed: the build date, the pictures of
   the game over screen and the sound archive. The rest is in the program.
 - **`us1` to `demo`:** no file but the build date. The demo is all in the
-  program.
+  program. On the title screen (addresses of `demo`):
+  - The buttons for the versus mode and the options do nothing. The routine for
+    presses leaves out their numbers, 1 and 7 (ov007:020acebc).
+  - A label "trial version" is drawn (ov007:020a5cd8). The picture for it is in
+    every release but the first two, see [left over](unused.md).
+  - When a visitor walks away from the picture that can be stretched and drawn
+    on, the title comes back: after 7200 frames without input, or 36000 in all
+    (ov007:020a6c24).
 
 ## Europe
 

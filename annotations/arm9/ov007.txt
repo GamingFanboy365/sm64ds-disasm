@@ -1,0 +1,955 @@
+# Overlay 7: the title screen with the menus behind it (new game, files,
+# copying, erasing) and the library it brings along for models, 2D layers,
+# touch and springs. The scene class only passes the input on to it. Sound,
+# button, message and choice numbers in this file are hexadecimal.
+
+# TitleState: +4 screen machine, +8 step machine, +c machine of the buttons,
+# +10 what the scene returns, +14 1 when finished, +20 how the picture was
+# chosen (0 B, to draw, 1 a touch, to stretch it), +24 camera view in use, +28
+# what is known about the save data, +2c function for changes to the save data,
+# +30 upper and +34 lower camera, +38 and +3c lights, +40 machine of the light,
+# +44 to +4c toon tables (shown, from, to), +50 touch, +54 keys, +58 and +5c
+# marked files (-1 none), +6c and +70 glides of the records, +74 graphics of
+# the screens, +78 ten button textures, +a0 eight moving sprites, +c0 eight
+# backgrounds, +e0 title models are loaded, +e4 which of two titles is shown,
+# +e8 which comes next, +ec title model, +100 three layers in front of it, +10c
+# 24 buttons, +178 button touched in this frame (-1 none).
+ov007:020f9b4c TitleState
+ov007:020f9b50 TitleFrameIsReady
+ov007:020adc64 InitTitleScreen
+    r0 functions for memory and files, r1 save data settings.
+ov007:020ad4dc CreateTitleState
+ov007:020ad1fc DeleteTitleState
+ov007:020ad530 CreateTitleButtons
+ov007:020ad570 CreateTitleButtonTextures
+ov007:020ad5b8 InitTitleModelState
+ov007:020ad678 CreateTitleMachines
+    Machines, cameras, lights, touch, keys and glides.
+ov007:020ad770 SetUpTitle3D
+ov007:020ad7ec DeleteTitleSprites
+ov007:020ad85c CreateTitleSprites
+ov007:020ad160 ResetTitleState
+ov007:020ada68 LeaveTitleScreen
+    The result has the next title in bit 0 and two 2 bit counters above it.
+ov007:020adb6c DrawTitleScreen
+ov007:020adbbc UpdateTitleScreen
+    r0 touched, r1 x, r2 y, r3 keys. Returns the choice once there is one.
+ov007:020ad9d0 UpdateTitleVBlank
+ov007:020a5b50 UpdateTitleMenus
+
+# Screens (machine +4): 0 title, 1 the way from the title to a picture, 2
+# stretching the picture, 3 drawing one, 4 leaving the picture, 5 files, 6
+# from the title to the other title.
+ov007:020a7424 EnterTitle
+ov007:020a7300 RunTitle
+ov007:020a7110 RunLeaveTitle
+ov007:020a5e9c EnterStretching
+ov007:020a5d6c RunStretching
+    Left alone for a while, the picture is moved at random.
+ov007:020a5fac EnterDrawing
+ov007:020a5ee4 RunDrawing
+ov007:020a5d3c EnterLeaveDrawing
+ov007:020a5d30 RunLeaveDrawing
+ov007:020a61ec EnterFileMenu
+ov007:020a6148 RunFileMenu
+ov007:020a70f8 EnterReturnToTitle
+ov007:020a70dc RunReturnToTitle
+ov007:020a72d8 GoBackToTitle
+ov007:020a6018 ChooseDemoMovement
+    r2 and r3 receive the next states of the two machines that move the
+    picture (-1 stays).
+
+# Steps (machine +8) of the title: 0 waits for input, 1 the title grows into
+# view, 2 nothing, 3 shrinks it, 4 moves on to a picture, 5 comes back from a
+# menu, 6 leaves, 7 ends the scene, 8 options, 9 a message about the save
+# data, 10 and 11 the opening. Nothing was found that chooses 2 or 3.
+ov007:020a8a74 TitleStepWait
+    A touch or B leads to a picture; at the end of the animation the other
+    title follows.
+ov007:020a88f8 TitleStepAppear
+ov007:020a88f4 TitleStepNothing
+ov007:020a88d0 TitleStepShrink
+ov007:020a8cb0 ShrinkTitle
+    r0 frame, r1 receives the scale.
+ov007:020a849c TitleStepToPicture
+ov007:020a83f0 TitleStepComeBack
+ov007:020a8474 ShowTitleAgain
+ov007:020a82e0 TitleStepLeave
+ov007:020a8388 EndTitleStep
+    After the fade: ends the scene, or goes on to the files or to the other
+    title.
+ov007:020a6104 GoToFileMenu
+ov007:020a7f74 TitleStepOptions
+ov007:020a75ec TitleStepSaveMessage
+    Tells what the check of the save data found, then finishes.
+ov007:020a7e94 TitleStepBeforeOpening
+ov007:020a77d8 TitleStepOpening
+ov007:020a7b58 MoveOpeningStar
+    r0 model of the star.
+ov007:020a5a4c FinishTitleScreen
+    r0 choice: 3 to 5 a file, 6 versus mode, 7 minigames, 8 the other title,
+    9 files. No other number is passed to it.
+
+# The options on the title: the sound mode and the second option.
+ov007:020a80a0 ShowOptionTexts
+ov007:020a8148 MarkOption
+    r0 0 sound mode, 1 second option, 3 the button back. It also has 2, a
+    third option that nothing passes.
+ov007:020a7fdc MarkTouchedOption
+ov007:020a80d4 HideOptionBackgrounds
+
+# The title models and what lies in front of them.
+ov007:020a96f4 LoadTitleModels
+ov007:020a9598 FreeTitleModels
+ov007:020a9930 CreateTitleModel
+    r0 title; r1 0 takes other animations for the first title.
+ov007:020a90cc DrawTitleModels
+ov007:020a9370 PlayTitleAnimation
+    r0 number, r1 at its end, r2 frames of blending.
+ov007:020a92d8 StopTitleAnimations
+ov007:020a91b0 AimAtTitleFace
+    r0 target, r1 distance of the camera; both are changed.
+ov007:020a9484 DrawTitleLayers
+ov007:020a94c0 FadeTitleLayers
+    r0 share.
+ov007:020a9064 CreateBankTexture
+    r0 file with textures, r1 number.
+ov007:020a8d28 SetUpperCamera
+    r0 view 0 to 4.
+ov007:020a8e6c SetLowerCamera
+ov007:020a8ee4 ApplyTitleCamera
+    r0 0 upper, 1 lower.
+
+# How a sprite or button moves: +0 its number, +4 machine, +8 and +c place,
+# +10 share shown, +14 share of the way, +18 and +1c frames of a hop left and
+# in all, +20 shown, +24 its places, +28 a value for it.
+ov007:020a5824 CreateMover
+    r0 number, r1 places.
+ov007:020a5804 DeleteMover
+ov007:020a55ec StepMover
+ov007:020a55c8 PlaceMoverAtRest
+ov007:020a58a4 GetMoverShare
+    r1 1 backwards, r2 first and r3 last frame.
+ov007:020a58ec PlaceMover
+    r1 share of the way between its two places.
+
+# Sprites of the title and the file menu, by number: 1 the label at the top,
+# 7 the one on the other screen.
+ov007:020a4c38 CreateTitleSprite
+    r0 number. The label for the trial version that later releases hold is
+    not in this one.
+ov007:020a4bf4 DeleteTitleSprite
+ov007:020a4b1c UpdateTitleSprite
+ov007:020a4e40 ChooseMenuLabel
+    By the state of the buttons. All ten labels are used.
+ov007:020a50a0 MoveTitleSprite
+ov007:020a5224 HopMenuLabel
+ov007:020a5328 GetNextSpriteState
+
+# Backgrounds of the title and the file menu: +0 machine, +4 background, +8
+# number. 1 and 6 belong to the options, 4 is the castle and 5 hides it while
+# its colours change.
+ov007:020a49e8 CreateTitleBackground
+    r0 number, r1 background.
+ov007:020a49a8 DeleteTitleBackground
+ov007:020a4440 UpdateTitleBackground
+ov007:020a4850 ChangeCastleColours
+    By the light chosen; shows the castle again after that.
+ov007:020a4964 ShowCastle
+
+ov007:020a5964 IsSaveDataNew
+    1 when no file is in use and the word at +4 is 0.
+ov007:020a59b8 CountStarsOfFiles
+    -1 for an empty file.
+
+# Steps of the file menu: 0 the files, 1 options, 2 to 6 the records of a file,
+# 7 and 8 copying, 9 and 10 erasing, 11 leaves.
+ov007:020a6fac FileStepChoose
+ov007:020a6f5c FileStepOptions
+ov007:020a69fc FileStepRecords
+ov007:020a6604 FileStepCopy
+ov007:020a6354 FileStepErase
+ov007:020a6294 FileStepLeave
+ov007:020a6338 FinishFileMenu
+ov007:020a6ffc UnmarkFiles
+ov007:020acd50 MarkFile
+    r0 file. Opens it in step 0; marks it for the records, for copying or for
+    erasing in the others.
+ov007:020ab0f8 AskQuestion
+    r0 message. Shows the buttons for yes and no.
+ov007:020ab154 GetAnswer
+    0 while the message is shown, then 2 yes or 3 no.
+ov007:020f9b48 QuestionAnswer
+
+# The frame around the marked button, for use without touching: +0 machine
+# whose state is the number of the button (ff none), +4 layer, +8 its look, +c
+# and +e direction of its movement, +10 A is held, +14 direction pressed (0 up,
+# 1 down, 2 left, 3 right), +18 button to go back to.
+ov007:020f9ac0 ButtonCursor
+ov007:020a9e0c CreateButtonCursor
+ov007:020a9dac DeleteButtonCursor
+ov007:020a9bc0 UpdateButtonCursor
+ov007:020a9a4c DrawButtonCursor
+ov007:020a9a38 GetButtonCursorMachine
+ov007:020a9eec ShowButtonCursor
+    A key makes the cursor appear on the first button of the menu.
+ov007:020aa0bc MoveButtonCursor
+ov007:020aa464 GetNextButton
+    By button and direction. The code goes on to 020aa9b0: the table of
+    branches from 020aa498 on and the parts behind it belong to it.
+ov007:020aa9b0 SetButtonCursorLook
+ov007:020aaa8c ApplyButtonCursorLook
+    r0 layer, r1 look.
+ov007:020aab60 GetButtonCursorOffset
+    r0 look, r1 and r2 receive x and y.
+ov007:020aabe0 TouchMarkedButton
+    Writes a touch at the marked button over the touch of this frame.
+
+# Buttons: 0 to 2 the title menu (files, versus mode, minigames), 3 stretching,
+# 4 drawing, 5 a label that cannot be pressed, 6 leaves the picture, 7
+# options, 8 back to the title, 9 sound mode, a and b the arrows beside it, c
+# and d backlight on and off, e to 10 the files, 11 records,
+# 12 copy, 13 erase, 14 back, 15 options, 16 yes, 17 no.
+ov007:020ab97c CreateButton
+ov007:020ab94c DeleteButton
+ov007:020ab860 ResetButton
+    r1 camera.
+ov007:020ab208 UpdateButton
+ov007:020ab180 DrawButton
+ov007:020ab2b4 PressButton
+    Does nothing while the button is not ready for a touch.
+ov007:020ab3b4 TouchButton
+    r1 touch.
+ov007:020ad000 StartButtonPress
+ov007:020abc84 PressButtonWithB
+    For the buttons that go back: 8, 14 and 17.
+ov007:020abd04 AnimateButtonPress
+    Shrinks and grows the button; at the end it does what the button is for.
+ov007:020ac500 GetNextButtonState
+ov007:020ac80c FadeButton
+ov007:020acb80 MoveFileButton
+ov007:020ace24 PlayButtonSound
+    r0 button.
+ov007:020ad098 SetOtherButtonState
+    r0 pressed button, r1 button, r2 state. Not for the pressed one itself.
+ov007:020ad0c4 ChangeSoundMode
+    r0 1 next, -1 previous; three modes.
+
+# Files the title screen loads itself, numbered by the table at 020cded0.
+ov007:020f9ad0 TitleFiles
+ov007:020f9ac8 TitleLoadFile
+ov007:020f9acc TitleFreeFile
+ov007:020cded0 TitleFileIds
+ov007:020aac7c GetTitleFile
+    r0 number. Loads and unpacks it at the first call.
+ov007:020aac38 FreeTitleFile
+ov007:020aaddc FreeTitleFiles
+ov007:020aae1c InitTitleFiles
+    r0 function that loads, r1 function that frees.
+
+ov007:020aae58 DrawStarNumber
+    r1 number of stars; negative for the sign of an empty file.
+ov007:020aaff4 CreateStarNumberLayer
+
+# Graphics of the screens, always the upper and the lower one: +0 sprite
+# lists, +8 background lists, +10 copies of the object memory, +18 (unknown).
+# Then pairs of a number and a list: +20 characters, +28 palettes, +30
+# backgrounds, +38 cells, +40 sprites.
+ov007:020ae0cc CreateScreenGraphics
+ov007:020adeec DeleteScreenGraphics
+ov007:020ade10 AllocateBackgrounds
+ov007:020ade34 AllocatePalettes
+ov007:020ade58 AllocateCharacters
+ov007:020ade9c UploadScreenBackgrounds
+ov007:020adebc UploadSpriteObjects
+ov007:020addd8 UploadTitleSprites
+
+# Particles of the title.
+ov007:020f9b6c TitleParticles
+ov007:020f9b70 TitleEmitters
+ov007:020f9b68 TitleParticleMemory
+ov007:020f9b64 TitleParticleMemoryUsed
+ov007:020ae364 CreateTitleParticles
+ov007:020ae29c DeleteTitleParticles
+ov007:020ae2e4 LoadTitleParticleTextures
+ov007:020ae190 DrawTitleParticles
+    Moves them too unless r1 is 0.
+ov007:020ae1c8 GetTitleEmitter
+ov007:020ae1d8 RemoveTitleEmitters
+ov007:020ae1fc RemoveTitleEmitter
+ov007:020ae240 CreateTitleEmitter
+    r0 0 or 1, r1 number of the effect. Nothing if it exists.
+ov007:020ae408 AllocateTitleParticles
+    From one block; nothing is freed.
+ov007:020ae44c AllocateParticlePalette
+ov007:020ae480 AllocateParticleTexture
+
+# Message window of the lower screen. +0 message, +4 state (0 opens, 1 a short
+# wait, 2 shown, 3 closes, 4 closed), +8 frames, +c size.
+ov007:020f953c MessageWindow
+ov007:020ae8cc OpenTitleMessage
+    r0 message 1 to 12.
+ov007:020ae57c CloseTitleMessage
+ov007:020ae5b0 UpdateMessageWindow
+ov007:020ae538 DrawMessageWindow
+ov007:020ae500 IsMessageShown
+ov007:020ae51c IsMessageWindowOpen
+ov007:020ae56c GetWindowMessage
+ov007:020ae4b4 ClearMessageText
+ov007:020af32c EndMessageWindow
+ov007:020af350 ResetMessageWindow
+    r0 message, r1 state.
+ov007:020af3b0 DrawMessageFrame
+    Fills the map of the window by its size and passes it to both layers.
+ov007:020af1ac DeleteMessageWindow
+ov007:020af230 CreateMessageWindow
+ov007:020af064 InitMenuText
+ov007:020af028 LoadMenuTextPalette
+ov007:020aea08 DrawOptionTexts
+    r0 save data settings: the sound mode and the second option.
+ov007:020aeb8c ScrollRecordText
+    r0 lines. Moves the page of the records into view.
+ov007:020aeca4 DrawRecordText
+    r0 file, r1 what is known about it. One line for each course and three
+    more.
+
+# Letters drawn into tiles. The letter widths are in LetterWidths.
+ov007:020f9558 LetterWidths
+ov007:020f9b84 TextX
+ov007:020f9b88 TextRow
+ov007:020f9538 TextColour
+ov007:020f9b94 TextTiles
+ov007:020af838 DrawLetter
+    r0 target, r1 character. 4d is a gap.
+ov007:020af7ec RepeatLetter
+    r2 times.
+ov007:020af670 DrawText
+    r0 target, r1 text, r2 0 centred, 1 from the left, 2 to the right.
+ov007:020af5f0 DrawTextNumber
+    r1 number.
+ov007:020af568 DrawFileLetter
+    r1 file; without one it draws a row of signs.
+ov007:020af9b8 FindMessage
+    r0 number of a message; the result is its place in the message file.
+
+# DrawingScreen: lines drawn with the stylus that then move like rubber. +0
+# the drawing, +4 machine of the lower screen, +8 machine of the upper one,
+# +c wobbling and +10 swaying of the drawing, +14 number of its points, +18
+# its length, +1c which of the settings at 020ce3ec is used, +20 which of the
+# five entrances comes next, +28 frames without touch or key, +30 1 for a
+# finished picture, +34 length drawn so far, +3c width and +40 colour of the
+# lines. DrawingLayers: +0 size, +4 paper, +8 the layer over it, +c and +10
+# title letters.
+ov007:020fb2bc DrawingScreen
+ov007:020fb2b8 DrawingLayers
+ov007:020afa48 GetDrawingSwayMachine
+ov007:020afa5c GetDrawingWobbleMachine
+ov007:020afa70 GetDrawingUpperMachine
+ov007:020afa84 GetDrawingLowerMachine
+ov007:020afa98 IsPictureFinished
+ov007:020afaac IsDrawingLeftAlone
+    1 after 240 frames without touch or key.
+ov007:020afacc DrawDrawingLayers
+    r0 camera.
+ov007:020afcac DrawDrawing
+ov007:020b0138 UpdateDrawing
+ov007:020b0268 DeleteDrawingScreen
+ov007:020b0378 CreateDrawingScreen
+    r0 0 starts with a finished picture, 1 with an empty sheet; r1 which
+    picture.
+ov007:020b07a0 StretchDrawing
+    Touching pulls the nearest point, letting go lets it swing.
+ov007:020b0a04 FinishPicture
+ov007:020b0ab8 FadeInFinishedPicture
+ov007:020b0b54 DrawWithStylus
+    Adds the touched place to the line; the first touch on a finished picture
+    clears it. Returns 1 once no more can be drawn.
+ov007:020b0dd8 RestorePicture
+ov007:020b0e60 EnterPicture
+    One of five ways, in turn. Returns 1 at the end.
+ov007:020b14b4 MovePicture
+ov007:020b1508 SwayPicture
+ov007:020b1884 WobblePicture
+ov007:020b1b94 HandleDrawingKeys
+    Up and down change the line width, left and right take a line back or
+    bring it again, L and R fade the paper.
+ov007:020b1fa8 StretchWithKeys
+    The cross and L and R squeeze, turn and shake the picture.
+ov007:020b2700 PushPicture
+    r0 0 or 1 lets it go, 2 and 3 push its points at random; r1 chance in
+    percent, r2 strength.
+ov007:020b281c RevealPicture
+    r0 0 draws it over time by itself, else in 360 steps.
+ov007:020b2958 LoadPicture
+    r0 which title. Each has three pictures that follow each other.
+
+# A model with its animations, as the title uses it: +0 instance, +4 to +c
+# bone matrices, +10 to +18 bone animations, +1c to +24 texture matrices,
+# +28 to +30 texture patterns (number, list, player), +34 position, +40 scale,
+# +4c angles, +54 matrix, +84 display lists, +88 the player before, +8c frames
+# of blending, +94 shown, +98 step this frame, +9c features (1 every second
+# frame, 2 the frame between two, 4 blending, 8 textures already loaded).
+ov007:020b31cc CreateAnimatedModel
+    r0 model file, r1 features.
+ov007:020b2f74 InitAnimatedModel
+ov007:020b2f2c ResetModelPlace
+ov007:020b3034 DeleteAnimatedModel
+ov007:020b31ac SetModelBoneAnimations
+    r1 list, r2 number.
+ov007:020b3150 SetModelTextureAnimations
+    r1 list, r2 number.
+ov007:020b30f4 SetModelPatternAnimations
+    r1 list, r2 number.
+ov007:020b2ed4 PlayModelBoneAnimation
+    r1 number, r2 how it plays.
+ov007:020b2e6c BlendToModelBoneAnimation
+    r3 frames of blending.
+ov007:020b2e24 PlayModelTextureAnimation
+ov007:020b2ddc PlayModelPatternAnimation
+ov007:020b2b24 UpdateAnimatedModel
+    r1 matrix. Between two steps it uses the mean of both bone matrices.
+ov007:020b338c StepModelAnimations
+ov007:020b32d4 BlendModelAnimations
+ov007:020b3460 PlaceAnimatedModel
+    r1 matrix.
+ov007:020b2ae8 DrawAnimatedModel
+ov007:020b2a90 SetModelLights
+    r1 four bits for the lights of all materials.
+
+# Drawing of a frame and set-up of the screens.
+ov007:020b39e4 DrawTitleFrame
+ov007:020b34c0 DrawTitleObjects
+    Fills both copies of the object memory.
+ov007:020b3538 SetVisibleBackgrounds
+    r0 screen: 0 title, 1 and 2 on the way, 3 files.
+ov007:020b36a0 LoadScreenGraphics
+    r0 as for SetVisibleBackgrounds.
+ov007:020b3c14 LoadScreenModels
+    r0 0 title, 1 drawing, 2 files.
+ov007:020b38c4 FadeToonTable
+    r0 number of the toon table to fade to, r1 frames.
+ov007:020b3e40 InitTextureSpace
+ov007:020b3e88 CaptureUpperScreen
+ov007:020b3ea0 SetUpLowerScreen
+ov007:020b3f48 SetUpUpperScreen
+ov007:020b3fe8 SetUpperScreenMode
+ov007:020b4300 ClearVideoMemory
+
+# Sounds: one handle for each of 57 sounds. The last four go on only as long
+# as they are asked for in every frame.
+ov007:020fb2d8 TitleSoundHandles
+ov007:020fb2d4 HeldSoundsWanted
+ov007:020f9894 TitleSounds
+ov007:020b49ac InitTitleSounds
+ov007:020b4900 DeleteTitleSounds
+ov007:020b4a38 StartTitleSound
+ov007:020b4850 PlayTitleSound
+    r0 0 to 38.
+ov007:020b4810 StopTitleSound
+    r0 sound, r1 frames.
+ov007:020b4384 StopAllTitleSounds
+    r0 frames.
+ov007:020b47cc HoldTitleSound
+    r0 35 to 38.
+ov007:020b485c StopReleasedSounds
+ov007:020b43d8 SetTurningSound
+    r0 strength.
+ov007:020b442c SetEntranceSound
+    r0 frame, r1 0 growing, 1 dying away.
+ov007:020b456c SetPencilSound
+    r0 and r1 movement; its speed sets volume and pitch.
+
+# The sprite that flies past the title with its tail of particles.
+ov007:020fb2dc TitleFlyer
+ov007:020b4eac CreateTitleFlyer
+ov007:020b4e1c DeleteTitleFlyer
+ov007:020b4a7c DrawTitleFlyer
+ov007:020b5024 DrawFlyerTail
+ov007:020b5148 ProjectFlyerParticle
+ov007:020b51f0 GetVisibleFlyer
+ov007:020b5258 SetUpFlyerScales
+ov007:020b4d5c UploadFlyerScales
+
+ov007:020b5440 CreateFlyerModel
+    r0 0 or 1, r1 title.
+ov007:020b53e4 DeleteFlyerModel
+ov007:020b5304 IsFlyerAnimationOver
+ov007:020b5320 PlayFlyerAnimation
+ov007:020b534c UpdateFlyerModel
+ov007:020b5520 MoveFlyerEmitter
+
+# The cloth behind the file menu: a net of springs that is dented by touches
+# and by the marked button.
+ov007:020fb2f0 FileCloth
+ov007:020b5dc8 CreateFileCloth
+ov007:020b5ca4 DeleteFileCloth
+ov007:020b5850 UpdateFileCloth
+ov007:020b57b4 DrawFileCloth
+ov007:020b5700 PushFileCloth
+    r0 x, r1 y, r2 strength.
+ov007:020b5fd0 FindClothPoint
+ov007:020b5f1c PlaceButtonOnCloth
+    r0 camera, r1 button less 14.
+
+# The change between two scenes: +0 brightness and window effects, +4 model of
+# the hole that opens or closes, +8 frames or bits, +c what follows, +10 kind.
+ov007:020fb2f4 TitleFade
+ov007:020b668c CreateTitleFade
+ov007:020b65f4 DeleteTitleFade
+ov007:020b646c StartTitleFade
+    r0 kind 1 to 9, r1 bits, r2 function to call at the end.
+ov007:020b6130 BeginTitleFade
+ov007:020b6030 UpdateTitleFade
+ov007:020b6490 DrawTitleFade
+    r0 camera.
+ov007:020b657c PlaceTitleFade
+    r0 camera.
+
+# A camera, d8 bytes: +4 what moves, +8 position, +14 target, +20 up, +2c
+# distance, +30 and +32 angles, +38 to +40 glides to a new place, target and
+# distance, +44 view matrix, +74 projection, +b8 view port, +d4 half of the
+# viewing angle.
+ov007:020b6bdc CreateTitleCamera
+ov007:020b6bac DeleteTitleCamera
+ov007:020b6ac8 InitTitleCamera
+ov007:020b6a18 ApplyCameraProjection
+ov007:020b6958 PlaceCameraByAngles
+ov007:020b68d8 UpdateCameraGlides
+ov007:020b6710 ProjectToScreen
+    r0 camera, r1 point, r2 and r3 receive x and y.
+ov007:020b67ec UnprojectFromScreen
+    r0 camera, r1 x, r2 y, r3 depth, then where the point goes.
+
+# 2D library: backgrounds, sprites and textures.
+ov007:020b6c28 SetMapPalette
+    r0 map, r1 entries, r2 palette.
+ov007:020b6c78 FillMapRows
+    r0 map, r1 rows, r2 entry.
+ov007:020b6ca8 NumberMapRows
+    r0 map, r1 rows, r2 palette. Entries count up from 0.
+ov007:020b6cf4 ClearObjectCopy
+    r0 object memory, r1 number of objects.
+ov007:020b6fa4 CreateBackgroundList
+    r0 1 upper screen, 2 lower screen; r1 visible backgrounds.
+ov007:020b6f84 ClearBackgroundList
+ov007:020b6f98 DeleteBackgroundList
+ov007:020b6d24 AddBackground
+ov007:020b6d50 UploadBackgrounds
+    Only the first visible entry for each of the four backgrounds counts.
+ov007:020b710c UploadBackground
+    r1 screens. The map if it changed, and the scroll registers.
+ov007:020b7448 CreateBackground
+ov007:020b73e4 ClearBackground
+ov007:020b743c DeleteBackground
+ov007:020b6fd8 MoveBackground
+    r1 x, r2 y, r3 entry for what becomes empty. Moves the map by whole
+    tiles and scrolls the rest.
+ov007:020b7a08 CreateSpriteList
+ov007:020b79e8 ClearSpriteList
+ov007:020b79fc DeleteSpriteList
+ov007:020b7494 AddSprite
+    r0 list, r1 sprite.
+ov007:020ba848 AddSpriteChain
+ov007:020b74c0 DrawSpriteList
+    r0 list, r1 object memory, r2 first object.
+ov007:020b7518 DrawSpriteChain
+    Calls itself for the children and for the next sprite.
+ov007:020b7710 StepSpriteAnimation
+ov007:020b7850 WriteSpriteObject
+ov007:020b7b4c CreateSprite
+    r0 number of animations it has room for.
+ov007:020b7a8c ClearSprite
+ov007:020b7b20 DeleteSprite
+ov007:020b7a50 AddChildSprite
+    r0 parent, r1 child.
+ov007:020b7a2c PlaySpriteAnimation
+    r1 number, r2 1 plays, r3 1 backwards; fifth argument first frame.
+ov007:020b7c4c CreateSpriteCells
+    r0 number of cells, r1 number of animations.
+ov007:020b7bbc DeleteSpriteCells
+ov007:020b7d44 InitSpriteAnimation
+ov007:020b7d24 FreeSpriteAnimation
+ov007:020b7d94 FreeSpriteCell
+ov007:020b9cf8 CreatePalette
+    r0 colours, r1 number.
+ov007:020b9cec DeletePalette
+ov007:020b9c48 LoadPaletteTo
+    r1 0 and 1 upper, 2 and 3 lower screen, objects and backgrounds.
+ov007:020b9eb0 CreateCharacters
+    r0 data, r1 width, r2 height, r3 depth.
+ov007:020b9ea4 DeleteCharacters
+ov007:020b9d30 LoadCharactersTo
+    r1 0 to 4 upper, 5 to 9 lower screen; objects, then backgrounds 0 to 3.
+ov007:020b9ef8 SplitNumber
+    r0 number, r1 digits, r2 receives them as bytes, r3 base. ff for the
+    zeros in front.
+
+# A texture: +0 what it has, +4 format, +8 data, +c size, +10 place, +14 and
+# +18 width and height, +1c palette, +20 its size, +24 its place.
+ov007:020fb2f8 NextTexturePlace
+ov007:020fb300 TextureSpaceEnd
+ov007:020fb304 NextPalettePlace
+ov007:020fb2fc PaletteSpaceEnd
+ov007:020b7f98 CreateTexture
+ov007:020b7f8c DeleteTexture
+ov007:020b803c GetTextureSizes
+ov007:020b7e58 UploadTitleTexture
+ov007:020b7f00 UploadTextureData
+ov007:020b7e74 UploadTexturePalette
+ov007:020b7de8 UseTexture
+ov007:020b7da4 UseTexturePalette
+ov007:020b8154 GetNextPalettePlace
+ov007:020b8164 GetNextTexturePlace
+ov007:020b8174 SetTextureSpaceStart
+ov007:020b81ac SetTextureSpaceEnds
+
+ov007:020b832c DrawThickLine
+    r0 number of points, r1 points, r2 width, r3 how far the last piece
+    reaches.
+
+# Input. A closed gate makes the scene ignore touches and keys.
+ov007:020fb308 InputClosed
+ov007:020b86d8 OpenInput
+    r0 gate, 0 in all calls.
+ov007:020b86ec CloseInput
+ov007:020b8700 IsInputClosed
+
+# Touch: +0 raw, +8 now, +10 the frame before, +18 last touch, +20 frames
+# touched, +24 frames free, +2c bit 0 ignores the touch until it ends, +30
+# where it began, +34 where it ended, +38 moved since it began, +3c moved in
+# this frame.
+ov007:020b89c8 CreateTouchReader
+ov007:020b8984 ClearTouchReader
+ov007:020b8978 DeleteTouchReader
+ov007:020b8710 UpdateTouchReader
+    r1 sample; without one it reads the touch screen itself.
+
+# Keys: +0 now, +2 before, +4 frames each of twelve keys is held, +34 frames
+# it is free, +64 bit 0 ignores the keys until all are up, +68 left and
+# right, +6a up and down, +6c R and L as -1 to 1.
+ov007:020b8c64 CreateKeyReader
+ov007:020b8c00 ClearKeyReader
+ov007:020b8c58 DeleteKeyReader
+ov007:020b8a18 UpdateKeyReader
+ov007:020b89f0 ClearKeyTimes
+
+# A light: +0 number, +4 where it shines to, +10 where it is, +1c direction,
+# +22 colour, +24 in use.
+ov007:020b8d7c CreateLight
+ov007:020b8d70 DeleteLight
+ov007:020b8cf0 AimLight
+ov007:020b8c8c ApplyLight
+
+# A line of points in the plane: +0 kind (0 two lists, 1 vectors), +4 bit 0 has
+# values, +8 number, +a room, +c to +14 places of the smallest and largest
+# coordinates, +18 lengths, +1c angles, +20 values, +24 x, +28 y, +2c vectors.
+ov007:020b95c8 CreateLine
+    r0 kind, r1 room, r2 1 with values.
+ov007:020b9558 DeleteLine
+ov007:020b9314 ZeroLine
+ov007:020b920c ClearLine
+ov007:020b94fc CreateLineWithValues
+ov007:020b942c CreateLineFromBytes
+    r0 number, r1 x, r2 y, r3 values.
+ov007:020b9498 CreateLineFromWords
+    r0 number, r1 x, r2 y, r3 values.
+ov007:020b9364 CopyLinePart
+    r1 first, r2 last point.
+ov007:020b8f5c AddLinePoint
+    r1 x, r2 y. Drops the point before if the direction hardly changed.
+ov007:020b8e30 RemoveLinePoint
+    r1 point.
+ov007:020b917c SimplifyLine
+    r1 angle.
+ov007:020b8dfc GetLineLength
+ov007:020b905c FindLineBounds
+ov007:020b9114 MeasureLine
+ov007:020b96a4 MeasureLinePiece
+ov007:020b975c IsLineStraightAt
+    r1 point, r2 angle.
+ov007:020b97f0 IsPointFarEnough
+ov007:020b9874 FindExtremePoints
+    r0 vectors, r1 number, then where the places of the least and largest
+    x, y and z go.
+ov007:020b99b4 FindExtremes
+ov007:020b9a0c FindNearestPoint
+    r0 vectors, r1 number, r2 point, r3 limit, then where the distance goes.
+ov007:020b9b40 FindNearestPlanePoint
+ov007:020b9fec NormalizeVectors
+    r0 short vectors, r1 number.
+
+ov007:020ba358 RotateMatrixZYX
+ov007:020ba41c RotateMatrix33XYZ
+ov007:020ba508 RandomBelow
+    r0 limit.
+ov007:020ba528 SeedRandom
+ov007:020ba540 MixColours
+    r0 share of r2, 0 to 1000 (hexadecimal).
+ov007:020f99b8 TitleAllocate
+ov007:020f99b4 TitleFree
+ov007:020fb330 TitleMemoryCheck
+ov007:020ba754 TitleNew
+    r1 size.
+ov007:020ba6a0 TitleNewZeroed
+    r1 size.
+ov007:020ba67c TitleDelete
+ov007:020ba644 CallMemoryCheck
+ov007:020ba77c SetMemoryCheck
+ov007:020ba78c SetTitleFree
+ov007:020ba79c SetTitleAllocate
+ov007:020ba7ac FreeToDefaultRegion
+ov007:020ba7c4 AllocateFromDefaultRegion
+
+# A sprite with a tail.
+ov007:020ba860 CreateTailSprite
+ov007:020ba7dc DeleteTailSprite
+ov007:020baa34 CreateTailPart
+ov007:020baa14 DeleteTailPart
+ov007:020ba9f0 ClearTailPart
+ov007:020ba944 ShowTailPartOnScreen
+
+# A flat layer in 3D space, 88 bytes: +4 and +8 place on the screen, +c and
+# +e size, +10 depth, +14 position, +20 size in space, +28 offset, +34 angles,
+# +3c scale, +44 colour, +46 colours of the corners, +4e polygon id, +50
+# opacity, +58 number of textures, +5a texture, +5c textures, +60 repeats,
+# +6c wrapping, +70 place in the texture, +74 shadow, +84 map of tiles.
+ov007:020bae44 CreateLayer
+    r0 number of textures.
+ov007:020bae24 DeleteLayer
+ov007:020bad1c SizeLayer
+    r1 camera.
+ov007:020bace8 PlaceLayer
+    r1 camera.
+ov007:020bac58 ApplyLayerMatrix
+ov007:020bab7c DrawLayer
+ov007:020bafe4 DrawLayerPolygons
+ov007:020bb31c DrawLayerTiles
+ov007:020baa88 DrawLayerOnLayer
+    r0 parent, r1 layer, r2 camera.
+ov007:020bab3c SizeLayerOnLayer
+
+# RubberDrawing: up to a number of lines whose points are masses on springs.
+# +4 what a touch pulls (0 the middle, 1 a point), +8 lines, +c room for
+# lines, +10 room for points, +14 points used, +20 line being drawn, +28
+# points, +2c points at rest, +34 springs to the middle, +38 lines, +3c chains,
+# +40 and +44 springs that join the ends to other lines, +58 and +5c line
+# and point held by the stylus, +60 where it was taken, +70 middle, +7c
+# middle at rest, +88 movement, +a8 camera, +ac to +b4 how far it is shown,
+# +b8 and +c4 borders.
+ov007:020bd084 ClearDrawing
+    r1 1 frees the lines too.
+ov007:020bcfe4 DeleteRubberDrawing
+ov007:020bcf1c AddDrawingPoint
+    r1 x, r2 y, r3 value. Returns 2 when there is no more room.
+ov007:020bceb0 EndDrawingLine
+    Returns 2 when that was the last line.
+ov007:020bce24 SetDrawingRestLengths
+ov007:020bcc74 SetSpringRestLengths
+    r1 line, r2 0 from the points at rest, 1 between the ends of each spring,
+    2 from the points.
+ov007:020bcc2c SetDrawingShapes
+ov007:020bcad4 SetLineShape
+    r2 0 takes the points as they are, 1 as they are at rest.
+ov007:020bc928 MixLineShape
+    r1 line, r2 share. Rest lengths between the resting and the present shape.
+ov007:020bc850 PrepareDrawing
+ov007:020bc74c RestoreDrawingPoints
+ov007:020bc710 CountDrawingPoints
+ov007:020bc6bc GetDrawingLength
+ov007:020bc574 FindDrawingMiddle
+    r1 receives it.
+ov007:020bc3cc TakeDrawingPoint
+    r1 place. Marks the nearest point.
+ov007:020bc2a8 HoldDrawingPoint
+    r1 place.
+ov007:020bc1b4 PullDrawingTo
+    r1 place, r2 and r3 for each point. Returns how many points are there.
+ov007:020bc01c ShakeDrawing
+    r1 0 sets, 1 adds to, 2 offsets the springs; r2 chance, r3 x, y.
+ov007:020bbf1c ScaleDrawing
+    r1 x, r2 y scale of the springs to the middle.
+ov007:020bbdf0 RotateDrawing
+    r1 matrix.
+ov007:020bbae8 UpdateRubberDrawing
+    Keeps the points inside the borders; they lose speed there.
+ov007:020bba6c SetDrawingBorders
+ov007:020bb974 StepDrawingReveal
+    r1 length. Returns 0, 1 at the end of a line, 2 at the very end.
+ov007:020bb92c SetLineColour
+ov007:020bb8b0 DrawDrawingLines
+ov007:020bb7f8 DrawLinesWithMarked
+ov007:020bb75c DrawRevealedLines
+ov007:020bd0e4 SetDrawingLines
+    r1 number, r2 x and r3 y of each line, then the values, the numbers of
+    points and 1 for bytes, 0 for words.
+ov007:020bd1ac ClearDrawingState
+ov007:020bd26c CreateRubberDrawing
+    r0 room for lines, r1 for points, r2 points of a line, r3 camera.
+ov007:020bd450 SaveDrawingAtRest
+ov007:020bd4b8 LinkLineEnds
+    Springs from the ends of a line to the nearest point of another one.
+ov007:020bd680 AddFinishedLine
+ov007:020bd6f0 FreeDrawingLine
+ov007:020bd7c8 BuildLineChain
+    The chain is closed when the ends are near each other.
+ov007:020bd9ac PullMass
+    Returns 0 too far away, 1 pulled, 2 there.
+
+# A net of chains: +0 columns, +4 rows, +8 chains of the rows, +c chains of
+# the columns.
+ov007:020bdd50 CreateNet
+ov007:020bdcc8 DeleteNet
+ov007:020bdca8 ClearNet
+ov007:020bdc30 ConnectNet
+ov007:020bdba0 ApplyNetSprings
+ov007:020bdb20 StepNetDepth
+
+# A chain of masses: +0 masses, +4 their number, +8 springs, +c bit 0 owns the
+# masses, bit 1 closed, +10 which spring: 0 by length, 1 by vector, 2 x and y
+# only, 3 depth only.
+ov007:020be2ec CreateChain
+    r0 which spring, r1 number, r2 mass of each, r3 bits.
+ov007:020be23c DeleteChain
+ov007:020be210 ClearChain
+ov007:020be164 ConnectChain
+ov007:020be0bc SetChainRestLengths
+ov007:020bdff4 SetChainRestLengthsTo
+    r1 points.
+ov007:020bdec0 ApplyChainSprings
+    r1 stiffness, r2 damping.
+ov007:020bde64 StepChain
+
+# A spring: +0 and +4 the masses, +8 length and +c vector at rest.
+ov007:020bea04 CreateSpring
+ov007:020be9f8 DeleteSpring
+ov007:020be9cc ClearSpring
+ov007:020be970 ConnectSpring
+ov007:020be6c0 ApplyLengthSpring
+ov007:020be5c0 ApplyVectorSpring
+ov007:020be48c ApplyPlaneSpring
+ov007:020be3e4 ApplyDepthSpring
+
+# A mass: +0 pointer to its place, +4 speed, +10 force, +1c 1 / mass, +20 bit 0
+# fixed.
+ov007:020bedac CreateMass
+    r0 place, r1 mass.
+ov007:020beda0 DeleteMass
+ov007:020bed5c ClearMass
+ov007:020bec7c StepMass
+ov007:020beb00 StepMassInPlane
+ov007:020bea28 StepMassDepth
+
+# An effect of the display hardware: +0 kind (1 mosaic, 2 and 3 blending, 4
+# brightness), +4 screens, +8 state, +c at the end (0 over, 1 stays, 2 again,
+# 3 back and forth), +10 curve, +14 progress, +18 step, +1c backwards, +20 set
+# up later, +24 function, +28 planes.
+ov007:020bf470 CreateScreenEffect
+ov007:020bf464 DeleteScreenEffect
+ov007:020bf420 ClearScreenEffect
+ov007:020bedf8 UpdateScreenEffect
+ov007:020bf008 StartScreenEffect
+ov007:020befe8 StartScreenEffectBack
+ov007:020bf024 SetUpScreenEffect
+ov007:020bf2dc EndScreenEffect
+ov007:020bf494 ApplyBrightnessEffect
+ov007:020bf528 ApplyBlendEffect
+ov007:020bf5e8 ApplyMosaicEffect
+
+# A glide takes a value to a target: +0 1 runs, 2 just there, 3 rests, +4 0 in
+# steps of a share, 1 at a speed, +8 step, +c progress, +10 pointer to the
+# value, +14 from, then the target.
+ov007:020bf9ec CreateGlide
+ov007:020bf9e0 DeleteGlide
+ov007:020bfa58 ClearGlide
+ov007:020bfa20 StepGlide
+ov007:020bf8f8 UpdateGlide
+    Returns 1 when it rests.
+ov007:020bf8c4 CreateVectorGlide
+ov007:020bf8b8 DeleteVectorGlide
+ov007:020bf740 UpdateVectorGlide
+
+# An animation player: +0 0 runs, else it stands still, +4 at the end 0 stops,
+# 1 again, 2 turns back, +c number (-1 none), +e number before, +10 frame, +12
+# length, +14 exact frame, +18 speed.
+ov007:020bfc0c CreateAnimationPlayer
+ov007:020bfc00 DeleteAnimationPlayer
+ov007:020bfbc8 ClearAnimationPlayer
+ov007:020bfb74 StartAnimationPlayer
+    r1 number, r2 at the end, r3 length, then first frame and speed.
+ov007:020bfa70 StepAnimationPlayer
+
+# A step machine: +0 state, +2 next state (-1 none), +4 a value that a new
+# state finds as 0, +8 state before, +a the
+# one before that, +c frames in this state.
+ov007:020bfce8 CreateStepMachine
+    r0 first state.
+ov007:020bfcdc DeleteStepMachine
+ov007:020bfcac SetMachineStep
+ov007:020bfc30 UpdateStepMachine
+
+# A toon table of 32 colours.
+ov007:020bfdcc CreateToonTable
+ov007:020bfdc0 DeleteToonTable
+ov007:020bfd6c CopyToonTable
+ov007:020bfd24 MixToonTables
+ov007:020bfd14 ApplyToonTable
+
+ov007:020fb33c TitleMessageFile
+ov007:020fb340 TitleMessageTexts
+ov007:020bfe7c SetTitleMessageFile
+ov007:020bfe44 ForgetTitleMessageFile
+ov007:020bfe00 GetTitleMessageText
+    r1 place of the message, from FindMessage.
+
+# Objects from the graphics files inside the overlay.
+ov007:020bff5c CreateBackgroundFromFile
+    r0 file or 0, r1 background, r2 priority.
+ov007:020bffe8 CreateCellsFromFile
+ov007:020c02e8 CreatePaletteFromFile
+ov007:020c0338 CreateCharactersFromFile
+ov007:020c038c FindFileSections
+
+# A button that lies on the cloth and tilts with it.
+ov007:020c0970 CreateButtonFloat
+ov007:020c0900 DeleteButtonFloat
+ov007:020c0870 SetButtonFloatPlace
+ov007:020c06f0 AttachButtonFloat
+ov007:020c0584 UpdateButtonFloat
+ov007:020c03e4 GetButtonFloatTilt
+
+# The cloth: a net with normals and waves, drawn as strips.
+ov007:020c2510 CreateCloth
+    r0 columns, r1 rows, r2 width, r3 settings.
+ov007:020c2464 DeleteCloth
+ov007:020c23d8 UpdateCloth
+ov007:020c0ed8 PushClothPoint
+    r1 column, r2 row, r3 share of the strength.
+ov007:020c0f50 DrawCloth
+ov007:020c11cc DrawPlainCloth
+ov007:020c180c DrawTexturedCloth
+ov007:020c1d3c ComputeClothNormals
+ov007:020c1e10 SumClothNormals
+ov007:020c2120 ComputeClothFaceNormals
+ov007:020c28ec CreateClothLook
+ov007:020c0c08 CreateClothWaves
+ov007:020c0bcc DeleteClothWaves
+ov007:020c0b34 UpdateClothWaves
+ov007:020c0c68 StepClothWave
+
+# What the scene gives to the title screen: functions for save data, files and
+# memory.
+ov007:020f99f0 TitleCallbacks
+ov007:020c3418 AllocateTitleMemory
+ov007:020c33fc FreeTitleMemory
+ov007:020c33e4 GetLargestTitleBlock
+ov007:020c2a2c GetSaveFileBuffer
+ov007:020c2a44 SetSaveFileBuffers
+ov007:020c2a78 PlayTitleMusicLater
+    r0 music, r1 frames.
+ov007:020c2ac8 SummarizeSaveFile
+    r0 file.
+ov007:020c2f64 HandleTitleRequest
+    r0 1 to 3 sound mode, 4 and 5 backlight on and off, 8 to a erase a file,
+    b to 10 copy one, 11 to 13 music, 14 load the files, 15 load the
+    settings, 16 erase the unused files, 17 save the settings. Returns 1 on
+    failure.

@@ -90,6 +90,20 @@ variables some calls use:
 The Korean release adds `PL_CLOSET`, because it removed the only one there
 was (see [releases](releases.md)).
 
+## "Trial version" on the title screen
+
+The sprites of the title contain a label for a trial version in `us1`, `jp1`,
+`eu`, `kr` and `cn`. The program makes a sprite for it, but the function that
+draws the sprites skips this one (ov007:020a61d8 in `us1`, the same code in the
+others). Only the kiosk demo has the call that draws it. The first releases,
+`us` and `jp`, do not have the label.
+
+## Steps of the title screen
+
+The title screen is a machine of numbered steps in overlay 7. Steps 2 and 3
+(ov007:020a88f4, empty, and ov007:020a88d0, which makes the title shrink) exist,
+but no code was found that selects them.
+
 ## Functions without a caller
 
 - **main:0206b9ec and main:0206b9f4** look like cache operations, but use the

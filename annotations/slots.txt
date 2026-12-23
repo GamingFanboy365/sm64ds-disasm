@@ -104,3 +104,7 @@ dGraph_c__callback_c 08 beforeVBlankUpdate
 dGraph_c__callback_c 0c afterVBlank
 dPa_c__level_c__callback_c 00 start
 dPa_c__level_c__callback_c 04 update
+#
+# Icons on the touch screen.
+dThIcon_c 00 update
+dThIcon_c 04 draw

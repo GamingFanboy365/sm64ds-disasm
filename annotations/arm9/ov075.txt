@@ -1,0 +1,305 @@
+# Overlay 75: the menus of the versus mode around a round. One class serves two
+# scenes: ENTRY (joining, courses, controls, options) and RESULT (scores).
+
+# dEntObj_c, the picture on the upper screen: four Yoshis in front of a
+# rippling painting. +8 0 or 2 joining, 1 result; +50 particles, +86c room,
+# +8bc arrow over the own Yoshi, +920 four Yoshis of 0x158 bytes, +e80 painting,
+# +f28 camera, +f34 what it looks at, +f40 own hand is raised, +f41 1 all walk
+# to their places, 2 they run; +f42 Yoshi the camera follows, +f43 number of
+# players at the last look, +f44 1 stops everything.
+ov075:0210a5cc dEntObj_c__leaveThroughPainting
+    Every present player turns to the painting and runs into it. The camera
+    follows one of them.
+ov075:0210a680 dEntObj_c__lowerOwnHand
+ov075:0210a6bc dEntObj_c__raiseHand
+    r1 player. Returns 0 while someone still walks. For the own player the
+    hand goes up and the arrow is shown.
+ov075:0210a758 dEntObj_c__sendToPlaces
+    A sound tells when a player came or left.
+ov075:0210a7d8 dEntObj_c__placeArrow
+    r1 player.
+ov075:0210a870 dEntObj_c__getRunningPlace
+    r1 player. Where it stands before the painting; by the number of players.
+ov075:0210a8b4 dEntObj_c__getStandingPlace
+    r1 player. By the number of players.
+ov075:0210a8f8 dEntObj_c__setCamera
+ov075:021109a0 VersusRunningPlaces
+    For one to four players, four places each.
+ov075:02110960 VersusStandingPlaces
+    For one to four players, four places each.
+ov075:02111814 VersusPaintingPosition
+ov075:02111820 VersusCameraUp
+
+# One Yoshi: +0 body, +50 its animation, +70 head, +d4 eyes, +e8 shadow,
+# +110 what it does, +114 what its animation waits for, +118 position,
+# +124 place to stand, +130 place to run from, +13c speed, +140 its limit,
+# +144 speed up or down, +148 palette, +150 direction, +152 player,
+# +153 jumping, +154 is in the painting, +155 1 in the frame it enters it,
+# +156 frames before it turns.
+ov075:021095fc VersusYoshi__dtor
+ov075:0210b0ac VersusYoshi__ctor
+ov075:0210a400 VersusYoshi__init
+    r1 parameter of the object, r2 player, r3 x.
+ov075:0210a2fc VersusYoshi__update
+ov075:0210a208 VersusYoshi__draw
+ov075:0210a184 VersusYoshi__resetBoneOffsets
+    Gives all bones but the second their offset from the model again.
+ov075:0210a090 VersusYoshi__stand
+ov075:0210a07c VersusYoshi__isStanding
+ov075:02109ff4 VersusYoshi__walkTo
+    r1 x.
+ov075:02109fac VersusYoshi__raiseHand
+ov075:02109f28 VersusYoshi__prepareToRun
+    r1 x of the place to run from. Waits for a random number of frames.
+ov075:02109f14 VersusYoshi__isReadyToRun
+ov075:02109eb8 VersusYoshi__startRunning
+ov075:0210a0e8 VersusYoshi__leadCamera
+    r1 camera position, r2 what it looks at. Returns 0 unless it runs.
+ov075:0211248c VersusYoshiActions
+    What +110 selects: 0 nothing, 1 walkToPlace, 2 waitToTurn, 3 turn,
+    4 nothing, 5 runIntoPainting, 6 nothing, 7 startResult, 8 win, 9 cry.
+ov075:02109df8 VersusYoshi__walkToPlace
+ov075:02109db0 VersusYoshi__waitToTurn
+ov075:02109d60 VersusYoshi__turnToPainting
+ov075:02109b84 VersusYoshi__runIntoPainting
+    Jumps at a distance of its own.
+ov075:02109a08 VersusYoshi__startResult
+    Winners get one animation, the others one of three in a random order.
+ov075:021099b4 VersusYoshi__playWin
+    Speaks once, the second time the animation reaches frame 20.
+ov075:02109920 VersusYoshi__playLoss
+    Particles at the head, for players that are present.
+ov075:02109eb4 VersusYoshi__doNothing
+ov075:0211245c VersusYoshiAnimationSteps
+    What +114 selects: 0 nothing, 1 and 4 and 5 footsteps, 2 and 3 the hand.
+ov075:0210991c VersusYoshi__stepNothing
+ov075:0210989c VersusYoshi__stepWalkToPlace
+ov075:02109838 VersusYoshi__stepRaiseHand
+    Raises the hand once the present animation ends. Nothing selects this one.
+ov075:021097d8 VersusYoshi__stepHandRaised
+    Goes on to the animation that waits with the hand up.
+ov075:02109704 VersusYoshi__stepWalk
+    From half of the limit on it runs.
+ov075:02109630 VersusYoshi__stepRun
+    Below half of the limit it walks.
+ov075:02110930 LosingAnimationOrders
+    Six orders of three animations, two bits each.
+ov075:021122a0 LosingAnimationOrder
+    The one in use, moved by two bits for each loser; -1 before the first.
+ov075:02110938 VersusTurnSpeeds
+    By player.
+ov075:02110940 VersusJumpPlaces
+    By player.
+ov075:02110950 VersusRunSpeeds
+    By player.
+ov075:02111838 VersusWaitingAnimations
+    By player.
+ov075:02111848 VersusLosingAnimations
+ov075:0211231c VersusRoomModel
+ov075:021122dc VersusArrowModel
+ov075:02112304 VersusArrowAnimation
+ov075:02112324 VersusYoshiModel
+ov075:021122e4 VersusYoshiHeadModel
+ov075:02112334 VersusYoshiHeadAnimation
+ov075:021122b4 VersusWaitingAnimation1
+ov075:021122ec VersusWaitingAnimation2
+ov075:021122bc VersusWaitingAnimation3
+ov075:021122f4 VersusWaitingAnimation4
+ov075:021122c4 VersusHandUpAnimation
+ov075:0211230c VersusHandUpWaitAnimation
+ov075:021122cc VersusWinAnimation
+ov075:021122d4 VersusLoseAnimation1
+ov075:02112314 VersusLoseAnimation2
+ov075:021122ac VersusLoseAnimation3
+ov075:021122a4 VersusStandAnimation
+ov075:02112344 VersusWalkAnimation
+ov075:0211234c VersusRunAnimation
+ov075:0211233c VersusJumpAnimation
+ov075:0211232c VersusEyesPattern
+ov075:021122fc VersusClosedEyesPattern
+ov075:021109e0 ConstructVersusYoshiFiles
+    Static objects: the files above and the two tables of member functions.
+
+# The painting: a grid of 20 x 20 points with a wave that runs out from one of
+# them. +0 position, +14 its matrix, +44 the inverse, +74 centre of the wave,
+# +80 points, +84 member functions, +88 texture, +8c palette, +a0 phase,
+# +a2 frames left, +a4 number of points, +a6 columns, +a7 rows.
+# A point: +0 x, y and height, +c distance to the centre, +10 normal,
+# +14 texture coordinates.
+ov075:02110864 RipplingPainting__create
+    r1 position, r2 turn.
+ov075:021107c4 RipplingPainting__remove
+ov075:02110824 RipplingPainting__callUpdate
+ov075:021107e4 RipplingPainting__callDraw
+ov075:0211066c RipplingPainting__makeGrid
+ov075:021105d8 RipplingPainting__update
+ov075:021103bc RipplingPainting__draw
+ov075:02110390 RipplingPainting__startWave
+    r1 x, r2 y of the centre. Lasts 100 frames.
+ov075:02110318 RipplingPainting__measureDistances
+ov075:021102c4 RipplingPainting__getWaveAngle
+    r1 distance.
+ov075:021102b0 GetWaveStrength
+    r1 frames since the start.
+ov075:021101e8 RipplingPainting__getHeight
+    r1 distance. 0 where the wave has not come yet.
+ov075:0211016c RipplingPainting__flattenEdges
+ov075:0210ffbc RipplingPainting__updateNormals
+ov075:0210ff44 RipplingPainting__startWaveAt
+    r1 point in the world.
+ov075:0210fea0 RipplingPainting__loadMaterial
+    r1 model: takes its first texture, palette and material.
+ov075:0210fe0c RipplingPainting__setMatrix
+ov075:0210fd54 RipplingPainting__sendMaterial
+ov075:021127ac VersusPaintingModel
+ov075:021127c0 RipplingPaintingFunctions
+    makeGrid, update, draw.
+ov075:021116e4 ConstructVersusPaintingFiles
+
+# dScEntry_c. +50 the dEntObj_c, +54 state: member functions enter, update and
+# draw; +6c next state, +70 nine icons of 0x24 bytes, +1b4 four sprite
+# animations, +264 frames to wait, +27c 1 for players with the most wins,
+# +280 icons in use, +281 marked icon, +282 step, +283 strength of the
+# blending, +285 the screen comes back, +287 layers to hide on an error.
+main:020933e4 VersusCourse
+    0 to 3.
+main:020933e8 VersusWinners
+    By player, of the last round.
+main:020933ec VersusWins
+    By player, up to 99.
+main:020933f0 VersusWaitingScreen
+    A file kept in memory because the archives are not at hand.
+ov075:021118ac VersusLevels
+    By course.
+ov075:021118a8 ScoreRowStarts
+    x, by 4 less the number of players.
+
+ov075:0210b584 dScEntry_c__graphCallback_c__ctor
+ov075:0210b51c dScEntry_c__graphCallback_c__setScene
+ov075:0210b524 dScEntry_c__graphCallback_c__setScreen
+    r1 file for background 2 of the lower screen, unpacked in the blanking
+    period. Ignored if one is waiting.
+ov075:021124ec VersusGraphCallback
+
+ov075:0210b4b0 dScEntry_c__icon_c__init
+    r1 kind, r2 number, r3 x, stack y.
+ov075:0210fc44 dScEntry_c__icon_c__ctor
+ov075:0210b1d0 dScEntry_c__icon_c__dtor
+ov075:0210b440 -
+    The hand of the course menu glides out, changes its course and comes back.
+ov075:0210b1f0 -
+    Kinds below 3 and 8 to 11 only change the colours of a background.
+ov075:02112774 VersusIconSizes
+    Half the width and height by kind.
+ov075:0210b5ac dScEntry_c__drawIcons
+
+ov075:0210f5a4 dScEntry_c__setState
+    r1 state: copies its functions and calls the first one.
+ov075:0210f558 dScEntry_c__setStateLater
+    r1 state, r2 frames. The present draw function stays until then.
+ov075:0210f510 dScEntry_c__setStateAfterFade
+    r1 state.
+ov075:0210c234 dScEntry_c__isStartPressed
+    r1 player, or -1 for the own one. Start or Select; other keys make a noise.
+ov075:0210c1d8 dScEntry_c__isEveryoneReady
+ov075:0210c17c dScEntry_c__hasEveryoneContinued
+ov075:0210c298 dScEntry_c__clearWins
+ov075:0210c0d0 dScEntry_c__leaveSettings
+    Waits for the others if there is a connection.
+ov075:0210c124 dScEntry_c__startLevel
+ov075:0210e000 LoadVersusCourse
+    r0 course. Unloads the archives of the other courses.
+ov075:0210bf80 dScEntry_c__createEntry
+ov075:0210bce8 dScEntry_c__createResult
+ov075:0210ba80 dScEntry_c__countWins
+    The most stars win; among equals, the most coins. Nobody wins if all have
+    nothing.
+ov075:0210b6ec dScEntry_c__drawScores
+    Stars and coins of each player.
+ov075:0210b5f8 dScEntry_c__colourPlayerFrame
+    r1 row, r2 1 for the paler colour.
+ov075:0210f1d8 dScEntry_c__handleLostPlayer
+    r1 state to go on with. Says that the connection failed, that everyone
+    left or that one player left.
+
+ov075:02110f00 ConstructEntryStates
+ov075:0211269c EntryStateLobby
+ov075:0210f044 dScEntry_c__enterLobby
+ov075:0210ef40 dScEntry_c__updateLobby
+    Shows who has joined. With nobody else it asks for practice.
+ov075:0210edf0 dScEntry_c__drawLobby
+    Letters that move in a wave.
+ov075:021126b4 EntryStatePracticeQuestion
+ov075:0210ed28 dScEntry_c__enterPracticeQuestion
+ov075:0210ebf8 dScEntry_c__updatePracticeQuestion
+ov075:02112714 EntryStatePractice
+ov075:0210ebec dScEntry_c__enterPractice
+ov075:0210eb88 dScEntry_c__updatePractice
+    Once the connection is closed it loads the archives and goes on to the
+    courses.
+ov075:021126e4 EntryStateReopenConnection
+ov075:0210ead8 dScEntry_c__enterReopenConnection
+ov075:0210ea4c dScEntry_c__updateReopenConnection
+    Once the connection is closed it opens the one for playing.
+ov075:02112744 EntryStateGatherPlayers
+ov075:0210e848 dScEntry_c__enterGatherPlayers
+ov075:0210e6b8 dScEntry_c__updateGatherPlayers
+    Waits until everyone is back; gives up after some time.
+ov075:0210e8d8 dScEntry_c__drawWaitingLetters
+ov075:02112594 EntryStateOwnPlayer
+ov075:0210e5bc dScEntry_c__enterOwnPlayer
+    Shows which Yoshi is one's own.
+ov075:0210e4a8 dScEntry_c__updateOwnPlayer
+ov075:021125ac EntryStateCourses
+ov075:0210e338 dScEntry_c__enterCourses
+ov075:0210e11c dScEntry_c__updateCourses
+    The host chooses. Select goes to the controls, Start to the options.
+ov075:0210e0d0 dScEntry_c__drawCourses
+ov075:021125dc EntryStateLoadCourse
+ov075:0210e080 dScEntry_c__enterLoadCourse
+ov075:0210de84 dScEntry_c__updateLoadCourse
+    Starts the level when the archives and the Yoshis are ready.
+ov075:021125f4 EntryStateUnused
+    Update is the only function it has. Nothing uses it.
+ov075:0210de78 dScEntry_c__updateUnused
+ov075:021125c4 EntryStateControls
+ov075:0210cd4c dScEntry_c__enterControls
+ov075:0210ca70 dScEntry_c__updateControls
+ov075:0210c9e0 dScEntry_c__drawControls
+ov075:02112624 EntryStateOptions
+ov075:0210c83c dScEntry_c__enterOptions
+ov075:0210c4f0 dScEntry_c__updateOptions
+    Kind of sound and lights of the screens.
+ov075:0210c3e8 dScEntry_c__drawOptions
+ov075:02112684 EntryStateWaitForSettings
+ov075:0210c354 dScEntry_c__enterWaitForSettings
+ov075:0210c2dc dScEntry_c__updateWaitForSettings
+ov075:0211260c EntryStateResult
+ov075:0210dcb4 dScEntry_c__enterResult
+ov075:0210da7c dScEntry_c__updateResult
+ov075:0210d8c8 dScEntry_c__drawResult
+ov075:0211263c EntryStateContinue
+ov075:0210d78c dScEntry_c__enterContinue
+    Play on or end the versus mode.
+ov075:0210d65c dScEntry_c__updateContinue
+ov075:0210d3f8 dScEntry_c__drawWins
+    The frames of the winners blink.
+ov075:0211272c EntryStateWaitToContinue
+ov075:0210d374 dScEntry_c__enterWaitToContinue
+ov075:0210d2a4 dScEntry_c__updateWaitToContinue
+    Goes back to the scene ENTRY when everyone has chosen to go on.
+ov075:021126cc EntryStateLeaveQuestion
+ov075:0210d1a8 dScEntry_c__enterLeaveQuestion
+ov075:0210d034 dScEntry_c__updateLeaveQuestion
+ov075:021126fc EntryStateReturnToTitle
+ov075:0210cfec dScEntry_c__enterReturnToTitle
+ov075:0210cf80 dScEntry_c__updateReturnToTitle
+ov075:0211275c EntryStateEnd
+ov075:0210cedc dScEntry_c__enterEnd
+    Tells the player to turn the power off.
+ov075:0210ced8 dScEntry_c__updateEnd
+ov075:02112654 EntryStateDelay
+ov075:0210f18c dScEntry_c__updateDelay
+ov075:0211266c EntryStateFade
+ov075:0210f150 dScEntry_c__enterFade
+ov075:0210f0d4 dScEntry_c__updateFade
