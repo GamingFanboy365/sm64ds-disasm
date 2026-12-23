@@ -1,0 +1,9 @@
+# Everything made from a ROM stays on the machine it was made on.
+/build/
+/roms/
+*.nds
+*.ids
+*.srl
+*.zip
+*.sav
+__pycache__/

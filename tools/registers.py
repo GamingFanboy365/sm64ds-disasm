@@ -1,0 +1,104 @@
+"""Names of the memory-mapped hardware registers, for literals that load
+their addresses."""
+
+
+def _expand(prefix, base, step, count, names):
+    table = {}
+    for i in range(count):
+        for offset, name in names:
+            table[base + i * step + offset] = "REG_%s%d%s" % (prefix, i, name)
+    return table
+
+
+def _engine(base, tag):
+    """One of the two 2D engines."""
+    regs = {base: "DISPCNT"}
+    for i in range(4):
+        regs[base + 8 + i * 2] = "BG%dCNT" % i
+        regs[base + 0x10 + i * 4] = "BG%dHOFS" % i
+        regs[base + 0x12 + i * 4] = "BG%dVOFS" % i
+    for i in (2, 3):
+        for j, part in enumerate(("PA", "PB", "PC", "PD")):
+            regs[base + i * 16 + j * 2] = "BG%d%s" % (i, part)
+        regs[base + i * 16 + 8] = "BG%dX" % i
+        regs[base + i * 16 + 12] = "BG%dY" % i
+    for offset, name in ((0x40, "WIN0H"), (0x42, "WIN1H"), (0x44, "WIN0V"),
+                         (0x46, "WIN1V"), (0x48, "WININ"), (0x4A, "WINOUT"),
+                         (0x4C, "MOSAIC"), (0x50, "BLDCNT"), (0x52, "BLDALPHA"),
+                         (0x54, "BLDY"), (0x6C, "MASTER_BRIGHT")):
+        regs[base + offset] = name
+    return {addr: "REG_%s%s" % (name, tag) for addr, name in regs.items()}
+
+
+COMMON = {
+    0x04000004: "REG_DISPSTAT", 0x04000006: "REG_VCOUNT",
+    0x04000130: "REG_KEYINPUT", 0x04000132: "REG_KEYCNT",
+    0x04000180: "REG_IPCSYNC", 0x04000184: "REG_IPCFIFOCNT",
+    0x04000188: "REG_IPCFIFOSEND", 0x04100000: "REG_IPCFIFORECV",
+    0x040001A0: "REG_AUXSPICNT", 0x040001A2: "REG_AUXSPIDATA",
+    0x040001A4: "REG_ROMCTRL", 0x040001A8: "REG_ROMCMD",
+    0x04100010: "REG_ROMDATA",
+    0x04000208: "REG_IME", 0x04000210: "REG_IE", 0x04000214: "REG_IF",
+}
+COMMON.update(_expand("DMA", 0x040000B0, 12, 4,
+                      ((0, "SAD"), (4, "DAD"), (8, "CNT"), (10, "CNT_H"))))
+COMMON.update(_expand("TM", 0x04000100, 4, 4, ((0, "CNT_L"), (2, "CNT_H"))))
+
+ARM9 = dict(COMMON)
+ARM9.update(_engine(0x04000000, ""))
+ARM9.update(_engine(0x04001000, "_B"))
+ARM9.update({
+    0x04000060: "REG_DISP3DCNT", 0x04000064: "REG_DISPCAPCNT",
+    0x04000204: "REG_EXMEMCNT", 0x04000240: "REG_VRAMCNT_A",
+    0x04000241: "REG_VRAMCNT_B", 0x04000242: "REG_VRAMCNT_C",
+    0x04000243: "REG_VRAMCNT_D", 0x04000244: "REG_VRAMCNT_E",
+    0x04000245: "REG_VRAMCNT_F", 0x04000246: "REG_VRAMCNT_G",
+    0x04000247: "REG_WRAMCNT", 0x04000248: "REG_VRAMCNT_H",
+    0x04000249: "REG_VRAMCNT_I", 0x04000280: "REG_DIVCNT",
+    0x04000290: "REG_DIV_NUMER", 0x04000298: "REG_DIV_DENOM",
+    0x040002A0: "REG_DIV_RESULT", 0x040002A8: "REG_DIVREM_RESULT",
+    0x040002B0: "REG_SQRTCNT", 0x040002B4: "REG_SQRT_RESULT",
+    0x040002B8: "REG_SQRT_PARAM", 0x04000300: "REG_POSTFLG",
+    0x04000304: "REG_POWCNT1", 0x04000330: "REG_EDGE_COLOR",
+    0x04000340: "REG_ALPHA_TEST_REF", 0x04000350: "REG_CLEAR_COLOR",
+    0x04000354: "REG_CLEAR_DEPTH", 0x04000356: "REG_CLRIMAGE_OFFSET",
+    0x04000358: "REG_FOG_COLOR", 0x0400035C: "REG_FOG_OFFSET",
+    0x04000360: "REG_FOG_TABLE", 0x04000380: "REG_TOON_TABLE",
+    0x04000400: "REG_GXFIFO", 0x04000440: "REG_MTX_MODE",
+    0x04000444: "REG_MTX_PUSH", 0x04000448: "REG_MTX_POP",
+    0x0400044C: "REG_MTX_STORE", 0x04000450: "REG_MTX_RESTORE",
+    0x04000454: "REG_MTX_IDENTITY", 0x04000458: "REG_MTX_LOAD_4x4",
+    0x0400045C: "REG_MTX_LOAD_4x3", 0x04000460: "REG_MTX_MULT_4x4",
+    0x04000464: "REG_MTX_MULT_4x3", 0x04000468: "REG_MTX_MULT_3x3",
+    0x0400046C: "REG_MTX_SCALE", 0x04000470: "REG_MTX_TRANS",
+    0x04000480: "REG_COLOR", 0x04000484: "REG_NORMAL",
+    0x04000488: "REG_TEXCOORD", 0x0400048C: "REG_VTX_16",
+    0x04000490: "REG_VTX_10", 0x04000494: "REG_VTX_XY",
+    0x04000498: "REG_VTX_XZ", 0x0400049C: "REG_VTX_YZ",
+    0x040004A0: "REG_VTX_DIFF", 0x040004A4: "REG_POLYGON_ATTR",
+    0x040004A8: "REG_TEXIMAGE_PARAM", 0x040004AC: "REG_PLTT_BASE",
+    0x040004C0: "REG_DIF_AMB", 0x040004C4: "REG_SPE_EMI",
+    0x040004C8: "REG_LIGHT_VECTOR", 0x040004CC: "REG_LIGHT_COLOR",
+    0x040004D0: "REG_SHININESS", 0x04000500: "REG_BEGIN_VTXS",
+    0x04000504: "REG_END_VTXS", 0x04000540: "REG_SWAP_BUFFERS",
+    0x04000580: "REG_VIEWPORT", 0x040005C0: "REG_BOX_TEST",
+    0x040005C4: "REG_POS_TEST", 0x040005C8: "REG_VEC_TEST",
+    0x04000600: "REG_GXSTAT", 0x04000604: "REG_RAM_COUNT",
+    0x04000620: "REG_POS_RESULT", 0x04000630: "REG_VEC_RESULT",
+    0x04000640: "REG_CLIPMTX_RESULT", 0x04000680: "REG_VECMTX_RESULT",
+})
+
+ARM7 = dict(COMMON)
+ARM7.update({
+    0x04000134: "REG_RCNT", 0x04000138: "REG_RTC",
+    0x040001C0: "REG_SPICNT", 0x040001C2: "REG_SPIDATA",
+    0x04000204: "REG_EXMEMSTAT", 0x04000206: "REG_WIFIWAITCNT",
+    0x04000240: "REG_VRAMSTAT", 0x04000241: "REG_WRAMSTAT",
+    0x04000300: "REG_POSTFLG", 0x04000301: "REG_HALTCNT",
+    0x04000304: "REG_POWCNT2", 0x04000308: "REG_BIOSPROT",
+    0x04000400: "REG_SOUND0CNT", 0x04000404: "REG_SOUND0SAD",
+    0x04000408: "REG_SOUND0TMR", 0x0400040C: "REG_SOUND0LEN",
+    0x04000500: "REG_SOUNDCNT", 0x04000504: "REG_SOUNDBIAS",
+    0x04000508: "REG_SNDCAP0CNT", 0x04000509: "REG_SNDCAP1CNT",
+    0x04000510: "REG_SNDCAP0DAD", 0x04000518: "REG_SNDCAP1DAD",
+})
