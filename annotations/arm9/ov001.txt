@@ -10,7 +10,7 @@
 # Per character 0-2: 020a4414 list, 020a4410 number in it, 020a4408 state (3:
 # 1 or 2 how to show it, 0x10 the character is unlocked, 0x20 a cap of rank 2
 # or more was shown, 0x40 the first test for its own character is done, 0x80
-# set as well while the player passes the test at ov002:020b56dc),
+# set as well while the player passes daPly_c__isInFirstChangeSteps),
 # 020a440c flags (1 the hint was given, 2 its icons are shown).
 ov001:020a4414 CapIconLists
 ov001:020a4410 CapIconCounts
@@ -35,7 +35,7 @@ ov001:020a2ae8 UpdateCapIconsInLevel
     The usual case.
 ov001:020a2e40 UpdateCapIconsWithoutCap
     While the first player has lost its own cap (ov002:020b46e0) and does not
-    pass the test at ov002:020b56dc: only caps of rank 4.
+    pass daPly_c__isInFirstChangeSteps: only caps of rank 4.
 ov001:020a278c AllowCapHint
     r0 character. Clears flags 1 and 2.
 ov001:020a27a4 GiveCapHint
@@ -46,7 +46,7 @@ ov001:020a285c HasCapHint
     r0 character.
 ov001:020a2878 WantsCapIconVersus
     r0 character, r1 icon: 0 if a player has that character or passes the test
-    at ov002:020b56dc; always 1 for rank 3.
+    of daPly_c__isInFirstChangeSteps; always 1 for rank 3.
 ov001:020a2918 WantsCapIcon
     r0 character, r1 icon, r2 state (0: only noted if it is the character the
     level was entered with), r3 not 0: another one is shown already.

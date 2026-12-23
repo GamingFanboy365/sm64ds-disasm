@@ -43,7 +43,7 @@ ov070:0211571c daPropeller_Heyho_c__removeRequested
 ov070:02115720 daPropeller_Heyho_c__draw
 ov070:02115a44 daPropeller_Heyho_c__getHeight
 ov070:02115a4c daPropeller_Heyho_c__removeForGood
-ov070:02115a78 daPropeller_Heyho_c__v48
+ov070:02115a78 daPropeller_Heyho_c__getTongueKind
 
 # daBrq_c, the electric ball (BIRIKYU) that flies in a circle: +d4 model, +138
 # model of the sparks with the pattern +188 and the texture animation +19c,

@@ -259,7 +259,7 @@ ov006:020c2940 dMgJump3DMario_c__dtorBase
 ov006:020c2a08 dMgJump3DMario_c__ctor
 
 # ---- signs that float up where a Mario was lost ---------------------------
-# Three entries of 0x20 bytes at 02138a98.
+# Three entries of 0x20 bytes.
 ov006:020c2a34 DrawLostMarioSigns
 ov006:020c2a68 UpdateLostMarioSigns
 ov006:020c2aa0 ResetLostMarioSigns
@@ -269,6 +269,10 @@ ov006:020c2ba0 LostMarioCount__update
 ov006:020c2c64 LostMarioCount__clear
 ov006:020c2c70 ShowLostMarioSign
     r0 and r1 place on the lower screen.
+ov006:02138a98 LostMarioSigns
+ov006:020c2da0 DestroyLostMarioSigns
+ov006:020c2dc4 LostMarioCount__dtor
+ov006:020c2dc8 LostMarioCount__ctor
 
 # ---- Mario of dScMgTrampoline2_c ------------------------------------------
 # +18 how he was touched (1 trampoline, 2 well stretched trampoline, 3 wall),
@@ -463,6 +467,8 @@ ov006:020cab88 AddTrampoline
     r0 and r1 the ends. Returns 0 if it is too steep, crosses another one or
     if all are in use.
 ov006:020caf5c Trampoline__ctor
+ov006:020caf34 DestroyTrampolines
+ov006:020caf58 Trampoline__dtor
 
 # ==== dScMgAmida_c: Mario's Slides, Connect the Characters =================
 # The parameter selects the game: 0 slides, 2 characters. The value 1, for
@@ -470,9 +476,11 @@ ov006:020caf5c Trampoline__ctor
 # +4660 place of each walker, +4684 direction, +4694 slide it starts on, +46a4
 # its picture, +46d0 state, +46e8 to +46f4 place of the stylus, +470c saved
 # drawing, +4710 drawing (256 rows of 344 bytes), +4714 what is at the end of
-# each slide, +5368 speed, +536c steps to do, +5374 rounds done, +53dc fast,
-# +53dd started by touch, +53e8 score.
+# each slide, +4768 128 particles of 18h bytes, +5368 speed, +536c steps to do,
+# +5374 rounds done, +53dc fast, +53dd started by touch, +53e8 score.
 ov006:020cb0d8 dScMgAmida_c__isConnectGame
+ov006:020cb0bc AmidaParticle__dtor
+ov006:020cf824 AmidaParticle__ctor
 ov006:020cb174 dScMgAmida_c__shuffleGoals
 ov006:020cb398 dScMgAmida_c__clearDrawing
 ov006:020cb8a0 dScMgAmida_c__checkStartTouch
@@ -689,6 +697,8 @@ ov006:020d7f7c dScMgCoin_c__updateBeforeEnd
 ov006:020d8014 dScMgCoin_c__updateFinishing
 ov006:020d81e8 dScMgCoin_c__updatePlay
 ov006:020d832c dScMgCoin_c__updateStart
+ov006:020d8354 dScMgCoin_c__updateNothing
+    State 0.
 
 # ==== dScMgCup_c: Tox Box Shuffle ==========================================
 # +4f38 face of Mario, +50e8 32 clouds of dust, +53e8 places of the three
@@ -710,6 +720,8 @@ ov006:020d89fc DustCloud__move
 ov006:020d8a28 DustCloud__draw
 ov006:020d8aa0 DustCloud__update
 ov006:020d8b24 DustCloud__start
+ov006:020d8864 DustCloud__dtor
+ov006:020da3d4 DustCloud__ctor
 ov006:020d8b9c dScMgCup_c__playBoxSounds
     r1 animation, r2 its step, r3 box.
 ov006:020d8c78 dScMgCup_c__drawBox
@@ -823,6 +835,8 @@ ov006:020df914 dScMgCurling2_c__updateShellSliding
 ov006:020dfbd4 dScMgCurling2_c__updateShellWaiting
 ov006:020dfd94 dScMgCurling2_c__addShell
 ov006:020dfeb0 dScMgCurling2_c__placeFirstShells
+ov006:020dff34 dScMgCurling2_c__clearShellBytes
+    Byte +2c of all shells, after each new one. Nothing reads it.
 ov006:020dff58 dScMgCurling2_c__updateEnd
 ov006:020dff5c dScMgCurling2_c__updateTotal
 ov006:020e0024 dScMgCurling2_c__updateRating
@@ -1008,8 +1022,11 @@ ov006:020e7154 dScMgHanachan_c__startResult
 ov006:020e71dc dScMgHanachan_c__updateSearch
 ov006:020e7564 dScMgHanachan_c__startSearch
 ov006:020e758c dScMgHanachan_c__updateReady
-ov006:020e75ec dScMgHanachan_c__startRound
+ov006:020e75ec dScMgHanachan_c__setUpRound
     Ten fixed rounds, then a random kind and number.
+ov006:020e7790 -
+    After a win the round counter +bc goes up, to 9998 at most; after the end
+    of a game it goes back to 0. Otherwise the score is set from it.
 ov006:020e79f8 dScMgHanachan_c__loadBackgrounds
 ov006:020e7bc8 Wiggler__ctor
 
@@ -1177,7 +1194,7 @@ ov006:020eedcc dScMgMemory_c__updateSweep
 ov006:020eee04 dScMgMemory_c__updateResult
 ov006:020eee4c dScMgMemory_c__updatePlay
 ov006:020eee70 dScMgMemory_c__updateDeal
-ov006:020eeebc dScMgMemory_c__startRound
+ov006:020eeebc dScMgMemory_c__setUpRound
 ov006:020eeefc dScMgMemory_c__chooseLayout
     4, 5 or 6 pairs: from 0, 5 and 10 wins.
 
@@ -1231,7 +1248,7 @@ ov006:020f0e90 dScMgMemory2_c__updateSweep
 ov006:020f0ec8 dScMgMemory2_c__updateResult
 ov006:020f0f10 dScMgMemory2_c__updatePlay
 ov006:020f0f34 dScMgMemory2_c__updateDeal
-ov006:020f0f80 dScMgMemory2_c__startRound
+ov006:020f0f80 dScMgMemory2_c__setUpRound
 ov006:020f0fc0 dScMgMemory2_c__chooseLayout
     8, 9 or 10 pairs: from 0, 5 and 10 wins.
 
@@ -1775,12 +1792,12 @@ ov006:02113074 SmartballSparkle__ctor
 # ==== dScMgSound_c: Boom Box ==============================================
 # +4f38 Mario's face, +50e8 ten boxes of 14h bytes (+0 place, +8 timer, +c
 # state, +d exists, +e drawn, +f picture, +10 number of the sound, +11 pushed
-# away), +51b0 thirty notes of 24h bytes (+0 place, +8 speed, +10 first
-# height, +14 size, +18 timer, +1c exists, +1d drawn, +1e picture, +20
-# motion, +21 step, +22 which of the three), +55e8 Yoshi and +55f8 his box
-# for the end of a round, +5608 state, +5610 the two sounds heard (box in the
-# upper byte), +561f sounds of the round, +5624 boxes touched, +5625 boxes
-# open, +5626 hearts, +5627 arrangement, +5628 the one before.
+# away), +51b0 thirty notes of 24h bytes (+0 place, +8 speed, +10 first height,
+# +14 inverse of the size, +18 timer, +1c exists, +1d drawn, +1e picture, +20
+# motion, +21 step, +22 which of the three), +55e8 Yoshi and +55f8 his box for
+# the end of a round, +5608 state, +5610 the two sounds heard (box in the upper
+# byte), +561f sounds of the round, +5624 boxes touched, +5625 boxes open,
+# +5626 hearts, +5627 arrangement, +5628 the one before.
 ov006:0213b3c0 SoundNoteMotions
     Thirteen motions, but notes are only made with 0: the functions of 1 to
     12 (from 02113660 to 02114b0c) never run.
@@ -1795,28 +1812,82 @@ ov006:02113350 dScMgSound_c__drawBoxes
 ov006:021133e8 dScMgSound_c__drawNotes
 ov006:02113660 dScMgSound_c__updateNoteMotion12
     Unused.
+ov006:021135d0 dScMgSound_c__noteStart12
+ov006:02113538 dScMgSound_c__noteRise12
+ov006:021134c4 dScMgSound_c__noteGrow12
+    To 1.2 times the size, 24 frames.
 ov006:0211384c dScMgSound_c__updateNoteMotion11
     Unused.
+ov006:021137bc dScMgSound_c__noteStart11
+ov006:02113724 dScMgSound_c__noteRise11
+ov006:021136b0 dScMgSound_c__noteGrow11
+    To 1.5 times the size, 24 frames.
 ov006:02113a38 dScMgSound_c__updateNoteMotion10
     Unused.
+ov006:021139a8 dScMgSound_c__noteStart10
+ov006:02113910 dScMgSound_c__noteRise10
+ov006:0211389c dScMgSound_c__noteGrow10
+    To twice the size, 32 frames.
 ov006:02113c24 dScMgSound_c__updateNoteMotion9
     Unused.
+ov006:02113b94 dScMgSound_c__noteStart9
+ov006:02113afc dScMgSound_c__noteRise9
+ov006:02113a88 dScMgSound_c__noteGrow9
+    To twice the size, 32 frames.
 ov006:02113dbc dScMgSound_c__updateNoteMotion8
     Unused.
+ov006:02113d60 dScMgSound_c__noteStart8
+ov006:02113cec dScMgSound_c__noteRise8
+    Until it stops.
+ov006:02113c74 dScMgSound_c__noteRiseAgain8
+    Faster and faster, for 3ch pixels.
 ov006:02113f20 dScMgSound_c__updateNoteMotion7
     Unused.
+ov006:02113e88 dScMgSound_c__noteStart7
+    After waiting for +18 frames.
+ov006:02113e10 dScMgSound_c__noteRise7
+    For 20h pixels.
+ov006:02113e0c dScMgSound_c__noteDone7
+    Empty.
 ov006:021141b8 dScMgSound_c__updateNoteMotion6
     Unused.
+ov006:02114170 dScMgSound_c__noteStart6
+ov006:02114084 dScMgSound_c__noteRise6
+    For 40 frames; the speed to the side runs out.
+ov006:02113f70 dScMgSound_c__noteRiseInWaves6
+    For 30h pixels.
 ov006:02114350 dScMgSound_c__updateNoteMotion5
     Unused.
+ov006:021142f4 dScMgSound_c__noteStart5
+ov006:02114280 dScMgSound_c__noteRise5
+ov006:02114208 dScMgSound_c__noteFall5
+    Gone 18h pixels above its first height.
 ov006:021144b8 dScMgSound_c__updateNoteMotion4
     Unused.
+ov006:02114474 dScMgSound_c__noteStart4
+    Begins at a third of the size.
+ov006:021143a4 dScMgSound_c__noteRise4
+    Grows to twice the size; gone after 38h pixels.
+ov006:021143a0 dScMgSound_c__noteDone4
+    Empty.
 ov006:021146d4 dScMgSound_c__updateNoteMotion3
     Unused.
+ov006:02114644 dScMgSound_c__noteStart3
+ov006:021145b4 dScMgSound_c__noteRise3
+ov006:02114508 dScMgSound_c__noteFall3
+    Gone 20h pixels above its first height.
 ov006:021148f0 dScMgSound_c__updateNoteMotion2
     Unused.
+ov006:02114860 dScMgSound_c__noteStart2
+ov006:021147d0 dScMgSound_c__noteRise2
+ov006:02114724 dScMgSound_c__noteFall2
+    Gone 10h pixels above its first height.
 ov006:02114b0c dScMgSound_c__updateNoteMotion1
     Unused.
+ov006:02114a7c dScMgSound_c__noteStart1
+ov006:021149ec dScMgSound_c__noteRise1
+ov006:02114940 dScMgSound_c__noteFall1
+    Gone 18h pixels above its first height.
 ov006:02114b5c dScMgSound_c__noteDone
 ov006:02114b60 dScMgSound_c__noteRise
     Up in waves, for 40h pixels.

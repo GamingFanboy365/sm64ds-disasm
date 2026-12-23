@@ -844,8 +844,9 @@ main:0205caf0 ComputeTouchCalibration
     r0 receives it; then raw x, raw y, screen x, screen y of two points.
     Returns 0, or 1 if the values make no sense.
 main:0205cd60 GetTouchSampleIndex
-main:0205cd70 -
-    Sends request 3 with the byte r0 and the halfword r1.
+main:0205cd70 RequestTouchFilter
+    Sends request 3 with the byte r0 and the halfword r1: the ARM7 runs
+    SetTouchFilter.
 main:0205ce44 StartTouchSampling
     r0 and r1 go to the ARM7, r2 ring buffer of samples, r3 their number.
 main:0205cf58 WaitForTouchSample
@@ -1192,8 +1193,9 @@ main:02064f34 SetStationState
 main:02064f7c AnswerStation
     r0 station, r1 answer 0-3. Each answer fits one state only; returns 0 if the
     station is in another one.
-main:02065078 -
-    1 if station r0 is in state 7.
+main:02065078 HasStationLoadedProgram
+    1 if station r0 is in state 7: all pieces have arrived there, and answer 3
+    starts it.
 main:02065100 GetChildInfo
     r0 station. Copies 0x16 bytes and returns their address, 0 if there are none.
 main:0206519c GetStationState
@@ -1269,12 +1271,13 @@ main:02066c60 StartDownloadWireless
     Tries again while the ARM7 does not answer. Returns 0 or 8.
 main:02066d20 SetDownloadSizes
     r0 send size, r1 receive size. Returns 0 if the connection is on already.
-main:02066d9c -
-    Always 1.
+main:02066d9c CheckDownloadSizes
+    Gets the arguments of SetDownloadSizes. Always 1.
 main:02066da4 SetUpDownload
     r0 work area, r1 own user information. Returns 2 if already set up.
-main:02066f90 -
-    Number below 20 made from the MAC address and a counter of the system.
+main:02066f90 GetBeaconIntervalOffset
+    0 to 19, from the MAC address and a counter of the system; added to 200 it
+    is the beacon interval at +1316.
 main:02067008 ChildWirelessEvent
 main:02067870 ChildPortEvent
 main:020678ec ParentWirelessEvent
@@ -1382,8 +1385,9 @@ main:0206bedc AbsoluteInteger
 main:0206be6c FlushAllFiles
 main:0206bee8 WriteFileBuffer
 main:0206bf88 ResetFileBuffer
-main:0206bfc0 -
-    Empty.
+main:0206bfc0 PrepareTextForWriting
+    Empty. WriteFileBuffer calls it for files without flag 1000h, with the
+    buffer and the address of the count.
 main:0206bfc4 FlushFile
     r0 file, 0 for all. Returns 0, or -1 on failure.
 main:0206c0dc WideTextToBytes
@@ -1489,8 +1493,8 @@ main:02071190 GetFloatHandlers
 itcm:01ffafd4 InitFloatStatus
 itcm:01ffb008 SetFloatStatus
     r0 bits to clear, r1 bits to flip after that. Returns the old status.
-itcm:01ffb030 -
-    SetFloatStatus with the bits in another order.
+itcm:01ffb030 SetFloatStatusReordered
+    SetFloatStatus with the bits in another order. Nothing refers to it.
 
 # ---- C library: input and output through a debugger ---
 
@@ -1499,8 +1503,9 @@ main:0206f8cc WriteByteToDebugger
     r0 address of the byte.
 main:0206f8e0 ReadByteFromDebugger
 main:0206f8f4 StopInDebugger
-main:0206f904 -
-    Returns 0.
+main:0206f904 ConsoleFileNoOperation
+    Third function (+44) of the console files, after read and write. Returns
+    0; nothing calls it.
 main:0206f90c WriteConsoleFile
     r1 data, r2 address of the size. Returns 0.
 main:0206f944 ReadConsoleFile
@@ -1636,11 +1641,11 @@ itcm:01ffb830 dBgW_Kc__checkSphere
 itcm:01ffd35c dBgW_Kc__checkGround
     r1: +0x38 point. Highest triangle below it that faces up; writes its height
     to +0x44, sets +0x48 and returns 1.
-itcm:01ffd7f4 dBgW_Kc__getTriangleCorner
+itcm:01ffd7f4 dBgW_Kc__getVertex
     r1 triangle, r2 receives the vector.
-itcm:01ffd83c dBgW_Kc__getTriangleNormal
+itcm:01ffd83c dBgW_Kc__getNormal
     r1 triangle, r2 receives the vector.
-itcm:01ffd884 dBgW_Kc__getSurface
+itcm:01ffd884 dBgW_Kc__getPolygonData
     r1 triangle, r2 receives the record of the surface table and the normal.
 
 # ---- interrupts ---
@@ -1737,9 +1742,9 @@ main:02058e38 SendStartSequence
 
 main:020550d8 ClearThreadsToWake
     The set that FinishInterrupt looks at, at the start of dtcm.
-main:020550ec -
+main:020550ec CallUnlockCartridge
     Jumps to UnlockCartridge.
-main:0206b93c -
+main:0206b93c SetFiqForDebugInner
     SetFiqForDebug jumps here.
-main:0206b988 -
+main:0206b988 SetIrqForDebugInner
     SetIrqForDebug jumps here.

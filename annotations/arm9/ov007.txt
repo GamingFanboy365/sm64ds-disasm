@@ -304,6 +304,12 @@ ov007:020af3b0 DrawMessageFrame
 ov007:020af1ac DeleteMessageWindow
 ov007:020af230 CreateMessageWindow
 ov007:020af064 InitMenuText
+ov007:020af004 GetMenuTextMap
+    The map with every tile once; +14 of both backgrounds below.
+ov007:020af010 GetMenuTextMapLower
+    Its copy for background 7, on the lower screen.
+ov007:020af01c GetMenuTextMapUpper
+    Its copy for background 6, on the upper screen.
 ov007:020af028 LoadMenuTextPalette
 ov007:020aea08 DrawOptionTexts
     r0 save data settings: the sound mode and the second option.
@@ -851,6 +857,8 @@ ov007:020bf008 StartScreenEffect
 ov007:020befe8 StartScreenEffectBack
 ov007:020bf024 SetUpScreenEffect
 ov007:020bf2dc EndScreenEffect
+ov007:020bf2d0 FinishScreenEffect
+    Jumps to EndScreenEffect.
 ov007:020bf494 ApplyBrightnessEffect
 ov007:020bf528 ApplyBlendEffect
 ov007:020bf5e8 ApplyMosaicEffect
@@ -942,6 +950,10 @@ ov007:020f99f0 TitleCallbacks
 ov007:020c3418 AllocateTitleMemory
 ov007:020c33fc FreeTitleMemory
 ov007:020c33e4 GetLargestTitleBlock
+ov007:020c33d8 LoadFileForTitle
+    Jumps to LoadFile.
+ov007:020c33cc FreeFileForTitle
+    Jumps to FreeFile.
 ov007:020c2a2c GetSaveFileBuffer
 ov007:020c2a44 SetSaveFileBuffers
 ov007:020c2a78 PlayTitleMusicLater

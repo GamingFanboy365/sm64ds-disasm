@@ -18,8 +18,10 @@ main:0200cc10 dCamera_c__setPosition
 main:0200cc2c dCamera_c__setTarget
 main:0200cc48 dCamera_c__placeBehindPlayer
     Not behind a wall and not below the floor.
-main:0200cfac -
-    Sets flag 8 of +154 and takes the second wipe away.
+main:0200cfac dCamera_c__holdForScene
+    Sets flag 8 of +154 and takes the second wipe away. While the flag is set
+    the camera does not run its own states: for actors that place it
+    themselves.
 main:0200d7bc dCamera_c__shift
     r1 vector, added to the position and the target.
 main:0200d82c dCamera_c__shakeFrom
@@ -868,6 +870,7 @@ main:02019f64 StartLoading
     running already (returns 1).
 main:020956b8 LoadingThread
 main:0201a018 LoadCommonData
+  +6c Calls FillRomFileNumbers of overlay 0, which has just been loaded.
 main:0201a1dc WaitForFrame
 main:0201a1f0 WaitForVBlank
 main:0201a204 InitFrameTiming
@@ -895,8 +898,8 @@ main:0201a690 Watchdog__setPaused
 main:0201a710 Watchdog__pause
 main:0201a720 Watchdog__restart
 main:0201a73c Watchdog__ctor
-main:0201a810 -
-    Finds the name of the running process for an empty function.
+main:0201a810 NoteRunningProcessName
+    Finds the name of the running process for NoteProcessName, which is empty.
 main:02095674 Watchdog
 main:02022edc GetProfileName
 
@@ -1347,18 +1350,20 @@ main:02036c04 dBgCh_SphCrr__checkLevel
 main:02036320 dBgPi__getNormal
 main:02036328 dBgPi__copyNormal
     r0 the part from +04 on, r1 result.
-main:02036394 -
-    Bits 19-23 of the attributes.
+main:02036394 dBgPi__getEffect
+    Bits 19-23 of the attributes. The player keeps it at +664.
 main:020363a4 dBgPi__getCameraKind
     Bits 15-18 of the attributes.
-main:020363b4 -
-    Bits 12-14 of the attributes.
+main:020363b4 dBgPi__getSlideKind
+    Bits 12-14 of the attributes: the argument of GetSlideAcceleration.
 main:020363c4 dBgPi__getCameraPoint
     Bits 6-11 of the attributes.
-main:020363d4 -
-    Bit 5 of the attributes: only noticed by a dBgCh with flag 2 at +04.
-main:020363e0 -
-    Bits 0-4 of the attributes.
+main:020363d4 dBgPi__isWater
+    Bit 5 of the attributes: the surface of water, only noticed by a dBgCh
+    with flag 2 at +04.
+main:020363e0 dBgPi__getMaterial
+    Bits 0-4 of the attributes: chooses the sounds and effects of steps,
+    landing and skidding.
 main:020364a0 dBgPi__getActor
 main:020364a8 dBgPi__getActorSerial
 main:020364b0 dBgPi__getPlatform
@@ -1533,7 +1538,8 @@ main:0203a6ac mHeap__Heap_t__callFree
 main:0203a6ec ResizeHeapBlock
     r0 heap, r1 block, r2 new size.
 main:0203a780 LargestFreeBlock
-main:0203a7a8 mHeap__Heap_t__callV1c
+main:0203a7a8 mHeap__Heap_t__callReport
+    Slot 1c, which is empty in both kinds of heap.
 main:0203a840 mHeap__Heap_t__callAllocate
     Reports an error through 02019578 if there is no room, and still returns 0.
 main:0203a8a8 DestroyHeapVeneer

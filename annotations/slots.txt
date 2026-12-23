@@ -70,9 +70,12 @@ mHeap__Heap_t 08 destroy
 mHeap__Heap_t 0c allocate
 mHeap__Heap_t 10 free
 mHeap__Heap_t 14 freeAll
+mHeap__Heap_t 18 isIntact
+mHeap__Heap_t 1c report
 mHeap__Heap_t 20 resize
 mHeap__Heap_t 24 blockSize
 mHeap__Heap_t 28 largestFree
+mHeap__Heap_t 2c largestFree2
 mHeap__Heap_t 30 totalFree
 mHeap__Heap_t 34 setGroup
 mHeap__Heap_t 38 getGroup
@@ -115,6 +118,8 @@ dScMgBase_c 48 startRound
 dScMgBase_c 4c mayEndSequence
 dScMgBase_c 50 newRecordListShown
 dScMgBase_c 54 placeBet
+dScMgBase_c 58 graphAfterDraw
+dScMgBase_c 5c graphBeforeDraw
 dScMgBase_c 60 switchPauseScreen
 dScMgBase_c 64 isNotPaused
 dScMgBase_c 68 threeDMode

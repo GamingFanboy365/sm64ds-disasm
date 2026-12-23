@@ -331,17 +331,17 @@ wram7:03805264 DivideUnsigned64
     inside: the unsigned remainder at +0c, the signed remainder at +48.
 wram7:038052bc Divide64
     r0-r1 / r2-r3, signed.
-wram7:038052cc -
+wram7:038052cc DivideSigned64Common
     The common part of the signed 64 bit divisions.
-wram7:03805330 -
+wram7:03805330 Divide64BitByBit
     The common part of all 64 bit divisions: bit by bit.
 wram7:0380546c Divide
     r0 / r1, signed 32 bit; the remainder goes to r1.
 wram7:03805678 DivideUnsigned
     r0 / r1; the remainder goes to r1. Runs on into 03805680.
-wram7:03805680 -
+wram7:03805680 DivideUnsignedNonZero
     DivideUnsigned without the test for a divisor of 0.
-wram7:038056d0 -
+wram7:038056d0 DivideUnsignedSteps
     The 32 steps of DivideUnsigned.
 
 # ---- messages between the processors --------------------------------------
@@ -1030,6 +1030,10 @@ ram7:027c15a4 ParentBeaconArrived
 ram7:027c16b8 OwnBeaconSent
 ram7:027c16ec IgnoreDriverMessage
 ram7:027c16f0 ReleaseDriverMessage
+ram7:027c172c RunDriverMessage
+    r0 message. Calls the function for its number (halfword +0c: 84 to 8d and
+    180 to 186 hex), then releases it. Returns at once, without releasing it,
+    if the driver is not set up or in state 1.
 ram7:027c18b4 HandleDriverMessages
     Thread function.
 ram7:027c1930 IgnoreWirelessCommand
@@ -1368,10 +1372,10 @@ ram7:027c8b24 SetBeaconData
     r0 size (at most 0x80), r1 data. The beacon follows later.
 ram7:027c8bec SetFirstBeaconData
     As SetBeaconData, before the start.
-ram7:027c8c38 -
+ram7:027c8c38 SetRadioPowerBit1
     Sets bit 1 of the power register 04808038; done with the first station and
     when a child is connected.
-ram7:027c8c68 -
+ram7:027c8c68 ClearRadioPowerBit1
     Clears bit 1 of 04808038 and the register 04808048, unless an exchange is
     under way.
 ram7:027c8cbc SetFrameLifetime
@@ -1384,8 +1388,9 @@ ram7:027c8e74 SetRadioPowerState
     r0 value for the register.
 ram7:027c8ebc SetPowerSaving
     r0 0 or 1.
-ram7:027c8f60 -
-    Works out a value from the flash settings and the control rate.
+ram7:027c8f60 UpdateRadioRegister140
+    Writes 04808140, from the flash setting 58h, the control rate and the kind
+    of preamble.
 ram7:027c8ff4 SetBasicRates
     r0 two sets: required and supported.
 ram7:027c9040 SetRadioChannel

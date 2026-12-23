@@ -126,7 +126,7 @@ ov002:020b4080 daPly_c__cutscenePlaySet3Sound
 ov002:020b40a4 daPly_c__cutscenePlaySet0Sound
 ov002:020b40c8 daPly_c__cutscenePlayVoice
 ov002:020b40f4 daPly_c__cutsceneSleep
-ov002:020b4110 -
+ov002:020b4110 daPly_c__cutsceneSetFlags
     Command 2: sets flags 24000000 of +b0.
 ov002:020b4128 daPly_c__cutsceneWalkTo
 ov002:020b4248 daPly_c__cutsceneSetPosition
@@ -155,7 +155,7 @@ ov002:020b4e28 daPly_c__changeCharacterForGood
 ov002:020b4f6c daPly_c__restoreMaterials
 ov002:020b4ff8 daPly_c__updateCharacterChange
 ov002:020b56c4 daPly_c__isChangingCharacter
-ov002:020b56dc -
+ov002:020b56dc daPly_c__isInFirstChangeSteps
     1 during the first steps of the change of the character.
 ov002:020b5780 daPly_c__countStruggle
     Returns how many buttons were pressed or turns of the stick made, used to
@@ -265,7 +265,7 @@ ov002:020bb864 daPly_c__startTalk
 ov002:020bbad8 daPly_c__finishTalk
 ov002:020bbb7c daPly_c__askToTalk
 ov002:020bbdac daPly_c__setSpeakerPosition
-ov002:020bbe20 -
+ov002:020bbe20 daPly_c__checkNothing
     Always 0. The walk, idle, carry and push states call it and would stop if
     it returned something else.
 ov002:020bbe28 daPly_c__getTalkPhase
@@ -322,6 +322,9 @@ ov002:020c0c70 daPly_c__startEvent
     r1 number.
 ov002:020c0d28 daPly_c__isFallingToDeath
 ov002:020c1084 daPly_c__openDoor
+ov002:020c1690 daPly_c__leaveEmpty
+ov002:020c1698 daPly_c__empty
+ov002:020c16a0 daPly_c__enterEmpty
 ov002:020c11c0 daPly_c__playVoice
 
 # Camera.
@@ -421,7 +424,7 @@ ov002:020c834c daPly_c__carry
 ov002:020c87a4 daPly_c__enterCarry
 ov002:020c8a80 daPly_c__standInQuicksand
 ov002:020c8b20 daPly_c__enterStandInQuicksand
-ov002:020c8b58 -
+ov002:020c8b58 daPly_c__isSnoreBubbleShown
     1 if the bubble of the sleeping player is shown.
 ov002:020c8b88 daPly_c__fallAsleep
 ov002:020c8c74 daPly_c__leaveIdle
@@ -732,13 +735,15 @@ ov002:020dd198 RotateToonTable
 ov002:020dd1e0 BlendColor
 ov002:020dd250 BlendToonTable
 ov002:020dd2ac InitToonTable
+ov002:020dd314 SwitchTexturesOff
+    r0 model. Clears the texture word (+1c) of all its materials.
 ov002:020dd34c RestoreMaterials
 ov002:020dd388 SaveMaterials
 ov002:020b4798 daPly_c__loseHeldThings
     Eggs and the actor in the mouth; with r1 not 0 also the one carried.
 ov002:020b4c50 daPly_c__restoreChangedCharacter
     After a level is entered: becomes the character of the cap worn before.
-ov002:020b5704 -
+ov002:020b5704 daPly_c__startChangeInMiddle
     Starts the effect of the change of the character in its middle.
 ov002:020b581c ReleaseVersusAnimations
 ov002:020b5874 AcquireVersusAnimations
@@ -783,6 +788,8 @@ ov002:020a53f0 dEnemyBase_c__defeatFlattened
 ov002:020a544c dEnemyBase_c__updateDefeat
     r1 collision.
 ov002:021031e0 DefeatUpdates
+ov002:020a57c8 dEnemyBase_c__defeatNothing
+    Entry 7 of DefeatUpdates. Returns 0.
 ov002:020a54e0 dEnemyBase_c__startKickedAway
 ov002:020a55b0 dEnemyBase_c__startThrownFrom
     r1 actor, away from it.
@@ -798,6 +805,8 @@ ov002:020a579c dEnemyBase_c__startFlattened
 ov002:020a57d4 dEnemyBase_c__startDefeat
     +10c is set before.
 ov002:021031a0 DefeatStarts
+ov002:020a57d0 dEnemyBase_c__startNothing
+    Entry 7 of DefeatStarts, empty.
 ov002:020a5860 dEnemyBase_c__dropThings
 ov002:020a599c dEnemyBase_c__updateCollision
     r1 collision, r2 how: 0 fast, 1 fast in the level only, 2 full, 3 full in
@@ -814,6 +823,8 @@ ov002:020a5b60 dCapEnemy_c__dtorBase
 # of kind 8 or 12 and follows the player, 9 makes three, 10 rises, 13 drops.
 ov002:02103220 MushroomUpdates
 ov002:020a5c88 da1up_c__emitGlow
+ov002:020a5d48 da1up_c__becomeTakeable
+    Sets 8000h in the kinds of hits its cylinder reacts to.
 ov002:020a5d5c da1up_c__move
 ov002:020a5e64 da1up_c__followPlayer
 ov002:020a5f80 da1up_c__getPlayerTouching
@@ -886,6 +897,8 @@ ov002:020a99b4 daFeather_c__updateModel
 ov002:020aa07c daObjAbuku_c__pop
 ov002:020aa0b4 daObjAbuku_c__isUnderWater
 ov002:020aa3ac daObjBlockL_c__freeContent
+ov002:020aa410 daObjBlockL_c__isTilted
+    1 if the angle +8c is not 0.
 ov002:020aaf28 GetBlockItemPosition
     r0 where to, r1 tag.
 ov002:020aaf68 daObjBlockItemTag_c__makeShell
@@ -907,21 +920,21 @@ ov002:020abdac daObjHatenaSwitch_c__moveCollision
 ov002:020abe10 daObjHatenaSwitch_c__updateModel
 ov002:020ac3ec daObjHatenaSwitch_c__stepOn
     r1 actor.
-ov002:020ac434 -
-    Function for landing on the switch: calls stepOn.
+ov002:020ac434 OnLandedOnHatenaSwitch
+    r0 collision, r1 actor, r2 player. Calls stepOn.
 ov002:020ac824 daObjFloatBoard_c__findWater
 ov002:020ac908 daObjFloatBoard_c__updateModel
 ov002:020acbc8 daObjFloatBoard_c__setUp
 ov002:020acd0c daObjFloatBoard_c__stepOn
-ov002:020acd34 -
-    Function for landing on the board: calls stepOn.
+ov002:020acd34 OnLandedOnFloatBoard
+    r0 collision, r1 actor, r2 player. Calls stepOn.
 ov002:020acde4 daObjGuragura_c__updateModel
 ov002:020ace6c daObjGuragura_c__releaseFiles
 ov002:020acfb4 daObjGuragura_c__setUp
 ov002:020ad03c daObjGuragura_c__stepOn
     Tilts towards the actor at r1.
-ov002:020ad0e4 -
-    Function for landing on it: calls stepOn.
+ov002:020ad0e4 OnLandedOnGuragura
+    r0 collision, r1 actor, r2 player. Calls stepOn.
 ov002:020ad194 daObjUkiyuka_c__releaseFiles
 ov002:020ad2f4 daObjUkiyuka_c__setUp
     r2 how far it moves up and down.
@@ -935,8 +948,8 @@ ov002:020ad838 daObjKurumajiku_c__releaseFiles
 ov002:020ad9c4 daObjKurumajiku_c__setUp
     r2 profile of the four platforms it carries.
 
-# daObjMarioCap_c: +3bc state (enter, run), +3c0 player, +3f0 kind, +3f4
-# character.
+# daObjMarioCap_c: +3bc state (enter, run), +3c0 player, +3f0 kind (low byte
+# of the parameter), +3f4 character.
 ov002:020add3c daObjMarioCap_c__checkTaken
 ov002:020adf70 daObjMarioCap_c__cutscene
 ov002:020ae02c daObjMarioCap_c__enterCutscene
@@ -945,11 +958,38 @@ ov002:020ae3a0 daObjMarioCap_c__enterTaken
     An extra life for the player who already is this character.
 ov002:020ae4c4 daObjMarioCap_c__lie
 ov002:020ae818 daObjMarioCap_c__enterLie
+ov002:020adf58 daObjMarioCap_c__keptByKinopio
+    Kind d. Does nothing, returns 1.
+ov002:020adf60 daObjMarioCap_c__enterKeptByKinopio
+ov002:020ae8d8 daObjMarioCap_c__onSnowman
+    Kind c. Falls once the snowman gives it gravity; can be taken on the
+    ground.
+ov002:020ae984 daObjMarioCap_c__enterOnSnowman
+ov002:020ae994 daObjMarioCap_c__blownOffBySnowman
+    Kind 3. The same code as blownOff.
+ov002:020aea00 daObjMarioCap_c__enterBlownOffBySnowman
+ov002:020aea14 daObjMarioCap_c__stolenByMonkey
+    Kind 2. Can be taken when the monkey does not hold it.
+ov002:020aea3c daObjMarioCap_c__enterStolenByMonkey
+ov002:020aea44 daObjMarioCap_c__blownOff
+    Kind 1. Gone on the ground, out of view or after its time.
+ov002:020aeab0 daObjMarioCap_c__enterBlownOff
+    For 200 frames.
+ov002:020aeac4 daObjMarioCap_c__stolenByBird
+    Kind 0. While it is held it waits; if the cap is no longer lost, a copy of
+    kind 12h stays on the ground. Free it can be taken.
+ov002:020aebcc daObjMarioCap_c__enterStolenByBird
 ov002:020aebd4 daObjMarioCap_c__setState
 ov002:020aec24 daObjMarioCap_c__updateModel
 ov002:02103574 CapStateTaken
 ov002:02103594 CapStateCutscene
 ov002:02103554 CapStateLie
+ov002:02103584 CapStateStolenByBird
+ov002:021035a4 CapStateBlownOff
+ov002:02103524 CapStateStolenByMonkey
+ov002:02103544 CapStateBlownOffBySnowman
+ov002:02103534 CapStateOnSnowman
+ov002:02103564 CapStateKeptByKinopio
 
 # daObjPowerUpItem_c, the flower: +3c0 state, +3ca frames left.
 ov002:020ff57c PowerUpItemStates
@@ -986,8 +1026,8 @@ ov002:020b1108 daObjSwitch_c__clearTime
 ov002:020b1120 daObjSwitch_c__setState
 ov002:020b1168 daObjSwitch_c__runState
 ov002:020b1674 daObjSwitch_c__stepOn
-ov002:020b16e0 -
-    Function for landing on the switch: calls stepOn.
+ov002:020b16e0 OnLandedOnSwitch
+    r0 collision, r1 actor, r2 player. Calls stepOn.
 ov002:020b17f0 daObjSwdoor_c__releaseFiles
 ov002:020b1860 daObjSwdoor_c__update
     Opens when the level switch in +321 is set.
@@ -1007,6 +1047,8 @@ ov002:020b2168 daObjTatefuda_c__checkReader
 ov002:020b225c daObjTatefuda_c__talk
 ov002:020b2638 daObjTatefuda_c__enterTalk
 ov002:020b2644 daObjTatefuda_c__stand
+ov002:020b266c daObjTatefuda_c__enterStand
+    Empty.
 ov002:020b2670 daObjTatefuda_c__dropped
 ov002:020b2710 daObjTatefuda_c__enterDropped
 ov002:020b275c daObjTatefuda_c__thrown
@@ -1059,8 +1101,8 @@ ov002:020de4bc daStar_c__findGround
 ov002:020de5c8 daStar_c__endAppearMusic
 ov002:020de654 daStar_c__playAppearMusic
 ov002:020de6f0 daStar_c__stopMusic
-ov002:020de74c -
-    Empty.
+ov002:020de74c daStar_c__danceNothing
+    Empty. Called in each frame of the dance until the animation ends.
 ov002:020de750 daStar_c__emitSilverGlow
 ov002:020de7c4 daStar_c__emitStartTrail
 ov002:020de864 daStar_c__emitGrabEffect
@@ -1100,8 +1142,8 @@ ov002:020e0884 daStar_c__startDance
 ov002:020e0530 daStar_c__dance
 ov002:020e01a8 daStar_c__rollAround
 ov002:020e0000 daStar_c__waitInMarker
-ov002:020e0c28 -
-    Takes the star again with r1.
+ov002:020e0c28 daStar_c__takeAgain
+    Entry 10 of StarStates, set by take until it succeeds.
 ov002:020e02b4 daStar_c__showMessages
     Record of coins, then the number of stars.
 ov002:020dffc4 daStar_c__playOnce
@@ -1190,7 +1232,7 @@ ov002:020e59e4 PoundFloorActor
 # +428 time until it goes back, +42a stood on, +42b time of the state, +430
 # path, +438 point it goes to, +43c 1 forwards or -1 backwards, +448 state.
 ov002:02100cec PathLiftStates
-ov002:020e5b2c -
+ov002:020e5b2c dPathLiftActor_c__wait
     Empty.
 ov002:020e5b30 dPathLiftActor_c__enterWait
 ov002:020e5b48 dPathLiftActor_c__fall
@@ -1209,8 +1251,8 @@ ov002:020e65d4 dPathLiftActor_c__showsMarkers
 ov002:020e65f4 dPathLiftActor_c__comesBack
 ov002:020e6614 dPathLiftActor_c__waitsForPlayer
 ov002:020e663c dPathLiftActor_c__isRestored
-ov002:020e66c8 -
-    Function for landing on the lift: calls slot 80 of the actor.
+ov002:020e66c8 OnLandedOnPathLift
+    r0 collision, r1 actor, r2 player. Calls slot 80 of the actor.
 ov002:020e66f0 InterpolateSpline
     r0 where to, r1 fraction, then four points of a cubic B-spline.
 
@@ -1230,19 +1272,21 @@ ov002:020e7050 daObjNumber_c__followActor
 ov002:020e758c daObj1UpLogo_c__followActor
 ov002:020e7cb0 daObjBC_Switch_c__stepOn
     Only a ground pound presses it.
-ov002:020e7cf0 -
-    Function for landing on the switch: calls stepOn.
+ov002:020e7cf0 OnLandedOnBCSwitch
+    r0 collision, r1 actor, r2 player. Calls stepOn.
 ov002:020e8358 GetFogOfArea
     Fog that daMugenBGM_c changes in its area, else 0.
 
 # Steps and beginnings of the events of the player (see PlayerStateEvent).
 ov002:02105ea4 PlayerEvents
     By number: 0-3 dance with a star, 4 begins after landing, 5 looks up,
-    6 leaves the level, 7 opens a door, 9 is pulled up and shrinks (basket),
-    10 passes a star gate, 11 unlocks a door, 13 grows, 14 opens a star door,
-    16 gets a cap, 17 gets a star from a door, 18 looks at +744, 19 stands.
-ov002:020be988 -
-    1 while the player enters the level in the ways 8, 9 or 16.
+    6 leaves the level, 7 opens a door, 8 waits to change the character, 9 is
+    pulled up and shrinks (basket), 10 passes a star gate, 11 unlocks a door,
+    12 waits to walk, 13 grows, 14 opens a star door, 15 gets the lost cap
+    back, 16 gets a cap, 17 gets a star from a door, 18 looks at +744, 19
+    stands.
+ov002:020be988 daPly_c__isLeapingIn
+    1 while the player enters the level with the high leap: ways 8, 9 or 16.
 ov002:020bef68 daPly_c__lookAtTarget
 ov002:020beff8 daPly_c__showCap
 ov002:020bf1cc daPly_c__getPrize
@@ -1269,12 +1313,18 @@ ov002:020c0298 daPly_c__startStandStill
 ov002:020c02b0 daPly_c__startLookAtTarget
 ov002:020c02f8 daPly_c__startGetStar
 ov002:020c035c daPly_c__startGetCap
+ov002:020c03c4 daPly_c__startGetCapBack
+    Event 15, by the cap that the toad has kept. Step 16h in the air, 17h on
+    the ground.
 ov002:020c0450 daPly_c__startUnlockStarDoor
 ov002:020c04bc daPly_c__startGrowMega
 ov002:020c0578 daPly_c__startUnlockDoor
 ov002:020c05c8 daPly_c__startWaitToWalk
 ov002:020c0614 daPly_c__startPassStarGate
 ov002:020c0634 daPly_c__startRiseToBasket
+ov002:020c06b8 daPly_c__startChangeEvent
+    Event 8, before the first change into a character. In the air step 0 waits
+    for the landing.
 ov002:020c0704 daPly_c__startPassDoor
 ov002:020c0778 daPly_c__startLeaveLevel
 ov002:020c07d4 daPly_c__startLookUp
@@ -1299,8 +1349,8 @@ ov002:020c1244 daPly_c__getCapFromDoor
 ov002:020c2bb0 daPly_c__isRidingShell
 
 # More of the player.
-ov002:02105b64 PlayerStateEnding
-    With the princess in the last cutscene; ov085 sets it.
+ov002:02105b64 PlayerStateIntro
+    Listens to daC_Jugem_c at the start of the game; ov085 sets it.
 ov002:021059e4 PlayerStateShaken
     By Bowser landing nearby. Step 0 knocked over, step 1 only bobs.
 ov002:020b4470 daPly_c__canPause
@@ -1312,13 +1362,14 @@ ov002:020ba6a4 daPly_c__flyAhead
 ov002:020ba838 daPly_c__takeOffAtEnding
 ov002:020ba94c daPly_c__nextEndingPart
 ov002:020baa18 daPly_c__startEndingFlight
-ov002:020baa2c daPly_c__ending
+ov002:020baa2c daPly_c__intro
 ov002:020baae8 daPly_c__startWalking
-ov002:020baafc daPly_c__startSecondEndingPart
-ov002:020bab34 daPly_c__enterEnding
-ov002:020bab74 -
-    Called in the ending: sets +6e6 and pops the snore bubble.
-ov002:020bab88 daPly_c__startEnding
+ov002:020baafc daPly_c__startSecondIntroPart
+ov002:020bab34 daPly_c__enterIntro
+ov002:020bab74 daPly_c__wakeInIntro
+    At the nod of the one with the camera: sets +6e6 and pops the snore
+    bubble.
+ov002:020bab88 daPly_c__startIntro
 ov002:020bba9c daPly_c__startTalkOnce
     startTalk, and marks it in +6e5.
 ov002:020bbb1c daPly_c__endTalk
@@ -1445,13 +1496,18 @@ ov002:020e8ac4 daDemo_c__removeDrift
 ov002:020e8ae4 daDemo_c__updateDrift
 ov002:020e8d24 daDemo_c__createDrift
 ov002:020e8db8 daDemo_c__demoSetDriftStep
-ov002:020e8dc8 -
+ov002:020e8dc8 daDemo_c__demoCreateDrift
     Command that calls createDrift.
 
 # Actor 2e: the cake below the names of the staff. Its data (+d8): four stars
 # of 4c bytes (one per character that can be played), window at +130, dolls at
 # +160 (five of 14 bytes), names at +1c8, last picture +1cc, light +1e4,
-# sparks +200, picture file +510.
+# sparks +200, picture file +510, +514 the stars go on circling. A star: +0 +4
+# place, +8 +c speed, +10 radius, +1c +20 target, +24 angle gone round, +28
+# size and +2c speed of the sparks, +2e angle, +30 time to wait, +32 of the
+# picture, +36 of flying off, +3a picture, +42 turning speed, +44 exists, +46
+# motion, +47 step, +48 part of the step, +49 gives sparks, +4a the picture
+# stops at 10h.
 ov002:020ec9d0 daDemo_c__removeCake
 ov002:020eca04 daDemo_c__updateCake
 ov002:020eca28 daDemo_c__demoSetCakePart
@@ -1463,13 +1519,49 @@ ov002:020ec63c CreditsCake__draw
 ov002:020ec668 CreditsCake__update
 ov002:020ec184 CreditsCake__clear
 ov002:02106554 CreditsStarCommands
+ov002:020ec380 CreditsCake__partFirstStar
+    Part 1: the first star flies to its place.
+ov002:020ec338 CreditsCake__partSecondStar
+ov002:020ec2f0 CreditsCake__partThirdStar
+ov002:020ec2a4 CreditsCake__partFourthStar
+ov002:020ec27c CreditsCake__partStopPictures
+    Part 5: the pictures stop at 10h.
+ov002:020ec248 CreditsCake__partStartCircle
+    Part 6: all stars begin to circle.
+ov002:020ec23c CreditsCake__partKeepCircling
+    Part 7.
+ov002:020ec238 CreditsCake__partNothing8
+    Empty, like the next three.
+ov002:020ec234 CreditsCake__partNothing9
+ov002:020ec230 CreditsCake__partNothing10
+ov002:020ec22c CreditsCake__partNothing11
+ov002:020ec1d4 CreditsCake__partLastPicture
+    Part 12.
 ov002:020ec488 CreditsCake__moveStars
     r1 part of the credits.
 ov002:021065bc CreditsWindowCommands
 ov002:020ec5bc CreditsCake__startPart
     r1 part: what the window shows and which names.
-ov002:020ec5ac -
-    Loads the font.
+ov002:020ec5ac CreditsCake__windowLoadFont
+    Part 0.
+ov002:020ec5a0 CreditsCake__windowOpen
+    Part 1.
+ov002:020ec594 CreditsCake__windowSet
+    Part 2.
+ov002:020ec588 CreditsCake__windowSet2
+    Part 3.
+ov002:020ec568 CreditsCake__windowNoDolls
+    Part 4.
+ov002:020ec548 CreditsCake__windowOneDoll
+    Parts 5 to 8.
+ov002:020ec528 CreditsCake__windowTwoDolls
+    Parts 9 to 12.
+ov002:020ec508 CreditsCake__windowThreeDolls
+    Parts 13 to 16.
+ov002:020ec4e8 CreditsCake__windowFourDolls
+    Parts 17 to 20.
+ov002:020ec4c8 CreditsCake__windowLast
+    Part 21.
 ov002:020e8dd4 CreditsCake__drawSparks
 ov002:020e8e84 CreditsCake__emitSparks
     r1, r2 position, r3 size, on the stack the speed.
@@ -1496,10 +1588,19 @@ ov002:020e9614 CreditsCake__nextDollPose
 ov002:020e964c CreditsCake__placeDolls
     r1 how many; two of them only if the character was found.
 ov002:020e9784 CreditsCake__hideDolls
+ov002:0210646c CreditsWindowKinds
+    None, grow, widen.
+ov002:021064bc CreditsGrowSteps
+ov002:02106444 CreditsWidenSteps
+ov002:020e9e3c CreditsCake__runNoWindow
 ov002:020e97a8 CreditsCake__widenWindow
 ov002:020e9994 CreditsCake__startWidenWindow
 ov002:020e99c0 CreditsCake__runWidenWindow
 ov002:020e9b6c CreditsCake__growWindow
+ov002:020e9a0c CreditsCake__lowerWindowTop2
+    Step 3 of growing, the same code as step 2. Never reached.
+ov002:020e9abc CreditsCake__lowerWindowTop
+    Step 2: the upper edge goes back to 66h, then the window rests.
 ov002:020e9c94 CreditsCake__startGrowWindow
 ov002:020e9df0 CreditsCake__runGrowWindow
 ov002:020e9e50 CreditsCake__updateWindow
@@ -1510,6 +1611,33 @@ ov002:020ea01c CreditsCake__stopWindow
 ov002:020ea028 CreditsCake__drawStars
 ov002:020ea09c CreditsCake__animateStar
     r1 star.
+ov002:0210649c CreditsStarMotions
+    By +46: 0 grows, 1 flies to its place, 2 circles, 3 spiral. Nothing sets
+    3.
+ov002:020ebf44 CreditsCake__growFirstStar
+ov002:020ebef8 CreditsCake__runStarToPlace
+ov002:02106484 CreditsPlaceSteps
+ov002:020ebe70 CreditsCake__startStarToPlace
+ov002:020ebd4c CreditsCake__moveStarToPlace
+ov002:020ebd28 CreditsCake__restStar
+ov002:020ebcdc CreditsCake__runStarCircle
+ov002:0210650c CreditsCircleSteps
+ov002:020ebc64 CreditsCake__startStarCircle
+ov002:020eb9d8 CreditsCake__circleAndPart
+    Step 1; step 8 leads back here.
+ov002:020eb6c0 CreditsCake__enterFromLeft
+ov002:020eb420 CreditsCake__circleAndLeaveLeft
+ov002:020eb0dc CreditsCake__enterFromRight
+ov002:020eadc0 CreditsCake__circleBackAndPart
+ov002:020eaa7c CreditsCake__enterFromRight2
+ov002:020ea7ac CreditsCake__circleBackAndLeaveRight
+ov002:020ea494 CreditsCake__enterFromLeft2
+ov002:020ea448 CreditsCake__runStarSpiral
+    Motion 3, never selected.
+ov002:02106454 CreditsSpiralSteps
+ov002:020ea3e8 CreditsCake__waitStarSpiral
+ov002:020ea250 CreditsCake__flyStarIn
+ov002:020ea198 CreditsCake__spiralStar
 ov002:020ec040 CreditsCake__updateStars
 ov002:020ec11c CreditsCake__clearStars
 ov002:020ec144 CountUnlockedCharacters
@@ -1527,8 +1655,9 @@ ov002:020ef154 daFPknBall_c__emitFire
 # daSoundObj_c, music for a short time: +8 which, +d4 music, +d8 fade, +dc
 # frames so far, +de how long.
 ov002:0210672c SoundObjUpdates
-ov002:020ef9d8 -
-    Fades the music +d4 in; when +dc has reached +de fades it out. 1 at the end.
+ov002:020ef9d8 daSoundObj_c__playFadedForTime
+    Entry 4 of SoundObjUpdates. Fades the music +d4 in; when +dc has reached
+    +de fades it out. 1 at the end.
 ov002:020efa98 daSoundObj_c__playForTime
 
 # dMap_c, the map below: places in pixels +70/+80 players, +a0/+d0 stars,
@@ -1608,8 +1737,8 @@ ov002:020f4848 CopyBoxEnd
 ov002:020f4864 CopyBoxStart
 ov002:020f4880 SetBox
     r1, r2 corners.
-ov002:020f48b4 -
-    Empty.
+ov002:020f48b4 dBgCh_Lin__lineDtor
+    Destructor of the line at +38, empty.
 
 ov002:021067a8 PropellerFireStateFly
 ov002:020f494c daPropeller_Heyho_Fire_c__checkHit

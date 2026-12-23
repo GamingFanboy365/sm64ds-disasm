@@ -173,6 +173,8 @@ ov075:021118ac VersusLevels
     By course.
 ov075:021118a8 ScoreRowStarts
     x, by 4 less the number of players.
+ov075:0210b1ec SpriteAnimation__dtor
+ov075:0210fc40 SpriteAnimation__ctor
 
 ov075:0210b584 dScEntry_c__graphCallback_c__ctor
 ov075:0210b51c dScEntry_c__graphCallback_c__setScene

@@ -1242,10 +1242,10 @@ main:02052044 DisableBank9e14e
 main:02052058 DisableBank9e154
 main:02055f08 EmptyPrint
     Function for debug text at 0209294c.
-main:02056734 -
+main:02056734 HasConsoleTypeBit30
     1 if the halfword 027ffc14 (027ff814 if 027ffc10 is 0) is 1. GetConsoleType
     then sets bit 30.
-main:020568b4 -
+main:020568b4 HasConsoleTypeBit28
     Always 0. If not, GetConsoleType would set bit 28 and the sound library would
     not wait for the ARM7.
 main:02056fa0 EmptySystemHook
@@ -1265,12 +1265,13 @@ main:0206678c SetDownloadScanTime
     r0 kept in 020a1e86; 200 is taken if it is 0.
 main:0206679c GetAnnouncementFlags
     Bits 0-3 from +130c, +1310, +1312 and +1314 of the work area.
-main:0206680c -
-    Halfword +130a of the work area, put into each announcement.
-main:02066824 -
-    Halfword +1308, the same.
-main:0206683c -
-    Halfword +1306, the same.
+main:0206680c GetDownloadSessionNumber
+    Halfword +130a of the work area, a clock value put into each announcement.
+    A child whose parent shows another one disconnects.
+main:02066824 GetDownloadGameNumber2
+    Halfword +1308: +08 of the parent parameters, a constant of the game.
+main:0206683c GetDownloadGameNumber1
+    Halfword +1306: +06 of the parent parameters, a constant of the game.
 main:0206b9ec ReadCp15Register7c10a1
     Reads c7, c10, 1. Nothing refers to it.
 main:0206b9f4 ReadCp15Register7c6a1

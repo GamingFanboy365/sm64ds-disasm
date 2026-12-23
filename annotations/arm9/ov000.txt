@@ -1,0 +1,6 @@
+# Overlay 0: the paths of all files in the order of their numbers.
+ov000:020a24e0 FillRomFileNumbers
+    Looks up the 720h paths of the table 020b371c and notes their numbers with
+    SetRomFileNumber, at the lowest priority and with the watchdog paused.
+    LoadCommonData (main:0201a018) loads this overlay, calls it and unloads the
+    overlay again. The same address belongs to another function in overlay 1.

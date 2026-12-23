@@ -77,6 +77,9 @@ ov004:020a4cc4 MinigameParticle__init
 ov004:020a4d18 SpawnMinigameParticle
     r0 kind, r1 frames, r2 position, r3 and stack the vectors for +8 and +10.
     Does nothing if all are in use.
+ov004:020a993c DestroyMinigameParticles
+ov004:020a9960 MinigameParticle__dtor
+ov004:020a9964 MinigameParticle__ctor
 
 # ---- music ----------------------------------------------------------------
 ov004:020a4f20 MinigameMusicMode
@@ -255,6 +258,8 @@ ov004:020ab214 MinigameMessage__startFromBelow
 ov004:020ab220 MinigameMessage__updateFromAbove
 ov004:020ab238 MinigameMessage__startFromAbove
 ov004:020ab244 MinigameMessage__ctor
+ov004:020ab250 DestroyMinigameMessages
+ov004:020ab274 MinigameMessage__dtor
 
 # ---- coins of the betting games -------------------------------------------
 # 20 coins of 0x24 bytes: +0 update function, +8 position, +10 where it goes,
@@ -315,6 +320,9 @@ ov004:020accf8 DrawCoinChange
 ov004:020acd88 UpdateBetCoins
     A touch into the upper left corner of the lower screen raises the bet.
 ov004:020ace78 ResetBetCoins
+ov004:020acf60 DestroyBetCoins
+ov004:020acf84 BetCoin__dtor
+ov004:020acf88 BetCoin__ctor
 
 # ---- what happens at the end of a round -----------------------------------
 # +cc of the scene: +0 start, +8 update and +10 draw function, +18 number of
