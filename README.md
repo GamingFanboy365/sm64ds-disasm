@@ -11,22 +11,23 @@ image identical to the ROM you started from.
 ## Progress
 
 <!-- progress:begin -->
-| | | | Count |
-|---|---|---:|---:|
-| **ROMs rebuilt identically** | `####################` | 100.0 % | 8 of 8 |
-| **Files with an extractor** | `###################.` | 99.8 % | 1831 of 1833 |
-| **Functions named** | `#######.............` | 36.5 % | 4490 of 12285 |
-| - main program | `##############......` | 74.0 % | 2309 of 3119 |
-| - overlays | `#####...............` | 26.2 % | 2181 of 8298 |
-| - ARM7 | `....................` | 0.0 % | 0 of 868 |
-| Named or placed in a class | `#######.............` | 38.9 % | 4786 of 12285 |
-| Bytes of code in named functions | `######..............` | 31.0 % | 749024 of 2413608 |
+| Version | Rebuilds identically | Files with an extractor | Functions named | Count | Main program | Overlays | ARM7 |
+|---|---|---:|---|---:|---:|---:|---:|
+| USA | yes | 99.8 % | `#######.............` 36.5 % | 4490 of 12285 | 74.0 % | 26.2 % | 0.0 % |
+| Japan | yes | 99.8 % | `#######.............` 36.5 % | 4488 of 12292 | 73.7 % | 26.3 % | 0.0 % |
+| USA / Australia, revision 1 | yes | 99.8 % | `#######.............` 36.3 % | 4473 of 12294 | 73.6 % | 26.1 % | 0.0 % |
+| Japan, revision 1 | yes | 99.8 % | `#######.............` 36.3 % | 4471 of 12299 | 73.4 % | 26.1 % | 0.0 % |
+| USA kiosk demo | yes | 99.8 % | `#######.............` 36.2 % | 4466 of 12309 | 73.0 % | 26.1 % | 0.0 % |
+| Europe | yes | 99.9 % | `#######.............` 36.3 % | 4475 of 12323 | 73.0 % | 26.1 % | 0.0 % |
+| China | yes | 99.9 % | `#######.............` 36.0 % | 4432 of 12305 | 72.2 % | 26.1 % | 0.0 % |
+| Korea | yes | 99.8 % | `########............` 41.5 % | 4174 of 10045 | 71.7 % | 32.2 % | 0.0 % |
 <!-- progress:end -->
 
-Measured in the USA release by `tools/progress.py`, never by hand. A function
-counts as named when reading its code showed what it does, or when it is a
-member of a class (known from the program's own type information) in a slot
-whose purpose is known.
+Measured by `tools/progress.py`, never by hand. Names are written for the USA
+release and carried over to the same functions of the others. A function counts
+as named when reading its code showed what it does, or when it is a member of a
+class (known from the program's own type information) in a slot whose purpose is
+known.
 
 ## Use
 
