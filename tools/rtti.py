@@ -162,6 +162,28 @@ def function(release, m, value):
     return owner is not None and (value & ~1) in owner.starts
 
 
+ADJUST = re.compile(r"__v[0-9a-f]{2,3}(_at_[0-9a-f]+)$")
+
+
+def name_stubs(release, names):
+    """A slot of a second base often holds a stub that corrects the object's
+    address and goes on to the function of the whole class:
+    ldr ip, =-offset; add r0, r0, ip; b function. Name it after that one."""
+    modules = {m.name: m for m in release.modules}
+    for (name, addr), old in list(names.items()):
+        found, m = ADJUST.search(old), modules.get(name)
+        if not found or addr not in m.loads or m.word(addr + 4) != 0xE080000C:
+            continue
+        target = m.calls.get(addr + 8, (None,))[0]
+        for start, end in m.edges:
+            if start == addr + 8:
+                target = end
+        owner = release.owner(target, m) if target else None
+        goal = names.get((owner.name, target)) if owner is not None else None
+        if goal and not ADJUST.search(goal):
+            names[name, addr] = goal + found.group(1)
+
+
 def slot_names(path=None):
     path = path or os.path.join(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))), "annotations", "slots.txt")

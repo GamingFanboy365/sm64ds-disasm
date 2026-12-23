@@ -151,6 +151,7 @@ def all_names(release_name, side, release):
         for key, name in rtti.names(release).items():
             if key not in names and name not in taken:
                 names[key] = name
+        rtti.name_stubs(release, names)
         for module in release.modules:
             for i, addr in enumerate(module.constructors):
                 names.setdefault((module.name, addr),

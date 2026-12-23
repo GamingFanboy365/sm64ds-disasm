@@ -67,6 +67,20 @@ class Rtti(unittest.TestCase):
         self.assertFalse(rtti.is_profile(release, module, BASE + 16))
         self.assertFalse(rtti.is_profile(release, module, BASE + 0x100))
 
+    def test_stub(self):
+        """ldr ip, =-0x50; add r0, r0, ip; b BASE + 0x10"""
+        words = [0xE59FC004, 0xE080000C, 0xEA000000, 0xFFFFFFB0,
+                 0xE12FFF1E]
+        words[2] = 0xEA000000 | ((0x10 - 8 - 8) // 4 & 0xFFFFFF)
+        module = analyze.Module("main", BASE, struct.pack("<5I", *words))
+        release = analyze.Release([module])
+        module.add(BASE + 0x10, False)
+        module.add(BASE, False)
+        names = {("main", BASE): "a_c__v04_at_50",
+                 ("main", BASE + 0x10): "a_c__dtorFree"}
+        rtti.name_stubs(release, names)
+        self.assertEqual(names["main", BASE], "a_c__dtorFree_at_50")
+
 
 if __name__ == "__main__":
     unittest.main()
