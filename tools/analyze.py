@@ -362,6 +362,8 @@ class Release:
         self.fixed = [m for m in modules if not m.name.startswith("ov")]
         self.overlays = [m for m in modules if m.name.startswith("ov")]
         self.links = {}             # module name -> overlays it works with
+        self.skips = set()          # (module, overlay, address): this address
+                                    # is not meant for that linked overlay
 
     def owner(self, addr, frm=None):
         """The module an address belongs to, as seen from module frm."""
@@ -372,13 +374,16 @@ class Release:
                 return module
         if frm is not None:
             for module in self.links.get(frm.name, ()):
-                if module.base <= addr < module.bss_end:
+                if module.base <= addr < module.bss_end \
+                        and (frm.name, module.name, addr) not in self.skips:
                     return module
         return None
 
     def link(self, pending):
         """Decide which of the overlays sharing an address range a module
-        works with: the one where its calls consistently hit functions."""
+        works with: the one where its calls consistently hit functions. The
+        main program works with several; a call that would end up in the middle
+        of a function of one overlay belongs to another."""
         wanted = {}
         for module, target, thumb in pending:
             wanted.setdefault(module.name, {})[target] = thumb
@@ -388,7 +393,8 @@ class Release:
             module = byname[name]
             have = self.links.setdefault(name, [])
             left = {t: th for t, th in targets.items()
-                    if not any(t in m for m in have)}
+                    if not any(t in m and (name, m.name, t) not in self.skips
+                               for m in have)}
             while left:
                 best = None
                 for other in self.overlays:
@@ -399,19 +405,23 @@ class Release:
                            for h in have) and module.name != "main":
                         continue
                     inside = [t for t in left if t in other]
-                    good = [t for t in inside if other.plausible(t, left[t])]
+                    good = [t for t in inside if other.plausible(t, left[t])
+                            and _entry(other, t, left[t])]
                     if good and len(good) >= 0.9 * len(inside):
                         score = len(good), sum(t in other.starts for t in good)
                         if best is None or score > best[0]:
-                            best = score, other, inside
+                            best = score, other, inside, good
                         elif score == best[0]:
-                            best = score, None, inside      # a draw
+                            best = score, None, inside, good    # a draw
                 if best is None or best[1] is None:
                     break
                 have.append(best[1])
                 changed = True
                 for target in best[2]:
-                    del left[target]
+                    if target in best[3] or name != "main":
+                        del left[target]
+                    else:
+                        self.skips.add((name, best[1].name, target))
         return changed
 
     def candidates(self, addr):

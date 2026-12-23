@@ -149,6 +149,38 @@ class Switches(unittest.TestCase):
         self.check([0xE351008D, 0xCA00000E, 0xE251008A, 0x508FF100], 4)
 
 
+class Overlays(unittest.TestCase):
+    def test_shared_addresses(self):
+        """Two overlays at one address, and calls that fit only one each."""
+        base, over = 0x2000000, 0x2100000
+        count = 10
+        simple = [0xE3A00001, 0xE12FFF1E]           # mov r0, #1; bx lr
+        first = simple * count
+        inner = over + 4 * len(first) + 8
+        first += [0xE92D4010, 0xE1A04000,           # push {r4, lr}; mov r4, r0
+                  0xE2840001, 0xE1A00004,           # add r0, r4, #1; mov r0, r4
+                  0xE8BD4010, 0xE12FFF1E]
+        second = [0xFFFFFFFF] * ((inner - over) // 4) + simple + [0xFFFFFFFF]
+        calls = [over + 8 * i for i in range(count + 1)] + [inner]
+        code = [0xE92D4010]
+        for target in calls:
+            here = base + 4 * len(code)
+            code.append(0xEB000000 | (target - here - 8 >> 2) & 0xFFFFFF)
+        code += [0xE8BD4010, 0xE12FFF1E]
+
+        def module(name, at, words, **more):
+            return analyze.Module(name, at, struct.pack(
+                "<%dI" % len(words), *words), **more)
+        main = module("main", base, code, seeds=[(base, False)])
+        release = analyze.Release([main, module("ov000", over, first),
+                                   module("ov001", over, second)])
+        release.run()
+        self.assertEqual(release.owner(over, main).name, "ov000")
+        self.assertEqual(release.owner(inner, main).name, "ov001")
+        self.assertNotIn(inner, release.modules[1].starts)
+        self.assertIn(inner, release.modules[2].starts)
+
+
 class Image(unittest.TestCase):
     def test_rebuild(self):
         for seed in range(3):
