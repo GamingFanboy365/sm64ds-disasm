@@ -89,6 +89,7 @@ class Matcher:
         self.modules = self.pair_modules()
         for left, right in self.modules:
             self.align(self.fa[left], self.fb[right])
+        self.settle()
         self.data = self.match_data()
 
     def pair_modules(self):
@@ -144,6 +145,59 @@ class Matcher:
             else:
                 self.only_b.append(right[j])
                 j += 1
+
+    def settle(self):
+        """Functions with the same few instructions cannot be told apart by
+        their place alone when a release has one more of them. Their callers
+        can tell: where both releases have the same calling function, its calls
+        go to the same functions in the same order."""
+        fa = {(f.module.name, f.start): f for fs in self.fa.values() for f in fs}
+        fb = {(f.module.name, f.start): f for fs in self.fb.values() for f in fs}
+        votes = collections.defaultdict(collections.Counter)
+        for key, (module, start, same) in self.functions.items():
+            if not same:
+                continue
+            x, y = fa[key], fb[module, start]
+            for (_, ta), (_, tb) in zip(x.calls, y.calls):
+                oa = self.a.owner(ta & ~1, x.module)
+                ob = self.b.owner(tb & ~1, y.module)
+                if oa and ob:
+                    votes[oa.name, ta & ~1][ob.name, tb & ~1] += 1
+        moves = {}
+        for key, count in votes.items():
+            if key not in fa or key not in self.functions:
+                continue
+            now = self.functions[key][:2]
+            goal, most = count.most_common(1)[0]
+            if goal != now and goal in fb and most > count[now] \
+                    and fb[goal].key == fa[key].key:
+                moves[key] = goal
+        if len(set(moves.values())) != len(moves):
+            taken = collections.Counter(moves.values())
+            moves = {k: g for k, g in moves.items() if taken[g] == 1}
+        if not moves:
+            return
+        holder = {v[:2]: k for k, v in self.functions.items()}
+        freed = {self.functions[k][:2] for k in moves} - set(moves.values())
+        pushed = [holder[g] for g in moves.values()
+                  if g in holder and holder[g] not in moves]
+        for key, goal in moves.items():
+            self.functions[key] = goal + (True,)
+        for key in pushed:      # they take what became free, if it fits
+            del self.functions[key]
+            fit = [g for g in sorted(freed) if fb[g].key == fa[key].key]
+            if fit:
+                self.functions[key] = fit[0] + (True,)
+                freed.discard(fit[0])
+            else:
+                self.only_a.append(fa[key])
+        held = {v[:2] for v in self.functions.values()}
+        self.changed = [(x, y) for x, y in self.changed
+                        if self.functions.get((x.module.name, x.start), ())[:2]
+                        == (y.module.name, y.start)]
+        self.only_b = [f for key, f in sorted(fb.items()) if key not in held
+                       and f.module.name in self.fa]
+        self.moved = sorted(moves)
 
     def match_data(self):
         """Data addresses, by majority vote of the functions using them."""

@@ -16,6 +16,7 @@ import analyze  # noqa: E402
 import arm          # noqa: E402
 import blz          # noqa: E402
 import lz77         # noqa: E402
+import match       # noqa: E402
 import ndsrom       # noqa: E402
 import program      # noqa: E402
 
@@ -194,6 +195,31 @@ class Overlays(unittest.TestCase):
         self.assertEqual(release.owner(inner, main).name, "ov001")
         self.assertNotIn(inner, release.modules[1].starts)
         self.assertIn(inner, release.modules[2].starts)
+
+
+class Twins(unittest.TestCase):
+    def test_callers_decide(self):
+        """Two functions with the same code, one of them new: only the caller
+        shows which is the old one."""
+        base = 0x2000000
+
+        def release(twins, called):
+            target = base + 16 + 8 * called
+            code = [0xE92D4010,                     # push {r4, lr}
+                    0xEB000000 | (target - base - 12 >> 2) & 0xFFFFFF,
+                    0xE8BD4010, 0xE12FFF1E]         # pop {r4, lr}; bx lr
+            code += [0xE3A00001, 0xE12FFF1E] * twins
+            seeds = [(base, False)] + [(base + 16 + 8 * i, False)
+                                       for i in range(twins)]
+            made = analyze.Release([analyze.Module(
+                "main", base, struct.pack("<%dI" % len(code), *code),
+                seeds=seeds)])
+            made.run()
+            return made
+        found = match.Matcher(release(1, 0), release(2, 1))
+        self.assertEqual(found.functions["main", base + 16],
+                         ("main", base + 24, True))
+        self.assertEqual([f.start for f in found.only_b], [base + 16])
 
 
 class Image(unittest.TestCase):
