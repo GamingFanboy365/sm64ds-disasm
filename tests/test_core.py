@@ -222,6 +222,32 @@ class Twins(unittest.TestCase):
         self.assertEqual([f.start for f in found.only_b], [base + 16])
 
 
+class ChanceStarts(unittest.TestCase):
+    def test_joined(self):
+        """A number that happens to be an address inside a function does not
+        cut it in two; one that points behind its end is a function."""
+        base = 0x2000000
+        code = [0xE92D4010, 0xE3A04001,             # push {r4, lr}; mov r4, #1
+                0xE92D0001, 0xE28DD004,             # push {r0}; add sp, #4
+                0xE3540000, 0x1AFFFFFB,             # cmp r4, #0; bne +08
+                0xE8BD4010, 0xE12FFF1E,             # pop {r4, lr}; bx lr
+                0xE92D4010, 0xE8BD4010, 0xE12FFF1E]
+        middle, second = base + 8, base + 32
+        module = analyze.Module("main", base, struct.pack(
+            "<%dI" % len(code), *code), seeds=[(base, False)])
+        module.starts = {}
+        release = analyze.Release([module])
+        release.run()
+        for addr in (middle, base + 20, second):
+            module.starts[addr] = False
+        module.map[16:22] = module.map[0:1] * 6
+        module.join(set())
+        self.assertEqual(sorted(module.starts), [base, second])
+        module.starts[middle] = False
+        module.join({middle})                       # really called: it stays
+        self.assertIn(middle, module.starts)
+
+
 class Image(unittest.TestCase):
     def test_rebuild(self):
         for seed in range(3):

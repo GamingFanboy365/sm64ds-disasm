@@ -112,8 +112,37 @@ def find(release):
             else:
                 cls.bases = bases
     profiles = {addr for _, _, addr in profile_table(release)[0]}
-    for (name, info), cls in classes.items():
-        m = cls.module
+
+    def read_table(m, at, least):
+        """Functions of the virtual table at this address. It ends where
+        something else starts, but has at least the slots of the base."""
+        slots, pos = [], at
+        while pos + 4 <= m.end:
+            if len(slots) >= max(least, 1) and (
+                    pos in index[m.name] or pos in profiles
+                    and is_profile(release, m, pos)):
+                break
+            value = m.word(pos)
+            if value == 0 and slots and function(release, m, m.word(pos + 4) if
+                                                 pos + 8 <= m.end else 0):
+                slots.append(None)      # pure virtual
+            elif value == 0 and not slots:
+                slots.append(None)
+            elif function(release, m, value):
+                slots.append(value)
+            else:
+                break
+            pos += 4
+        while slots and slots[-1] is None:
+            slots.pop()
+        return slots
+
+    lines = {id(c): chain(release, classes, c) for c in classes.values()}
+    for (name, info), cls in sorted(classes.items(),
+                                    key=lambda item: len(lines[id(item[1])])):
+        m, base = cls.module, lines[id(cls)][1:2]
+        inherited = max((len(slots) for c in base for _, offset, slots in c.vtables
+                         if offset == 0), default=0)
         for at in index[name].get(info, ()):
             if at - 4 not in m:
                 continue
@@ -121,24 +150,7 @@ def find(release):
             offset -= offset >> 31 << 32
             if not -0x10000 < offset <= 0:
                 continue
-            slots, pos = [], at + 4
-            while pos + 4 <= m.end:
-                if slots and (pos in index[name] or pos in profiles
-                              and is_profile(release, m, pos)):
-                    break                   # something else starts here
-                value = m.word(pos)
-                if value == 0 and slots and function(release, m, m.word(pos + 4) if
-                                                     pos + 8 <= m.end else 0):
-                    slots.append(None)      # pure virtual
-                elif value == 0 and not slots:
-                    slots.append(None)
-                elif function(release, m, value):
-                    slots.append(value)
-                else:
-                    break
-                pos += 4
-            while slots and slots[-1] is None:
-                slots.pop()
+            slots = read_table(m, at + 4, 0 if offset else inherited)
             if slots:
                 cls.vtables.append((at + 4, offset, slots))
     return classes

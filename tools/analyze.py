@@ -237,6 +237,28 @@ class Module:
                     changed = True
                     break
 
+    def join(self, called):
+        """Drop starts that only a number in some data pointed to, by chance:
+        no function has a branch into the middle of the next one, or simply
+        goes on into it."""
+        for addr in sorted(set(self.starts) - called):
+            order = sorted(self.starts)
+            at = order.index(addr)
+            if not at:
+                continue
+            first = order[at - 1]
+            last = order[at + 1] if at + 1 < len(order) else self.end
+            if any(first <= src < addr < dst < last or first < dst < addr <= src < last
+                   for src, dst in self.edges) or self.goes_on(addr):
+                del self.starts[addr]
+
+    def goes_on(self, addr):
+        """Does the instruction before addr lead to it? A call may not."""
+        if self.starts[addr] or self.kind(addr - 4) != ARM:
+            return False
+        ins = self.decode(addr - 4, False)
+        return ins is not None and ins[1] in (arm.NEXT, arm.LOAD, arm.BRANCH)
+
     def crossed(self, addr):
         """Is there a branch from before addr to a place behind it?"""
         for src, dst in self.edges:
@@ -343,7 +365,8 @@ def _entry(module, addr, thumb):
         name, _, args = text.partition(" ")
         if name.startswith(("push", "stm")):
             return True
-        if name.startswith("pop") or text.startswith("add sp, sp"):
+        if name.startswith("pop") or text.startswith("add sp, sp") \
+                or name.startswith("ldm") and re.match(r"sp!.*\b(lr|pc)\b", args):
             return False
         if not name.startswith(("str", "cmp", "cmn", "tst", "teq")):
             args = args.partition(",")[2]
@@ -477,6 +500,7 @@ class Release:
                 if (module.name, addr) not in called and before in (ARM, THUMB) \
                         and not _entry(module, addr, thumb):
                     del module.starts[addr]
+            module.join({a for name, a in called if name == module.name})
             module.split()
 
     def settle(self, pending):

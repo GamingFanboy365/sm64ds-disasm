@@ -405,8 +405,6 @@ main:0200fd9c GetStartWaterHeight
     (02097314) decides.
 main:02010028 dActor_c__callRemoveForGood
     Default of the slot +4c of the vtable.
-main:02010070 dActor_c__placeAtBone14
-    r1 player. Nothing calls it.
 main:020103ec IsPlayerJumpingFromBelow
     r0 actor, r1 player: in the air, on the way up and lower than the actor.
 # A sound that goes on as long as it is asked for: +00 key, +04 player, +06 in
@@ -545,11 +543,6 @@ main:0201fc08 SetHostChoice
 main:0201fbe4 GetPlayerControls
 main:0201fbb8 SendOwnControls
     r0 player, r1 kind.
-
-# Pieces of DrawSpriteWithMatrix, reached by a jump table
-main:02020fe0 DrawSpriteWithMatrixA
-main:02020ff0 DrawSpriteWithMatrixB
-main:02021010 DrawSpriteWithMatrixMain
 
 # Effects that one call per frame keeps alive; the id is kept in
 # LevelParticles.
@@ -1277,7 +1270,7 @@ main:0206b9ec ReadCp15Register7c10a1
 main:0206b9f4 ReadCp15Register7c6a1
     Reads c7, c6, 1. Nothing refers to it.
 main:0206ba18 -
-    Empty. Nothing refers to it.
+    Empty. In the USA release nothing refers to it.
 main:0206f5ec -
     Empty. Nothing refers to it.
 main:02071594 abi____si_class_type_info__dtorBody
