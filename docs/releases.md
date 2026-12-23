@@ -21,14 +21,14 @@ ARM9 functions, by `python3 tools/match.py A B`:
 
 | | identical | changed | only in the first | only in the second |
 |---|---:|---:|---:|---:|
-| `us` to `jp` | 11036 | 325 | 32 | 38 |
-| `us` to `us1` | 10951 | 407 | 35 | 43 |
-| `jp` to `jp1` | 11201 | 193 | 5 | 12 |
-| `us1` to `jp1` | 11288 | 110 | 3 | 8 |
-| `us1` to `demo` | 11291 | 98 | 12 | 27 |
-| `us1` to `eu` | 10828 | 549 | 24 | 53 |
-| `eu` to `cn` | 11032 | 335 | 63 | 45 |
-| `eu` to `kr` | 8112 | 978 | 2340 | 68 |
+| `us` to `jp` | 11040 | 321 | 28 | 35 |
+| `us` to `us1` | 10954 | 404 | 31 | 42 |
+| `jp` to `jp1` | 11199 | 192 | 5 | 11 |
+| `us1` to `jp1` | 11289 | 108 | 3 | 5 |
+| `us1` to `demo` | 11292 | 96 | 12 | 14 |
+| `us1` to `eu` | 10834 | 544 | 22 | 35 |
+| `eu` to `cn` | 11034 | 327 | 52 | 33 |
+| `eu` to `kr` | 8116 | 971 | 2326 | 65 |
 
 ## The first USA release
 
@@ -104,7 +104,10 @@ Changes in what happens:
   - The tongue catches nothing for a moment before fire is spat, and nobody can
     be talked to while the player grows (ov002:020cc98c, 020cda70; 020badb0,
     020bbe8c).
-- **`jp1` to `us1`:** language and region. Everything above is in `us1` too.
+- **`jp1` to `us1`:** language and region. Everything above is in `us1` too. Only
+  `jp1` and the releases after it check the table of overlays: when the program
+  is given one from elsewhere, it must match a digest or the program ends
+  (main:0205c8d4 in `jp1`).
 - **`us1` to `demo`:** no file but the build date. The demo is all in the
   program. On the title screen (addresses of `demo`):
   - The buttons for the versus mode and the options do nothing. The routine for
@@ -163,7 +166,15 @@ Changes in what happens:
 - **Wireless play:** a value of the connection settings changed from 0x12 to
   0x11 (main:0203d7cc, 0203ea5c).
 - **Language:** taken from the console. Japanese or an unknown number gives
-  English (ov007:020aec40, 020b6a84).
+  English (ov007:020aec40, 020b6a84). A console that received the program from
+  another one uses the language of the first player (main:0203db64, 0203ea5c in
+  `eu`).
+- **Walking under water** makes the player let go of a monkey he carries
+  (ov002:020c538c, 020cd0d0).
+- **Thrown player:** the check for walls starts from a point above the player
+  who threw him, instead of a line of its own (ov002:020d3704, 020db54c).
+- **Stars of the castle** on the pause screen: the line is centred and its three
+  leading blanks are left out (main:0201e36c in `eu`).
 
 China and Korea are based on this release and have these corrections as well.
 
@@ -241,3 +252,7 @@ filled with 0xff within the first 60 frames, and the notice appears.
   (main:0201a5e8 in `kr`). For this region it asks for bit 7 of the mask
   (main:0201a7bc). If the console has it, its second language number counts;
   if not, nothing happens, and there is no notice in this release.
+- **Settings and minigame records:** the block of saved data that all files
+  shared is no longer read or written; only the save file is (main:020136a8).
+- **Closed lid:** transfers to the screens that are still set up are stopped
+  before the console sleeps (main:020197e8).

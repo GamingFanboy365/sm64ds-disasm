@@ -13,18 +13,19 @@ image identical to the ROM you started from.
 <!-- progress:begin -->
 | Version | Rebuilds identically | Files with an extractor | Functions named | Count | Main program | Overlays | ARM7 |
 |---|---|---:|---|---:|---:|---:|---:|
-| USA | yes | 99.9 % | `###################.` 99.9 % | 12253 of 12261 | 99.7 % | 100.0 % | 99.8 % |
-| Japan | yes | 99.9 % | `###################.` 99.6 % | 12226 of 12267 | 99.1 % | 99.8 % | 99.7 % |
-| USA / Australia, revision 1 | yes | 99.9 % | `###################.` 99.6 % | 12222 of 12269 | 98.9 % | 99.8 % | 99.7 % |
-| Japan, revision 1 | yes | 99.9 % | `###################.` 99.5 % | 12220 of 12274 | 98.7 % | 99.8 % | 99.7 % |
-| USA kiosk demo | yes | 99.9 % | `###################.` 99.4 % | 12213 of 12284 | 98.2 % | 99.8 % | 99.7 % |
-| Europe | yes | 100.0 % | `###################.` 99.2 % | 12204 of 12298 | 98.0 % | 99.6 % | 99.7 % |
-| China | yes | 99.9 % | `###################.` 99.0 % | 12159 of 12280 | 97.2 % | 99.6 % | 99.7 % |
-| Korea | yes | 99.9 % | `###################.` 98.7 % | 9902 of 10026 | 97.0 % | 99.5 % | 99.7 % |
+| USA | yes | 99.9 % | `###################.` 99.9 % | 12249 of 12257 | 99.7 % | 100.0 % | 99.8 % |
+| Japan | yes | 99.9 % | `###################.` 99.9 % | 12255 of 12264 | 99.7 % | 100.0 % | 99.8 % |
+| USA / Australia, revision 1 | yes | 99.9 % | `###################.` 99.9 % | 12259 of 12268 | 99.7 % | 100.0 % | 99.8 % |
+| Japan, revision 1 | yes | 99.9 % | `###################.` 99.9 % | 12261 of 12270 | 99.7 % | 100.0 % | 99.8 % |
+| USA kiosk demo | yes | 99.9 % | `###################.` 99.9 % | 12261 of 12270 | 99.7 % | 100.0 % | 99.8 % |
+| Europe | yes | 100.0 % | `###################.` 99.9 % | 12272 of 12281 | 99.7 % | 100.0 % | 99.8 % |
+| China | yes | 99.9 % | `###################.` 99.9 % | 12253 of 12262 | 99.7 % | 100.0 % | 99.8 % |
+| Korea | yes | 99.9 % | `###################.` 99.9 % | 10011 of 10020 | 99.7 % | 100.0 % | 99.8 % |
 <!-- progress:end -->
 
 Measured by `tools/progress.py`, never by hand. Names are written for the USA
-release and carried over to the same functions of the others. A function counts
+release and carried over to the same functions of the others; functions that
+only later releases have are named in `annotations/*/later/`. A function counts
 as named when reading its code showed what it does, or when it is a member of a
 class (known from the program's own type information) in a slot whose purpose is
 known.
