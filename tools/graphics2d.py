@@ -9,6 +9,7 @@ what the loading code does with each of them.
 """
 
 import argparse
+import bisect
 import collections
 import json
 import multiprocessing
@@ -449,7 +450,9 @@ def sheet_owners(module, table):
     Every mini-game ends with the function that loads its graphics, so code
     belongs to the first such function behind it. Data belongs to the code
     that points to it, directly, through other tables, or through a copy a
-    static initialiser makes. Returns a function: address -> set of names."""
+    static initialiser makes. A function that is called by name belongs to its
+    callers, since some are shared by games far away. Returns a function:
+    address -> set of names."""
     games = []                          # [last address, {tile set}]
     for address, path in loads(module, table):
         kind, name, _ = split_name(path)
@@ -460,8 +463,8 @@ def sheet_owners(module, table):
             continue
         else:
             names = {name}
-        if name == "mg_teresa_ten":     # used together with the other one
-            names.add("mg_teresa")
+        if name in ("mg_teresa", "mg_teresa_ten"):      # used together
+            names = {"mg_teresa", "mg_teresa_ten"}
         end = function_end(module, address)
         if games and games[-1][0] == end:
             games[-1][1].update(names)
@@ -477,6 +480,28 @@ def sheet_owners(module, table):
             pointers[word].append(module.base + i * 4)
     last_start = max(module.starters, default=0)
 
+    calls = collections.defaultdict(list)       # function: places of its calls
+    for i, word in enumerate(module.words):
+        if word >> 24 == 0xEB:
+            here = module.base + i * 4
+            away = (word & 0xFFFFFF) - (word >> 23 & 1) * 0x1000000
+            if module.base <= here + 8 + away * 4 < code:
+                calls[here + 8 + away * 4].append(here)
+    called = sorted(calls)
+
+    def games_of(place, seen):
+        """The games whose code gets to this place of the program."""
+        nearest = bisect.bisect_right(called, place) - 1
+        if nearest >= 0:
+            top = called[nearest]
+            if place < function_end(module, top):
+                if top in seen:
+                    return set()
+                seen.add(top)
+                return set().union(*(games_of(user, seen)
+                                     for user in calls[top] if user < code))
+        return next(names for end, names in games if place < end)
+
     def owners(address, seen):
         found = set()
         if address in seen or len(seen) > 200:
@@ -484,7 +509,7 @@ def sheet_owners(module, table):
         seen.add(address)
         for user in pointers.get(address, ()):
             if user < code:
-                found |= next(names for end, names in games if user < end)
+                found |= games_of(user, set())
             elif start <= user <= last_start + 0x400:
                 # A static initialiser: go on with the copy it makes. Its
                 # constants are pairs of source and target.
