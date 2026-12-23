@@ -137,6 +137,12 @@ described, and the ground still stops the way down.
   to circling (ov062:0211366c, functions 02110d88 and 02110d08). Nothing refers
   to this state.
 
+## Credits
+
+The cakes of the credits (`CreditsCake`) have stars that grow, fly to a place or
+circle. There is a fourth motion, a spiral with three steps
+(ov002:020ea448, table 02106454), whose number nothing sets.
+
 ## Files
 
 For all of these the whole program was searched: numbers in calls, tables, file
@@ -214,3 +220,6 @@ goes through main:02011c98, and none of its callers can have this number.
 - **main:0206b9bc** switches the memory protection unit on or off.
 - **itcm:01ffa440** converts an unsigned number to floating point.
 - **main:0205e2c8, main:0206ba18 and main:0206f5ec** are empty.
+- **Checks of the heaps:** slot 18 of `mHeap__Heap_t` is meant to say whether a
+  heap is intact and slot 1c is called by the crash screen, but the first
+  always returns 0 for the common kind of heap, and the second is empty.
