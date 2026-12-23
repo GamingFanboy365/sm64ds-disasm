@@ -21,6 +21,14 @@ python3 tools/build.py roms/us.nds      # or --all for everything in roms/
 The result is in `build/<release>/`: `arm9/*.s` and `arm7/*.s`, linked
 `arm9.elf` and `arm7.elf` with all symbols, and `rebuilt.nds`.
 
+## Assets
+
+```
+python3 tools/models.py roms/us.nds     # 3D models, textures, animations, previews
+```
+
+The files go to `build/assets/<release>/`. See `docs/` for the formats.
+
 ## License
 
 CC0 1.0, see `LICENSE`. It covers what is in this repository. The game belongs
