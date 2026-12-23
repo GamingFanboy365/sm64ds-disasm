@@ -22,3 +22,30 @@ fBase_c 38 makeFixedHeap
 fBase_c 3c fillHeap
 fBase_c 40 dtor
 fBase_c 44 dtorFree
+#
+# Classes outside that family start with their two destructors. The second one
+# ends in a call of operator delete at 0203ad20.
+dCc_c 00 dtor
+dCc_c 04 dtorFree
+dClipper 00 dtor
+dClipper 04 dtorFree
+dExtModel_c 00 dtor
+dExtModel_c 04 dtorFree
+dExtFrameCtrl_c 00 dtor
+dExtFrameCtrl_c 04 dtorFree
+dFader_c 00 dtor
+dFader_c 04 dtorFree
+dBgCh 00 dtor
+dBgCh 04 dtorFree
+dBgPc 00 dtor
+dBgPc 04 dtorFree
+dM3dGSph 00 dtor
+dM3dGSph 04 dtorFree
+dBgW 00 dtor
+dBgW 04 dtorFree
+mHeap__Heap_t 00 dtor
+mHeap__Heap_t 04 dtorFree
+abi____class_type_info 00 dtor
+abi____class_type_info 04 dtorFree
+dCapIcon_c 00 dtor
+dCapIcon_c 04 dtorFree

@@ -1,0 +1,76 @@
+# Object framework and the helpers every overlay calls. USA addresses.
+
+main:02041174 CreateObject
+    r0 profile number, r1 parent, r2 parameter, r3 group. Leaves the arguments
+    where the base class constructor picks them up, then calls the function in
+    the first word of profiles[r0]. Returns the object or 0.
+
+main:0204125c SetNextObjectArguments
+    Stores the four arguments of CreateObject for the constructor.
+
+main:02041d64 RunPhase
+    r0 object, r1-r2 main function, r3 and stack "before" and "after", all as
+    pointers to members. The main function runs only if "before" does not
+    return 0. "after" gets 0 (vetoed), 1 (main returned neither 1 nor -1),
+    2 (main returned 1) or 3 (main returned -1).
+
+main:02041308 RunDraw
+    draw between drawBefore and drawAfter.
+main:02041364 RunExecute
+    execute between executeBefore and executeAfter.
+main:020413c0 RunRemove
+    remove between removeBefore and removeAfter.
+main:02041438 RunCreate
+    create between createBefore and createAfter.
+
+main:02041520 AllocateObject
+    operator new of fBase_c: asks the default heap with alignment -4 and
+    clears the block. Returns 0 if there is no room.
+
+main:02041900 RequestRemoval
+    Sets the request byte +0f once, unless +0e says the object is already
+    going, and calls removeRequested.
+
+main:02041ec8 fBase_c__ctor
+    +04 serial number, +08 parameter, +0c profile number, +0e state, +0f
+    removal requested, +12 group, +13 flags, +14 place in the object tree,
+    +28 and +38 places in the execute and draw lists, whose priorities are
+    the halfwords at +4 and +6 of the profile.
+main:02041e24 fBase_c__dtorBase
+main:02042028 FindByProfile
+    Walks a list from r0 (or behind the entry r2) for profile number r1.
+main:02042074 FindBySerial
+    Walks a list from r0 for the object with serial number r1.
+main:02010e10 FindActorBySerial
+    FindBySerial on the list of actors; returns the object or 0.
+
+main:02011298 dActor_c__ctor
+    Position, angles and area come from the arguments of the spawn; the
+    flags and the clipping distances come from the profile.
+main:020113e4 dActor_c__ctorBase
+    The same code again, for the derived classes.
+main:020111a0 dActor_c__dtorBase
+
+main:02039b38 NextRandom
+    r0 points to the seed: seed = seed * 0x19660d + 0x3c6ef35f. Returns it.
+
+main:02039000 StepTowards
+    Moves the word at r0 by the size r2 towards r1 and stops there. Returns 1
+    once it is reached.
+main:02039954 HorizontalAngleBetween
+    Angle from the point r0 to the point r1 in the x-z plane.
+
+main:0203a0f0 Matrix43Translation
+    r0 matrix, r1-r3 offset: identity with a translation.
+main:0203a394 FreeToHeap
+    r0 block, r1 heap or 0 for the default heap.
+main:0203ad20 OperatorDelete
+
+main:02071134 RegisterDestructor
+    r0 object, r1 destructor, r2 a (next, destructor, object) entry to put in
+    front of the list. Static constructors call it.
+main:02070e94 RunDestructors
+    Empties that list, newest entry first.
+main:0205bca4 RunOverlayDestructors
+    r0 describes an overlay (+4 address, +8 size, +0c size of the cleared
+    part). Takes out the entries whose destructor or object lies in it.
