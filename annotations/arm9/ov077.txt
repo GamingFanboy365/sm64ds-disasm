@@ -1,0 +1,122 @@
+# Overlay 77: JUGEM and TOGEZO, which it throws, and POPOI.
+
+# daJgm_c: +d4 model, +138 model of what it holds, +188 shadow, +1b0 texture
+# pattern, +1c4 cylinder, +204 collision, +3f0 state, +3f4 its number, +3f8
+# home, +404 where the thrown object starts, +410 sound, +414 height of the
+# bobbing, +418 its angle, +41a spin after being spat out, +41c countdown,
+# +41d which way round it flies. Parameter 0: notices players up to 2000
+# units away, else 4200.
+ov077:02118d74 daJgm_c__updateBobbing
+    Up and down by 39 units, a turn takes 37 frames.
+ov077:02118de0 CountTogezos
+ov077:02118e1c daJgm_c__circlingAngle
+    r1 distance from the place it flies to. The angle between the flight
+    and the direction to that place: 0 beyond 400 units, a quarter turn at
+    200, half a turn at 0.
+ov077:02118e6c daJgm_c__flyAroundTarget
+    The nearest player, if it is close to home (+3f8), else home. Keeps 300
+    units above it.
+ov077:02118f7c daJgm_c__die
+    Five coins, smoke, gone for good.
+ov077:02118fd4 daJgm_c__checkHits
+    Any attack ends it, but a giant player (flag 0x10) knocks it away.
+    Without one it hurts the player.
+ov077:021191cc daJgm_c__updateCollision
+    r1 collision. Turns round at a wall and stays 60 units above the ground
+    or water.
+ov077:021192a0 daJgm_c__updateMatrices
+ov077:02119c78 daJgm_c__runState
+ov077:02119cb4 daJgm_c__startState
+ov077:02119cec daJgm_c__setState
+    r1 = 0-4.
+ov077:02119bf8 daJgm_c__enterFly
+ov077:02119ac4 daJgm_c__stateFly
+    After 150 frames it throws, if a player is lower than itself and within
+    400 units and there are fewer than four daTgz_c.
+ov077:02119a34 daJgm_c__enterThrow
+ov077:02119920 daJgm_c__stateThrow
+    The daTgz_c leaves in frame 0x3a of the animation.
+ov077:021198f4 daJgm_c__enterEaten
+ov077:02119850 daJgm_c__stateEaten
+    In the mouth of a player (flag 0x40000), or on the tongue.
+ov077:0211970c daJgm_c__enterSpitOut
+ov077:02119678 daJgm_c__stateSpitOut
+    Flies on, spinning, for 30 frames.
+ov077:02119598 daJgm_c__enterKnockedAway
+ov077:0211952c daJgm_c__stateKnockedAway
+    Until it lands, at most 45 frames.
+ov077:0211c7a0 daJgm_c__staticInit
+
+# daTgz_c: +d4 model of the ball, +124 walking model, +188 shadow, +1b0
+# cylinder, +1e4 collision, +3d0 state, +3d4 player that hit it, +3d8 number
+# of the state, +3dc height of the water (0: none found), +3e0 ripples, +3e4
+# was in the water, +3e6 angle to walk to, +3e8 countdown, +3e9 frames it
+# stays when far away (44).
+ov077:0211a188 daTgz_c__updateWaterDepth
+    Looks for water above, once. Returns the height above it, negative in
+    the water.
+ov077:0211a244 daTgz_c__isUnderWater
+ov077:0211a268 daTgz_c__updateCollisionWalking
+    r1 collision. Tilts with the ground.
+ov077:0211a410 daTgz_c__checkHitsWalking
+    Hit by something with flag 0x2000: one coin and smoke. Pushed by an
+    attack of a player, knocked away by a giant one. Else it hurts the
+    player, unless it was just spat out (state 4).
+ov077:0211a608 daTgz_c__checkHitsFalling
+ov077:0211a730 daTgz_c__updateMatrixTumbling
+    Turns about the middle of the body.
+ov077:0211a7f0 daTgz_c__updateMatrixUpright
+ov077:0211a864 daTgz_c__updateMatrices
+ov077:0211b380 daTgz_c__runState
+ov077:0211b3bc daTgz_c__startState
+ov077:0211b3f4 daTgz_c__setState
+    r1 = 0-5.
+ov077:0211b334 daTgz_c__enterThrown
+ov077:0211b114 daTgz_c__stateThrown
+    Bounces like a ball until it is slow enough to walk. Vanishes 200 units
+    below the water, as in the other states.
+ov077:0211b07c daTgz_c__enterWalk
+ov077:0211afb4 daTgz_c__stateWalk
+    Turns to a random angle and takes a new one after a random number of
+    frames.
+ov077:0211af6c daTgz_c__enterPushed
+ov077:0211ae68 daTgz_c__statePushed
+ov077:0211ae3c daTgz_c__enterEaten
+ov077:0211ad90 daTgz_c__stateEaten
+    In the mouth of a player.
+ov077:0211ac14 daTgz_c__enterSpitOut
+ov077:0211aab0 daTgz_c__stateSpitOut
+ov077:0211a9e0 daTgz_c__enterKnockedAway
+ov077:0211a904 daTgz_c__stateKnockedAway
+ov077:0211c9fc daTgz_c__staticInit
+
+# daPopoi_c: +100 countdown, +110 cylinder, +144 second cylinder 44 units in
+# front of it, +184 collision, +340 model, +3fc state, +400 player it
+# throws, +404 home, +410 last position, +420 angle to turn to, +422 turning
+# speed while it chases, +426 frames without looking for a player, +428
+# sound.
+ov077:0211b860 daPopoi_c__isEdgeAhead
+    Only in level 42: puts it back and returns 1 if there is a wall 200
+    units ahead or no floor just in front.
+ov077:0211ba88 daPopoi_c__checkCatch
+    A player that touches the second cylinder is lifted, but not a metal or
+    giant one or one that is being hurt.
+ov077:0211c2bc daPopoi_c__setState
+    r1 pair of member functions; calls the first one.
+ov077:0211c30c daPopoi_c__updateMatrix
+ov077:0211c234 daPopoi_c__enterWander
+ov077:0211c030 daPopoi_c__stateWander
+    Turns back when it is more than 500 units from home. Chases a player
+    within 1000 units of home.
+ov077:0211bfe4 daPopoi_c__enterWait
+ov077:0211bfb0 daPopoi_c__stateWait
+    70 frames.
+ov077:0211be90 daPopoi_c__enterChase
+ov077:0211bcfc daPopoi_c__stateChase
+    Ends 1500 units from home or when the time is over.
+ov077:0211bf64 daPopoi_c__enterTurnAround
+ov077:0211bf08 daPopoi_c__stateTurnAround
+ov077:0211bcb8 daPopoi_c__enterLift
+ov077:0211bba0 daPopoi_c__stateLift
+    Throws the player over its head (speed 40, upwards 112).
+ov077:0211cb5c daPopoi_c__staticInit

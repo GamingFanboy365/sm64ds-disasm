@@ -1,0 +1,36 @@
+# Overlay 89: OBJ_KEY and LAST_STAR. Also loaded with the actors that leave
+# a key and with the doors, which use its models.
+
+# daObjKey_c: +110 player that took it, +114 model, +178 model of the cap
+# over it (kinds 2-4), +1c8 shadow, +220 cylinder, +260 collision, +41c
+# home, +428 place it jumps to, +434 target of the camera, +440 turning
+# speed, +442 step, +443 bounces of the star, +444 kind (parameter bits 0-2:
+# 0 and 1 koopa_key, 2 mario_key, 3 luigi_key, 4 wario_key, 5 and 6 mip_key
+# of overlay 85, 7 the last star), +448 animation (0 none, else number of
+# keyAnimations), +44c +458 target and place of the camera before, +464 to
+# +46c emitters.
+ov089:02126514 daObjKey_c__jumpTo
+    r1 place, r2 height of the arc. Sets speed and gravity for 0x1e frames.
+ov089:0212662c ReleaseKeyModels
+    r0 kind.
+ov089:02126674 AcquireKeyModels
+    r0 kind.
+ov089:021266bc daObjKey_c__setAnimation
+    r1 = 1-4, else none.
+ov089:02126720 daObjKey_c__updateLastStar
+    Waits, jumps to the middle of the level and stays there 200 units above
+    the floor until it is touched.
+ov089:02126b8c daObjKey_c__updateLuigiKey
+    Kind 3 (luigi_key): the camera follows it to a place across the room
+    before it can be taken.
+ov089:02127078 daObjKey_c__updateKey
+    All other kinds: falls, bounces, can be taken.
+ov089:0212732c daObjKey_c__collectLastStar
+    r1 player.
+ov089:02127354 daObjKey_c__collect
+    r1 player. Notes the key in SaveData+4 (bit 1 + kind) and holds it up;
+    020973a8 says whether it is new.
+ov089:021274b4 daObjKey_c__updateMatrices
+ov089:02127de0 keyAnimations
+    Animation files by number: get, open, get_demo, W_get.
+ov089:02127e34 daObjKey_c__staticInit

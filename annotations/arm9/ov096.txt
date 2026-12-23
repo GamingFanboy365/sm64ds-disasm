@@ -1,0 +1,60 @@
+# Overlay 96: SANBO with its SANBO_BODY parts, TORNADO.
+
+# daSanbo_c: +d4 model, +124 shadow, +14c cylinder, +180 collision, +36c
+# home, +378 offset of the swaying, +384 state functions, +388 player that
+# hit it, +38c state, +390 part above, +394 part below, +3a0 +3a4 emitters,
+# +3a8 (head) it is still growing its first parts, +3aa phase of the
+# swaying, +3ac frames left.
+ov096:0212acb4 daSanbo_c__findHead
+ov096:0212ad00 daSanbo_c__unlink
+    Takes a body part out of the chain.
+ov096:0212ad38 daSanbo_c__countPartsAbove
+ov096:0212ad5c daSanbo_c__vanish
+ov096:0212ad78 daSanbo_c__getCircleAngle
+    r1 distance. Result: how far beside the target it walks; 0x4000 at 200
+    units, 0 beyond 400.
+ov096:0212adc8 daSanbo_c__chasePlayer
+    Within 1000 units of home, else back home. Walks round the target.
+ov096:0212ae48 daSanbo_c__checkHits
+ov096:0212b32c daSanbo_c__updateCollision
+    r1 collision. Keeps it on slopes.
+ov096:0212b3fc daSanbo_c__updateMatrix
+ov096:0212bdb4 daSanbo_c__runState
+ov096:0212bdf0 daSanbo_c__startState
+ov096:0212be28 daSanbo_c__setState
+    r1 = 0-5.
+ov096:0212bda4 daSanbo_c__enterOnTop
+ov096:0212bc54 daSanbo_c__stateOnTop
+    Follows the part below it and falls down onto it.
+ov096:0212bc0c daSanbo_c__enterWalk
+ov096:0212bad4 daSanbo_c__stateWalk
+    The lowest part. Every 0x5a frames it grows a new part below itself
+    until there are four above.
+ov096:0212ba34 daSanbo_c__enterBlownAway
+ov096:0212b934 daSanbo_c__stateBlownAway
+ov096:0212b90c daSanbo_c__enterEaten
+ov096:0212b8c4 daSanbo_c__stateEaten
+ov096:0212b8b4 daSanbo_c__enterRaise
+ov096:0212b764 daSanbo_c__stateRaise
+    The new part below lifts it.
+ov096:0212b634 daSanbo_c__enterKnockedAway
+ov096:0212b5c4 daSanbo_c__stateKnockedAway
+    By a giant player.
+ov096:0212cc0c daSanbo_c__staticInit
+
+# daTor_c: +d4 cylinder, +108 collision, +2c4 model, +328 texture animation,
+# +33c player it carries, +340 home, +34c how far from home it follows a
+# player (parameter bits 0-7 in 100 units, ff 1500), +350 frames in this
+# state, +354 frames of its life, +356 angle home, +358 angle to the player,
+# +35a phase of the size, +35c state, +360 a flag of the state, +364 +368
+# emitters, +36c sound.
+ov096:0212c354 daTor_c__updateSize
+    r1 0-1000h how big it is. Also turns it and sets the cylinder.
+ov096:0212c4d4 daTor_c__stateShrink
+    0x3c frames, then waits until the player is more than 2500 units away.
+ov096:0212c588 daTor_c__stateChase
+    For at most 0x384 frames.
+ov096:0212c7c0 daTor_c__stateGrow
+    Appears for a player nearer than 1500 units, full size after 0x3c
+    frames.
+ov096:0212cd94 daTor_c__staticInit

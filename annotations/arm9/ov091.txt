@@ -1,0 +1,88 @@
+# Overlay 91: UPDOWN_LIFT and HS_UPDOWN_LIFT, KM3_LIFT and KM2_SUSUMU, seven
+# platforms that go to and fro, DOSUN with the base class of the crushers,
+# PILE, HYUHYU.
+
+# daObjRotateUpdownLift_c: +320 shadow, +378 sound, +37c height of the
+# floor, +380 rotation at the start, +388 home, +394 next of the ten points
+# of its way, +395 model (0, 1 in level 7, 2 HS_UPDOWN_LIFT), +398 +39c the
+# two lifts of a controller, +3a0 broken, +3a2 angle, +3a4 angle for the way
+# to the next point. Parameter: first point, or ffff for a controller
+# without a model, which plays the sound and brings broken lifts back.
+ov091:0212650c daObjRotateUpdownLift_c__restart
+ov091:021266c0 daObjRotateUpdownLift_c__updateShadow
+ov091:021268a0 daObjRotateUpdownLift_c__updateMatrix
+ov091:02129a3c daObjRotateUpdownLift_c__staticInit
+
+# daLinelift2_c: +320 state, +324 number of points of the path, +328 next
+# point, +32c place of the last point and +338 of the next, +344 path
+# (parameter bits 0-3), +34c how far it is pressed down (computed, but the
+# place is put back at once), +350 angle at the start, +352 kind (bits 8-15:
+# 0 km3_rift, 1 km2_susumu), +354 frames in this state, +356 the player
+# stands on it.
+ov091:02127210 daLinelift2_c__setVelocity
+    r1 to, r2 from. The speed is +98.
+ov091:02127318 daLinelift2_c__followPath
+    Result -1 at the last or first point, 1 at another, 0 between.
+ov091:021278c0 daLinelift2_c__onLanded
+    r1 actor.
+ov091:021278e0 OnLandedOnLinelift2
+    The function at +1c of the platform.
+ov091:02127560 daLinelift2_c__stateWait
+    Starts when the player has stood on it for 0x14 frames.
+ov091:021274fc daLinelift2_c__stateForward
+ov091:02127450 daLinelift2_c__stateBackward
+ov091:02129af4 daLinelift2_c__staticInit
+
+ov091:02129c00 daObjSimpleLift_c__staticInit
+
+# daDkk_c, base class of the crushers: +320 files, radius and size of the
+# shadow, +324 texture pattern, +338 shadow, +390 height at the top, +394 on
+# the floor, +398 step (0 waits, then rises, 1 at the top, 2 falls, 3 and 4
+# on the floor), +39e frames left, +3a0 frames for the pattern, +3a2 (DOSUN)
+# makes it fall at once.
+ov091:0212821c daDkk_c__dtorFree
+ov091:02128284 daDkk_c__dtor
+ov091:021282d8 daDkk_c__addForEgg
+    Switches the collision on if a YOSHI_EGG is near. Result 1 if so.
+ov091:0212837c daDkk_c__waitOnFloor
+ov091:021283b0 daDkk_c__restAfterFall
+ov091:0212841c daDkk_c__fall
+ov091:0212850c daDkk_c__waitAtTop
+    10 to 39 frames.
+ov091:02128538 daDkk_c__rise
+    To 400 units above the floor.
+ov091:021285b0 daDkk_c__updateShadow
+ov091:0212876c daDkk_c__createWith
+    With the files of +320.
+ov091:02129e44 daDsn_c__staticInit
+
+# daObjPile_c: +31e hits it still takes (3), +31f frames until the next hit
+# counts, +320 kind, +324 how far a player has run round it, +328 angle to
+# the player, +32c KINOKO_TAG that waits for it.
+ov091:021289b0 daObjPile_c__notifyTag
+    Sets +10c of the KINOKO_TAG.
+ov091:021289d0 daObjPile_c__driveIn
+    r1 1: all the way, else 60 units. Coins when it is down for the first
+    time.
+ov091:02129ed8 daObjPile_c__staticInit
+
+# daHyuhyu_c: +110 cylinder, +144 collision, +300 model, +364 state, +368
+# +36c emitters, +374 kind (parameter: 0 HYUHYU itself, 1 a gust of its
+# wind, without a model).
+ov091:02128f14 daHyuhyu_c__checkHits
+    A gust blows the player away together with the cap.
+ov091:0212955c daHyuhyu_c__setState
+    r1 state: functions that enter and run it.
+ov091:021295ac daHyuhyu_c__updateMatrix
+ov091:0212943c daHyuhyu_c__enterBlow
+ov091:02129248 daHyuhyu_c__stateBlow
+    Makes gusts from frame 0x1f on.
+ov091:02129234 daHyuhyu_c__enterGust
+ov091:02129184 daHyuhyu_c__stateGust
+    Flies for up to 0x28 frames.
+ov091:02129524 daHyuhyu_c__enterWait
+ov091:02129478 daHyuhyu_c__stateWait
+    Blows if the player is nearer than 1000 units and the angle to the
+    player is less than 0x1000 (that angle, not its difference to the own
+    one).
+ov091:02129f44 daHyuhyu_c__staticInit

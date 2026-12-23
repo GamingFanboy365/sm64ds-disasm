@@ -1,0 +1,180 @@
+# Overlay 100: BUTTERFLY, IRONBALL, WANWAN2, DOOR and STAR_GATE, FISH,
+# PATH_LIFT.
+
+# daBtfly_c: +d4 model and +138 model of the iron ball, +188 +1b0 shadows,
+# +1d8 collision, +394 cylinder, +3d4 home, +3e0 size, +3e4 state, +3e8
+# frames, +3ec direction, +3ee phase of the size, +3f0 (parameter bits 6-7)
+# what it turns into: 1 a ONEUPKINOKO, 2 a bomb, 3 nothing, +3f1 still a
+# butterfly. Parameter bits 0-3: number of a group, bits 4-5: 1 or 2 for
+# three that change.
+ov100:02136948 daBtfly_c__stateSpawnGroup
+ov100:02136900 daBtfly_c__stateRest
+    Until the player is nearer than 1000 units.
+ov100:021366bc daBtfly_c__stateFollowPlayer
+    Until the player is 1200 units from its home.
+ov100:02136570 daBtfly_c__stateFlyHome
+ov100:021363d8 daBtfly_c__stateWaitForPlayer
+    Not shown. With the player nearer than 200 units two more come, one of
+    the three gives the ONEUPKINOKO.
+ov100:0213627c daBtfly_c__stateFlyAway
+    From frame 0x6e on kinds 1 and 2 change if the player is nearer than
+    200 units.
+ov100:0213619c daBtfly_c__stateChange
+ov100:02135f44 daBtfly_c__stateChaseAsBomb
+    Goes off on a hit or after 0x9d frames.
+ov100:0213c4e4 daBtfly_c__staticInit
+
+# daIbl_c: +d4 direction of the floor and +e0 of the wall, +110 collision,
+# +2cc model, +31c shadow, +374 cylinder, +3a8 the ball that made it, +3ac
+# size, +3ba angle to the next point, +3c0 +3c4 nearest and farthest
+# distance of the player for making balls, +3c8 height at which it bursts,
+# +3cc sound, +3d0 state (parameter bits 0-3), +3d1 at a wall, +3d2 balls
+# alive, +3d4 number of points, +3d8 next point, +3dc last place, +3e8 next
+# place, +3f4 path (parameter bits 4-7). The bits above bits 0-3 are the
+# parameter of the balls it makes.
+ov100:021370b0 daIbl_c__checkHits
+    Character 2 breaks it with a punch or kick.
+ov100:02137230 daIbl_c__updateCollision
+ov100:02137364 daIbl_c__updateMatrix
+ov100:0213743c daIbl_c__updatePath
+    Result -1 when the path begins again, 1 at another point, else 0. Notes
+    the angle in +3ba.
+ov100:02137c90 daIbl_c__stateMakeBalls
+    Every 0x7f frames (0x3f in level 22), at most 6 (3 in level 6).
+ov100:02137a18 daIbl_c__stateRollFree
+    Bounces off walls.
+ov100:021375c0 daIbl_c__stateFollowPath
+    Also state 4, which speeds up to 35 units per frame.
+ov100:0213782c daIbl_c__stateRollOut
+    After the end of the path. Bursts at a wall or below the height +3c8.
+ov100:0213c610 daIbl_c__staticInit
+
+# daWanwan2_c: +110 cylinder, +30c model, +370 six models (five drawn) and
+# +550 shadows of the chain, +640 shadow, +668 state, +6a0 frames, +6a4
+# angle to the next point, +6a6 frames it is stunned, +6a8 frames without
+# sounds, +6ac path (parameter bits 0-7), +6b0 number of points, +6b4 next
+# point, +6b8 star number (bits 8-11), +6c8 star has been taken, +6ca frames
+# until the next coin (more players), +6d0 the star, +6d8 places of the six
+# links, the last one of the star, +720 their speeds, +78c heights of the
+# floor.
+ov100:02138470 daWanwan2_c__isAboveGround
+    Result 1 if there is ground between 10 units above and 184 units below
+    it.
+ov100:0213854c daWanwan2_c__checkHits
+    Explosions, a giant player and eggs stun it.
+ov100:021386e8 daWanwan2_c__updateStar
+    At the end of the chain: a STAR with one player, else a SILVER_STAR.
+ov100:021388d4 daWanwan2_c__updateChain
+ov100:02138c18 daWanwan2_c__setState
+    r1 state: functions that enter and run it.
+ov100:02138c68 daWanwan2_c__updateMatrices
+ov100:02138be0 daWanwan2_c__enterRun
+ov100:02138ba4 daWanwan2_c__stateRun
+ov100:0213c6cc daWanwan2_c__staticInit
+
+# Music while a door shows a message: the second music 24h.
+
+ov100:0213d828 messageMusicDelay
+    Frames until the second music comes in.
+ov100:0213a084 IsMusicBackToNormal
+    1 if nothing waits and only the music of the level plays.
+ov100:0213a0cc StopMessageMusic
+    1 when the music of the level is back.
+ov100:0213a114 UpdateMessageMusic
+    Fades it in after the delay. 1 when the delay is over.
+ov100:0213a170 SetMessageMusicDelay
+    r0 frames.
+
+# daDoor_c: +80 place of the player relative to the door, +8c +90 areas in
+# front and behind, +a4 place for messages, +d4 model, +138 model of the
+# sign, +13c file of the key, +140 state, +144 room of a character (1-3, 0
+# none), +145 frames. Parameter bits 10-15: entry of 0213d324 with the two
+# models, stars needed (+8), key (+9), number of the bit in SaveData+4 (+a),
+# message (+c).
+ov100:0213d824 daDoor_c__firstOpening
+    Set when a room of a character has just been unlocked.
+ov100:0213a180 daDoor_c__celebrateUnlocking
+    r1 player. Result 0 at the end.
+ov100:0213a270 daDoor_c__placePlayer
+    r1 player, r2 offset if the player is behind the door, r3 in front.
+ov100:0213a2c4 daDoor_c__openFor
+    r1 state or 0, r2 player. Result 1 if the player goes through.
+ov100:0213a3e4 daDoor_c__isPlayerAtDoor
+    r1 player. Near enough and facing it.
+ov100:0213a470 daDoor_c__updatePlayerOffset
+    Result: the player.
+ov100:0213a4d8 daDoor_c__setState
+    r1 state: functions that enter and run it, r2 player.
+ov100:02139568 daDoor_c__stateUnlockCharacter
+ov100:02139df8 daDoor_c__stateWait
+ov100:02139dcc daDoor_c__enterMessage
+ov100:02139d6c daDoor_c__stateMessage
+ov100:02139d64 daDoor_c__enterShowStars
+ov100:02139cf4 daDoor_c__stateShowStars
+    The player shows the stars that open it.
+ov100:02139b38 daDoor_c__enterUseKey
+ov100:02139ac8 daDoor_c__stateUseKey
+ov100:02139a50 daDoor_c__enterOpen
+ov100:02139830 daDoor_c__stateOpen
+    Enters the area behind.
+ov100:021397f8 daDoor_c__enterChangeCharacter
+ov100:02139628 daDoor_c__stateChangeCharacter
+    In the room of a character.
+ov100:02139a1c daDoor_c__enterArrive
+ov100:021395e8 daDoor_c__stateStopMusic
+ov100:0213c7c0 daDoor_c__staticInit
+
+# daStarGate_c: +80 place of the player relative to the gate, +8c +90 areas,
+# +98 how far it is open, +a0 where to, +a4 offset of the halves, +d4 model
+# of one half, +110 state, +114 frames it stays open. Parameter bits 10-15:
+# entry of 0213d4b0: stars needed, bit in SaveData+4, messages for character
+# 0 and for the others.
+ov100:0213af10 daStarGate_c__openFor
+    r1 player.
+ov100:0213af74 daStarGate_c__isPlayerAtGate
+    r1 player. Near enough and facing it.
+ov100:0213b000 daStarGate_c__updatePlayerOffset
+    Result: the player.
+ov100:0213b068 daStarGate_c__setState
+    r1 state: functions that enter and run it, r2 player.
+ov100:0213abb4 daStarGate_c__enterOpen
+ov100:0213aa88 daStarGate_c__stateOpen
+ov100:0213aa48 daStarGate_c__stateStopMusic
+ov100:0213ad58 daStarGate_c__stateWait
+    Only character 0 can open it with stars. The gate for 80 stars lets
+    everyone out.
+ov100:0213ad2c daStarGate_c__enterMessage
+ov100:0213ac9c daStarGate_c__stateMessage
+ov100:0213ac7c daStarGate_c__enterShowStars
+ov100:0213ac10 daStarGate_c__stateShowStars
+ov100:0213cb94 daStarGate_c__staticInit
+
+# daFish_c: +d4 model, +13c the leader (not shown), +140 height, +144 speed
+# when it flees, +148 distance at which it turns round, +14c state, +150
+# frames in this state, +154 angle per frame, +156 angle wanted, +158 fish
+# of the leader, +159 is a leader, +15a frames, +15b model (parameter bits
+# 4-6: 0-2) and +15c swims straight (bits 4-6: 3-5). Bits 0-3: number of
+# fish.
+ov100:0213b380 daFish_c__onFishRemoved
+ov100:0213b39c daFish_c__startFish
+    r1 leader.
+ov100:0213b49c daFish_c__isLeaving
+    1 if the fish of this leader must go.
+ov100:0213b928 daFish_c__stateSpawnFish
+    For a player nearer than 5000 units.
+ov100:0213b8e8 daFish_c__stateWaitUntilFar
+    6000 units.
+ov100:0213b8d4 daFish_c__stateWaitUntilEmpty
+ov100:0213b740 daFish_c__stateSwimToPlayer
+ov100:0213b5f4 daFish_c__stateFlee
+ov100:0213b568 daFish_c__stateSwimStraight
+    Until 250 units from the leader or the time is over.
+ov100:0213b4b0 daFish_c__stateTurnBack
+ov100:0213cce4 daFish_c__staticInit
+
+# daObjPathLift_c: +430 path, +44c shadow, +474 its matrix, +4a4 sound, +4a8
+# height of the floor, +4ac frames without the sound.
+ov100:0213bf80 daObjPathLift_c__updateShadow
+    Not in level 13.
+ov100:0213c128 daObjPathLift_c__updateMatrix
+ov100:0213ce98 daObjPathLift_c__staticInit

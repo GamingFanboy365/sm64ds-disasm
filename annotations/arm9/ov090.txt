@@ -1,0 +1,77 @@
+# Overlay 90: MENBO, MANTA, PUKUPUKU, SHARK.
+
+# daMenbo_c: +110 cylinder, +150 collision, +30c model, +370 state, +374
+# home, +380 four emitters under its feet, +390 how often an animation
+# ended, +394 +396 +398 frames in which it does not look for walls, for the
+# player, or turn, +39a angle wanted, +39c it is on water, +39d follows the
+# player, +39e too far from home, +39f at a wall, +3a0 at an edge, +3a1 3 if
+# fire or an explosion hit it, +3a4 speed of the animation, +3a8 height of
+# the floor, +3ac of the surface it stands on.
+ov090:021264f4 daMenbo_c__emitRipples
+    At the ends of the four legs.
+ov090:02126614 daMenbo_c__checkHits
+ov090:021268d8 daMenbo_c__findSurface
+    Water or floor, whichever is higher.
+ov090:02126a00 daMenbo_c__lookForPlayer
+    Result 1 if one is nearer than 940 units in front of it; +39a gets the
+    angle.
+ov090:02127360 daMenbo_c__setState
+    r1 state: functions that enter and run it.
+ov090:021273b0 daMenbo_c__updateMatrix
+ov090:02126b68 daMenbo_c__enterStand
+ov090:02126ae4 daMenbo_c__stateStand
+    On land. Walks after a while or when it sees a player.
+ov090:02127310 daMenbo_c__enterSkate
+ov090:021271a8 daMenbo_c__stateSkate
+    On water, up to 0x14 strokes.
+ov090:021270f4 daMenbo_c__enterDrift
+ov090:02127024 daMenbo_c__stateDrift
+    On water, turns slowly.
+ov090:02126fd4 daMenbo_c__enterWalk
+ov090:02126ba8 daMenbo_c__stateWalk
+    On land. Turns round at walls, edges and 960 units away from home.
+ov090:02129248 daMenbo_c__staticInit
+
+# daManta_c: +110 cylinder, +150 collision, +30c model, +370 state, +378
+# rings passed one after the other, +37c path (parameter bits 0-7), +380
+# number of its points, +384 next point, +388 star (parameter bits 12-15),
+# +38c frames after the fifth ring, +39c place where the rings leave it,
+# +3a8 ring that the player has just passed (set by the ring), +3ac serials
+# of the last 20 rings, +3fc next free one, +400 last one passed.
+ov090:02127c90 daManta_c__checkHits
+ov090:02128024 daManta_c__setState
+    r1 state: functions that enter and run it.
+ov090:02128074 daManta_c__updateMatrix
+    Also the place where the rings leave it.
+ov090:02127fb8 daManta_c__enterSwim
+ov090:02127d44 daManta_c__stateSwim
+    Leaves a WATER_RING every 0x27 frames. Five passed in the order they
+    were made give the STAR.
+ov090:02129408 daManta_c__staticInit
+
+# daPukupuku_c: +110 cylinder, +150 collision, +30c model, +370 state, +374
+# home, +384 angle wanted.
+ov090:02128628 daPukupuku_c__checkHits
+ov090:02128848 daPukupuku_c__setState
+    r1 state: functions that enter and run it.
+ov090:02128898 daPukupuku_c__updateMatrix
+ov090:02128724 daPukupuku_c__enterRest
+ov090:021286f0 daPukupuku_c__stateRest
+    0x32 to 0x71 frames.
+ov090:021287f0 daPukupuku_c__enterSwim
+ov090:02128760 daPukupuku_c__stateSwim
+    Turns back 1000 units away from home.
+ov090:021294a8 daPukupuku_c__staticInit
+
+# daShark_c: +110 cylinder, +30c model, +370 state, +374 place of the
+# cylinder, +384 which third of the body is checked in this frame, +388 path
+# (low byte of the parameter), +38c number of its points, +390 next point.
+ov090:02128c70 daShark_c__checkHits
+    The cylinder is in the middle, in front or behind in turn, 140 units
+    apart, not turned with the body.
+ov090:02128e14 daShark_c__setState
+    r1 state: functions that enter and run it.
+ov090:02128e64 daShark_c__updateMatrix
+ov090:02128ddc daShark_c__enterSwim
+ov090:02128d90 daShark_c__stateSwim
+ov090:02129578 daShark_c__staticInit

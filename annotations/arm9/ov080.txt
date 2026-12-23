@@ -1,0 +1,127 @@
+# Overlay 80: CHOROPU and the CHORO_ROCK it throws, BATTA_BLOCK,
+# PICTURE_GATE and the class of the rolling logs.
+
+# daChoropu_c: +d4 model, +138 cylinder, +16c serials of the others of its
+# group, +17c state, +180 kind, +181 it is its turn to appear, +182 group,
+# +183 number of the others, +184 how often it was hit, +188 dust.
+# Parameter: bits 0-3 kind (0 alone, 1 throws if the player is in front of
+# it, 2 acts at random), bits 4-7 group, bit 8 appears first.
+ov080:021195e8 daChoropu_c__takeHit
+    Back into the ground; another one of the group gets its turn. With the
+    eighth hit on the group (all hits before it add up to 7) a ONEUPKINOKO
+    appears.
+ov080:02119768 daChoropu_c__checkHits
+ov080:021198c0 daChoropu_c__passTurn
+    Chooses at random one of the others that is not yet to appear. Does
+    nothing for kind 0.
+ov080:02119938 daChoropu_c__updateMatrix
+ov080:02119978 daChoro_Rock_c__updateMatrix
+ov080:0211952c daChoropu_c__stateInit
+    Notes the others of its group.
+ov080:0211942c daChoropu_c__stateHidden
+    Appears if a player is between 250 and 1500 units away; one that comes
+    nearer passes the turn on.
+ov080:02119184 daChoropu_c__stateAppear
+ov080:02118f94 daChoropu_c__stateThrow
+    The rock leaves in frame 0xa, upwards the faster the farther the player
+    is.
+ov080:02118e84 daChoropu_c__stateLookAround
+ov080:02118dc0 daChoropu_c__stateDisappear
+ov080:0211ce20 daChoropu_c__staticInit
+
+# daChoro_Rock_c: +110 model, +160 cylinder, +194 collision, +350 parameter:
+# 0 breaks into two small ones (parameter 1) on the ground.
+ov080:02118d64 daChoro_Rock_c__dtorFree
+
+# daBttBk_c, BATTA_BLOCK: +d4 model, +124 shadow, +14c cylinder, +180
+# collision, +36c state, +370 its number, +374 player that holds it.
+ov080:0211a02c daBttBk_c__checkHits
+    A giant player breaks it: five coins.
+ov080:0211a19c daBttBk_c__updateMatrices
+    In the hand of the player that holds it. Also the shadow.
+ov080:0211a628 daBttBk_c__runState
+ov080:0211a664 daBttBk_c__startState
+ov080:0211a69c daBttBk_c__setState
+    r1 = 0-2.
+ov080:0211a5fc daBttBk_c__enterHop
+ov080:0211a56c daBttBk_c__stateHop
+ov080:0211a54c daBttBk_c__enterHeld
+ov080:0211a43c daBttBk_c__stateHeld
+    Breaks as soon as it is let go: five coins.
+ov080:0211a410 daBttBk_c__enterOnTongue
+ov080:0211a3c0 daBttBk_c__stateOnTongue
+    Until the tongue lets go of it.
+ov080:0211cfbc daBttBk_c__staticInit
+
+# daPicGate_c, a painting: +d4 matrix, +104 its inverse, +134 point that was
+# touched, +140 four corners of 0x18 bytes for the flat picture, +1a0 the
+# grid (0x18 bytes per point: place, +0c distance from the point touched,
+# +10 normal, +14 texture coordinate), +1a4 functions of its type, +1a8 its
+# picture, +1ac the kind of ripples, +1b0 first x, +1b4 phase, +1b6 frames
+# the ripples go on, +1b8 number of points, +1ba +1bb columns and rows.
+# Parameter: bits 0-3 width and bits 4-7 height in units of 100 less one,
+# bits 8-12 picture, bits 13-14 type (0 ripples when touched, 1 always moves
+# and mirrors the light, 2 flat, 3 flat and upside down).
+ov080:0211a9c0 daPicGate_c__sendMaterial
+    Lets the light of the material through only while the picture ripples.
+ov080:0211aabc daPicGate_c__updateMatrix
+    And its inverse.
+ov080:0211ab90 daPicGate_c__loadPicture
+    r1 number. Sends its texture to video memory once; returns the entry of
+    the table at 0211dbc8.
+ov080:0211ac58 daPicGate_c__checkPlayer
+    A player that goes through the picture, or stands close in front of it,
+    starts ripples.
+ov080:0211aea0 daPicGate_c__updateNormals
+ov080:0211b050 daPicGate_c__flattenEdge
+    The points of the frame do not move.
+ov080:0211b110 daPicGate_c__rippleHeight
+    r1 distance from the point touched. For type 0 the wave needs time to
+    get there.
+ov080:0211b234 daPicGate_c__rippleStrength
+    r1 frames since the start.
+ov080:0211b268 daPicGate_c__ripplePhase
+    r1 distance.
+ov080:0211b2c4 daPicGate_c__measureDistances
+ov080:0211b340 daPicGate_c__startRipples
+    r1 x, r2 y, r3 1 if the player went through. Chooses the kind by the
+    width, for type 1 by the picture.
+ov080:0211b530 daPicGate_c__drawFlat
+ov080:0211b680 daPicGate_c__doNothing
+ov080:0211b754 daPicGate_c__drawMirror
+    Texture coordinates from the normals, translucent.
+ov080:0211bcdc daPicGate_c__drawGrid
+    Flat if nothing ripples.
+ov080:0211ba4c daPicGate_c__executeMirror
+    Picture 7 moves 2050 units aside once star 1 of level 18 is collected,
+    and that is kept in the save data.
+ov080:0211bb4c daPicGate_c__initMirror
+ov080:0211bf18 daPicGate_c__executeRipples
+ov080:0211bfb4 daPicGate_c__initRipples
+ov080:0211b684 daPicGate_c__initCorners
+ov080:0211b460 daPicGate_c__initCornersUpsideDown
+ov080:0211d08c daPicGate_c__staticInit
+
+# daObjMaruta_c, a log that rolls to and fro between its home (+320) and a
+# given distance: +32c place of the player on it, +338 angle between front
+# and way home at the start, +33c speed as an angle per frame, +33e frames
+# until it rolls back, +340 frames until the sound starts again, +342 a
+# player stands on it. The classes for FL_MARUTA and HM_MARUTA are in other
+# overlays.
+ov080:0211c51c daObjMaruta_c__dtorFree
+ov080:0211c574 daObjMaruta_c__dtor
+ov080:0211c5b8 daObjFlMaruta_c__onMegaTouch
+    r1 player. Knocks it over.
+ov080:0211c5f4 daObjMaruta_c__updateMatrix
+ov080:0211c63c daObjMaruta_c__removeWith
+    r1 files: model, collision.
+ov080:0211c684 daObjFlMaruta_c__draw
+ov080:0211c6ac daObjMaruta_c__roll
+    r1 pointer to the largest distance from home. A player that stands on
+    it makes it roll towards the side the player is on.
+ov080:0211ca0c daObjMaruta_c__createWith
+    r1 files: model, collision, table of materials.
+ov080:0211caec daObjMaruta_c__onLanded
+    r1 actor. Moves the player along by half of its speed.
+ov080:0211cbb8 OnLandedOnMaruta
+    The function at +1c of the platform.

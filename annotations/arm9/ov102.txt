@@ -1,0 +1,130 @@
+# Overlay 102: six simple objects, the blocks HATENA_BLOCK, ITEM_BLOCK,
+# VS_ITEM_BLOCK and CAP_BLOCK_x, BOMBHEI, SHELL.
+
+# daObjSimpleBg_c: +31e model (0 KI_IWA, 1 KI_HASIRA_DAI, 2 BK_TOWER, 3
+# DOKAN, 4 MC_DODAI, 5 MC_HAZAD).
+ov102:02142818 daObjSimpleBg_c__staticInit
+
+# daObjHatenaBlock_c: +320 model of the block that is not there yet, +384
+# shadow, +3ac its matrix, +3dc how far it is lifted, +3e0 home height, +3e4
+# height of the floor, +3e8 state, +3ec phase of the squashing, +3ee frames,
+# +3f0 star slot, +3f1 star number (parameter bits 8-15), +3f2 character
+# that hit it, +3f3 contents (bits 0-7): 0 coins (number in bits 8-15), 1
+# star, 2 ONEUPKINOKO, 3 SHELL, 4 SCALEUP_KINOKO, 5 FEATHER, 6
+# POWER_UP_ITEM, 7 BOMBHEI, +3f4 a SECRET_COIN. In a HATENA_BLOCK the last
+# three depend on the character. HATENA_BLOCKs are solid only once bit 31 of
+# SaveData+4 is set.
+ov102:021439c0 blockContents
+    Functions by contents and character (HATENA_BLOCK, ITEM_BLOCK).
+ov102:02143970 vsBlockContents
+    The same for VS_ITEM_BLOCK.
+ov102:0213e198 daObjHatenaBlock_c__isUnderWater
+    Result 1 if it cannot be hit because of the water.
+ov102:0213e220 daObjHatenaBlock_c__scatterCoins
+    r1 place, r2 number, r3 speed, sp.0 direction.
+ov102:0213e340 daObjHatenaBlock_c__dropBombhei
+ov102:0213e3a8 daObjHatenaBlock_c__dropPowerUp
+ov102:0213e3f4 daObjHatenaBlock_c__dropFeather
+ov102:0213e4a4 daObjHatenaBlock_c__dropShell
+ov102:0213e4fc daObjHatenaBlock_c__dropScaleupKinoko
+ov102:0213e548 daObjHatenaBlock_c__dropOneup
+ov102:0213e598 daObjHatenaBlock_c__dropStar
+ov102:0213e5e0 daObjHatenaBlock_c__dropCoins
+ov102:0213e650 daObjHatenaBlock_c__dropCap
+    r1 character, r2 low byte of the parameter of the cap.
+ov102:0213e724 daObjHatenaBlock_c__getFloorHeight
+ov102:0213e798 daObjHatenaBlock_c__getItemPlace
+    r0 result, r1 the block. 50 units above its place.
+ov102:0213eebc daObjHatenaBlock_c__setState
+    r1 = 0-2.
+ov102:0213ef04 daObjHatenaBlock_c__runState
+ov102:0213ef4c daObjHatenaBlock_c__updateCollisionMatrix
+ov102:0213efb8 daObjHatenaBlock_c__updateShadow
+ov102:0213f104 daObjHatenaBlock_c__updateMatrix
+ov102:0213ee94 daObjHatenaBlock_c__enterWait
+ov102:0213ede0 daObjHatenaBlock_c__stateWait
+    A giant player close below its height breaks it.
+ov102:0213ed8c daObjHatenaBlock_c__enterOpen
+ov102:0213e9f4 daObjHatenaBlock_c__stateOpen
+    Is squashed for 7 frames, then gives its contents.
+ov102:0213e9d8 daObjHatenaBlock_c__enterEmpty
+ov102:0213e98c daObjHatenaBlock_c__stateEmpty
+    Comes back after 0x12c frames when the player is more than 100 units
+    away.
+ov102:02142a14 daObjHatenaBlock_c__staticInit
+
+# daBmb_c: +110 cylinder, +144 collision, +300 model, +364 shadow, +38c
+# player it runs after, +390 player that holds it, +394 matrix of the
+# shadow, +3c4 home, +3d0 offset in the hands, +3dc step (0 walks, 1 turns,
+# 2 jumps, 3 held, 4 thrown, 5 waits to come back), +3e0 strength of the
+# hit, +3e4 sound, +3e8 frames, +3ea frames until it explodes, +3ec angle in
+# which it sees the player, +3ee angle wanted, +3f0 angle at home, +3f3
+# shown, +3f5 kind (parameter bits 0-2: 1 stands still, 2 thrown by another
+# object, 3 the same after landing, 4 from a block, 5 stays at home), +3f6
+# explodes at once, +3f8 +3fc emitters.
+ov102:0213fb1c daBmb_c__updateThrownByOther
+    Kind 2, until it lands. Result 1 if so.
+ov102:0213fc20 daBmb_c__updateEaten
+    Result 1 while a player has it in the mouth or it flies out of it.
+ov102:0213fe18 daBmb_c__lightAndChase
+    0x96 frames, runs after the nearest player.
+ov102:0213fe44 daBmb_c__checkFallenOff
+    Kinds 2 and 3, 300 units below home.
+ov102:0213ff20 daBmb_c__explode
+ov102:02140140 daBmb_c__runStep
+ov102:0214022c daBmb_c__checkHits
+ov102:0214034c daBmb_c__burnFuse
+    Result 0 when it has exploded.
+ov102:02140488 daBmb_c__setFuse
+    r1 frames. A shorter fuse stays.
+ov102:021404bc daBmb_c__leaveHands
+ov102:021404f4 daBmb_c__onPickedUp
+    r1 player.
+ov102:02140548 daBmb_c__updateShadow
+ov102:02140640 daBmb_c__updateMatrix
+    Also the smoke.
+ov102:02140a8c daBmb_c__lookForPlayer
+    Nearer than 400 units and in front of it.
+ov102:02140b34 daBmb_c__stateGone
+    Until the player is 2000 units away.
+ov102:02140ba4 daBmb_c__vanish
+    Kinds 0, 1 and 5 come back at home.
+ov102:02140cdc daBmb_c__stateThrown
+ov102:02140d24 daBmb_c__enterThrown
+ov102:02140dcc daBmb_c__stateHeld
+ov102:02140e24 daBmb_c__enterHeld
+ov102:02140e94 daBmb_c__stateJump
+ov102:02140f20 daBmb_c__stateTurn
+ov102:02140fb8 daBmb_c__enterTurn
+ov102:02141068 daBmb_c__stateWalk
+ov102:021411bc daBmb_c__enterWalk
+ov102:02142f74 daBmb_c__staticInit
+
+# daShl_c: +110 cylinder, +144 collision, +300 model, +350 shadow, +378
+# cylinder that hits other objects, +3ac state, +3b0 home, +3bc direction of
+# sliding, +3c0 player that rides or holds it, +3c4 red (parameter bit 0),
+# +3c5 can be carried, not ridden (bit 4), +3c6 frames until it disappears,
+# +3c8 to +3d4 emitters, +3d8 sound and +3dc its number.
+ov102:02141900 daShl_c__checkWater
+    Disappears on a water polygon.
+ov102:02141950 daShl_c__updateTrail
+    Effects and sound by the floor it rides over.
+ov102:02141cf0 daShl_c__checkHits
+ov102:02141f64 daShl_c__updateMatrix
+ov102:02142050 daShl_c__startSliding
+    r1 player that hit it.
+ov102:0214209c daShl_c__startRide
+    r1 player.
+ov102:021422fc daShl_c__setState
+    r1 state: functions that enter and run it.
+ov102:021421c0 daShl_c__enterRide
+ov102:02142148 daShl_c__stateRide
+    Follows the player.
+ov102:02142124 daShl_c__enterCarried
+ov102:021420e8 daShl_c__stateCarried
+ov102:021422bc daShl_c__enterWait
+ov102:021422b4 daShl_c__stateWait
+ov102:0214224c daShl_c__enterSlide
+ov102:02142218 daShl_c__stateSlide
+    Until it hits a wall.
+ov102:021430b4 daShl_c__staticInit

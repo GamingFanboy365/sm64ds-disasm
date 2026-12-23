@@ -1,0 +1,100 @@
+# Overlay 79: BATAN and BATANKING, KILLER and the stand it is fired from,
+# two walls.
+
+# daBtn_c: +100 frames in this state, +110 collision, +2cc model, +330
+# texture pattern and +344 shadow, +39c the four players, +3b0 state, +3b4
+# state to go back to, +3b8 angle to the nearest player, +3bc home, +3c8
+# speed of the tilt, +3d4 last position, +3e0 +3e2 +3e4 angles of the first
+# bone, +3e6 first angles, +3ec nearest player and +3f0 nearest one in
+# front, +3f4 +3f8 their distances, +400 countdown, +401 hits left, +402 a
+# player landed on its back with a stamp, +403 a player stands on it, +404
+# visible, +405 gave a coin, +406 coins left, +408 star slot, +409 star,
+# +40a the step has sounded, +40c step within a state, +410 height of the
+# model above the ground, +414 1 for BATANKING, +418 platform, +5e0 its
+# matrix. Parameter of BATANKING: number of the star. BATANKING is not made
+# in level 7 once star 1 is collected, unless star 1 is played.
+ov079:02118d64 daBtn_c__reactToTouch
+    r1 player. Not used: in front of it, it would reel (state 10); from
+    behind it would lose a coin and fall over (state 11). Nothing else
+    leads to these two states.
+ov079:02118fec daBtn_c__addPlatformForEgg
+    Keeps the platform while a YOSHI_EGG is near. Returns whether it did.
+ov079:0211912c daBtn_c__pullPlayerAlong
+    Moves the nearest player, if it is close in front, by five units.
+ov079:021192ac daBtn_c__getMiddle
+    r0 result, r1 object: the middle of the body, also while it falls.
+ov079:02119494 daBtn_c__findPlayers
+    The nearest one and the nearest one within 45 degrees of its front.
+ov079:02119568 daBtn_c__updatePlatform
+    Follows the first bone and gets thicker while it lies.
+ov079:021196e8 daBtn_c__updateMatrices
+    Also the shadow, longer the more it is tilted.
+ov079:02119940 daBtn_c__togglePlatform
+    r1 distance, 0 for the size of the object. Off while no player is near;
+    returns 1 then. BATANKING keeps it on as soon as it has woken up.
+ov079:0211a34c daBtn_c__checkBackSmall
+    One stamp on the back is enough: five coins, state 8.
+ov079:0211a434 daBtn_c__checkBackKing
+    A stamp costs one of three hits; it shakes for ten frames.
+ov079:0211a5b8 daBtn_c__onLanded
+    r1 actor on the platform. A player that stamps is noted at +3ac; others
+    get a coin, up to three for BATAN; for BATANKING only from 700 units
+    above it.
+ov079:0211a78c OnLandedOnBtn
+    The function at +1c of the platform.
+ov079:0211aa64 daBtn_c__playSteps
+    Sound, shaking camera and dust in the frames in which a foot comes
+    down.
+ov079:0211b0a4 daBtn_c__stateWait
+    BATANKING: speaks to a player within 400 units (message 0xa4), then its
+    music starts. BATAN: walks when a player is within 1000 units.
+ov079:0211ae5c daBtn_c__stateWalk
+    Turns back 700 units from home, 200 in level 39.
+ov079:0211ac34 daBtn_c__stateChase
+    Turns to the nearest player and falls when one is in front within 400
+    units. Back home if the player is more than 895 units lower.
+ov079:0211aa14 daBtn_c__stateAttack
+    Leans back until frame 0xf.
+ov079:0211a8ec daBtn_c__stateFall
+ov079:0211a7a0 daBtn_c__stateLand
+ov079:0211a068 daBtn_c__stateLie
+    A stamp on its back hurts it. Gets up after 100 frames, BATANKING after
+    120.
+ov079:02119f50 daBtn_c__stateTurnBack
+    Turns round in 32 frames.
+ov079:02119c3c daBtn_c__stateDefeated
+    BATANKING speaks first (message 0xa5), then leaves the star.
+ov079:02119c38 daBtn_c__stateGone
+ov079:02119b98 daBtn_c__stateReel
+    Not reached, see 02118d64: rocks for 90 frames.
+ov079:02119a90 daBtn_c__stateFallOver
+    Not reached either.
+ov079:0211cb70 daBtn_c__staticInit
+
+# daKlr_c: +100 frames in this state, +110 cylinder, +150 collision, +30c
+# +35c models of body and face, +3ac shadow, +3d4 state, +3d8 trail, +3dc
+# the stand that fired it.
+ov079:0211bc5c daKlr_c__updateMatrices
+ov079:0211bd84 daKlr_c__stateFly
+    40 frames slowly out of the barrel, ten of shaking, then fast; follows
+    the nearest player if it is more than 300 units away. Ends at a wall or
+    after 150 frames.
+ov079:0211bcec daKlr_c__stateHit
+    Flies backwards and up, turning over, and explodes after 90 frames.
+ov079:0211cf2c daKlr_c__staticInit
+
+# daObjBkKillerdai_c, the stand: +31c it has been knocked over, +320 serial
+# of its daKlr_c. Not made in level 18 if flag 4 or 0x200 of the save data
+# is set, and in level 7 not the ones above 3500 units while star 1 is
+# played or as long as it is not collected.
+ov079:0211c314 daObjBkKillerdai_c__dtor
+ov079:0211c358 daObjBkKillerdai_c__dtorFree
+ov079:0211c3b0 daObjBkKillerdai_c__breakApart
+ov079:0211c424 daObjBkKillerdai_c__onMegaTouch
+    r1 player. Knocks it over.
+ov079:0211cf68 daObjBkKillerdai_c__staticInit
+
+# daObjBk_Kabe_c: +31e 0 for BK_KABE00, +31f star, +321 broken, +322 frames
+# of the music before the star appears. The parameter of BK_KABE00 is the
+# number of the star.
+ov079:0211d020 daObjBk_Kabe_c__staticInit

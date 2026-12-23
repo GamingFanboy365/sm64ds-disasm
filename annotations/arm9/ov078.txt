@@ -1,0 +1,88 @@
+# Overlay 78: BOMBKING.
+
+# daBombking_c: +100 countdown, +110 collision, +2cc model, +33c cylinder
+# that keeps players away, +37c cylinder that can be hit, +3f8 shadow, +420
+# state, +424 serials of the two bombs, +42c whether each has left the hand,
+# +430 player it talks to, +494 player it holds or is held by, +499 step
+# within a state, +49c bomb in use, +4a0 bombs per attack (1 and 2 by
+# turns), +4a4 matrix of the hand, +4d4 middle of the arena, +4e0 home, +4ec
+# place of the hand, +4f8 first angle, +4fa angle to fly to, +4fc speed of
+# the animation, +500 hits left (3), +504 frames until it may throw bombs,
+# +505 frames until the next step sounds, +506 the fight is on, +507 star
+# slot, +508 has spoken, +509 star, +50a frames spent waiting. Parameter:
+# number of the star.
+ov078:02118d64 daBombking_c__checkExplosion
+    Hit by an explosion (flag 0x4000): goes to the state Blasted.
+ov078:02118dc4 daBombking_c__setOffBombs
+    Both of its bombs explode at once.
+ov078:0211b184 daBombking_c__shakeCamera
+    r1 range.
+ov078:0211b1a8 daBombking_c__setState
+    r1 pair of member functions; calls the first one.
+ov078:0211b1f8 daBombking_c__drawShadow
+ov078:0211b340 daBombking_c__updateMatrices
+    Also those of the bombs in its hand.
+ov078:0211b4ec daBombking_c__followHolder
+    The matrix of the model from the hand of the player.
+ov078:0211b128 daBombking_c__enterWait
+ov078:0211af4c daBombking_c__stateWait
+    At home. The first player within 300 units is spoken to. After that the
+    fight starts when one is within 600 units and in the arena. If the
+    fight was on and nobody comes for 200 frames, the music ends and it has
+    all three hits again.
+ov078:0211af44 daBombking_c__enterTalk
+ov078:0211aeb0 daBombking_c__stateTalk
+ov078:0211ae44 daBombking_c__enterStartFight
+ov078:0211acf0 daBombking_c__stateStartFight
+    Stamps in frame 0x46 of the animation.
+ov078:0211ac94 daBombking_c__enterChase
+ov078:0211a9a8 daBombking_c__stateChase
+    Walks to the nearest player. Grabs a player in front of it, can be
+    grabbed from behind, with star 1 also throws bombs from within 1000
+    units. Goes home if the player is more than 1600 units from the middle
+    of the arena or below it.
+ov078:0211a8b0 daBombking_c__enterThrowBomb
+ov078:0211a658 daBombking_c__stateThrowBomb
+    Makes a daBmb_c and throws it at the player in frame 0x13.
+ov078:02119514 daBombking_c__enterLift
+ov078:0211947c daBombking_c__stateLift
+    The player gets loose if it is hit by an explosion.
+ov078:02119418 daBombking_c__enterCarry
+ov078:0211929c daBombking_c__stateCarry
+    50 frames, with star 1 towards the middle of the arena, else on the
+    spot.
+ov078:02119250 daBombking_c__enterThrowPlayer
+ov078:02119180 daBombking_c__stateThrowPlayer
+    In frame 0x14.
+ov078:0211a630 daBombking_c__enterHeld
+ov078:0211a488 daBombking_c__stateHeld
+    In the hands of a player. It gets loose when the player leaves the
+    arena.
+ov078:0211a3fc daBombking_c__enterThrown
+ov078:0211a254 daBombking_c__stateThrown
+    Costs one hit if it lands in the arena; without hits left it speaks and
+    is defeated. Character 2 throws farther.
+ov078:02119a30 daBombking_c__enterLie
+ov078:021199d0 daBombking_c__stateLie
+    50 frames.
+ov078:021195c0 daBombking_c__enterGetUp
+ov078:02119560 daBombking_c__stateGetUp
+ov078:0211a1f4 daBombking_c__enterFallOut
+ov078:0211a124 daBombking_c__stateFallOut
+    It was thrown off the arena: bounces once, then jumps back.
+ov078:0211a0a0 daBombking_c__enterJumpBack
+ov078:02119d1c daBombking_c__stateJumpBack
+    Flies to the middle of the arena and lands with a shock.
+ov078:02119cd8 daBombking_c__enterScold
+ov078:02119a80 daBombking_c__stateScold
+    Message 0x94 after the jump, with the camera on the player.
+ov078:02119124 daBombking_c__enterGoHome
+ov078:02119000 daBombking_c__stateGoHome
+ov078:02119920 daBombking_c__enterBlasted
+ov078:02119600 daBombking_c__stateBlasted
+    Hit by an explosion: one hit less, hops about for 200 frames, back to
+    the middle if it is far from it. Squashes the player below it.
+ov078:02118f9c daBombking_c__enterDefeated
+ov078:02118e0c daBombking_c__stateDefeated
+    When the message is read it explodes and leaves the star.
+ov078:0211bbb8 daBombking_c__staticInit

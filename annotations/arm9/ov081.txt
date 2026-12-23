@@ -1,0 +1,124 @@
+# Overlay 81: HUWAHUWA, SNOWMAN and its SNOWBALL, GAMAGUCHI, ICE_BLOCK_LL.
+
+# daHuwa_c: +110 model, +174 shadow, +19c cylinder, +1d0 collision, +38c
+# home, +398 angle it turns to, +39a 1 while it stops after hurting a
+# player.
+ov081:02118d4c daHuwa_c__burst
+    Drops 3 coins.
+ov081:02118e70 daHuwa_c__checkHits
+ov081:02119080 daHuwa_c__updateMatrix
+ov081:0211d648 daHuwa_c__staticInit
+
+# daSnowman_c: +110 cylinder, +150 collision, +30c model, +370 shadow, +3f8
+# state, +3fc serial of the snowball in its hand, +400 serial of the cap on
+# its head, +408 (state data), +410 counter, +414 how far it leans, +418
+# path (low byte of the parameter), +41c kind (second byte), +420 number of
+# points of the path, +424 next point, +434 place of the hand, +440 of the
+# head, +44c home, +458 jump speed, +45c model's height, +460 +464 emitters,
+# +468 how it was defeated, +469 step of kind 3. Kinds: 0 jumps along its
+# path, 1 and others come up out of the ground, 2 comes up and wears the
+# lost cap of the player, 3 waits until the player has lost the cap and
+# becomes 2.
+ov081:02119694 daSnowman_c__dropAll
+    Lets the snowball and the cap fall. Kind 2 leaves a new one of kind 3
+    at home.
+ov081:0211979c daSnowman_c__aimAtPlayer
+    r1 row of turning speeds, 1 while it holds a ball: a player that runs
+    round it for more than 0x28 frames makes it topple over.
+ov081:0211992c daSnowman_c__checkHits
+ov081:02119b48 daSnowman_c__findNearestPlayer
+    Result: distance; +40c gets the index.
+ov081:0211a9e8 daSnowman_c__setState
+    r1 state: functions that enter and run it.
+ov081:0211aa38 daSnowman_c__updateMatrices
+    The model, the cap on the head, the hand and the shadow.
+ov081:0211a420 daSnowman_c__enterWatch
+ov081:0211a3c4 daSnowman_c__stateWatch
+    For 0x14 frames, then it makes a snowball. Hides if the player is more
+    than 800 units away.
+ov081:02119cfc daSnowman_c__enterMelt
+ov081:02119c00 daSnowman_c__stateMelt
+    Sinks and gets smaller, then coins.
+ov081:0211a35c daSnowman_c__enterAim
+ov081:0211a2b0 daSnowman_c__stateAim
+    Makes a SNOWBALL and holds it for 0x64 frames.
+ov081:0211a274 daSnowman_c__enterThrow
+ov081:0211a0f8 daSnowman_c__stateThrow
+    The ball flies in frame 0xa.
+ov081:0211a8ec daSnowman_c__enterHop
+ov081:0211a768 daSnowman_c__stateHop
+    Two small hops per path point while it turns, then the long jump.
+ov081:0211a068 daSnowman_c__enterHide
+ov081:02119f54 daSnowman_c__stateHide
+    Back into the ground, 280 units below home.
+ov081:0211a760 daSnowman_c__enterJump
+ov081:0211a628 daSnowman_c__stateJump
+    Until it lands near the next point of the path.
+ov081:0211a5c8 daSnowman_c__enterHidden
+ov081:0211a598 daSnowman_c__stateHidden
+    Until a player is nearer than 600 units.
+ov081:02119eec daSnowman_c__enterToppleOver
+ov081:02119df4 daSnowman_c__stateToppleOver
+    Turns faster and faster, gone after 0x28 frames.
+ov081:0211a4dc daSnowman_c__enterAppear
+ov081:0211a480 daSnowman_c__stateAppear
+ov081:0211d6b0 daSnowman_c__staticInit
+
+# daSnowball_c: +110 cylinder, +144 collision, +300 model, +350 shadow, +378
+# state, +37c home, +388 fell below home.
+ov081:0211b518 daSnowball_c__checkHits
+    Hurts the player and breaks.
+ov081:0211b734 daSnowball_c__setState
+    r1 state: functions that enter and run it.
+ov081:0211b784 daSnowball_c__updateMatrix
+ov081:0211b718 daSnowball_c__enterFly
+ov081:0211b65c daSnowball_c__stateFly
+    Held or flying. Breaks on the ground or after 0xc8 frames.
+ov081:0211da10 daSnowball_c__staticInit
+
+# daGmch_c: +d4 model, +138 model of the coin it looks like while it is
+# hidden, +188 shadow, +1b0 cylinder, +1e4 collision, +3d0 home, +3dc state
+# functions, +3e0 state, +3e4 next state, +3ec angle of the coin, +3ee angle
+# to walk to, +3f0 how visible the frog is (1-0x1f), +3f1 step, +3f2 frames
+# left.
+ov081:0211bb28 daGmch_c__chooseState
+    Far from home (1500 units) it goes home, with no player within 1000 it
+    hides, near one (500) it jumps; else jumps or walks at random.
+ov081:0211bc60 daGmch_c__burst
+    Drops 5 coins.
+ov081:0211bcb8 daGmch_c__checkHits
+ov081:0211beb0 daGmch_c__updateCollision
+    r1 collision. Keeps it on slopes.
+ov081:0211bf80 daGmch_c__updateMatrices
+ov081:0211cc68 daGmch_c__runState
+ov081:0211cca4 daGmch_c__startState
+ov081:0211ccdc daGmch_c__setState
+    r1 = 0-8.
+ov081:0211cc10 daGmch_c__enterHidden
+ov081:0211cab8 daGmch_c__stateHidden
+    A turning coin until a player is nearer than 500 units, then the frog
+    fades in.
+ov081:0211ca28 daGmch_c__enterWalk
+ov081:0211c9a0 daGmch_c__stateWalk
+ov081:0211c948 daGmch_c__enterStopWalking
+ov081:0211c8f8 daGmch_c__stateStopWalking
+ov081:0211c874 daGmch_c__enterJump
+ov081:0211c7a0 daGmch_c__stateJump
+ov081:0211c748 daGmch_c__enterLand
+ov081:0211c6e8 daGmch_c__stateLand
+ov081:0211c694 daGmch_c__enterGoHome
+ov081:0211c5d0 daGmch_c__stateGoHome
+ov081:0211c5a4 daGmch_c__enterEaten
+ov081:0211c504 daGmch_c__stateEaten
+ov081:0211c388 daGmch_c__enterSpatOut
+ov081:0211c2c4 daGmch_c__stateSpatOut
+ov081:0211c1ec daGmch_c__enterKnockedAway
+ov081:0211c180 daGmch_c__stateKnockedAway
+    By a giant player. Bursts when it lands or after 0x2d frames.
+ov081:0211da4c daGmch_c__staticInit
+
+# daObjIceBlock_c: +320 cylinder, +354 frames until it has melted, +358
+# scale, +35c +360 emitters, +364 STAR inside.
+ov081:0211d140 daObjIceBlock_c__releaseStar
+    Replaces the star inside by one that can be collected, with a STARBASE.
+ov081:0211dd10 daObjIceBlock_c__staticInit

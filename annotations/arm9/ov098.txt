@@ -1,0 +1,123 @@
+# Overlay 98: YAJIRUSI_L and YAJIRUSI_R, BLOCK_S, the base class of the
+# falling floors in overlays 22 and 45, CANNON, WATERBOMB.
+
+# daObjYajirusi_c, the two arrow signs: +320 shadow, +348 its matrix, +37c 0
+# left, 1 right.
+ov098:0212d18c daObjYajirusi_c__updateShadowMatrix
+ov098:0213149c daObjYajirusi_c__staticInit
+
+# daObjBlockS_c, a block that can be carried: +320 collision, +4dc direction
+# of the floor, +4e8 home, +4f4 offset in the hands, +500 rotation at home,
+# +508 shadow, +560 state, +564 and +5a4 cylinders, +5e4 player that holds
+# it, +5e8 player that threw it, +5ec height of the floor, +5f0 depth it
+# sinks to, +5f4 depth now, +5f8 sound, +5fc +600 emitters, +604 bounces
+# left, +605 frames until it may hit again, +606 frames it still burns, +607
+# coins given.
+ov098:0212e028 daObjBlockS_c__setState
+    r1 = 0-6: functions that enter and run it.
+ov098:0212e070 daObjBlockS_c__runState
+ov098:0212e0b8 daObjBlockS_c__isInWater
+    Result 1 on a water polygon.
+ov098:0212e0fc daObjBlockS_c__isCrushed
+    Result 1 under ONIMASU, DONKAKU, DONGURU, DOSUN or BATAN.
+ov098:0212e1e0 daObjBlockS_c__reset
+    Back home.
+ov098:0212e308 daObjBlockS_c__dropCoins
+    Three, once.
+ov098:0212e36c daObjBlockS_c__checkHits
+    Fire makes it burn for 0x3c frames, a thrown one hurts other players.
+ov098:0212e5ec daObjBlockS_c__checkWall
+    Breaks on objects except BLOCK_L and on walls at more than 20 units per
+    frame, else it is reflected.
+ov098:0212e728 daObjBlockS_c__slide
+    Movement on the ground: slopes, friction, sinking into soft floors by
+    their type. Result 1 on the ground.
+ov098:0212eba4 daObjBlockS_c__updateShadow
+ov098:0212ecc8 daObjBlockS_c__updateCollisionMatrix
+ov098:0212ed50 daObjBlockS_c__updateMatrix
+    In the hands of a player or on the ground.
+ov098:0212e018 daObjBlockS_c__enterWait
+ov098:0212def8 daObjBlockS_c__stateWait
+ov098:0212decc daObjBlockS_c__enterCarried
+ov098:0212ddbc daObjBlockS_c__stateCarried
+ov098:0212dd18 daObjBlockS_c__enterThrown
+ov098:0212dc34 daObjBlockS_c__stateThrown
+ov098:0212dae0 daObjBlockS_c__enterSpatOut
+ov098:0212d9fc daObjBlockS_c__stateSpatOut
+ov098:0212d984 daObjBlockS_c__enterPutDown
+ov098:0212d844 daObjBlockS_c__statePutDown
+    Also dropped. Three bounces.
+ov098:0212d818 daObjBlockS_c__enterEaten
+ov098:0212d738 daObjBlockS_c__stateEaten
+ov098:0212d6e8 daObjBlockS_c__enterGone
+ov098:0212d64c daObjBlockS_c__stateGone
+    Until it is not on the screen and the player is more than 2000 units
+    away.
+ov098:02131554 daObjBlockS_c__staticInit
+
+# daObjFallBlock_c, base class of FL_KUZURE and KM2_KUZURE: +320 home, +32c
+# height at which it breaks, +330 serial number of a STAR, +334 +336 angles
+# per frame, +338 phase of the shaking, +33a frames left, +33c step (0
+# waits, 1 shakes, 2 falls, 3 gone), +33e something stands on it, +33f
+# frames until the collision goes, +340 may come back, +341 neighbours
+# looked for, +342 hidden, +344 next block behind and +348 in front.
+ov098:0212f470 daObjFallBlock_c__dtorFree
+ov098:0212f4c8 daObjFallBlock_c__dtor
+ov098:0212f50c daObjFallBlock_c__findNeighbours
+    Blocks of the same kind nearer than 150 units.
+ov098:0212f5a8 daObjFallBlock_c__checkStar
+    FL_KUZURE appears when the STAR is in state 4 and goes if the STAR is
+    gone.
+ov098:0212f5e8 daObjFallBlock_c__findStar
+    The STAR with the number in parameter bits 0-3.
+ov098:0212f648 daObjFallBlock_c__reset
+ov098:0212f67c daObjFallBlock_c__breakApart
+ov098:0212f73c daObjFallBlock_c__updateMatrix
+ov098:0212f784 daObjFallBlock_c__onMegaTouch
+ov098:0212f7cc daObjFallBlock_c__removeWith
+    r1 files (model, collision).
+ov098:0212f814 daObjFallBlock_c__draw
+ov098:0212f86c daObjFallBlock_c__execute
+    The first block of a row resets all of them when all have fallen and
+    the player is far enough away.
+ov098:0212fc94 daObjFallBlock_c__createWith
+    r1 files (model, collision, table for the collision).
+ov098:0212fde0 daObjFallBlock_c__onLanded
+ov098:0212fdec OnLandedOnFallBlock
+    The function at +1c of the platform.
+
+# daCnn_c: +124 cylinder, +158 player inside, +15c home, +168 place of the
+# shot, +174 frames, +178 pitch and +17a direction it turns to, +17c
+# direction at the start, +180 state, +184 kind (parameter bits 0-1: 0
+# shoots water bombs, 1 stands still, 2 for the player), +185 step, +188 how
+# far the barrel is pushed back, +18c its speed, +194 place of the barrel.
+ov098:0212fe84 daCnn_c__updateMatrix
+ov098:0213065c daCnn_c__chooseDirection
+    At random, at least 0x800 from the present one.
+ov098:021305a4 daCnn_c__stateAim
+ov098:021302e8 daCnn_c__stateShoot
+    A WATERBOMB, if the player is nearer than 2048 units.
+ov098:02130208 daCnn_c__stateWait
+    Below the ground until the player jumps in.
+ov098:0212ff28 daCnn_c__stateLoadPlayer
+    Rises, turns, tilts, waits until the player has been shot off and sinks
+    again.
+ov098:0213170c daCnn_c__staticInit
+
+# daWbm_c: +110 cylinder, +144 collision, +300 model, +350 shadow, +3b6
+# bounces, +3b8 speed and +3bc height of the squashing, +3c0 step of a
+# bounce, +3c4 state, +3c8 kind (parameter bits 0-3: 0 drops bombs on the
+# player, 1 a bomb, 2 a small drop, 3 shot by a cannon).
+ov098:02130a20 daWbm_c__startBounce
+ov098:02130a84 daWbm_c__updateMatrix
+ov098:02130b3c daWbm_c__burst
+    Into five small drops.
+ov098:02130be0 daWbm_c__checkHits
+    Result 1 if it burst.
+ov098:02130ed8 daWbm_c__stateDropBombs
+    One every 0x96 frames, 1152 units above the player, who is nearer than
+    1500 units.
+ov098:0213101c daWbm_c__stateFall
+ov098:02130ce8 daWbm_c__stateBounce
+    Bursts at the third.
+ov098:021317ac daWbm_c__staticInit

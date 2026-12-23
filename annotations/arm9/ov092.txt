@@ -1,0 +1,40 @@
+# Overlay 92: ONIMASU.
+
+# daOnms_c, a big cube that rolls: +124 platform, +320 player that threw it,
+# +324 collision, +4e0 angles per frame while it flies, +4e8 cylinder, +528
+# matrix of the last side it lay on, +558 home, +564 frames in this state,
+# +568 state, +56c list of moves and +570 its index, +574 kind (parameter
+# bits 0-1: 0-2 a list, 3 path of bits 8-11), +575 which side is up, +576
+# the matrix is to be updated, +577 it has just rolled over, +578 number of
+# points, +57c next point, +580 its place, +58c path.
+ov092:02126910 daOnms_c__nextPathMove
+    Chooses the direction to the next point of the path.
+ov092:02126a30 daOnms_c__nextMove
+    Next entry of its list, or of the path, and notes the side that is up.
+ov092:02126c38 daOnms_c__roll
+    r1 step in z, r2 in x, r3 and sp.0 angle per frame about x and z. Eight
+    frames.
+ov092:02126dd8 daOnms_c__throw
+    r1 player, r2 0 punched, 1 kicked, 2 from below. Only for the character
+    with number 2 and only when the right side is up.
+ov092:02126f10 daOnms_c__checkHits
+ov092:02126fe8 daOnms_c__updateCollision
+ov092:0212704c daOnms_c__updateMatrix
+ov092:02126b0c daOnms_c__stateLand
+    Shakes the camera, then waits.
+ov092:02126ad8 daOnms_c__stateWait
+    0x14 frames.
+ov092:02126c10 daOnms_c__stateRollToRight
+    +x
+ov092:02126be0 daOnms_c__stateRollToLeft
+    -x
+ov092:02126bb0 daOnms_c__stateRollToBack
+    -z
+ov092:02126b80 daOnms_c__stateRollToFront
+    +z
+ov092:02126710 daOnms_c__stateFly
+ov092:02126570 daOnms_c__stateFixed
+    Has landed on a certain kind of floor. Falls on if it has gravity.
+ov092:0212652c daOnms_c__stateSink
+    In the lava.
+ov092:0212762c daOnms_c__staticInit

@@ -1,0 +1,29 @@
+# Overlay 94: OWL.
+
+# daOwl_c: +110 cylinder, +150 collision, +30c model, +370 shadow, +3c8
+# state, +3cc player that hangs on it, +3d0 player it talks to, +3d4 0
+# before, 1 during, 2 after the talk, +3d8 home, +3e4 alpha, +3e8 step or
+# phase, +3ec angle wanted, +3f0 speed of the animation, +3f4 sound.
+ov094:0212aca4 daOwl_c__checkGrab
+    A player that touches it hangs on. It climbs to at most 6200 units,
+    4500 in level 22.
+ov094:0212b688 daOwl_c__setState
+    r1 state: functions that enter and run it.
+ov094:0212b6d8 daOwl_c__updateMatrix
+ov094:0212b7e0 daOwl_c__updateCarryMatrix
+    Above the player that hangs on it.
+ov094:0212ae8c daOwl_c__enterReturn
+ov094:0212adb4 daOwl_c__stateReturn
+    After it was let go or hit a wall: fades out, comes back at home.
+ov094:0212b650 daOwl_c__enterHidden
+ov094:0212b524 daOwl_c__stateHidden
+    Until a player with +37c set comes under it.
+ov094:0212b4e0 daOwl_c__enterTalk
+ov094:0212b3e0 daOwl_c__stateTalk
+ov094:0212b364 daOwl_c__enterCircle
+ov094:0212b128 daOwl_c__stateCircle
+    Within 400 units of home. The first time it talks to the player
+    (message a2h).
+ov094:0212b0d4 daOwl_c__enterCarry
+ov094:0212aed8 daOwl_c__stateCarry
+ov094:0212bce8 daOwl_c__staticInit

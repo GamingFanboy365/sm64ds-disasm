@@ -1,0 +1,162 @@
+# Overlay 85: KINOPIO, PEACH_PRINCESS, the rabbits (MIP) and their
+# OBJ_MIP_KEY, C_JUGEM and KANBAN.
+
+# daKinopio_c: +d4 cylinder, +108 model, +16c shadow, +1f4 serial of the cap
+# it holds, +1f8 player it talks to, +1fc state, +200 turn of the head and
+# +202 the one wanted, +204 +206 the same up and down, +208 message, +20a
+# star given in this talk, +20b 1 keeps a lost cap of the player, +20c star
+# it gives (ff none), +20d alpha and +20e the one wanted, +20f row of the
+# numbers of stars it asks for. Parameter: message; the rotation about x
+# gives +20c (low byte) and +20b (high byte).
+ov085:0211e614 daKinopio_c__getMessage
+    In level 50 it depends on the number of rabbits caught.
+ov085:0211ea84 daKinopio_c__setState
+    r1 = 0 or 1.
+ov085:0211ead0 daKinopio_c__runState
+ov085:0211eb1c daKinopio_c__updateMatrices
+    The head, the cap in its hand and the shadow.
+ov085:0211ea50 daKinopio_c__enterWait
+ov085:0211e9d0 daKinopio_c__stateWait
+    Until a player talks to it.
+ov085:0211e99c daKinopio_c__enterTalk
+ov085:0211e70c daKinopio_c__stateTalk
+    At the end it gives the star or the cap.
+ov085:021247c4 daKinopio_c__staticInit
+
+# daPeach_c, PEACH_PRINCESS: +d4 model, +138 shadow, +160 cylinder, +194
+# collision, +350 state functions, +354 state, +35c player, +360 +362 angles
+# of the head, +364 +366 those wanted, +368 step. Only the first two states
+# are ever selected.
+ov085:0211f31c daPeach_c__turnHead
+    To a player nearer than 350 units in front of her.
+ov085:0211f41c daPeach_c__updateCollision
+    r1 collision. Keeps her on slopes.
+ov085:0211f4ec daPeach_c__isTouchedByPlayer
+    Nothing uses the result.
+ov085:0211f53c daPeach_c__updateMatrices
+ov085:0211f990 daPeach_c__runState
+ov085:0211f9cc daPeach_c__startState
+ov085:0211fa04 daPeach_c__setState
+    r1 = 0-4.
+ov085:0211f94c daPeach_c__enterWait
+ov085:0211f8dc daPeach_c__stateWait
+ov085:0211f888 daPeach_c__enterTalk
+ov085:0211f780 daPeach_c__stateTalk
+    Message d0h.
+ov085:0211f734 daPeach_c__enterWalk
+ov085:0211f6fc daPeach_c__stateWalk
+ov085:0211f6b0 daPeach_c__enterRun
+ov085:0211f6a8 daPeach_c__stateRun
+ov085:0211f648 daPeach_c__enterJump
+ov085:0211f618 daPeach_c__stateJump
+ov085:021248bc daPeach_c__staticInit
+
+# daMip_c, a rabbit: +110 cylinder, +144 collision, +300 model, +364 state,
+# +368 shadow, +3c0 shadow of the mirror image, +41c step, +424 angle
+# wanted, +426 0 free, 1 let go again, 2 was in a mouth, +427 talk from the
+# mouth of YOSHI (0 no, 1 message, 2 over), +428 not there yet, +429 it is a
+# shining one, +42a frames after it was spat out, +42c home, +438 path (low
+# byte of the parameter), +43c its number for the player it belongs to (bits
+# 8-11, 7 is a special one), +440 whose rabbit it is (bits 12-15), +444
+# number of points of the path, +448 next point, +44c direction, +45c player
+# that holds it, +460 player it talks to, +464 height of the water, +468
+# colour (palette), +46c +470 emitters.
+ov085:0211fce8 daMip_c__findFloor
+    Sets +464. Result 1 if it is water.
+ov085:0211fd88 daMip_c__checkCaught
+    The player grabs it.
+ov085:021211d8 daMip_c__setState
+    r1 state: functions that enter and run it.
+ov085:02121228 daMip_c__updateMatrices
+ov085:0212131c daMip_c__updateHeldMatrices
+ov085:0212143c daMip_c__updateMirrorShadow
+    Level 5, area 3: the mirror is the plane x = 4230.
+ov085:021216b0 daMip_c__drawMirrorImage
+ov085:02120e00 daMip_c__enterStartRun
+ov085:02120dcc daMip_c__stateStartRun
+ov085:02120cbc daMip_c__enterRun
+ov085:02120a14 daMip_c__stateRun
+    Along its path, away from the player; stops when the player is more
+    than 1200 units away.
+ov085:02120004 daMip_c__enterOfferSave
+ov085:0211fe64 daMip_c__stateOfferSave
+    After a shining rabbit: message 148h and the question whether to save.
+ov085:021209d8 daMip_c__enterStopRun
+ov085:021209a4 daMip_c__stateStopRun
+ov085:0212095c daMip_c__enterHeld
+ov085:02120368 daMip_c__stateHeld
+    Tells its message, then the player lets it go and gets the key.
+ov085:021202ec daMip_c__enterSit
+ov085:021201ac daMip_c__stateSit
+    Caught before; can be picked up and talked to.
+ov085:02121174 daMip_c__enterIdle
+ov085:02120e3c daMip_c__stateIdle
+    Hops about at home until a player is near enough: 1000 units, 750 for
+    number 7.
+ov085:0212019c daMip_c__enterTalk
+ov085:0212004c daMip_c__stateTalk
+ov085:02124b08 daMip_c__staticInit
+    Also notes how many shining rabbits were caught.
+
+# daObj_Mip_Key_c, the key that a rabbit leaves: +110 model, +160 shadow,
+# +188 state, +18c player that gets it, +190 serial of the rabbit, +194
+# step, +198 closing is wanted, +19c number (parameter: 0-6 the rabbit, 7
+# the special one, 4d all shining ones).
+ov085:0212225c daObj_Mip_Key_c__finish
+    Lets the player move again and removes the key.
+ov085:021227b8 daObj_Mip_Key_c__setState
+    r1 state: functions that enter and run it.
+ov085:02122808 daObj_Mip_Key_c__updateMatrix
+ov085:0212279c daObj_Mip_Key_c__enterFly
+ov085:02122658 daObj_Mip_Key_c__stateFly
+    To the nearest player.
+ov085:02122588 daObj_Mip_Key_c__enterShow
+    Notes the rabbit in the save data and starts the message.
+ov085:021222d0 daObj_Mip_Key_c__stateShow
+    Asks whether to save. Steps 4 and a are never selected.
+ov085:02124ed8 daObj_Mip_Key_c__staticInit
+
+# daC_Jugem_c, the one that carries the camera: +110 model, +1d8 texture
+# pattern, +1ec state, +1f0 shadow, +218 shadow of the mirror image, +2a0
+# player, +2a4 place wanted, +2b0 +2bc target and place of the camera, +2c8
+# frame of the scene, +2cc angle or turning speed, +2d0 kind (parameter: 0
+# is the image in a mirror, 1 plays the scenes outside), +2d4 angle of the
+# player, +2d8 step, +2dc hidden, +2e4 sound.
+ov085:02123c78 daC_Jugem_c__setState
+    r1 state: functions that enter and run it.
+ov085:02123cc8 daC_Jugem_c__updateMatrix
+ov085:02123da8 daC_Jugem_c__updateMirrorMatrices
+    Also the shadow of the player's mirror image.
+ov085:021234d4 daC_Jugem_c__enterIntroGreet
+ov085:021233ac daC_Jugem_c__stateIntroGreet
+    First scene, message 1.
+ov085:02122c74 daC_Jugem_c__enterIntroEnd
+ov085:02122b2c daC_Jugem_c__stateIntroEnd
+    The camera goes back to the player.
+ov085:02123314 daC_Jugem_c__enterIntroNod
+ov085:02123260 daC_Jugem_c__stateIntroNod
+ov085:0212324c daC_Jugem_c__enterIntroTalk
+ov085:0212312c daC_Jugem_c__stateIntroTalk
+    Messages 2 and 3.
+ov085:02123c70 daC_Jugem_c__enterMirror
+ov085:02123afc daC_Jugem_c__stateMirror
+    Keeps the place of the camera mirrored at x = 4230 (0 in level 47).
+ov085:02123aec daC_Jugem_c__enterWait
+ov085:021239f4 daC_Jugem_c__stateWait
+    Hidden, until bit 0x10000 of SaveData+8 is set and the player is
+    outside.
+ov085:02123054 daC_Jugem_c__enterIntroRise
+ov085:02122f08 daC_Jugem_c__stateIntroRise
+ov085:021239d0 daC_Jugem_c__enterFlyToPlayer
+ov085:02123860 daC_Jugem_c__stateFlyToPlayer
+ov085:0212383c daC_Jugem_c__enterExplain
+ov085:021236ec daC_Jugem_c__stateExplain
+    Message 182h.
+ov085:02122e3c daC_Jugem_c__enterIntroFly
+ov085:02122c8c daC_Jugem_c__stateIntroFly
+    The camera follows it to the castle.
+ov085:021236d0 daC_Jugem_c__enterLeave
+ov085:021235c8 daC_Jugem_c__stateLeave
+ov085:02124f5c daC_Jugem_c__staticInit
+
+ov085:021252cc daObjKanban_c__staticInit

@@ -1,0 +1,39 @@
+# Overlay 95: seven seesaws, UDLIFT, UDLIFT_TERESA and RC_RIFT02,
+# OBJ_FLAMETHROWER.
+
+# daObjSeesaw_c: +31e which of the seven models, +320 sound, +324 angle per
+# frame, +326 something stands on it.
+ov095:0212ac9c daObjSeesaw_c__weightOf
+    r0 actor. Result: 1000h for characters 0 and 3 and other actors, 800h
+    for 1, 1800h for 2, 2000h for a giant player.
+ov095:0212adcc daObjSeesaw_c__swingBack
+    r1 angle, r2 angle per frame, r3 angle wanted; sp.0 and sp.4
+    acceleration, sp.8 factor for braking. Result 1 when it is still.
+ov095:0212ae7c daObjSeesaw_c__updateMatrix
+ov095:0212b1dc daObjSeesaw_c__onLanded
+    r1 actor. Tilts it by its weight and distance.
+ov095:0212b390 OnLandedOnSeesaw
+    The function at +1c of the platform.
+ov095:0212c4e0 daObjSeesaw_c__staticInit
+
+# daUdlift_c: +320 player that stands on it, +324 nearest player, +328
+# model, +32c state, +330 height of the player in the last frame, +334
+# height at the top, +338 at the bottom (+92 units below), +33c the middle,
+# +340 sound, +344 frames in this state, +346 it is at the bottom, +347 it
+# may start, +348 stood on in this frame, +349 kind: 0 moves for the player,
+# 1 (RC_RIFT02) goes up again by itself. The code also handles a kind 2,
+# which nothing sets.
+ov095:0212bc64 daUdlift_c__onLanded
+    r1 actor.
+ov095:0212bc88 OnLandedOnUdlift
+    The function at +1c of the platform.
+ov095:0212b868 daUdlift_c__stateWait
+    Moves when the player steps on it, or to the half of the shaft where
+    the player is.
+ov095:0212b798 daUdlift_c__stateMoveUp
+ov095:0212b678 daUdlift_c__stateMoveDown
+ov095:0212b590 daUdlift_c__stateStop
+    Until the player has stepped off.
+ov095:0212b604 daUdlift_c__stateStopAtBottom
+    The same, but then it moves up.
+ov095:0212c724 daUdlift_c__staticInit

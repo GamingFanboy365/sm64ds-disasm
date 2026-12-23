@@ -1,0 +1,156 @@
+# Overlay 84: the KURIBO family, RED_BOMBHEI, FIREPAKUN, FIREPAKUN_S, PAKUN2
+# and PAKUN.
+
+# daKrb_c: +113 whose cap it wears (6 none, bits 3 and 7: lost or hidden),
+# +180 cylinder, +1b4 collision, +370 model, +3c0 its frame control, +3d4
+# shadow, +3fc eyes, +410 last safe place, +41c home, +428 place where it
+# last got on, +434 state, +438 nearest player, +43c serial of the KURIKING
+# that made it, +440 distance to the player, +444 speed wanted, +448
+# distance at which it sees a player, +450 frames until it turns, +452
+# frames of being stunned, +454 frames to wait, +456 frames without getting
+# on, +458 frames it does not follow the player, +45a angle to the player,
+# +45c angle wanted, +460 size (0 small, 1 normal, 2 large, 3 made by
+# KURIKING), +464 what it holds (1 SILVER_STAR, 2 star of the round, 3
+# given), +465 its star slot, +466 number of that star, +467 bounces, +468
+# bit 0 turning away from a wall, bit 1 step sound played, +46c hits, +474
+# its place around KURIKING, +475 frames it leaves that place. Parameter:
+# bits 0-3 cap, bits 4-7 what it holds, bits 8-11 +112, bits 12-15 star
+# number; eeee and eeef for size 3.
+ov084:0211e634 daKrb_c__updateSight
+    Counts +458 down and sets how far it sees. With a cap less far the
+    longer it has been stuck.
+ov084:0211e6c8 daKrb_c__startStun
+    r1 actor or 0. It was let go or lost its cap and bounces away
+    backwards.
+ov084:0211e798 daKrb_c__checkBelowFloor
+    Falls below a floor with a certain attribute: gives its coins, leaves
+    the cap and starts again at home.
+ov084:0211e8ac daKrb_c__playStepSounds
+ov084:0211e9f8 daKrb_c__removeOnce
+    For good without a cap, else only this time: one with a cap comes back.
+ov084:0211ea30 daKrb_c__checkFloor
+    Water, lava and the like remove it.
+ov084:0211ec10 daKrb_c__setHome
+    r1 place.
+ov084:0211ec2c daKrb_c__releaseStar
+    Makes the star it holds with a STARBASE.
+ov084:0211edc4 daKrb_c__updateStarSlot
+    Takes a slot on the map when its star is the one of this round.
+ov084:0211ee30 daKrb_c__updateDefeat
+    Result 0 as long as nothing is finished.
+ov084:0211ef60 daKrb_c__updateEaten
+    On the tongue, in the mouth or spat out; also takes the cap off. Result
+    1: the rest of execute is skipped.
+ov084:0211f1fc daKrb_c__jump
+ov084:0211f254 daKrb_c__lookForPlayer
+    r1 how far it may go from home. Sets +440 and +45a.
+ov084:0211f434 daKrb_c__checkHits
+ov084:0211fae0 daKrb_c__updateMatrices
+    Also the shadow and the cap.
+ov084:02120134 daKrb_c__walk
+    Walks about, runs at the player or home, jumps when it sees a player.
+ov084:021204d4 daKrb_c__walkWithKuriking
+    Keeps its place around KURIKING, or attacks a player in front of it.
+ov084:0212083c daKrb_c__stateWalk
+ov084:021200a8 daKrb_c__stateStartJump
+    After it has touched the player.
+ov084:02120010 daKrb_c__stateJump
+ov084:0211fcd4 daKrb_c__stateStunned
+    Bounces, then lies for up to 0x3c frames.
+ov084:0211fc58 daKrb_c__stateWait
+    No code of this overlay selects this state.
+ov084:021258c4 daKrb_c__staticInit
+
+# daRedBombhei_c: +d4 cylinder, +108 model, +16c shadow, +194 player it
+# talks to, +198 serial of the CANNON_SHUTTER, +1cc +1d8 target and place of
+# the camera before, +1e4 state, +1e8 step, +1ea it has opened the cannon,
+# +1eb pages with a pause, +1ec last control code, +1ee last value of
+# 02097380. Parameter: message number. The low byte of the rotation about x
+# is its job: 1 and 2 open the cannon (2: the camera cuts instead of
+# moving), 3 tells about the rabbits.
+ov084:02121ec8 daRedBombhei_c__setState
+    r1 = 0-2.
+ov084:02121f10 daRedBombhei_c__runState
+ov084:02121f58 daRedBombhei_c__showMessage
+    r1 message, r2 1 if it is followed by a cut scene.
+ov084:02121fc8 daRedBombhei_c__isCharacterHint
+    Parameters b26, b27, b28: removed while the player is that character
+    (0, 1, 2) or has lost the cap.
+ov084:02122010 daRedBombhei_c__isRabbitKeeper
+ov084:02122028 daRedBombhei_c__isCannonKeeper
+ov084:02122048 daRedBombhei_c__moveCameraToCannon
+    Result 1 when it is there.
+ov084:0212221c daRedBombhei_c__moveCameraBack
+    Result 1 when it is there.
+ov084:02122308 daRedBombhei_c__approachPoint
+    r1 vector that is changed, r2 target. Result 1 when it is there.
+ov084:021223b8 daRedBombhei_c__updateMatrices
+ov084:02121e94 daRedBombhei_c__enterWait
+ov084:02121e18 daRedBombhei_c__stateWait
+    Until a player talks to it.
+ov084:02121e04 daRedBombhei_c__enterTalk
+ov084:02121a70 daRedBombhei_c__stateTalk
+ov084:02121a08 daRedBombhei_c__enterOpenCannon
+ov084:02121708 daRedBombhei_c__stateOpenCannon
+    Message, camera to the cannon, the shutter opens, camera back, message.
+ov084:02125ac0 daRedBombhei_c__staticInit
+
+# daFPkn_c, FIREPAKUN, FIREPAKUN_S and PAKUN2: +110 model, +174 cylinder of
+# the stem, +1a8 cylinder of the head, +1e8 0 before its first frame, 1 the
+# first FIREPAKUN, 2 the others, +1ec state (0 set up, 1 hidden, 2 spits
+# fire, 3 bites, 4 nothing), +1f0 serial of the first one, +1f4 serial of
+# the last that came up, +1f8 place of the head, +204 scale, +208 +20c
+# radius and height per scale, +210 full scale, +214 scale per frame, +218
+# turning speed when hit, +21a number that is out, +21b number defeated,
+# +21c it is out, +21d turns left when hit, +21e 0 defeated, +21f star
+# number, +220 its coins were not taken yet, +221 star slot, +224 +228
+# emitters.
+ov084:02122844 daFPkn_c__emitShrinkEffects
+ov084:02122994 daFPkn_c__emitFallEffects
+ov084:02122ac8 daFPkn_c__doNothing
+ov084:02122acc daFPkn_c__updateMatrices
+    And the place of the head, from the angles of the five bones of the
+    stem.
+ov084:02122dd4 daFPkn_c__checkHits
+ov084:02123198 daFPkn_c__stateBite
+    PAKUN2 grows to full size and turns into a PAKUN.
+ov084:02123324 daFPkn_c__stateSpitFire
+    Fire in frame 0x3a.
+ov084:02123578 daFPkn_c__stateHidden
+    First the turns and the shrinking if it was hit; the fifth FIREPAKUN
+    defeated gives the STAR. Then it comes up for a player between 100 and
+    800 units away, at most two FIREPAKUN at once.
+ov084:02123a48 daFPkn_c__linkGroup
+    The first FIREPAKUN to run becomes the counter for all others.
+
+# daPkn_c, PAKUN: +110 model, +174 model of the bubble, +1c4 collision, +380
+# cylinder of the body, +3b4 wider one, +3e8 of the head, +428 scale of the
+# bubble, +434 its place, +440 place of the head, +44c home, +458 state,
+# +45c it can be hit, +45d the lullaby is faded out, +460 nearest player,
+# +464 distance, +468 angle to it, +46c +6de of the player (moves quietly),
+# +470 +474 emitters, +478 sound.
+ov084:0212411c daPkn_c__startDefeat
+ov084:0212416c daPkn_c__continueBite
+    r1 frame. PAKUN2 calls it for the PAKUN it became.
+ov084:021241c8 daPkn_c__updateMatrices
+ov084:02124468 daPkn_c__checkHits
+    While it does not bite. Touching it wakes it. Result 1 if it is
+    defeated.
+ov084:02124738 daPkn_c__isPlayerLoud
+    The player moves faster than 10 units per frame or jumps.
+ov084:0212476c daPkn_c__findPlayer
+ov084:02125178 daPkn_c__stateInit
+ov084:02124fe4 daPkn_c__stateSleep
+    Wakes when a player that is not quiet is nearer than 400 units (300 if
+    +46c is set).
+ov084:02124c40 daPkn_c__stateBite
+ov084:02124b98 daPkn_c__stateWakeUp
+ov084:02124af0 daPkn_c__stateCalmDown
+    Falls asleep at the end of the animation.
+ov084:021249c8 daPkn_c__stateDefeated
+ov084:021248a4 daPkn_c__stateShrink
+    Leaves a BLUE_COIN the first time.
+ov084:02124844 daPkn_c__stateGone
+    Until the player is more than 1200 units away.
+ov084:02124800 daPkn_c__stateGrowBack
+ov084:02125bb8 daPkn_c__staticInit

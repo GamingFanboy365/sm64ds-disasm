@@ -31,3 +31,30 @@ list but passes the handler at +76c, which belongs to the effect before it.
 its place in the order of distances. It measures them from +74 of the object to
 +5c of the others. But +74 is the position as seen from the camera, and +5c the
 position in the level, so the result is not the distance from anything.
+
+## A lift that does not sink
+
+`daLinelift2_c__execute` (ov091:02127668) has a value that grows while
+somebody stands on the lift (+34c), and takes it off the height. At once it
+writes back the height it had saved before (ov091:02127710 to 02127720), so the
+sinking never shows.
+
+## Who gets blown at
+
+`daHyuhyu_c__stateWait` (ov091:02129478) starts to blow when the player is near
+and an angle is small. The angle it tests is the direction to the player in the
+level, not the difference from the way it faces, although it turns towards the
+player just before. So on some sides of it the player is safe, whichever way it
+looks.
+
+## Hit points of the shark
+
+`daShark_c__checkHits` (ov090:02128c70) tests points in front of the shark, at
+its middle and behind it in turn. It turns them by an angle that is always 0
+instead of its heading, so front and back point the same way in the level
+wherever the shark swims.
+
+## A check that never succeeds
+
+`daIbl_c__stateFollowPath` (ov100:021375c0) stores 3 as the state of the
+iron ball at the end of its path and then asks whether the state is 4.
