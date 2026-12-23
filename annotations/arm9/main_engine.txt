@@ -613,7 +613,8 @@ main:02013444 SetMinigameRecord
     r0 minigame, r1 place, r2 score.
 main:0201345c GetMinigameRecord
 main:02013474 SetMinigameFlag
-main:020134ac HasMinigameFlag
+main:020134ac LacksMinigameFlag
+    r0 number. 1 when its bit in the save data is not set.
 main:0201352c RecordCoins
     r0 course, r1 coins: kept if it is more than before.
 main:02013548 GetCoinRecord

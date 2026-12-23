@@ -108,3 +108,40 @@ dPa_c__level_c__callback_c 04 update
 # Icons on the touch screen.
 dThIcon_c 00 update
 dThIcon_c 04 draw
+#
+# Minigames. Argument of startRound: the sequence that ended, -1 when it is
+# called from create. threeDMode: 0 none, 2 both screens in turns, else 3D.
+dScMgBase_c 48 startRound
+dScMgBase_c 4c mayEndSequence
+dScMgBase_c 50 newRecordListShown
+dScMgBase_c 54 placeBet
+dScMgBase_c 60 switchPauseScreen
+dScMgBase_c 64 isNotPaused
+dScMgBase_c 68 threeDMode
+dScMgBase_c 6c openPauseMenu
+dScMgBase_c 70 closePauseMenu
+dScMgBase_c 74 showPauseScreen
+dScMgBase_c 78 hidePauseScreen
+dScMgBase_c 7c loadLowerBackground
+dScMgBase_c 80 loadUpperBackground
+dScMgBase_c 84 setUpDisplay
+dScMgBase_c 88 drawDot
+dScMgBase_c 8c isVariant
+cMgSmartball_object_c 00 update
+cMgSmartball_object_c 04 draw
+cMgSmartball_object_c 08 reset
+dMg3DHeyhoObjAdapter_c 00 position
+dMg3DHeyhoObjAdapter_c 04 velocity
+dMg3DHeyhoObjAdapter_c 08 canBeHit
+dMgTrmpObjAdapter_c 00 position
+dMgTrmpObjAdapter_c 04 lastPosition
+dMgTrmpObjAdapter_c 08 velocity
+dMgTrmpObjAdapter_c 0c canBounce
+dMgTrmpObjAdapter_c 10 clearTouch
+dMgCardObj_c 00 draw
+dMgCardObj_c 04 update
+dMgCardObj_c 08 heightWhenGone
+dMgMCarloCardObj_c 00 draw
+dMgMCarloCardObj_c 04 update
+dMgMCarlo2CardObj_c 00 draw
+dMgMCarlo2CardObj_c 04 update

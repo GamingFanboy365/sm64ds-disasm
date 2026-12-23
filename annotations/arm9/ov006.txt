@@ -1,0 +1,2122 @@
+# Overlay 6: the minigames. USA addresses.
+#
+# Every game is a scene derived from dScMgBase_c (overlay 4). Classes without
+# type information got names of their own here: Dealer, FlyGuy and so on.
+# Many objects start with a pointer to the member function that updates them;
+# "start..." and similar functions set it, "update..." functions are called
+# through it. In the games that use both screens y is above 0 on the upper and
+# below 0 on the lower one.
+
+# ---- camera ---------------------------------------------------------------
+# 0xbc bytes: +0 view, +60 projection, +a0 and +ac the two points given to
+# LookAt, +b8 half of the angle of view.
+ov006:020b9ec0 MinigameCamera__project
+    r1 point, r2 two halfwords for the place on the screen.
+ov006:020b9ff8 MinigameCamera__projectToWords
+    r1 point, r2 where x goes, r3 where y goes.
+ov006:020ba134 MinigameCamera__apply
+ov006:020baaa4 MinigameCamera__setForDealer
+ov006:020bbeb4 MinigameCamera__setForSlots
+ov006:020bc25c MinigameCamera__setForFace
+ov006:020bdb2c MinigameCamera__setForYoshi
+
+# ---- Toad who walks about behind the dealer -------------------------------
+ov006:020ba264 DealerToad__updatePause
+ov006:020ba304 DealerToad__pause
+ov006:020ba364 DealerToad__updateWalk
+    Follows one of four lists of points (021335f8).
+ov006:020ba57c DealerToad__startNextWalk
+ov006:020ba6dc DealerToad__updateMatrix
+ov006:020ba7a0 DealerToad__draw
+ov006:020ba7e8 DealerToad__update
+ov006:020ba92c DealerToad__create
+ov006:020ba9f8 DealerToad__dtor
+ov006:020baa48 DealerToad__ctor
+
+# ---- Luigi as dealer ------------------------------------------------------
+# +0 update function, +1a position of the hand at rest, +1c model, +8c the
+# table, +dc DealerToad, +1d4 counter of the cards dealt, +1d8 shuffles left,
+# +1de cards left to deal, +1e8 on files of the model and the animations.
+ov006:020baaf4 Dealer__resetMatrix
+ov006:020bab70 Dealer__updateWon
+ov006:020bac7c Dealer__startWon
+ov006:020bace4 Dealer__updateLost
+ov006:020bad64 Dealer__startLost
+ov006:020badec Dealer__updateThrow
+ov006:020bae88 Dealer__startThrow
+ov006:020baef8 Dealer__isAnimationAtEnd
+ov006:020baf08 Dealer__isNotDealing
+ov006:020baf98 Dealer__updateDealingMore
+ov006:020bb160 Dealer__dealMore
+    r1 number of cards, r2 counter that goes up with each.
+ov006:020bb1bc Dealer__updateDealing
+ov006:020bb41c Dealer__deal
+    As dealMore, with the movement that begins it.
+ov006:020bb4b8 Dealer__updateShuffle
+    Calls placeBet of the game when the last but one shuffle begins.
+ov006:020bb600 Dealer__shuffle
+    Then deals r2 cards, counted at r3. Four shuffles, only one in the next
+    rounds.
+ov006:020bb6b0 Dealer__isIdle
+ov006:020bb714 Dealer__isResting
+ov006:020bb75c Dealer__updateIdle
+ov006:020bb760 Dealer__startIdle
+ov006:020bb800 Dealer__draw
+ov006:020bb9cc Dealer__update
+ov006:020bba84 Dealer__create
+ov006:020bbc60 Dealer__dtor
+ov006:020bbd7c Dealer__ctor
+
+# ---- Toad of the slot machine ---------------------------------------------
+ov006:020bbef8 SlotToad__stopLooking
+ov006:020bbf04 SlotToad__lookAt
+    r1 point, or 0 for straight ahead.
+ov006:020bbf4c SlotToad__updateMatrix
+ov006:020bc01c SlotToad__draw
+ov006:020bc144 SlotToad__update
+ov006:020bc154 SlotToad__create
+ov006:020bc1e4 SlotToad__dtor
+ov006:020bc21c SlotToad__ctor
+
+# ---- face of Mario --------------------------------------------------------
+# The upper screen of dScMgCup_c and dScMgSound_c. +8 face, +78 what is behind
+# it, +18c offsets of the eyes, +19c where to look while +1a4 is set, +1a8 no
+# sounds.
+ov006:020bc290 MarioFace__updateMatrix
+ov006:020bc2d8 MarioFace__updateSurprised
+ov006:020bc300 MarioFace__startSurprised
+ov006:020bc3a8 MarioFace__updateLost
+ov006:020bc440 MarioFace__startLost
+ov006:020bc4e4 MarioFace__updateSurprisedThenSmile
+ov006:020bc594 MarioFace__startSurprisedThenSmile
+ov006:020bc63c MarioFace__updateMistake
+ov006:020bc664 MarioFace__startMistake
+ov006:020bc6f4 MarioFace__updateWon
+ov006:020bc71c MarioFace__startWon
+ov006:020bc7c4 MarioFace__updateWaiting
+ov006:020bc848 MarioFace__startWaiting
+ov006:020bc924 MarioFace__resetWhenDark
+ov006:020bc984 MarioFace__isAnimationAtEnd
+ov006:020bc994 MarioFace__isWaiting
+ov006:020bc9dc MarioFace__draw
+ov006:020bcb8c MarioFace__update
+ov006:020bcbe8 MarioFace__moveEyes
+    To the point set by the game or to the place that is touched.
+ov006:020bd050 MarioFace__create
+ov006:020bd288 MarioFace__dtor
+ov006:020bd3dc MarioFace__ctor
+    Loads face_lose_ed.bca, but no code plays it.
+
+# ---- Yoshi and the petals (dScMgFlower_c) ---------------------------------
+ov006:020bd528 Petal__updateMatrix
+ov006:020bd5a8 Petal__draw
+ov006:020bd5e8 Petal__update
+ov006:020bd754 Petal__start
+    r1 position, r2 velocity.
+ov006:020bd884 Petal__create
+ov006:020bde54 Petal__dtor
+ov006:020be030 Petal__ctor
+ov006:020bd8ac FlowerYoshi__updateHate
+ov006:020bd8b0 FlowerYoshi__startHate
+ov006:020bd904 FlowerYoshi__updateLike
+ov006:020bd908 FlowerYoshi__startLike
+ov006:020bd95c FlowerYoshi__updatePick
+ov006:020bd990 FlowerYoshi__pick
+    Lets one of 22 petals fly.
+ov006:020bdad8 FlowerYoshi__updateWaiting
+ov006:020bdadc FlowerYoshi__startWaiting
+ov006:020bdb80 FlowerYoshi__isWaiting
+ov006:020bdbc8 FlowerYoshi__reset
+ov006:020bdbf4 FlowerYoshi__draw
+ov006:020bdd18 FlowerYoshi__update
+ov006:020bdd88 FlowerYoshi__create
+ov006:020bde70 FlowerYoshi__dtor
+ov006:020bdf54 FlowerYoshi__ctor
+
+# ---- Fly Guys of dScMgJump_c and dScMgJump2_c -----------------------------
+# 0xf0 bytes, the first 0x30 copied from a table: +0 scale, +4 velocity, +10
+# limits, +20 place to go to, +2c way of moving. +30 update function, +38
+# model, +9c position, +a8 velocity, +b4 next place.
+ov006:020be04c dMg3DHeyhoObjAdapter_c__ctor
+ov006:021388e4 FlyGuys
+ov006:021388e8 FlyGuyCount
+ov006:021388c4 FlyGuysLeft
+ov006:021388c8 FlyGuysHitInRow
+ov006:021389b4 FlyGuyTargets
+    Up to three objects that Fly Guys can touch.
+ov006:020be064 AreFlyGuysGone
+ov006:020be0ec SendFlyGuysAway
+ov006:020be14c SpawnFlyGuy
+    Brings one that is gone back with one of 45 random settings.
+ov006:020be260 DrawFlyGuys
+ov006:020be2c0 UpdateFlyGuys
+    Also pushes those apart that overlap.
+ov006:020be4b8 PlaceFlyGuys
+    r0 level, r1 number of the layout.
+ov006:020be688 CreateFlyGuys
+    r0 memory, r1 how many.
+ov006:020be714 FlyGuy__canBePushed
+ov006:020be7d8 FlyGuy__checkTargetsFromAbove
+ov006:020be9dc FlyGuy__checkTargets
+    Sets +10 of a target to 1 if it lands on the Fly Guy and to 2 if it runs
+    into him.
+ov006:020bec04 FlyGuy__updateMatrix
+ov006:020bec58 FlyGuy__draw
+ov006:020becdc FlyGuy__update
+ov006:020bed20 FlyGuy__updateGone
+ov006:020bed24 FlyGuy__disappear
+ov006:020bed40 FlyGuy__burst
+ov006:020bee90 FlyGuy__updateHit
+ov006:020bef6c FlyGuy__startHit
+ov006:020befa8 FlyGuy__updateDodging
+ov006:020bf374 FlyGuy__startDodging
+    Way 10: keeps its distance from the nearest target.
+ov006:020bf3fc FlyGuy__updateCircleLower
+ov006:020bf4f8 FlyGuy__startCircleLower
+    Way 9: along the edges of the lower screen.
+ov006:020bf534 FlyGuy__updateCircleUpper
+ov006:020bf620 FlyGuy__startCircleUpper
+    Way 8: along the edges of the upper screen.
+ov006:020bf65c FlyGuy__updateDiagonal
+ov006:020bf7d8 FlyGuy__startDiagonal
+    Way 7: between two opposite corners of its limits.
+ov006:020bf92c FlyGuy__updateOtherDiagonal
+ov006:020bfaa8 FlyGuy__startOtherDiagonal
+    Way 6.
+ov006:020bfbfc FlyGuy__updateInsideLimits
+ov006:020bfcf8 FlyGuy__startInsideLimits
+    Way 5: straight on, turning back at the limits.
+ov006:020bfd2c FlyGuy__updateTriangle
+ov006:020bfecc FlyGuy__startTriangle
+    Way 4: two upper corners and the middle of the lower side.
+ov006:020c008c FlyGuy__updateNearPlace
+ov006:020c018c FlyGuy__startNearPlace
+    Way 3: straight on, at most 96 pixels from its place.
+ov006:020c01c8 FlyGuy__updateUpAndDown
+ov006:020c024c FlyGuy__startUpAndDown
+    Way 2.
+ov006:020c0280 FlyGuy__updateLeftAndRight
+ov006:020c034c FlyGuy__startLeftAndRight
+    Way 1.
+ov006:020c037c FlyGuy__updateHover
+ov006:020c03e0 FlyGuy__startHover
+    Way 0.
+ov006:020c0404 FlyGuy__updateLeaving
+ov006:020c04e8 FlyGuy__leave
+ov006:020c06c0 FlyGuy__updateArriving
+ov006:020c08f8 FlyGuy__arrive
+ov006:020c0aa0 FlyGuy__updateFirstArrival
+ov006:020c0ca8 FlyGuy__arriveFirst
+ov006:020c0e50 FlyGuy__create
+ov006:020c0f40 FlyGuy__dtor
+ov006:020c0f74 FlyGuy__ctor
+
+# ---- Mario of dScMgJump_c and dScMgJump2_c --------------------------------
+# +0 vtable, +4 what hit him, +10 how (see FlyGuy__checkTargets), +14
+# position, +20 velocity, +32 frames to wait, +35 visible, +36 place on the
+# screen, +3c update function, +44 which jump, +4c model.
+ov006:021389e0 JumpMarios
+ov006:021389d8 JumpMarioCount
+ov006:021389e8 JumpMariosLeft
+ov006:020c0f90 SetJumpSpeeds
+ov006:020c10d4 DrawJumpMarios
+ov006:020c1130 UpdateJumpMarios
+ov006:020c11a0 StartJumpMarios
+    r0 level, which sets the speed; r1 number of the layout.
+ov006:020c12b8 HideJumpArrow
+ov006:020c12cc ShowJumpArrow
+ov006:020c12e0 GiveJumpMario
+ov006:020c1304 AreJumpMariosGone
+ov006:020c138c DropJumpMarios
+ov006:020c141c SendJumpMariosUp
+ov006:020c1494 ThrowInJumpMarios
+ov006:020c1578 CreateJumpMarios
+ov006:020c16e4 dMgJump3DMario_c__updateMatrix
+ov006:020c1738 dMgJump3DMario_c__draw
+ov006:020c1864 dMgJump3DMario_c__update
+ov006:020c18f0 dMgJump3DMario_c__updateOnGround
+ov006:020c19ac dMgJump3DMario_c__hitGround
+ov006:020c1a34 dMgJump3DMario_c__updateBumped
+ov006:020c1ba8 dMgJump3DMario_c__startBumped
+ov006:020c1c6c dMgJump3DMario_c__updateFalling
+    A touch close to him sends him up again, away from the stylus.
+ov006:020c2030 dMgJump3DMario_c__startFalling
+ov006:020c204c dMgJump3DMario_c__updateDrop
+ov006:020c2088 dMgJump3DMario_c__drop
+ov006:020c2150 dMgJump3DMario_c__updateGoingUp
+ov006:020c21e4 dMgJump3DMario_c__goUp
+ov006:020c2274 dMgJump3DMario_c__jumpOff
+ov006:020c2340 dMgJump3DMario_c__updateRising
+ov006:020c25a4 dMgJump3DMario_c__startRising
+ov006:020c25c0 dMgJump3DMario_c__updateWaitingToRise
+ov006:020c2630 dMgJump3DMario_c__waitToRise
+ov006:020c2650 dMgJump3DMario_c__updateGone
+ov006:020c265c dMgJump3DMario_c__disappear
+ov006:020c2684 dMgJump3DMario_c__updateWaitingToFall
+ov006:020c276c dMgJump3DMario_c__waitToFall
+ov006:020c27d4 dMgJump3DMario_c__create
+ov006:020c2940 dMgJump3DMario_c__dtorBase
+ov006:020c2a08 dMgJump3DMario_c__ctor
+
+# ---- signs that float up where a Mario was lost ---------------------------
+# Three entries of 0x20 bytes at 02138a98.
+ov006:020c2a34 DrawLostMarioSigns
+ov006:020c2a68 UpdateLostMarioSigns
+ov006:020c2aa0 ResetLostMarioSigns
+    r0 first sign, r1 list of other sprites or 0.
+ov006:020c2af8 LostMarioCount__draw
+ov006:020c2ba0 LostMarioCount__update
+ov006:020c2c64 LostMarioCount__clear
+ov006:020c2c70 ShowLostMarioSign
+    r0 and r1 place on the lower screen.
+
+# ---- Mario of dScMgTrampoline2_c ------------------------------------------
+# +18 how he was touched (1 trampoline, 2 well stretched trampoline, 3 wall),
+# +20 rings passed in this jump, +24 position, +30 last position, +3c
+# velocity, +48 gravity, +52 angle, +56 place on the screen, +6a visible, +6c
+# update function, +74 model.
+ov006:02138b14 RingMarios
+ov006:02138b7c RingMarioCount
+ov006:020c2e88 dMgTrmpln2Mario_c__draw
+ov006:020c2ec4 dMgTrmpln2Mario_c__updateMatrix
+ov006:020c2f18 dMgTrmpln2Mario_c__update
+ov006:020c301c dMgTrmpln2Mario_c__move
+ov006:020c3054 dMgTrmpln2Mario_c__updateDrop
+ov006:020c3090 dMgTrmpln2Mario_c__drop
+ov006:020c31a4 dMgTrmpln2Mario_c__updateHighJump
+ov006:020c34c0 dMgTrmpln2Mario_c__startHighJump
+ov006:020c3798 dMgTrmpln2Mario_c__updateJump
+ov006:020c3a64 dMgTrmpln2Mario_c__startJump
+ov006:020c3c4c dMgTrmpln2Mario_c__startFirstJump
+ov006:020c3d38 dMgTrmpln2Mario_c__updateWaitingToFall
+ov006:020c3e38 dMgTrmpln2Mario_c__waitToFall
+ov006:020c3eb8 dMgTrmpln2Mario_c__updateOnGround
+ov006:020c3f98 dMgTrmpln2Mario_c__hitGround
+ov006:020c4024 dMgTrmpln2Mario_c__updateFalling
+ov006:020c4280 dMgTrmpln2Mario_c__startFalling
+ov006:020c42a4 dMgTrmpln2Mario_c__updateWaitingToJump
+ov006:020c4308 dMgTrmpln2Mario_c__waitToJump
+ov006:020c4330 dMgTrmpln2Mario_c__updateGone
+ov006:020c433c dMgTrmpln2Mario_c__disappear
+ov006:020c43c0 dMgTrmpln2Mario_c__create
+ov006:020c4594 dMgTrmpln2Mario_c__dtorBase
+ov006:020c471c dMgTrmpln2Mario_c__ctor
+ov006:020c4748 AreRingMariosGone
+ov006:020c47d0 DropRingMarios
+ov006:020c4870 AddRingMario
+ov006:020c4998 StartThreeRingMarios
+ov006:020c4a6c DrawRingMarios
+ov006:020c4bc0 UpdateRingMarios
+    Also looks whether they pass through rings.
+ov006:020c4c2c ResetRingMarios
+ov006:020c4ccc SetRingMarioSpeeds
+ov006:020c4e2c CreateRingMarios
+    r0 memory, r1 how many.
+
+# ---- Mario of dScMgTrampoline_c -------------------------------------------
+# +1c position, +28 last position, +34 velocity, +40 gravity, +4a angle, +4e
+# place on the screen, +52 which ledge on the right (0 upper, 1 lower), +60
+# frames to wait, +64 update function, +6c model.
+ov006:02138b10 LedgeMarios
+ov006:02138b54 LedgeMarioCount
+ov006:02138b88 LedgeHeights
+ov006:02138af8 GoalLedge
+ov006:020c4f44 dMgTrmpln3DMario_c__draw
+ov006:020c4f6c dMgTrmpln3DMario_c__updateMatrix
+ov006:020c4fc0 dMgTrmpln3DMario_c__update
+ov006:020c50c4 dMgTrmpln3DMario_c__move
+ov006:020c50fc dMgTrmpln3DMario_c__updateDrop
+ov006:020c5138 dMgTrmpln3DMario_c__drop
+ov006:020c5244 dMgTrmpln3DMario_c__updateAtGoal
+ov006:020c54b8 dMgTrmpln3DMario_c__reachGoal
+ov006:020c5554 dMgTrmpln3DMario_c__updateClimbing
+ov006:020c5620 dMgTrmpln3DMario_c__climbLedge
+    He was up to 32 pixels too low.
+ov006:020c56bc dMgTrmpln3DMario_c__updateAboveLedge
+ov006:020c57a4 dMgTrmpln3DMario_c__startAboveLedge
+ov006:020c57c8 dMgTrmpln3DMario_c__updateHighJump
+ov006:020c5a7c dMgTrmpln3DMario_c__startHighJump
+ov006:020c5d0c dMgTrmpln3DMario_c__updateJump
+ov006:020c5f68 dMgTrmpln3DMario_c__startJump
+ov006:020c6128 dMgTrmpln3DMario_c__jumpOffLedge
+ov006:020c623c dMgTrmpln3DMario_c__updateOnGround
+ov006:020c630c dMgTrmpln3DMario_c__hitGround
+ov006:020c6398 dMgTrmpln3DMario_c__updateFalling
+ov006:020c65a8 dMgTrmpln3DMario_c__startFalling
+ov006:020c65cc dMgTrmpln3DMario_c__updateLeavingLedge
+ov006:020c6628 dMgTrmpln3DMario_c__leaveLedge
+ov006:020c66b4 dMgTrmpln3DMario_c__updateOnWrongLedge
+ov006:020c6858 dMgTrmpln3DMario_c__landOnWrongLedge
+ov006:020c6948 dMgTrmpln3DMario_c__updateRunIn
+ov006:020c698c dMgTrmpln3DMario_c__runIn
+    From the ledge on the left.
+ov006:020c6a70 dMgTrmpln3DMario_c__updateOnStartLedge
+ov006:020c6c1c dMgTrmpln3DMario_c__landOnStartLedge
+ov006:020c6c94 dMgTrmpln3DMario_c__isWaiting
+ov006:020c6cf4 dMgTrmpln3DMario_c__updateWaiting
+ov006:020c6d08 dMgTrmpln3DMario_c__waitAtStart
+ov006:020c6d9c dMgTrmpln3DMario_c__create
+ov006:020c6f58 dMgTrmpln3DMario_c__dtorBase
+ov006:020c70bc dMgTrmpln3DMario_c__ctor
+ov006:020c70e8 AreLedgeMariosWaiting
+ov006:020c7170 DropLedgeMarios
+ov006:020c7200 DrawLedgeMarios
+ov006:020c732c UpdateLedgeMarios
+ov006:020c73b4 ResetLedgeMarios
+    r0 level, r1 what is added to the heights of the ledges.
+ov006:020c74a0 SetLedgeMarioSpeeds
+ov006:020c75bc SetLedgeHeights
+ov006:020c75e8 CreateLedgeMarios
+ov006:020c7684 dMgTrmpRingObjAdapter_c__ctor
+ov006:020c76bc dMgTrmpObjAdapter_c__ctor
+
+# ---- rings of dScMgTrampoline2_c ------------------------------------------
+# 0x1d0 bytes: +0 update function, +8 position, +14 last position, +2c
+# velocity, +38 direction it faces, +44 direction of its width, +68 scale, +74
+# quaternion, +84 in use, +96 size (0 to 2), +98 way of moving, +9c alpha,
+# +190 model of its size.
+ov006:02138dec Rings
+ov006:02138df8 RingCount
+ov006:02138dd8 RingsPassed
+ov006:02138df0 RingPoints
+ov006:020c76d4 Ring__updatePassed
+ov006:020c7748 Ring__startPassed
+    r1 points to show.
+ov006:020c77f4 Ring__updateTurningAndBobbing
+ov006:020c791c Ring__startTurningAndBobbing
+    Way 7.
+ov006:020c7940 Ring__updateTurningOnly
+ov006:020c7a60 Ring__startTurningOnly
+    Way 8. Moves as way 3, whose code is the same.
+ov006:020c7a7c Ring__updateTurningAndSwinging
+ov006:020c7ba4 Ring__startTurningAndSwinging
+    Way 5.
+ov006:020c7bc8 Ring__updateBobbing
+ov006:020c7bf8 Ring__startBobbing
+    Way 6.
+ov006:020c7c1c Ring__updateSwinging
+ov006:020c7c74 Ring__startSwinging
+    Way 4: left and right, further out if it is far from the middle.
+ov006:020c7c98 Ring__updateTurning
+ov006:020c7db8 Ring__startTurning
+    Way 3.
+ov006:020c7ddc Ring__updateUpAndDown
+ov006:020c7e0c Ring__startUpAndDown
+    Way 2.
+ov006:020c7e30 Ring__updateLeftAndRight
+ov006:020c7e7c Ring__startLeftAndRight
+    Way 1.
+ov006:020c7eac Ring__updateStill
+ov006:020c7eb0 Ring__startStill
+    Way 0.
+ov006:020c7ecc Ring__updateAppearing
+ov006:020c803c Ring__startAppearing
+ov006:020c8098 Ring__pushMario
+    The two ends of the ring push Mario away.
+ov006:020c83fc CheckRings
+    r0 Mario. Sound and points rise with each ring of the same jump.
+ov006:020c8604 Ring__isPassed
+ov006:020c8830 Ring__getPath
+    Last (r3) and new (r2) place of Mario seen from the ring.
+ov006:020c8918 Ring__draw
+ov006:020c89bc Ring__update
+ov006:020c8a4c Ring__start
+ov006:020c8c44 Ring__remove
+ov006:020c8c50 Ring__create
+ov006:020c8d14 DrawRings
+ov006:020c8d80 UpdateRings
+ov006:020c8dec ResetRings
+ov006:020c8e6c ReleaseRingFiles
+ov006:020c8ea4 CreateRings
+ov006:020c8f34 AddRing
+    r0 position, r1 direction, r2 size, r3 way of moving. Returns the ring.
+
+# ---- trampolines drawn with the stylus ------------------------------------
+# Four of 0x32c bytes: +0 update function, +8 centre, +14 up, +20 along, +50
+# and +54 the two ends, +58 half of the length, +5c 4 by 4 points, +11c the
+# points at rest, +1dc normals, +29c depth at each point, +31c frames left,
+# +31e number of jumps (3 stays for ever), +328 in use, +329 alpha.
+ov006:02138f50 Trampolines
+ov006:021398d4 FixedTrampoline
+    The last of the four.
+ov006:020c8fd0 Trampoline__pressDown
+    r1 place, r2 velocity of the Mario who landed.
+ov006:020c90b4 Trampoline__updateNormals
+ov006:020c928c Trampoline__draw
+ov006:020c96e8 Trampoline__update
+ov006:020c9720 Trampoline__updateVanishing
+ov006:020c9794 Trampoline__startVanishing
+ov006:020c97b0 Trampoline__updateLastSwing
+ov006:020c99b8 Trampoline__startLastSwing
+ov006:020c99d4 Trampoline__updateReady
+ov006:020c9be8 Trampoline__startReady
+ov006:020c9c04 Trampoline__checkMarios
+ov006:020ca130 Trampoline__stretch
+    r1 and r2 the ends on the lower screen.
+ov006:020ca930 DrawTrampolines
+ov006:020caa10 UpdateTrampolines
+ov006:020caa54 RemoveDrawnTrampolines
+ov006:020caa7c LoadTrampolineTexture
+ov006:020caac8 PlaceFixedTrampolineForRings
+ov006:020cab28 PlaceFixedTrampoline
+ov006:020cab88 AddTrampoline
+    r0 and r1 the ends. Returns 0 if it is too steep, crosses another one or
+    if all are in use.
+ov006:020caf5c Trampoline__ctor
+
+# ==== dScMgAmida_c: Mario's Slides, Connect the Characters =================
+# The parameter selects the game: 0 slides, 2 characters. The value 1, for
+# which slot 8c returns 1, is not in the table of the menu.
+# +4660 place of each walker, +4684 direction, +4694 slide it starts on, +46a4
+# its picture, +46d0 state, +46e8 to +46f4 place of the stylus, +470c saved
+# drawing, +4710 drawing (256 rows of 344 bytes), +4714 what is at the end of
+# each slide, +5368 speed, +536c steps to do, +5374 rounds done, +53dc fast,
+# +53dd started by touch, +53e8 score.
+ov006:020cb0d8 dScMgAmida_c__isConnectGame
+ov006:020cb174 dScMgAmida_c__shuffleGoals
+ov006:020cb398 dScMgAmida_c__clearDrawing
+ov006:020cb8a0 dScMgAmida_c__checkStartTouch
+ov006:020cb984 dScMgAmida_c__checkFastTouch
+    One of the arrows at the sides held for five frames.
+ov006:020cbae8 dScMgAmida_c__updateDrawing
+ov006:020cc4c8 dScMgAmida_c__meetsLine
+    Runs along the line from r1 to r2 without drawing; 1 if another is hit.
+ov006:020cc544 dScMgAmida_c__tryStep
+    r1 walker, r2 one of eight directions.
+ov006:020cc724 dScMgAmida_c__moveWalkers
+ov006:020cd56c dScMgAmida_c__restoreCanvas
+ov006:020cd5b0 dScMgAmida_c__saveCanvas
+ov006:020cd5ec dScMgAmida_c__shuffleStarts
+ov006:020cda14 dScMgAmida_c__startLevel
+ov006:020ce3a0 dScMgAmida_c__drawSlides
+ov006:020ce668 dScMgAmida_c__drawCharacters
+
+# ==== dScMgBomroom_c: Sort or 'Splode ======================================
+# 112 Bob-ombs of 0x40 bytes at +4660: +0 position, +8 where they are held,
+# +10 speed, +2c direction, +30 frames to wait, +32 frames until they explode,
+# +34 picture, +36 colour (0 pink, 1 black), +37 state, +38 in use, +39
+# visible, +3a step of the chain of explosions, +3b step of leaving, +3c place
+# in the count.
+# States: 0 waiting to come in, 1 walking, 2 held, 3 about to explode, 4
+# exploding, 5 sorted, 6 leaving.
+# The game: +6260 two doors on the lower screen, +6280 two side doors, +62a0
+# door on the upper screen, +62b0 two belts, +62d0 state (0 first, 1 start, 2
+# play, 3 result, 4 lost), +62d4 step of the result, +62d8 Bob-ombs so far,
+# +62dc height of the lift, +62ee counted, +62f5 colour of the full side,
+# +62f6 colour held or 0xff, +62f8 lost.
+ov006:020cf884 dScMgBomroom_c__drawLiftEdge
+ov006:020cf8d4 dScMgBomroom_c__showLiftEdge
+ov006:020cf8e4 dScMgBomroom_c__updateLift
+    Takes the counted Bob-ombs away.
+ov006:020cfa34 dScMgBomroom_c__resetLift
+ov006:020cfa5c dScMgBomroom_c__drawBelts
+ov006:020cfadc dScMgBomroom_c__updateBelts
+ov006:020cfb64 dScMgBomroom_c__startBelt
+ov006:020cfba8 dScMgBomroom_c__resetBelts
+ov006:020cfbd0 dScMgBomroom_c__drawScore
+ov006:020cfbf0 dScMgBomroom_c__closeUpperDoor
+ov006:020cfc10 dScMgBomroom_c__openUpperDoor
+ov006:020cfc30 dScMgBomroom_c__drawUpperDoor
+ov006:020cfc8c dScMgBomroom_c__updateUpperDoorClosing
+ov006:020cfcfc dScMgBomroom_c__updateUpperDoorOpen
+ov006:020cfd00 dScMgBomroom_c__updateUpperDoorOpening
+ov006:020cfdac dScMgBomroom_c__updateUpperDoorClosed
+ov006:020cfdc0 dScMgBomroom_c__updateUpperDoor
+ov006:020cfe20 dScMgBomroom_c__showUpperDoor
+ov006:020cfe58 dScMgBomroom_c__hideUpperDoor
+ov006:020cfe6c dScMgBomroom_c__drawSideDoors
+ov006:020cfed4 dScMgBomroom_c__updateSideDoorClosing
+ov006:020cff44 dScMgBomroom_c__updateSideDoorOpen
+ov006:020cffb0 dScMgBomroom_c__updateSideDoorOpening
+ov006:020d0038 dScMgBomroom_c__updateSideDoorClosed
+ov006:020d004c dScMgBomroom_c__updateSideDoors
+ov006:020d00b4 dScMgBomroom_c__showSideDoors
+ov006:020d0120 dScMgBomroom_c__openSideDoor
+    Or keeps it open for 32 more frames.
+ov006:020d0180 dScMgBomroom_c__hideSideDoors
+ov006:020d01a8 dScMgBomroom_c__drawDoors
+ov006:020d0228 dScMgBomroom_c__updateDoorClosing
+ov006:020d0298 dScMgBomroom_c__updateDoorOpen
+ov006:020d029c dScMgBomroom_c__updateDoorOpening
+ov006:020d0388 dScMgBomroom_c__updateDoorClosed
+ov006:020d039c dScMgBomroom_c__updateDoors
+ov006:020d0404 dScMgBomroom_c__showDoors
+ov006:020d0470 dScMgBomroom_c__hideDoors
+ov006:020d0498 dScMgBomroom_c__openDoor
+ov006:020d0500 dScMgBomroom_c__drawCount
+ov006:020d0558 dScMgBomroom_c__checkFullSide
+    40 Bob-ombs on one side end the round.
+ov006:020d067c dScMgBomroom_c__explodeOthers
+    r1 the one that exploded; the game is lost.
+ov006:020d078c dScMgBomroom_c__animateBomb
+ov006:020d095c dScMgBomroom_c__checkRightSide
+ov006:020d0a64 dScMgBomroom_c__checkWrongSide
+ov006:020d0b50 dScMgBomroom_c__checkGrab
+ov006:020d0c60 dScMgBomroom_c__bounceOffWalls
+ov006:020d12f8 dScMgBomroom_c__drawBombs
+ov006:020d13d8 dScMgBomroom_c__lineUpForCount
+ov006:020d154c dScMgBomroom_c__updateLeavingCounted
+ov006:020d1550 dScMgBomroom_c__updateLeavingToPlace
+ov006:020d172c dScMgBomroom_c__updateLeavingAbove
+ov006:020d1730 dScMgBomroom_c__updateLeavingRoom
+ov006:020d1858 dScMgBomroom_c__updateLeavingToDoor
+ov006:020d19d4 dScMgBomroom_c__updateBombLeaving
+ov006:020d1a20 dScMgBomroom_c__updateBombSorted
+ov006:020d1c50 dScMgBomroom_c__updateBombExploding
+ov006:020d1cb0 dScMgBomroom_c__updateBombAboutToExplode
+ov006:020d1d30 dScMgBomroom_c__updateBombHeld
+ov006:020d1f40 dScMgBomroom_c__updateBombWalking
+ov006:020d20f8 dScMgBomroom_c__updateBombWaiting
+ov006:020d2140 dScMgBomroom_c__updateBombs
+ov006:020d21dc dScMgBomroom_c__sendBombs
+    How many and how fast depends on how many there were.
+ov006:020d26d8 dScMgBomroom_c__hideCountedBombs
+ov006:020d2710 dScMgBomroom_c__clearBombs
+ov006:020d2798 dScMgBomroom_c__updateResultEnd
+ov006:020d28cc dScMgBomroom_c__updateResultCounting
+ov006:020d2a5c dScMgBomroom_c__isAnyBombLeaving
+ov006:020d2a98 dScMgBomroom_c__updateResultWalking
+ov006:020d2b58 dScMgBomroom_c__updateResultStart
+ov006:020d2d08 dScMgBomroom_c__updateLost
+ov006:020d2d6c dScMgBomroom_c__updateResult
+ov006:020d2dc8 dScMgBomroom_c__updatePlay
+ov006:020d2df4 dScMgBomroom_c__updateStart
+ov006:020d2e20 dScMgBomroom_c__updateFirst
+ov006:020d2e50 dScMgBomroom_c__reset
+
+# ==== dScMgCard_c: Picture Poker ===========================================
+# Cards of 0x30 bytes, five of the player at +51a8 and five of Luigi at +5298:
+# +4 place, +c place to go to, +14 speed, +1c other place, +24 step of turning
+# (4 face up), +28 frames to wait, +2a picture (0 to 5), +2b state, +2c face
+# up. States: 0 not dealt, 1 dealt, 2 lies, 3 chosen, 4 thrown away, 5 new one
+# comes, 7 sorted, 9 leaves, 10 slides away.
+# +5388 state of the round, +538e to +5394 pictures in both hands that count.
+ov006:020d34b4 dMgCardObj_c__dtor
+ov006:020d34c4 dMgDilarCardObj_c__dtor
+ov006:020d3778 dMgCardObj_c__slideAway
+ov006:020d37c0 dMgCardObj_c__moveToColumn
+ov006:020d37e8 dScMgCard_c__drawLowerScreen
+    The order of the pictures at the left and the button in the middle.
+ov006:020d3de0 dMgCardObj_c__reset
+ov006:020d3e80 dMgCardObj_c__setPlace
+ov006:020d3f28 PokerHand__leave
+ov006:020d3f48 PokerHand__sort
+ov006:020d41f4 PokerHand__discardSingles
+    What Luigi does with his cards.
+ov006:020d4280 PokerHand__rate
+    0 nothing, 1 pair, 2 two pairs, 3 three, 4 full house, 5 four, 6 five.
+    r1, if not 0, gets the one or two pictures.
+ov006:020d43bc PokerHand__compare
+    1 if the hand r0 wins, -1 if r1 wins, 0 for a draw.
+ov006:020d4608 PokerHand__isFaceUp
+ov006:020d4634 PokerHand__areAllInState
+ov006:020d4660 PokerHand__countInState
+ov006:020d468c PokerHand__findInState
+ov006:02134614 PokerDeck
+    How many cards of each of the six pictures are left.
+ov006:020d46b8 DrawPokerCard
+ov006:020d4748 FillPokerDeck
+    r0 cards of each picture.
+ov006:020d4a08 dScMgCard_c__updateRound
+ov006:020d5bdc dMgDilarCardObj_c__ctor
+ov006:020d5bf8 dMgCardObj_c__ctor
+
+# ==== dScMgCoin_c: Coincentration, Intense Coincentration ==================
+# 40 coins of 0x1c bytes at +4660: +0 position, +8 velocity, +10 frames to
+# wait, +14 row (0 to 2), +15 state (0 waiting, 1 falling, 2 rolling, 3
+# drops into a block, 4 inside, 5 jumps out), +1b block.
+# 24 blocks of 0x18 bytes at +4ac0: +10 state, +12 visible, +13 coins inside,
+# +14 takes no coins, +15 was touched, +16 coins given.
+# 32 fragments at +4d14, 24 numbers at +5014, Wario at +5194, the block he
+# hits at +51a8, +51c8 state of the game, +51df all coins found.
+ov006:020d5c64 dScMgCoin_c__drawPunchedBlock
+ov006:020d5d44 dScMgCoin_c__updatePunchedBlockFalling
+ov006:020d5f1c dScMgCoin_c__updatePunchedBlockAbove
+ov006:020d5f8c dScMgCoin_c__updatePunchedBlockRising
+ov006:020d6034 dScMgCoin_c__punchBlock
+ov006:020d605c dScMgCoin_c__updatePunchedBlockWaiting
+ov006:020d6060 dScMgCoin_c__updatePunchedBlock
+ov006:020d60c0 dScMgCoin_c__showPunchedBlock
+ov006:020d60fc dScMgCoin_c__hidePunchedBlock
+ov006:020d6110 dScMgCoin_c__startWarioAtEnd
+ov006:020d6138 dScMgCoin_c__startWarioMoving
+    When a block is empty and when the game is over.
+ov006:020d6184 dScMgCoin_c__drawWario
+ov006:020d61dc dScMgCoin_c__updateWarioAtEnd
+ov006:020d6278 dScMgCoin_c__updateWarioStill
+ov006:020d6290 dScMgCoin_c__updateWarioMoving
+ov006:020d638c dScMgCoin_c__updateWarioPunch
+ov006:020d6498 dScMgCoin_c__updateWarioWaiting
+ov006:020d651c dScMgCoin_c__updateWario
+ov006:020d657c dScMgCoin_c__resetWario
+ov006:020d65c4 dScMgCoin_c__stopWario
+ov006:020d65dc dScMgCoin_c__drawHint
+ov006:020d6638 dScMgCoin_c__drawNumbers
+ov006:020d66c8 dScMgCoin_c__updateNumbers
+ov006:020d6728 dScMgCoin_c__showNumber
+    Of coins that were in block r1.
+ov006:020d6764 dScMgCoin_c__drawFragments
+ov006:020d67cc dScMgCoin_c__updateFragments
+ov006:020d68e4 dScMgCoin_c__breakBlock
+ov006:020d6a10 dScMgCoin_c__drawFloors
+ov006:020d6a80 dScMgCoin_c__drawRecord
+ov006:020d6b2c dScMgCoin_c__drawSecondRecord
+ov006:020d6be4 dScMgCoin_c__countUp
+ov006:020d6c50 dScMgCoin_c__drawBlocks
+ov006:020d6da4 dScMgCoin_c__updateBlockEmpty
+ov006:020d6da8 dScMgCoin_c__updateBlockBumped
+ov006:020d6e88 dScMgCoin_c__updateBlockWaiting
+    A touched block without coins ends the game.
+ov006:020d7074 dScMgCoin_c__updateBlocks
+ov006:020d70dc dScMgCoin_c__placeBlocks
+    Chooses two blocks of each row that get no coins.
+ov006:020d7258 dScMgCoin_c__releaseCoin
+ov006:020d733c dScMgCoin_c__drawCoins
+ov006:020d7400 dScMgCoin_c__updateCoinJumping
+ov006:020d7564 dScMgCoin_c__updateCoinInBlock
+ov006:020d7568 dScMgCoin_c__updateCoinDropping
+ov006:020d7628 dScMgCoin_c__updateCoinRolling
+ov006:020d783c dScMgCoin_c__updateCoinFalling
+ov006:020d7a48 dScMgCoin_c__updateCoinWaiting
+ov006:020d7aa0 dScMgCoin_c__keepCoinOnScreen
+ov006:020d7b14 dScMgCoin_c__updateCoins
+    All in blocks: the game begins.
+ov006:020d7bd0 dScMgCoin_c__animateCoin
+ov006:020d7c58 dScMgCoin_c__throwCoins
+ov006:020d7d44 dScMgCoin_c__clear
+ov006:020d7e88 dScMgCoin_c__updateEnd
+ov006:020d7f7c dScMgCoin_c__updateBeforeEnd
+ov006:020d8014 dScMgCoin_c__updateFinishing
+ov006:020d81e8 dScMgCoin_c__updatePlay
+ov006:020d832c dScMgCoin_c__updateStart
+
+# ==== dScMgCup_c: Tox Box Shuffle ==========================================
+# +4f38 face of Mario, +50e8 32 clouds of dust, +53e8 places of the three
+# boxes, +540c their size, +5418 state (0 first, 1 before a move, 2 move, 3
+# before the question, 4 question, 5 answer, 6 after it, 7 end), +541c frames
+# to wait, +5420 box at each place, +5434 animation of each box, +545c and
+# +545e angle of the move and its speed, +5460 moves left, +5462 what is in
+# each box (0 nothing, 1 and 2 the two Yoshis), +5465 open, +5468 which one is
+# asked for, +5469 right.
+ov006:020d8868 DustClouds__findFree
+ov006:020d8890 DustClouds__moveWith
+    r1 number of the owner, r2 and r3 by how much.
+ov006:020d88e8 DustClouds__add
+ov006:020d8954 DustClouds__draw
+    r1 number of the owner.
+ov006:020d899c DustClouds__update
+ov006:020d89dc DustClouds__clear
+ov006:020d89fc DustCloud__move
+ov006:020d8a28 DustCloud__draw
+ov006:020d8aa0 DustCloud__update
+ov006:020d8b24 DustCloud__start
+ov006:020d8b9c dScMgCup_c__playBoxSounds
+    r1 animation, r2 its step, r3 box.
+ov006:020d8c78 dScMgCup_c__drawBox
+ov006:020d8d20 dScMgCup_c__setBoxAnimation
+ov006:020d8dc4 dScMgCup_c__chooseMove
+ov006:020d8f5c dScMgCup_c__updateEnd
+ov006:020d8f60 dScMgCup_c__updateAfterAnswer
+ov006:020d902c dScMgCup_c__updateAnswer
+ov006:020d915c dScMgCup_c__updateQuestion
+ov006:020d92e0 dScMgCup_c__updateBeforeQuestion
+ov006:020d9358 dScMgCup_c__updateMove
+ov006:020d9a78 dScMgCup_c__updateBeforeMove
+ov006:020d9ae8 dScMgCup_c__updateFirst
+
+# ==== dScMgCurling_c: Shuffle Shell ========================================
+# Five shells of 0x2c bytes at +4660: +0 position (y down to -224 on the upper
+# screen), +8 speed, +20 frames, +26 direction, +28 state (0 waits for the
+# bar, 1 slides, 2 lies), +29 in use, +2a visible.
+# Five results at +473c, 50 snowflakes of 0x24 bytes at +478c, +4e94 middle of
+# the target, +4e9c which target, +4eac state, +4eb0 place of the bar, +4ec8
+# its speed, +4ede its direction, +4ee4 bar held, +4ee6 shells so far.
+ov006:020da434 dScMgCurling_c__drawSnow
+ov006:020da4bc dScMgCurling_c__updateSnowSlower
+ov006:020da550 dScMgCurling_c__updateSnowFaster
+ov006:020da624 dScMgCurling_c__startSnowFall
+ov006:020da6bc dScMgCurling_c__updateGentleSnowSideways
+ov006:020da7c4 dScMgCurling_c__updateGentleSnowLeft
+ov006:020da904 dScMgCurling_c__updateGentleSnowRight
+ov006:020daa40 dScMgCurling_c__startGentleSnow
+ov006:020dab24 dScMgCurling_c__updateGentleSnow
+ov006:020dabb8 dScMgCurling_c__updateSnowSideways
+ov006:020dac7c dScMgCurling_c__updateSnowLeft
+ov006:020dad90 dScMgCurling_c__updateSnowRight
+ov006:020daea0 dScMgCurling_c__startSnowflake
+ov006:020dafb4 dScMgCurling_c__updateSnowflake
+ov006:020db004 dScMgCurling_c__chooseSnowflake
+ov006:020db070 dScMgCurling_c__updateSnow
+ov006:020db144 dScMgCurling_c__createSnow
+ov006:020db2f4 dScMgCurling_c__drawResults
+ov006:020db3a8 dScMgCurling_c__updateResults
+ov006:020db420 dScMgCurling_c__rateShells
+    1000, 500, 300 or 100 points for up to 8, 24, 40 or 56 pixels from the
+    middle.
+ov006:020db598 dScMgCurling_c__drawBar
+ov006:020db5f4 dScMgCurling_c__updateBarHeld
+ov006:020db8f4 dScMgCurling_c__updateBarFree
+ov006:020dba08 dScMgCurling_c__drawShells
+ov006:020dbb68 dScMgCurling_c__separateShells
+ov006:020dbe5c dScMgCurling_c__collideShells
+ov006:020dc43c dScMgCurling_c__setShellSpin
+ov006:020dc498 dScMgCurling_c__updateShellHeld
+    State 3. No code sets it: the shell itself cannot be held.
+ov006:020dc5fc dScMgCurling_c__updateShellLying
+ov006:020dc608 dScMgCurling_c__updateShellSliding
+ov006:020dc9a8 dScMgCurling_c__updateShellWaiting
+ov006:020dcb5c dScMgCurling_c__addShell
+ov006:020dcc58 dScMgCurling_c__updateEnd
+ov006:020dcc5c dScMgCurling_c__updateTotal
+ov006:020dcd18 dScMgCurling_c__updateRating
+ov006:020dce18 dScMgCurling_c__updatePlay
+ov006:020dcfb0 dScMgCurling_c__updateFirst
+ov006:020dcff0 dScMgCurling_c__chooseTarget
+    One of three, never the same twice in a row.
+ov006:020dd118 dScMgCurling_c__forgetTarget
+ov006:020dd128 dScMgCurling_c__clear
+
+# ==== dScMgCurling2_c: Shell Smash =========================================
+# Mostly a copy of dScMgCurling_c. Eleven shells of 0x30 bytes at +4660: five
+# of the player, then six that already lie there (+2d is 1). +4870 results as
+# in Shuffle Shell, which nothing fills here, +48c0 snowflakes, +4fd0 which
+# picture of the targets, +4fe0 60 numbers of 0x18 bytes that rise from a hit,
+# +5580 state, +5584 place of the bar, +55ba shells so far, +55bf hits with
+# this shell.
+ov006:020dd650 dScMgCurling2_c__drawPoints
+ov006:020dd6e8 dScMgCurling2_c__updatePoints
+ov006:020dd780 dScMgCurling2_c__scoreHit
+    r1 and r2 the shells. 10 times the number of the hit, 100 times if both
+    are shells of the player.
+ov006:020dd93c dScMgCurling2_c__clearPoints
+ov006:020dd964 dScMgCurling2_c__drawSnow
+ov006:020dd9ec dScMgCurling2_c__updateSnowSlower
+ov006:020dda80 dScMgCurling2_c__updateSnowFaster
+ov006:020ddb54 dScMgCurling2_c__startSnowFall
+ov006:020ddbec dScMgCurling2_c__updateGentleSnowSideways
+ov006:020ddcf4 dScMgCurling2_c__updateGentleSnowLeft
+ov006:020dde34 dScMgCurling2_c__updateGentleSnowRight
+ov006:020ddf70 dScMgCurling2_c__startGentleSnow
+ov006:020de054 dScMgCurling2_c__updateGentleSnow
+ov006:020de0e8 dScMgCurling2_c__updateSnowSideways
+ov006:020de1ac dScMgCurling2_c__updateSnowLeft
+ov006:020de2c0 dScMgCurling2_c__updateSnowRight
+ov006:020de3d0 dScMgCurling2_c__startSnowflake
+ov006:020de4e4 dScMgCurling2_c__updateSnowflake
+ov006:020de534 dScMgCurling2_c__chooseSnowflake
+ov006:020de5a0 dScMgCurling2_c__updateSnow
+ov006:020de674 dScMgCurling2_c__createSnow
+ov006:020de824 dScMgCurling2_c__drawScore
+ov006:020de8a0 dScMgCurling2_c__updateResults
+ov006:020de918 dScMgCurling2_c__drawBar
+ov006:020de974 dScMgCurling2_c__updateBarHeld
+ov006:020dec74 dScMgCurling2_c__updateBarFree
+ov006:020ded88 dScMgCurling2_c__drawShellsLeft
+ov006:020dee14 dScMgCurling2_c__drawShells
+ov006:020deed4 dScMgCurling2_c__separateShells
+ov006:020df1e8 dScMgCurling2_c__collideShells
+ov006:020df748 dScMgCurling2_c__setShellSpin
+ov006:020df7a4 dScMgCurling2_c__updateShellHeld
+    State 3, which no code sets, as in Shuffle Shell.
+ov006:020df908 dScMgCurling2_c__updateShellLying
+ov006:020df914 dScMgCurling2_c__updateShellSliding
+ov006:020dfbd4 dScMgCurling2_c__updateShellWaiting
+ov006:020dfd94 dScMgCurling2_c__addShell
+ov006:020dfeb0 dScMgCurling2_c__placeFirstShells
+ov006:020dff58 dScMgCurling2_c__updateEnd
+ov006:020dff5c dScMgCurling2_c__updateTotal
+ov006:020e0024 dScMgCurling2_c__updateRating
+ov006:020e00ec dScMgCurling2_c__updatePlay
+ov006:020e027c dScMgCurling2_c__updateFirst
+ov006:020e02c0 dScMgCurling2_c__choosePicture
+ov006:020e0414 dScMgCurling2_c__forgetPicture
+ov006:020e0424 dScMgCurling2_c__clear
+
+# ==== dScMgD3DBase_c: games with 3D on both screens ========================
+# Engine A draws the upper and the lower screen in turns (threeDMode 2). Its
+# picture is captured into VRAM and engine B shows it while engine A draws
+# the other one. +4660 saved bank setting, +4664 which screen comes next,
+# +466c cameras of the lower (0) and upper (1) screen, +47e4 particles.
+ov006:02139fe0 LowerScreenCamera
+ov006:02139ff0 UpperScreenCamera
+ov006:02139fe4 CurrentScreenCamera
+ov006:02139ff4 CapturedPictureSprites
+ov006:020e0b3c PanForPlaceX
+    Places in 3D have x = 0 in the middle of the screen.
+ov006:020e0b4c PlaySoundWithVolumeAtPlace
+    r0 sound, r1 x, r2 volume.
+ov006:020e0b88 PlayVoiceAtPlace
+    r0 character, r1 number of the voice, r2 x.
+ov006:020e0bd4 PlaySoundAtPlace
+    r0 sound, r1 x.
+ov006:020e0ea8 AllowTwoSpriteLists
+ov006:020e1124 SetBanksForPauseScreen
+ov006:020e116c LoadCapturedPictureSprites
+ov006:020e1188 PrepareCapturedPictureSprites
+    12 sprites of 64 by 64 pixels that show a bitmap.
+ov006:020e1268 PutEngineABelow
+    Engine B above shows the captured picture as sprites.
+ov006:020e12fc PutEngineAAbove
+    Engine B below shows the captured picture as background 2.
+
+# ==== dScMg3DEsp_c: Psyche Out! ============================================
+# +4f38 water, +4f88 what is behind it, +4fd8 the big card with ripples at
+# +84, +5208 up to five cards of 0x18 bytes on the lower screen, +5280 three
+# rings, +52bc 20 bubbles, +553c state, +5540 step, +5544 number of cards
+# (0 to 3), +5550 right, +5551 picture on the big card, +5552 kind of clue.
+ov006:020e14dc EspRipples__draw
+ov006:020e1578 EspRipples__update
+ov006:020e1670 EspRipples__reset
+ov006:020e168c EspRipples__start
+    r1 how many, -1 for no end.
+ov006:020e16a0 EspRipples__setInterval
+ov006:020e16ac EspRipples__setSpeed
+ov006:020e16b4 EspRipples__create
+ov006:020e17b0 EspRipples__dtor
+ov006:020e180c EspRipples__ctor
+ov006:020e186c EspCard__setMatrix
+ov006:020e18a4 EspCard__draw
+ov006:020e1948 EspCard__update
+ov006:020e1a20 EspCard__updateTurning
+ov006:020e1adc EspCard__turn
+ov006:020e1b48 EspCard__updateRising
+ov006:020e1bd4 EspCard__rise
+ov006:020e1c64 EspCard__updateFloating
+ov006:020e1cbc EspCard__float
+ov006:020e1d0c EspCard__updateHidden
+ov006:020e1d10 EspCard__hide
+ov006:020e1d48 EspCard__create
+ov006:020e1e38 EspCard__dtor
+ov006:020e1eac EspCard__ctor
+ov006:020e1f04 dScMg3DEsp_c__drawWinsUnlessLost
+ov006:020e1f40 dScMg3DEsp_c__updateLongClue
+    The big card has alpha 30 instead of 31 all the time.
+ov006:020e1f74 dScMg3DEsp_c__updateShortClue
+    Alpha 30 until its animation has started again.
+ov006:020e2028 dScMg3DEsp_c__updateNoClue
+ov006:020e205c dScMg3DEsp_c__updateClue
+ov006:020e20b4 dScMg3DEsp_c__drawBubbles
+ov006:020e211c dScMg3DEsp_c__updateBubbleSlower
+ov006:020e2218 dScMg3DEsp_c__updateBubbleLeft
+ov006:020e2350 dScMg3DEsp_c__updateBubbleRight
+ov006:020e2488 dScMg3DEsp_c__chooseBubbleMove
+ov006:020e2590 dScMg3DEsp_c__updateBubbleRising
+ov006:020e2688 dScMg3DEsp_c__updateBubbleWaiting
+ov006:020e27a4 dScMg3DEsp_c__updateBubbles
+ov006:020e280c dScMg3DEsp_c__createBubbles
+ov006:020e2878 dScMg3DEsp_c__drawRings
+ov006:020e2930 dScMg3DEsp_c__updateRingFading
+ov006:020e29d4 dScMg3DEsp_c__updateRingShrinking
+ov006:020e2a10 dScMg3DEsp_c__updateRingWaiting
+ov006:020e2a68 dScMg3DEsp_c__updateRings
+ov006:020e2adc dScMg3DEsp_c__startRings
+    Around the chosen card r1.
+ov006:020e2b70 dScMg3DEsp_c__drawCards
+ov006:020e2c74 dScMg3DEsp_c__updateCardFlying
+    Decides if the card is right. Without a clue a wrong one becomes right
+    in half of the cases: the big card then gets its picture.
+ov006:020e2f00 dScMg3DEsp_c__updateCardReady
+ov006:020e3078 dScMg3DEsp_c__updateCardAppearing
+ov006:020e30d4 dScMg3DEsp_c__updateCards
+ov006:020e3148 dScMg3DEsp_c__dealCards
+ov006:020e3304 dScMg3DEsp_c__clearCards
+ov006:020e3344 dScMg3DEsp_c__setDifficulty
+ov006:020e33d0 dScMg3DEsp_c__updateChosen
+ov006:020e33ec dScMg3DEsp_c__updateChoosing
+ov006:020e3454 dScMg3DEsp_c__updateCardsAppearing
+ov006:020e3510 dScMg3DEsp_c__updateBeforeCards
+ov006:020e35ac dScMg3DEsp_c__reset
+ov006:020e35fc dScMg3DEsp_c__updateResult
+ov006:020e38d0 dScMg3DEsp_c__updatePlay
+ov006:020e391c dScMg3DEsp_c__updateStart
+
+# ==== dScMgHanachan_c: Which Wiggler? ======================================
+# +4660 state, +466c timer, +4670 time left, +4674 frames of this second,
+# +4678 up to 15 Wigglers of 98h bytes, +4f60 the wanted one, +4f64 found.
+# Wiggler: +0 state, +8 usual state, +10 state to go back to, +18 places of
+# five parts (0 head, 4 tail), +20 is also what leads the way, +40 speed,
+# +4c distances of the parts, +64 number, +70 silent, +74 colours of the four
+# body parts (2 bits each), +76 wanted direction, +7a directions of the parts,
+# +84 phase of the walk, +86 its speed, +90 timer, +92 moves, +93 angry,
+# +94 asleep, +95 face.
+ov006:021351f0 WigglerCount
+ov006:0213a578 WigglerRoundKind
+    0 asleep, 1 walking across, 2 wandering, 3 walking in rows of three.
+ov006:0213a570 WantedWigglerPattern
+ov006:020e4084 Wiggler__dtor
+ov006:020e40b0 WigglerTimeBonus__draw
+    The sign "+5".
+ov006:020e4128 WigglerTimeBonus__update
+    Counts the score, then adds the seconds to the time left.
+ov006:020e4348 WigglerTimeBonus__show
+ov006:020e43b0 WigglerTimeBonus__hide
+ov006:020e43c8 WigglerTimePenalties__draw
+    The signs "-10", up to 16.
+ov006:020e446c WigglerTimePenalties__update
+ov006:020e456c WigglerTimePenalties__show
+ov006:020e4630 WigglerTimePenalties__hide
+ov006:020e4664 Wiggler__drawUpper
+    The wanted one on the upper screen.
+ov006:020e4988 Wiggler__draw
+ov006:020e4d68 Wiggler__updateFound
+ov006:020e4e18 Wiggler__updateNotFound
+ov006:020e4f30 Wiggler__updateWakingAtEnd
+ov006:020e506c Wiggler__updateHurt
+    Gets angry at the end.
+ov006:020e5134 Wiggler__updateWaking
+    Goes back to sleep or walks on.
+ov006:020e52a8 Wiggler__playSnore
+ov006:020e5360 Wiggler__update
+ov006:020e54b8 Wiggler__isTouched
+ov006:020e5500 Wiggler__canBeTouched
+    1 in its usual state and not angry.
+ov006:020e5548 Wiggler__startNotFound
+ov006:020e5640 Wiggler__startFound
+ov006:020e5700 Wiggler__calmDown
+ov006:020e572c Wiggler__disturb
+    After a wrong touch at the distance r1. A sleeping one wakes twice and
+    gets angry the third time.
+ov006:020e5890 Wiggler__getPalette
+ov006:020e5958 Wiggler__getPartPicture
+ov006:020e59cc ChooseWigglerPattern
+    r0 number, r1 mask. Differs from all earlier ones; the numbers in the
+    list at 0213a57c share two parts with the wanted pattern.
+ov006:020e5acc ChooseSimilarWigglers
+    r0 how many.
+ov006:020e5bbc ChooseWigglerRoundKind
+ov006:020e5c04 Wiggler__keepOnScreen
+    Returns the edges it reached as bits.
+ov006:020e5c70 Wiggler__moveBody
+ov006:020e5e84 Wiggler__pullBodyFromTail
+ov006:020e600c Wiggler__placeBody
+ov006:020e61a8 Wiggler__updateWalkingInRow
+ov006:020e622c Wiggler__startWalkingInRow
+ov006:020e6438 Wiggler__updateWandering
+ov006:020e659c Wiggler__startWandering
+ov006:020e668c Wiggler__updateWalkingAcross
+ov006:020e6710 Wiggler__startWalkingAcross
+ov006:020e68d0 Wiggler__updateSleeping
+ov006:020e68f4 Wiggler__startSleeping
+ov006:020e6b08 Wiggler__start
+ov006:020e6fb8 dScMgHanachan_c__updateLost
+ov006:020e6fbc dScMgHanachan_c__updateShowMissed
+ov006:020e7048 dScMgHanachan_c__startShowMissed
+ov006:020e7070 dScMgHanachan_c__updateWon
+ov006:020e7074 dScMgHanachan_c__startWon
+ov006:020e7094 dScMgHanachan_c__updateResult
+ov006:020e7154 dScMgHanachan_c__startResult
+ov006:020e71dc dScMgHanachan_c__updateSearch
+ov006:020e7564 dScMgHanachan_c__startSearch
+ov006:020e758c dScMgHanachan_c__updateReady
+ov006:020e75ec dScMgHanachan_c__startRound
+    Ten fixed rounds, then a random kind and number.
+ov006:020e79f8 dScMgHanachan_c__loadBackgrounds
+ov006:020e7bc8 Wiggler__ctor
+
+# ==== dScMgJump_c: Bounce and Pounce =======================================
+# +5004 state, +500c frame of the water, +5010 its speed, +5014 timer,
+# +501c water, +506c three Marios, +5294 six Fly Guys.
+ov006:020e8004 dScMgJump_c__updateEnd
+ov006:020e8008 dScMgJump_c__updateWon
+ov006:020e8100 dScMgJump_c__startWon
+ov006:020e8130 dScMgJump_c__updateLost
+ov006:020e8190 dScMgJump_c__updateLosing
+ov006:020e8224 dScMgJump_c__startLosing
+ov006:020e824c dScMgJump_c__updatePlay
+ov006:020e82dc dScMgJump_c__startPlay
+ov006:020e82fc dScMgJump_c__updateReady
+ov006:020e839c dScMgJump_c__startReady
+
+# ==== dScMgJump2_c: Bounce and Trounce =====================================
+# +5004 state, +500c three Marios, +5234 six Fly Guys, +57d4 16 floating
+# numbers of 24h bytes, +5a14 background model with its frame at +5a64,
+# +5a6c particles, +5a74 timer until the next Fly Guy.
+# The floating numbers are also used by Trampoline Terror.
+ov006:0213a760 FirstFloatingNumber
+ov006:020e8a9c FloatingNumber__dtor
+ov006:020e8aa0 FloatingNumber__draw
+ov006:020e8b00 FloatingNumber__update
+ov006:020e8b74 FloatingNumber__start
+    Rises by 40h pixels, but not off the screens or into the gap.
+ov006:020e8c2c FloatingNumber__unlink
+ov006:020e8c78 FloatingNumber__link
+ov006:020e8c90 DrawFloatingNumbers
+ov006:020e8cc8 UpdateFloatingNumbers
+ov006:020e8d28 ClearFloatingNumbers
+ov006:020e8d94 ShowFloatingNumber
+    r0 x, r1 y, r2 number.
+ov006:020e8e0c SetFloatingNumbers
+    r0 array, r1 how many.
+ov006:020e8fe8 SetUpJumpLights
+ov006:020e91ac dScMgJump2_c__updateEnd
+ov006:020e91b0 dScMgJump2_c__updateLost
+ov006:020e921c dScMgJump2_c__updateLosing
+ov006:020e92b0 dScMgJump2_c__startLosing
+ov006:020e92dc dScMgJump2_c__updatePlay
+    New Fly Guys come faster and jumps get quicker with every hit; 4, 5 and
+    6 at a time from 3, 10 and 20 hits.
+ov006:020e9498 dScMgJump2_c__startPlay
+ov006:020e94c4 dScMgJump2_c__updateReady
+ov006:020e9528 dScMgJump2_c__startReady
+ov006:020e992c FloatingNumber__ctor
+
+# ==== dScMgLuigi_c: Wanted! ================================================
+# +4660 16 signs "-10" of 14h bytes, +47a0 two searchlights of 18h bytes,
+# +47d0 sign "+5", +47e4 circle around the found face, +4f78 state.
+# Up to 120 faces in separate arrays: +47f8 x, +49d8 y, +4bb8 and +4d98
+# speed, +4f7c direction, +506c timer, +51fd way of moving, +5275 its step,
+# +52ed used, +5365 character, +53dd visible.
+# +5172 time left, +5174 layout, +5456 number of the wanted face from 1,
+# +5459 found, +545a wanted character (d6_2133500: pictures).
+ov006:020e9a1c LuigiHBlankHandler
+    Gives window 0 the row of the circle.
+ov006:020e9ad0 SwapLuigiCircleRows
+ov006:020e9b14 dScMgLuigi_c__calculateCircle
+ov006:020e9c44 dScMgLuigi_c__endCircle
+ov006:020e9cdc dScMgLuigi_c__updateCircleGrowing
+ov006:020e9d50 dScMgLuigi_c__updateCircleWaiting
+ov006:020e9d68 dScMgLuigi_c__updateCircle
+ov006:020e9dc8 dScMgLuigi_c__startCircle
+ov006:020e9efc dScMgLuigi_c__drawTimeBonus
+ov006:020e9f90 dScMgLuigi_c__updateTimeBonus
+    Counts the score, then adds five seconds, at most to 50.
+ov006:020ea1b8 dScMgLuigi_c__showTimeBonus
+ov006:020ea208 dScMgLuigi_c__drawSearchlights
+    As sprites of the object window.
+ov006:020ea2f4 dScMgLuigi_c__updateSearchlightShort
+ov006:020ea418 dScMgLuigi_c__updateSearchlightStopping
+ov006:020ea5a8 dScMgLuigi_c__updateSearchlightReturning
+ov006:020ea788 dScMgLuigi_c__updateSearchlightLeaving
+ov006:020ea8bc dScMgLuigi_c__updateSearchlightLong
+ov006:020ea90c dScMgLuigi_c__startSearchlight
+    The long way in every fifth round, else the short one.
+ov006:020eaa74 dScMgLuigi_c__updateSearchlights
+    Returns 1 when none is left.
+ov006:020eaaf4 dScMgLuigi_c__resetSearchlights
+ov006:020eab44 dScMgLuigi_c__drawTime
+ov006:020eabc0 dScMgLuigi_c__updateTime
+ov006:020eac90 dScMgLuigi_c__drawFaces
+ov006:020ead20 dScMgLuigi_c__drawTimePenalties
+ov006:020eadf8 dScMgLuigi_c__updateTimePenalties
+ov006:020eaf18 dScMgLuigi_c__showTimePenalty
+    Takes ten seconds.
+ov006:020eafd4 dScMgLuigi_c__drawFoundFace
+ov006:020eb024 dScMgLuigi_c__updateFaceWrong
+ov006:020eb0d8 dScMgLuigi_c__moveFaceBouncing
+ov006:020eb2b8 dScMgLuigi_c__moveFaceSwinging
+ov006:020eb508 dScMgLuigi_c__moveFaceRandomly
+ov006:020eb638 dScMgLuigi_c__moveFaceInRow
+ov006:020eb77c dScMgLuigi_c__moveFaceInColumn
+ov006:020eb8a4 dScMgLuigi_c__moveFaceByCharacter
+ov006:020eb9c0 dScMgLuigi_c__moveFaceDiagonally
+ov006:020ebac8 dScMgLuigi_c__wrapFace
+ov006:020ebb4c dScMgLuigi_c__holdFace
+ov006:020ebb64 dScMgLuigi_c__startFace
+ov006:020ebb9c dScMgLuigi_c__updateFaces
+ov006:020ebc04 dScMgLuigi_c__endRound
+    r1 1 if the face was found.
+ov006:020ebcd8 dScMgLuigi_c__updateTouch
+ov006:020ebf30 dScMgLuigi_c__placeFacesInGrid
+ov006:020ec49c dScMgLuigi_c__placeFaces
+    Called eight times a frame until +5455 is set.
+ov006:020ec9c4 dScMgLuigi_c__chooseWantedFace
+    Also draws it on the poster.
+ov006:020ecb2c dScMgLuigi_c__chooseLayout
+    One for each of the first 20 rounds, then one of the last ten.
+ov006:020ecbcc dScMgLuigi_c__clearRound
+ov006:020ecd18 dScMgLuigi_c__updateResult
+ov006:020ecea8 dScMgLuigi_c__updatePlay
+ov006:020ecee8 dScMgLuigi_c__updateSearchlightIntro
+ov006:020ecf6c dScMgLuigi_c__startRoundIntro
+
+# ==== dScMgMemory_c: Memory Match ==========================================
+# +4660 camera and +4f38 dealer. +51a8 12 cards of 18h bytes: x, y, speed,
+# +c direction, +e timer, +10 picture, +12 visible, +13 active, +14 state,
+# +15 step of turning, +16 has started its neighbour. +5314 state, +5318
+# step, +5322 and +5324 timers, +532a pairs to find, +532c pictures and +532e
+# numbers of the two open cards, +5337 pairs found, +5338 open cards, +533a
+# mistakes, +533b mistakes allowed (the bet, at most 3), +533c layout.
+ov006:020ed5fc dScMgMemory_c__drawWinsIfShown
+ov006:020ed638 dScMgMemory_c__drawTouchHintIfShown
+ov006:020ed670 dScMgMemory_c__updateTouchHint
+ov006:020ed6d4 dScMgMemory_c__showTouchHint
+ov006:020ed708 dScMgMemory_c__hideTouchHint
+ov006:020ed71c dScMgMemory_c__updateCoinLying
+    Table 0213a844 has the three states of coins at +52c8, but nothing reads
+    the table and nothing draws them: BetState has taken over.
+ov006:020ed720 dScMgMemory_c__updateCoinFlying
+ov006:020ed8ac dScMgMemory_c__updateCoinWaiting
+ov006:020ed918 dScMgMemory_c__startCoins
+ov006:020ed99c dScMgMemory_c__checkEnd
+ov006:020eda40 dScMgMemory_c__comparePair
+ov006:020edb74 dScMgMemory_c__drawCards
+ov006:020edc1c dScMgMemory_c__updateCards
+ov006:020edc90 dScMgMemory_c__updateCardSwept
+    Takes the cards it passes along.
+ov006:020ede28 dScMgMemory_c__updateCardClosing
+ov006:020edeb8 dScMgMemory_c__updateCardOpen
+ov006:020edebc dScMgMemory_c__updateCardOpening
+ov006:020edf54 dScMgMemory_c__updateCardClosed
+    Can be touched.
+ov006:020ee0cc dScMgMemory_c__updateCardDealt
+ov006:020ee0d0 dScMgMemory_c__updateCardFlying
+ov006:020ee278 dScMgMemory_c__updateWaitForTouch
+ov006:020ee3f8 dScMgMemory_c__updateOpenRest
+ov006:020ee4e4 dScMgMemory_c__updatePayment
+ov006:020ee594 dScMgMemory_c__updateEndMessage
+ov006:020ee6b8 dScMgMemory_c__startCoinsAndPlay
+    Step 5 of dealing. Nothing sets it: step 4 starts the game itself.
+ov006:020ee74c dScMgMemory_c__updateLastCardsFlying
+ov006:020ee7e0 dScMgMemory_c__updateDealThirdPart
+ov006:020ee83c dScMgMemory_c__updateDealSecondPart
+ov006:020ee8c8 dScMgMemory_c__updateDealFirstPart
+ov006:020ee944 dScMgMemory_c__startDeal
+ov006:020ee9e4 dScMgMemory_c__mixCards
+ov006:020eeca0 dScMgMemory_c__clear
+ov006:020eedcc dScMgMemory_c__updateSweep
+ov006:020eee04 dScMgMemory_c__updateResult
+ov006:020eee4c dScMgMemory_c__updatePlay
+ov006:020eee70 dScMgMemory_c__updateDeal
+ov006:020eeebc dScMgMemory_c__startRound
+ov006:020eeefc dScMgMemory_c__chooseLayout
+    4, 5 or 6 pairs: from 0, 5 and 10 wins.
+
+# ==== dScMgMemory2_c: Memory Master ========================================
+# Like Memory Match with 20 cards. +53d4 state, +53d8 step, +53e2, +53e4 and
+# +53ec timers, +53ea pairs to find, +53fd up to eight cards that are shown
+# before play, +5405 pairs found, +5406 open cards, +5408 mistakes, +5409
+# mistakes allowed (at most 5), +540a layout.
+ov006:020ef320 dScMgMemory2_c__drawWinsIfShown
+ov006:020ef35c dScMgMemory2_c__drawTouchHintIfShown
+ov006:020ef394 dScMgMemory2_c__updateTouchHint
+ov006:020ef3f8 dScMgMemory2_c__showTouchHint
+ov006:020ef42c dScMgMemory2_c__hideTouchHint
+ov006:020ef440 dScMgMemory2_c__updateCoinLying
+    Unused like the coins of Memory Match (table 0213a948).
+ov006:020ef444 dScMgMemory2_c__updateCoinFlying
+ov006:020ef5d0 dScMgMemory2_c__updateCoinWaiting
+ov006:020ef63c dScMgMemory2_c__startCoins
+    Writes up to five coins although there is room for three; the fourth
+    would overwrite the state at +53d4.
+ov006:020ef6c0 dScMgMemory2_c__checkEnd
+ov006:020ef764 dScMgMemory2_c__comparePair
+ov006:020ef898 dScMgMemory2_c__drawCards
+ov006:020ef940 dScMgMemory2_c__updateCards
+ov006:020ef9b4 dScMgMemory2_c__updateCardSwept
+ov006:020efae0 dScMgMemory2_c__updateCardClosing
+ov006:020efb70 dScMgMemory2_c__updateCardOpen
+ov006:020efb74 dScMgMemory2_c__updateCardOpening
+ov006:020efc0c dScMgMemory2_c__updateCardClosed
+ov006:020efd84 dScMgMemory2_c__updateCardDealt
+ov006:020efd88 dScMgMemory2_c__updateCardFlying
+ov006:020eff30 dScMgMemory2_c__updateWaitForTouch
+ov006:020f009c dScMgMemory2_c__updateOpenRest
+ov006:020f0188 dScMgMemory2_c__updatePayment
+ov006:020f0238 dScMgMemory2_c__updateEndMessage
+ov006:020f0378 dScMgMemory2_c__startCoinsAndPlay
+    Step 9 of dealing. Nothing sets it: step 8 starts the game itself.
+ov006:020f040c dScMgMemory2_c__waitUntilCardsRest
+ov006:020f04a0 dScMgMemory2_c__updateShownCardsClosing
+ov006:020f0530 dScMgMemory2_c__updateShownCards
+ov006:020f0604 dScMgMemory2_c__openShownCards
+ov006:020f0700 dScMgMemory2_c__updateDealFourthPart
+ov006:020f0778 dScMgMemory2_c__updateDealThirdPart
+ov006:020f0800 dScMgMemory2_c__updateDealSecondPart
+ov006:020f0878 dScMgMemory2_c__updateDealFirstPart
+ov006:020f08f0 dScMgMemory2_c__startDeal
+ov006:020f0990 dScMgMemory2_c__mixCards
+ov006:020f0c88 dScMgMemory2_c__chooseShownCards
+ov006:020f0d64 dScMgMemory2_c__clear
+ov006:020f0e90 dScMgMemory2_c__updateSweep
+ov006:020f0ec8 dScMgMemory2_c__updateResult
+ov006:020f0f10 dScMgMemory2_c__updatePlay
+ov006:020f0f34 dScMgMemory2_c__updateDeal
+ov006:020f0f80 dScMgMemory2_c__startRound
+ov006:020f0fc0 dScMgMemory2_c__chooseLayout
+    8, 9 or 10 pairs: from 0, 5 and 10 wins.
+
+# ==== dScMgSingle3DBase_c: games with 3D on the upper screen ===============
+# +471c particles.
+ov006:0210418c LoadCardTableBackground
+
+# ==== dScMgMCarlo_c: Pair-a-Gone ===========================================
+# +4660 camera and +4f38 dealer, +51a8 80 cards, +60a8 state, +60ae cards
+# that the dealer has given.
+# Card: +4 and +8 neighbours in the list, +c place, +14 where it goes, +1c
+# speed, +24 step of turning, +28 delay, +2a number of its place (20 can be
+# seen), +2c picture, +2d state (0 not dealt, 1 dealt, 2 lies, 3 chosen,
+# 4 moves up, 5 turned over at the end), +2e visible.
+ov006:0213aaa4 FirstChosenPairCard
+ov006:0213aaa8 SecondChosenPairCard
+ov006:020f1424 dMgMCarloCardObj_c__dtorBase
+ov006:020f1434 RemoveChosenPair
+    After a delay; the cards behind move up.
+ov006:020f1688 TurnPairCardsOver
+ov006:020f16f4 DrawPairCard
+    A random picture of those that are left.
+ov006:020f1784 ArePairCardsResting
+ov006:020f1804 ArePairCardsBusy
+ov006:020f1884 IsPairLeft
+ov006:020f1904 PreparePairCards
+    r0 array. 30, 56 or 80 cards: from 0, 5 and 10 wins.
+ov006:020f1e44 dMgMCarloCardObj_c__isTouched
+ov006:020f1f14 dMgMCarloCardObj_c__isPairWith
+    The same picture and next to each other, also diagonally.
+ov006:020f1fc0 dMgMCarloCardObj_c__turnOver
+ov006:020f2010 dMgMCarloCardObj_c__moveToPlace
+ov006:020f2198 dMgMCarloCardObj_c__init
+ov006:020f2230 DrawPairCardsLeft
+ov006:020f2bbc dMgMCarloCardObj_c__ctor
+
+# ==== dScMgMCarlo2_c: Pair-a-Gone And On ===================================
+# As Pair-a-Gone with 40 cards that come back; +5928 state, +592e cards that
+# the dealer has given.
+ov006:0213ab10 FirstChosenEndlessCard
+ov006:0213ab18 SecondChosenEndlessCard
+ov006:020f2cd4 dMgMCarlo2CardObj_c__dtorBase
+ov006:020f2ce4 RemoveChosenEndlessPair
+    With at most 20 cards left, removed ones come back with new pictures.
+ov006:020f31d8 TurnEndlessCardsOver
+ov006:020f3244 DrawEndlessCard
+ov006:020f32d4 AreEndlessCardsResting
+ov006:020f334c AreEndlessCardsBusy
+ov006:020f33c4 IsEndlessPairLeft
+ov006:020f3444 PrepareEndlessCards
+ov006:020f38c0 dMgMCarlo2CardObj_c__isTouched
+ov006:020f3990 dMgMCarlo2CardObj_c__isPairWith
+ov006:020f3a3c dMgMCarlo2CardObj_c__turnOver
+ov006:020f3a8c dMgMCarlo2CardObj_c__moveToPlace
+ov006:020f3c14 dMgMCarlo2CardObj_c__init
+ov006:020f4408 dMgMCarlo2CardObj_c__ctor
+
+# ==== dScMgPachinko_c: Bob-omb Squad =======================================
+# +4660 30 Bob-ombs of 38h bytes with their state at +2f, +4cf0 30 numbers,
+# +4e58 three wings of the airship, +4ea0 two Toads of 1ch bytes with their
+# state at +13, +4ed8 48 balls of 38h bytes with their state at +35, +5958 30
+# explosions of 14h bytes, +5bb0 Lakitu with his state at +18, +5bcc four
+# flowers of 0ch bytes (+8 alive, +a picture), +5bfc airship, +5c10 state,
+# +5c24 timer of the next Bob-omb, +5c26 how many came, +5c28 level (one
+# more after ten), +5c2a pause after a hit on Lakitu, +5c2f ball in the
+# slingshot from 1.
+ov006:020f4480 dScMgPachinko_c__drawShipWings
+ov006:020f450c dScMgPachinko_c__updateShipWings
+ov006:020f45ec dScMgPachinko_c__showShipWings
+ov006:020f4668 dScMgPachinko_c__hideShipWings
+ov006:020f4690 dScMgPachinko_c__updateShipLeaving
+ov006:020f4790 dScMgPachinko_c__updateShipCrossing
+ov006:020f4838 dScMgPachinko_c__updateShipComing
+ov006:020f4910 dScMgPachinko_c__updateShipWaiting
+ov006:020f49fc dScMgPachinko_c__updateShip
+ov006:020f4a58 dScMgPachinko_c__startShip
+ov006:020f4ac4 dScMgPachinko_c__stopShip
+ov006:020f4ae8 dScMgPachinko_c__drawFlowers
+ov006:020f4b58 dScMgPachinko_c__placeFlowers
+ov006:020f4bb4 dScMgPachinko_c__clearFlowers
+ov006:020f4bdc dScMgPachinko_c__drawLakitu
+ov006:020f4c34 dScMgPachinko_c__checkLakituHit
+    Blows up all Bob-ombs.
+ov006:020f4dc4 dScMgPachinko_c__updateLakituLeaving
+ov006:020f4e8c dScMgPachinko_c__updateLakituTurning
+ov006:020f4ef8 dScMgPachinko_c__updateLakituCrossing
+ov006:020f5124 dScMgPachinko_c__updateLakituComing
+ov006:020f51a8 dScMgPachinko_c__updateLakituWaiting
+ov006:020f52d4 dScMgPachinko_c__updateLakitu
+ov006:020f5338 dScMgPachinko_c__scheduleLakitu
+    Sooner when only one flower is left.
+ov006:020f5414 dScMgPachinko_c__drawExplosions
+ov006:020f54a8 dScMgPachinko_c__updateExplosions
+    Shows the crushed flower and gives the points.
+ov006:020f55c4 dScMgPachinko_c__startExplosion
+    r1 x, r2 y, r3 size, then points and the hit flower from 1.
+ov006:020f5644 dScMgPachinko_c__checkFlowersLeft
+ov006:020f56f0 DrawPachinkoScore
+ov006:020f5710 DrawPachinkoRecord
+ov006:020f572c dScMgPachinko_c__drawPoints
+ov006:020f579c dScMgPachinko_c__updatePoints
+ov006:020f57f4 dScMgPachinko_c__addPoints
+    r1 explosion, r2 points.
+ov006:020f58b0 dScMgPachinko_c__checkBallLeavesSlingshot
+ov006:020f5980 dScMgPachinko_c__drawSlingshotDot
+    2 by 2 pixels. r1 x, r2 y, r3 colour.
+ov006:020f5a00 dScMgPachinko_c__drawSlingshotBands
+ov006:020f5e0c dScMgPachinko_c__drawToads
+ov006:020f5e7c dScMgPachinko_c__letToadsStamp
+    When a flower is hit; r1 1 for ever.
+ov006:020f5ec0 dScMgPachinko_c__updateToadStamping
+ov006:020f5fb4 dScMgPachinko_c__updateToadWalkingRight
+ov006:020f61c8 dScMgPachinko_c__updateToadWalkingLeft
+ov006:020f63e0 dScMgPachinko_c__startToad
+ov006:020f6498 dScMgPachinko_c__updateToads
+ov006:020f650c dScMgPachinko_c__placeToads
+ov006:020f6588 dScMgPachinko_c__drawBobOmbs
+ov006:020f6678 dScMgPachinko_c__removeBobOmbOffScreen
+ov006:020f66e4 dScMgPachinko_c__checkBobOmbHitsFlower
+ov006:020f6814 dScMgPachinko_c__aimBobOmbAtFlower
+    On the lower screen, at one of the flowers that are left.
+ov006:020f6a54 dScMgPachinko_c__playBobOmbAppears
+ov006:020f6acc dScMgPachinko_c__updateBobOmbExploding
+ov006:020f6b8c dScMgPachinko_c__updateBobOmbKnockedAway
+ov006:020f6d50 dScMgPachinko_c__updateBobOmbAttacking
+ov006:020f6e44 dScMgPachinko_c__updateBobOmbDiving
+ov006:020f6fa0 dScMgPachinko_c__updateBobOmbSwinging
+ov006:020f755c dScMgPachinko_c__updateBobOmbSinking
+ov006:020f7694 dScMgPachinko_c__updateBobOmbWaiting
+ov006:020f7744 dScMgPachinko_c__updateBobOmbs
+ov006:020f77b8 dScMgPachinko_c__checkBobOmbHitByBall
+    Every further hit of the same ball gives more points.
+ov006:020f7a08 dScMgPachinko_c__sendBobOmb
+ov006:020f7e70 dScMgPachinko_c__clearBalls
+ov006:020f7e98 dScMgPachinko_c__drawBalls
+ov006:020f7f10 dScMgPachinko_c__updateBalls
+ov006:020f7f84 dScMgPachinko_c__countFirstFrame
+    Sets +5c32 to 1, which nothing reads.
+ov006:020f7fac dScMgPachinko_c__updateBallReady
+ov006:020f805c dScMgPachinko_c__updateBallPulled
+ov006:020f8418 dScMgPachinko_c__updateBallFlying
+ov006:020f85d4 dScMgPachinko_c__updateBallFlyingStraight
+    State 3 of the balls. Nothing sets it.
+ov006:020f871c dScMgPachinko_c__removeBall
+ov006:020f8738 dScMgPachinko_c__loadBall
+ov006:020f8870 dScMgPachinko_c__reset
+
+# ==== dScMgPachinko2_c: Lakitu Launch ======================================
+# +4660 48 balls of 40h bytes with their state at +39: they become Spinies on
+# the ground. +5260 three shells of 40h bytes, each carried by two Lakitus:
+# +2c how it moves in the course, +32 timer, +36 state, +39 balls inside,
+# +3c balls since the last dip. +5320 16 clouds of 18h bytes, +54a0 16
+# numbers of 18h bytes, +5620 two Toads of 20h bytes with their state at +15.
+# +5660 state (1 play, 2 counting, 3 end), +5668 course (0 to 5), +5674 time
+# left, +5676 ball in the slingshot from 1.
+ov006:020f9144 dScMgPachinko2_c__drawToads
+ov006:020f91b4 dScMgPachinko2_c__letToadsStamp
+    While the balls are counted.
+ov006:020f91fc dScMgPachinko2_c__letToadFlee
+    From a ball right above it, to a random side.
+ov006:020f9358 dScMgPachinko2_c__chooseToadAction
+    The same kind not more than twice in a row.
+ov006:020f9590 dScMgPachinko2_c__updateToadWalkingRight
+ov006:020f981c dScMgPachinko2_c__updateToadWalkingLeft
+ov006:020f9aac dScMgPachinko2_c__updateToadStanding
+ov006:020f9c1c dScMgPachinko2_c__startToad
+ov006:020f9c4c dScMgPachinko2_c__updateToads
+ov006:020f9cb4 dScMgPachinko2_c__placeToads
+ov006:020f9d20 dScMgPachinko2_c__clearToads
+ov006:020f9d4c dScMgPachinko2_c__chooseCourse
+ov006:020f9e08 dScMgPachinko2_c__drawCounts
+ov006:020f9e74 dScMgPachinko2_c__updateCounts
+ov006:020f9f40 dScMgPachinko2_c__showCount
+ov006:020f9fdc dScMgPachinko2_c__drawClouds
+ov006:020fa048 dScMgPachinko2_c__updateClouds
+ov006:020fa0d0 dScMgPachinko2_c__startCloud
+ov006:020fa150 dScMgPachinko2_c__drawScore
+ov006:020fa188 dScMgPachinko2_c__drawRecord
+ov006:020fa1bc dScMgPachinko2_c__endCounting
+ov006:020fa21c dScMgPachinko2_c__checkCountingDone
+ov006:020fa354 dScMgPachinko2_c__drawShells
+ov006:020fa3bc dScMgPachinko2_c__sendShellsAway
+ov006:020fa3fc dScMgPachinko2_c__sendShellToCounting
+ov006:020fa434 dScMgPachinko2_c__checkShellHit
+    A falling ball goes in near the middle and bounces off the edges.
+ov006:020fa680 dScMgPachinko2_c__updateShellLeaving
+ov006:020fa7d0 dScMgPachinko2_c__updateShellPouringOut
+ov006:020fa874 dScMgPachinko2_c__updateShellToCounting
+ov006:020faa58 dScMgPachinko2_c__updateShellRising
+ov006:020fab04 dScMgPachinko2_c__updateShellWobbling
+ov006:020fac44 dScMgPachinko2_c__updateShellFalling
+ov006:020fad50 dScMgPachinko2_c__updateShellSagging
+ov006:020fae10 dScMgPachinko2_c__countBallInShell
+    After every fourth ball it sinks a little or down to the ground.
+ov006:020faeec dScMgPachinko2_c__updateShellPausing
+ov006:020faf94 dScMgPachinko2_c__updateShellInLoop
+ov006:020fb3b4 dScMgPachinko2_c__updateShellCrossing
+ov006:020fb6a8 dScMgPachinko2_c__updateShellInCircle
+ov006:020fb7b8 dScMgPachinko2_c__updateShellInSquare
+ov006:020fbb50 dScMgPachinko2_c__updateShellSideways
+ov006:020fbd8c dScMgPachinko2_c__updateShellComing
+ov006:020fbf3c dScMgPachinko2_c__updateShellWaiting
+ov006:020fc134 dScMgPachinko2_c__updateShells
+ov006:020fc1a8 dScMgPachinko2_c__placeShells
+ov006:020fc22c dScMgPachinko2_c__clearShells
+ov006:020fc254 dScMgPachinko2_c__checkTimeUp
+ov006:020fc2ec dScMgPachinko2_c__drawTime
+ov006:020fc324 dScMgPachinko2_c__updateTime
+ov006:020fc3e0 dScMgPachinko2_c__checkBallLeavesSlingshot
+ov006:020fc4ac dScMgPachinko2_c__drawSlingshotDot
+ov006:020fc52c dScMgPachinko2_c__drawSlingshotBands
+ov006:020fc904 dScMgPachinko2_c__pourOutBall
+    r1 x, r2 y, r3 side.
+ov006:020fca34 dScMgPachinko2_c__landBall
+ov006:020fca84 dScMgPachinko2_c__clearBalls
+ov006:020fcaac dScMgPachinko2_c__drawBalls
+ov006:020fcb54 dScMgPachinko2_c__updateBalls
+ov006:020fcbbc dScMgPachinko2_c__startTime
+    30 seconds.
+ov006:020fcc04 dScMgPachinko2_c__updateBallReady
+ov006:020fccb0 dScMgPachinko2_c__updateBallPulled
+ov006:020fd028 dScMgPachinko2_c__updateBallFlying
+ov006:020fd2d0 dScMgPachinko2_c__updateBallFalling
+ov006:020fd3e4 dScMgPachinko2_c__updateBallHatching
+ov006:020fd538 dScMgPachinko2_c__updateSpinyWalking
+ov006:020fd644 dScMgPachinko2_c__removeBall
+ov006:020fd65c dScMgPachinko2_c__updateBallCounted
+ov006:020fd788 dScMgPachinko2_c__loadBall
+ov006:020fd8c4 dScMgPachinko2_c__reset
+
+# ==== dScMgPanel_c: Puzzle Panel, variant 1 Puzzle Panic ===================
+# Pressing a panel turns it and its neighbours. +4660 text "TURNS", +4678
+# marker that shows which panel to press, +4688 surprised Yoshi, +4694 Yoshi
+# rising at the end, +46a8 64 clouds of dust of 18h bytes, +4ca8 state,
+# +4cb4 picture, +4cb8 panels, +4cbc panels in a row, +4cc0 presses needed.
+# Panels in separate arrays: +4cc4 x, +4d54 y, +4de8 step of turning, +4e30
+# its timer, +4e78 delay, +4efa action (1 turn, 2 blink, 3 fall), +4f1e side,
+# +4f42 wanted side, +4f66 visible.
+# +4ec8 the last five solutions, +4fae presses of the solution, +4fce presses
+# of the player, +4fde how many the solution has, +4fe0 step of showing it,
+# +4fe1 presses made, +4fe2 hearts, +4fe6 solved, +4fe9 panels that turn.
+ov006:020fdfb0 dScMgPanel_c__drawDust
+ov006:020fe01c dScMgPanel_c__updateDust
+ov006:020fe134 dScMgPanel_c__startDust
+    r1 x, r2 y, r3 1 if it stays in its place.
+ov006:020fe220 dScMgPanel_c__clearDust
+ov006:020fe248 dScMgPanel_c__updateYoshiRising
+    Shakes for a second, then goes up from the lower to the upper screen.
+ov006:020fe538 dScMgPanel_c__startYoshiRising
+ov006:020fe578 dScMgPanel_c__resetYoshiRising
+ov006:020fe5ac dScMgPanel_c__surpriseYoshi
+ov006:020fe5e8 dScMgPanel_c__updateYoshiSecondJump
+    Takes a heart at the end.
+ov006:020fe6d8 dScMgPanel_c__updateYoshiFirstJump
+ov006:020fe788 dScMgPanel_c__updateYoshiHidden
+ov006:020fe78c dScMgPanel_c__updateYoshi
+ov006:020fe7ec dScMgPanel_c__enableYoshi
+ov006:020fe814 dScMgPanel_c__disableYoshi
+ov006:020fe824 dScMgPanel_c__drawMarker
+ov006:020fe874 dScMgPanel_c__updateMarkerDone
+ov006:020fe878 dScMgPanel_c__updateMarkerDown
+ov006:020fe8d0 dScMgPanel_c__updateMarkerUp
+ov006:020fe928 dScMgPanel_c__updateMarker
+ov006:020fe9c4 dScMgPanel_c__showMarker
+ov006:020fea0c dScMgPanel_c__drawHearts
+ov006:020fea5c dScMgPanel_c__drawTurns
+ov006:020feb38 dScMgPanel_c__resetTurnsLeft
+ov006:020feb48 dScMgPanel_c__countTurn
+ov006:020feb70 dScMgPanel_c__hideTurns
+ov006:020feb80 dScMgPanel_c__showTurns
+ov006:020feb90 dScMgPanel_c__updateTurnsInPlace
+ov006:020feb94 dScMgPanel_c__updateTurnsLeaving
+ov006:020fec7c dScMgPanel_c__updateTurnsWaiting
+ov006:020fecd4 dScMgPanel_c__updateTurnsComing
+ov006:020fed54 dScMgPanel_c__startTurnsComing
+ov006:020fed84 dScMgPanel_c__updateTurns
+ov006:020fede0 dScMgPanel_c__enableTurns
+ov006:020fedfc dScMgPanel_c__checkTurnsUsedUp
+ov006:020feea4 dScMgPanel_c__pressNextOfSolution
+ov006:020ff070 dScMgPanel_c__restorePuzzleForSolution
+ov006:020ff338 dScMgPanel_c__turnAllForSolution
+ov006:020ff3f8 dScMgPanel_c__waitForSolutionTouch
+    The corner of the lower screen at (232, 16).
+ov006:020ff4b8 dScMgPanel_c__updateSolution
+    Not in variant 1.
+ov006:020ff51c dScMgPanel_c__undoNextPress
+ov006:020ff77c dScMgPanel_c__drawPanels
+ov006:020ff8e4 dScMgPanel_c__blinkWrongPanels
+ov006:020ff950 dScMgPanel_c__checkSolved
+ov006:020ff9e8 dScMgPanel_c__playSolvedSound
+ov006:020ffaac dScMgPanel_c__updateTouch
+ov006:020ffd10 dScMgPanel_c__showPanels
+ov006:020ffd48 dScMgPanel_c__pressWhileMixing
+ov006:020ffe30 dScMgPanel_c__makePuzzle
+    Presses random panels of the finished picture. Again if a panel comes
+    twice, nothing has changed or the solution is one of the last five.
+ov006:02100068 dScMgPanel_c__chooseLevel
+ov006:0210032c dScMgPanel_c__rememberSolution
+    Returns 0 if it is one of the last five.
+ov006:02100420 dScMgPanel_c__forgetSolutions
+ov006:0210046c dScMgPanel_c__reset
+ov006:021005a0 dScMgPanel_c__dropPanels
+ov006:021005d8 dScMgPanel_c__updatePanelFalling
+    Takes the panel below along.
+ov006:021006d0 dScMgPanel_c__updatePanelBlinking
+ov006:02100770 dScMgPanel_c__updatePanelTurning
+ov006:02100874 dScMgPanel_c__updatePanelResting
+ov006:02100888 dScMgPanel_c__updateLost
+ov006:0210096c dScMgPanel_c__updateEnd
+ov006:02100b80 dScMgPanel_c__updateShowingSolution
+ov006:02100c0c dScMgPanel_c__updateUndoing
+ov006:02100ca4 dScMgPanel_c__updateWrong
+ov006:02100d64 dScMgPanel_c__updatePlay
+ov006:02100e04 dScMgPanel_c__updateIntro
+ov006:02100e9c dScMgPanel_c__startIntro
+
+# ==== dScMgRoulette_c: Mushroom Roulette ===================================
+# +51a8 five coins of 34h bytes: +0 place, +8 distance from the stylus, +10
+# speed, +18 where it goes, +20 where it waits, +2c field (0 to 24h, 25h
+# none), +2e what it pays, +32 state (1 waits, 2 dragged, 4 and 5 lost, 6
+# gone, 7 back to the purse).
+# +530c wheel: +0 state, +8 and +c model files, +10 and +60 models of wheel
+# and ball, +b0 distance of the ball, +b8 its speed, +c0 its angle, +c2 angle
+# of the wheel, +ca pocket. +53e6 state, +53e8 timer, +53f2 coins won, +53fc
+# how many coins.
+ov006:0213b044 RouletteWins
+    Four groups of 18h bytes: up to five coins, +14 kind, +16 how many.
+ov006:0213ae70 DraggedRouletteCoin
+ov006:02101624 RouletteCoin__dtor
+ov006:02101628 DrawRouletteWins
+ov006:021016c8 UpdateRouletteWins
+    Shows one group after the other; 1 at the end.
+ov006:02101770 ResetRouletteWins
+ov006:021017cc SetRouletteWins
+ov006:021017f0 RouletteWin__drawFrames
+ov006:021018ac RouletteWin__drawLine
+ov006:02101974 RouletteWin__addCoin
+ov006:021019ac RouletteWin__reset
+ov006:021019d4 RouletteWheel__draw
+ov006:02101a0c RouletteWheel__update
+ov006:02101afc RouletteWheel__updateBallInside
+    The ball jumps from pocket to pocket until it is slow enough.
+ov006:02101f18 RouletteWheel__startBallInside
+ov006:02101f50 RouletteWheel__updateBallOnRim
+ov006:0210215c RouletteWheel__startBallOnRim
+ov006:02102178 RouletteWheel__reset
+ov006:021021e0 RouletteWheel__release
+ov006:02102214 RouletteWheel__create
+ov006:021022a4 GetRouletteField
+    r0 x, r1 y. 0 to 0bh one pocket, 0ch to 1ch two, 1dh to 22h four, 23h
+    and 24h half of them, 25h none.
+ov006:021027e4 RouletteCoin__calculatePayment
+    r1 pocket. Pays 12, 6, 3 or 2 for one.
+ov006:02102914 RouletteCoin__draw
+ov006:0210297c RouletteCoin__takeToTouchedField
+ov006:02102a78 RouletteCoin__takeIfTouched
+ov006:02102b80 RouletteCoin__update
+ov006:02102ed0 RouletteCoin__goBack
+ov006:02102ef4 RouletteCoin__reset
+ov006:02102f3c RouletteCoin__flyToPurse
+ov006:02102fb0 RouletteCoin__putOnField
+ov006:02103100 RouletteCoin__followStylus
+ov006:02103184 RouletteCoin__moveTo
+    r1 place, r2 share of the way in one frame.
+ov006:02103200 RouletteCoin__setWaitingPlace
+ov006:021036f4 CallDrawRouletteWins
+ov006:02104104 RouletteCoin__ctor
+
+# ==== dScMgSlot3_c: Mix-a-Mug ==============================================
+# +4f38 Toad, +4fe4 places of the three strips, +4ff0 their length, +4ff4 how
+# far the parts have moved at the end, +5000 state, +5004 level, +500c card
+# with the wanted face, +5010 how good the result is, +5014 coins won, +501c
+# faces on each strip, +502b which strips still turn, +5031 result, +503a
+# faces in the game (3 to 5), +503b wanted face, +503e timer, +5040 which
+# strips turn the other way. 50h pixels for each part.
+ov006:0210474c dScMgSlot3_c__readStrip
+    r1 number of the strip that has just stopped.
+ov006:021047d4 dScMgSlot3_c__updateGameOver
+ov006:021047d8 dScMgSlot3_c__updateLastCoinLost
+ov006:0210487c dScMgSlot3_c__updateUnusedState
+    State 5. Nothing sets it.
+ov006:02104880 dScMgSlot3_c__updateResult
+    Three or six coins won one by one, or three lost.
+ov006:021049f0 dScMgSlot3_c__checkFace
+    Two matching parts pay 3, all three 6.
+ov006:02104ba8 dScMgSlot3_c__updateStrips
+    Touching a row stops it.
+ov006:02104e40 dScMgSlot3_c__updateIntro
+
+# ==== dScMgSlot1_c: Super Mario Slot =======================================
+# +4660 bet button (dThIcon_c; +1c coins bet, +20 coins to pay back, four
+# frames each), +4684 and +4690 frames that flash, +469c background that
+# flashes, +46a4 places of the reels, +46b4 state, +46c0 three reels of 21
+# pictures (5 the star that fits all), +46ff their positions, +4702 which
+# still turn, +4708 speed (up to 2, one more after a win), +4709 picture of
+# the last win, +470b stars in the line.
+ov006:02105da4 SlotFlash__start
+ov006:02105dcc SlotFlash__update
+ov006:02105e2c SlotFlash__ctor
+ov006:02105e3c SlotFrame__start
+    r1 x, r2 y.
+ov006:02105e58 SlotFrame__draw
+ov006:02105e9c SlotFrame__update
+ov006:02105ed4 SlotFrame__ctor
+ov006:02105ee4 dScMgSlot1_c__betIcon_c__payBack
+    r1 how many times the bet.
+ov006:02105ef8 dScMgSlot1_c__betIcon_c__addCoin
+    Up to three.
+ov006:02105f78 dScMgSlot1_c__betIcon_c__reset
+ov006:02106094 dScMgSlot1_c__betIcon_c__place
+ov006:0210611c dScMgSlot1_c__checkLine
+    1 if the three pictures are the same or stars.
+ov006:02106254 dScMgSlot1_c__startGame
+
+# ==== dScMgSmartball_c: Bingo Ball (+8 is 0) and Slots Shot (1) ============
+# +4660 step (0 game, 1 results, 2 end), +4664 ball at the spring, +4668 to
+# +4680 how many balls (13), holes (8), mushrooms (25), propellers (3), pipes
+# (6), piranha plants (3) and switches (2), pointers to them at +4688, +4720,
+# +46bc, +4740, +474c, +4764 and +4770, +4684 spring, +4778 slot machine,
+# +477c bingo board, +4780 wings, +4784 and +4788 lights of the two stars.
+# +478c five numbers of points (+47a0 factor, +47b4 age, +47c8 place, +47f0
+# delay), +4804 sixteen small stars, +4954 and +5154 tile numbers of both
+# screens: they say where the objects are. +5954 frames all has been at
+# rest, +595c board full. Counted for the results: +5964 numbers on the
+# board, +5968 lines, +5978 full boards, +597c mushrooms, +5980 holes, +5984
+# pipes, +5988 slot machine, +5994 balls left. +599c 64 sparkles (24h).
+# cMgSmartball_object_c: +4 game, +8 place, +10 place before, +18 first
+# place, +20 speed, +28 radius, +2c number, +30 exists.
+# Ball: +34, +38, +3b no longer in play, +3c frames in the outlet, +40
+# frames until it is gone, +4c to +ac directions (32) in which it touches
+# something, +ce mushrooms near by, +100 waits, +110 held at +108, +11c
+# frames without moving, +121 may be used, +129 has left the lane.
+ov006:0213b1bc SmartballBoardFields
+    Which field of the board lights up for each of the nine pockets.
+ov006:0210748c SmartballSparkle__dtor
+ov006:02107490 cMgSmartball_wing_c__isAtRest
+ov006:021074b4 cMgSmartball_wing_c__open
+    The second time they stay without their bar.
+ov006:02107534 cMgSmartball_wing_c__updateCorners
+ov006:021077a8 cMgSmartball_wing_c__contains
+ov006:02107cc8 cMgSmartball_wing_c__ctor
+ov006:02107d18 cMgSmartball_pushswitch_c__isFree
+ov006:02107df4 cMgSmartball_pushswitch_c__touch
+    r1 point. Pressing it starts the slot machine.
+ov006:02108078 cMgSmartball_pushswitch_c__ctor
+ov006:021080c0 cMgSmartball_board_c__isShowingLine
+ov006:02108538 cMgSmartball_board_c__writePocketTiles
+ov006:021087dc cMgSmartball_board_c__light
+    r1 pocket. Looks for full lines and for the full board. Every line is
+    counted as a single one (+5968); +596c to +5974 for two to four lines
+    at once stay 0, so their rows in the results never show.
+ov006:0210922c FillSmartballBoardFields
+ov006:0210928c cMgSmartball_board_c__ctor
+ov006:021092d4 cMgSmartball_slot_c__hasStopped
+ov006:02109300 cMgSmartball_slot_c__startStopping
+ov006:02109398 cMgSmartball_slot_c__start
+    While it turns, further starts are kept in +78.
+ov006:021093ec cMgSmartball_slot_c__updateReels
+ov006:02109a50 cMgSmartball_slot_c__ctor
+ov006:02109ad8 cMgSmartball_pakkun_c__contains
+ov006:0210a108 cMgSmartball_pakkun_c__ctor
+ov006:0210a150 cMgSmartball_dokan_c__contains
+ov006:0210a454 cMgSmartball_dokan_c__ctor
+ov006:0210a49c cMgSmartball_propeller_c__contains
+ov006:0210a6bc cMgSmartball_propeller_c__updateCorners
+ov006:0210aab4 cMgSmartball_propeller_c__ctor
+ov006:0210ae10 cMgSmartball_spring_c__ctor
+ov006:0210ae58 cMgSmartball_ana_c__isUsed
+ov006:0210ae60 cMgSmartball_ana_c__swallow
+    2000 points, and after a second one more ball.
+ov006:0210b008 cMgSmartball_ana_c__ctor
+ov006:0210b3d4 cMgSmartball_kinoko_c__ctor
+ov006:0210b424 cMgSmartball_ball_c__playHitSound
+    r1 sound, r2 speed before.
+ov006:0210b5e0 cMgSmartball_ball_c__hold
+ov006:0210b600 cMgSmartball_ball_c__isTouching
+ov006:0210b608 cMgSmartball_ball_c__letsNextBallCome
+ov006:0210b660 cMgSmartball_ball_c__vanishIn
+    r1 frames. 0 if it is already vanishing.
+ov006:0210b688 cMgSmartball_ball_c__isOutOfPlay
+ov006:0210b6dc cMgSmartball_ball_c__makeSparkles
+ov006:0210b710 cMgSmartball_ball_c__addToGame
+ov006:0210b724 cMgSmartball_ball_c__touchesWings
+ov006:0210b77c cMgSmartball_ball_c__touchesSwitch
+ov006:0210b820 cMgSmartball_ball_c__touchesPlant
+ov006:0210b8c4 cMgSmartball_ball_c__touchesPipe
+ov006:0210b968 cMgSmartball_ball_c__touchesPropeller
+ov006:0210ba24 cMgSmartball_ball_c__touchesMushroom
+ov006:0210bb74 cMgSmartball_ball_c__touchesStar
+    The two stars in the upper corners.
+ov006:0210bd20 cMgSmartball_ball_c__touchesSpring
+ov006:0210bd98 cMgSmartball_ball_c__touchesPeg
+    Pegs are tiles of the background.
+ov006:0210bf48 cMgSmartball_ball_c__touchesWall
+ov006:0210c190 cMgSmartball_ball_c__updateWaiting
+ov006:0210c36c cMgSmartball_ball_c__collide
+    Tries 32 points on the rim, moves the ball out and bounces it.
+ov006:0210d4a8 cMgSmartball_ball_c__drawShadow
+ov006:0210dddc cMgSmartball_ball_c__ctor
+ov006:0210de24 cMgSmartball_object_c__isInTriangle
+    r1 point, r2, r3 and the stack corners.
+ov006:0210df40 cMgSmartball_object_c__radiusSquared
+ov006:0210df60 cMgSmartball_object_c__setSpeed
+ov006:0210df74 cMgSmartball_object_c__speed
+ov006:0210df88 cMgSmartball_object_c__lastMove
+ov006:0210dfa0 cMgSmartball_object_c__place
+ov006:0210dfe0 cMgSmartball_object_c__ctor
+ov006:0210e064 dScMgSmartball_c__hasSparkles
+ov006:0210e094 dScMgSmartball_c__addSparkles
+    r1 place, r2 colour; up to 24.
+ov006:0210e3a4 dScMgSmartball_c__drawSparkles
+ov006:0210e498 dScMgSmartball_c__updateSparkles
+ov006:0210e664 dScMgSmartball_c__clearSparkles
+ov006:0210e690 dScMgSmartball_c__startFullBoard
+    Holds all balls; the ones left then pay 2000 each.
+ov006:0210e754 dScMgSmartball_c__addExtraBall
+ov006:0210e82c dScMgSmartball_c__countBallLeft
+ov006:0210e848 dScMgSmartball_c__countSlotWin
+ov006:0210e864 dScMgSmartball_c__countPipe
+ov006:0210e880 dScMgSmartball_c__countHole
+ov006:0210e89c dScMgSmartball_c__countMushroom
+ov006:0210e8b8 dScMgSmartball_c__countFullBoard
+ov006:0210e8d4 dScMgSmartball_c__countLines
+    r1 how many at once; the only caller gives 1.
+ov006:0210e8f4 dScMgSmartball_c__countNumber
+ov006:0210e910 dScMgSmartball_c__tileAt
+ov006:0210e9e4 dScMgSmartball_c__updateSmallStars
+ov006:0210eadc dScMgSmartball_c__addSmallStars
+ov006:0210ed14 dScMgSmartball_c__updatePoints
+ov006:0210ee2c dScMgSmartball_c__addPoints
+    r1 place, r2 points, r3 delay, on the stack the factor.
+ov006:0210ef14 dScMgSmartball_c__hitStar
+    r1 0 for the left star, which also turns the propellers around.
+ov006:0210ef8c dScMgSmartball_c__isAllAtRest
+ov006:0210f0c4 dScMgSmartball_c__collideTwoBalls
+ov006:0210f2f0 dScMgSmartball_c__collideBalls
+ov006:0210f3a0 dScMgSmartball_c__buildTable
+    Creates the objects where the background has certain tiles.
+ov006:02113074 SmartballSparkle__ctor
+
+# ==== dScMgSound_c: Boom Box ==============================================
+# +4f38 Mario's face, +50e8 ten boxes of 14h bytes (+0 place, +8 timer, +c
+# state, +d exists, +e drawn, +f picture, +10 number of the sound, +11 pushed
+# away), +51b0 thirty notes of 24h bytes (+0 place, +8 speed, +10 first
+# height, +14 size, +18 timer, +1c exists, +1d drawn, +1e picture, +20
+# motion, +21 step, +22 which of the three), +55e8 Yoshi and +55f8 his box
+# for the end of a round, +5608 state, +5610 the two sounds heard (box in the
+# upper byte), +561f sounds of the round, +5624 boxes touched, +5625 boxes
+# open, +5626 hearts, +5627 arrangement, +5628 the one before.
+ov006:0213b3c0 SoundNoteMotions
+    Thirteen motions, but notes are only made with 0: the functions of 1 to
+    12 (from 02113660 to 02114b0c) never run.
+ov006:02113134 dScMgSound_c__drawPrizeBox
+ov006:0211318c dScMgSound_c__updatePrizeBox
+ov006:021131fc dScMgSound_c__startPrizeBox
+ov006:0211321c dScMgSound_c__drawYoshi
+ov006:02113274 dScMgSound_c__updateYoshi
+ov006:02113318 dScMgSound_c__startYoshi
+ov006:02113338 dScMgSound_c__drawHearts
+ov006:02113350 dScMgSound_c__drawBoxes
+ov006:021133e8 dScMgSound_c__drawNotes
+ov006:02113660 dScMgSound_c__updateNoteMotion12
+    Unused.
+ov006:0211384c dScMgSound_c__updateNoteMotion11
+    Unused.
+ov006:02113a38 dScMgSound_c__updateNoteMotion10
+    Unused.
+ov006:02113c24 dScMgSound_c__updateNoteMotion9
+    Unused.
+ov006:02113dbc dScMgSound_c__updateNoteMotion8
+    Unused.
+ov006:02113f20 dScMgSound_c__updateNoteMotion7
+    Unused.
+ov006:021141b8 dScMgSound_c__updateNoteMotion6
+    Unused.
+ov006:02114350 dScMgSound_c__updateNoteMotion5
+    Unused.
+ov006:021144b8 dScMgSound_c__updateNoteMotion4
+    Unused.
+ov006:021146d4 dScMgSound_c__updateNoteMotion3
+    Unused.
+ov006:021148f0 dScMgSound_c__updateNoteMotion2
+    Unused.
+ov006:02114b0c dScMgSound_c__updateNoteMotion1
+    Unused.
+ov006:02114b5c dScMgSound_c__noteDone
+ov006:02114b60 dScMgSound_c__noteRise
+    Up in waves, for 40h pixels.
+ov006:02114c70 dScMgSound_c__noteStart
+ov006:02114d04 dScMgSound_c__updateNoteMotion0
+ov006:02114d54 dScMgSound_c__updateNotes
+ov006:02114dc8 dScMgSound_c__addNotes
+    r1 box. Three notes.
+ov006:02114f04 dScMgSound_c__checkEnd
+    No hearts or no boxes left.
+ov006:02114f80 dScMgSound_c__comparePair
+ov006:021150c8 dScMgSound_c__updateBoxes
+ov006:0211513c dScMgSound_c__pushBoxesAway
+    The last one of each row, which takes the others along.
+ov006:021151fc dScMgSound_c__updateBoxLeaving
+ov006:02115354 dScMgSound_c__updateBoxClosing
+ov006:021153dc dScMgSound_c__updateBoxOpen
+ov006:02115400 dScMgSound_c__updateBoxOpening
+    Plays the sound.
+ov006:021156b8 dScMgSound_c__updateBoxClosed
+ov006:021157f4 dScMgSound_c__chooseSounds
+    r4 arrangement: the first five rounds in order, then a random one that
+    differs from the last. Two boxes get each sound.
+ov006:02115bec dScMgSound_c__clearRound
+
+# ==== dScMgTeresa_c: Hide and Boo Seek =====================================
+# +4660 sixteen Boos of 24h bytes (+0 place, +8 speed, +c angle, +e timer,
+# +16 fade, +17 exists, +18 state, +1a drawn, +1b half transparent, +1c
+# found, +1d picture, +1e looks right, +1f how fast (0 stands still), +20
+# order in which it was found, +21 laughs), +48a0 sixteen exclamation marks,
+# +4960 sixteen puffs, +4a60 sixteen numbers, +4ba0 big Boo of the upper
+# screen, +4bc0 rope of the lamp, +4bcc Luigi (+15 state, +16 drawn, +17
+# picture, +19 must end), +4be8 state, +4bec stylus and +4bf4 where it was,
+# +4c14 countdown, +4c1f all found, +4c20 all are hidden, +4c21 Boos
+# found, +4c23 arrangement, +4c25 how many Boos.
+ov006:021163a0 dScMgTeresa_c__startLuigiResult
+ov006:02116404 dScMgTeresa_c__endLuigi
+ov006:0211641c dScMgTeresa_c__drawLuigi
+ov006:02116498 dScMgTeresa_c__updateLuigiResult
+ov006:02116604 dScMgTeresa_c__updateLuigiGone
+ov006:02116608 dScMgTeresa_c__loadLuigiResultSprites
+ov006:02116664 dScMgTeresa_c__updateLuigiLeaving
+ov006:02116788 dScMgTeresa_c__updateLuigiTurning
+ov006:02116868 dScMgTeresa_c__updateLuigiRight
+ov006:02116994 dScMgTeresa_c__updateLuigiLeft
+ov006:02116ad8 dScMgTeresa_c__updateLuigiWaiting
+ov006:02116c58 dScMgTeresa_c__updateLuigiRising
+ov006:02116d18 dScMgTeresa_c__updateLuigi
+ov006:02116d78 dScMgTeresa_c__startLuigi
+ov006:02116df8 dScMgTeresa_c__hideLuigi
+ov006:02116e0c dScMgTeresa_c__flickerLamp
+    Shows the lit and the dark background in turns.
+ov006:02116ecc dScMgTeresa_c__drawRope
+ov006:02116f20 dScMgTeresa_c__updateRope
+    Empty: the big Boo moves the rope.
+ov006:02116f24 dScMgTeresa_c__showRope
+ov006:02116f48 dScMgTeresa_c__hideRope
+ov006:02116f5c dScMgTeresa_c__drawBigBoo
+ov006:02116fdc dScMgTeresa_c__updateBigBooDark
+    Turns the light off, which starts the search.
+ov006:02117094 dScMgTeresa_c__updateBigBooPulling
+ov006:02117240 dScMgTeresa_c__updateBigBooGrabbing
+ov006:021172ec dScMgTeresa_c__updateBigBooFlying
+ov006:02117450 dScMgTeresa_c__updateBigBooStart
+ov006:0211747c dScMgTeresa_c__updateBigBoo
+ov006:021174dc dScMgTeresa_c__startBigBoo
+ov006:02117528 dScMgTeresa_c__hideBigBoo
+ov006:0211753c dScMgTeresa_c__drawFoundNumbers
+ov006:021175c4 dScMgTeresa_c__clearFoundNumbers
+ov006:021175ec dScMgTeresa_c__hasMovingNumbers
+ov006:02117630 dScMgTeresa_c__updateFoundNumbers
+ov006:02117790 dScMgTeresa_c__addFoundNumber
+    r1 Boo. They appear one second apart, in the order of finding.
+ov006:02117838 dScMgTeresa_c__countFoundBoos
+ov006:02117888 dScMgTeresa_c__drawPuffs
+ov006:021178f4 dScMgTeresa_c__updatePuffs
+ov006:02117990 dScMgTeresa_c__addPuff
+ov006:02117a0c dScMgTeresa_c__drawCountdown
+ov006:02117a80 dScMgTeresa_c__updateCountdown
+ov006:02117b48 dScMgTeresa_c__startCountdown
+    Three seconds, two from round 15 on.
+ov006:02117bc8 dScMgTeresa_c__drawExclamationMarks
+ov006:02117c48 dScMgTeresa_c__updateExclamationMarks
+ov006:02117cc4 dScMgTeresa_c__addExclamationMark
+ov006:02117d34 dScMgTeresa_c__checkAllHidden
+ov006:02117dc0 dScMgTeresa_c__checkSearchEnd
+ov006:02117e94 dScMgTeresa_c__drawBoos
+ov006:02117f40 dScMgTeresa_c__releaseHiddenBoos
+    The ones not found come out laughing.
+ov006:02118010 dScMgTeresa_c__checkBooFound
+    Looks at five points of the darkness (background 0): found when at
+    least two are clear.
+ov006:021181d8 dScMgTeresa_c__turnBooAtLight
+ov006:021182f8 dScMgTeresa_c__moveHiddenBoo
+ov006:02118344 dScMgTeresa_c__updateBooFleeing
+ov006:0211859c dScMgTeresa_c__updateBooAppearing
+ov006:021187a8 dScMgTeresa_c__updateBooFound
+ov006:02118838 dScMgTeresa_c__updateBooUnusedState
+    State 4: moves and may be found, then hides again. Nothing sets it.
+ov006:0211890c dScMgTeresa_c__updateBooHidden
+ov006:0211898c dScMgTeresa_c__updateBooFading
+ov006:02118ab4 dScMgTeresa_c__bounceBooAtEdge
+ov006:02118bbc dScMgTeresa_c__moveBoo
+ov006:02118c84 dScMgTeresa_c__startFadingBoos
+ov006:02118cbc dScMgTeresa_c__updateBooInLight
+ov006:02118d3c dScMgTeresa_c__updateBooStart
+ov006:02118dcc dScMgTeresa_c__animateBoo
+ov006:02118e64 dScMgTeresa_c__updateBoos
+ov006:02118ee4 dScMgTeresa_c__placeBoos
+    Fifteen arrangements in order, then one of 0ah to 0dh.
+ov006:02119164 dScMgTeresa_c__clearDarkness
+    Draws a line where the stylus moves.
+ov006:02119284 dScMgTeresa_c__readStylus
+ov006:02119360 dScMgTeresa_c__clearRound
+ov006:021194ac dScMgTeresa_c__updateResult
+ov006:021195e0 dScMgTeresa_c__updateCounting
+ov006:02119770 dScMgTeresa_c__updateSearch
+ov006:02119810 dScMgTeresa_c__updateIntro
+ov006:02119834 dScMgTeresa_c__startIntro
+
+# ==== dScMgTrampoline_c: Trampoline Time ===================================
+# +5004 state (pointer to a member), +500c four Marios, +534c three
+# trampolines, +5cd0 five notices of points (24h: +0 next, +4 place, +c
+# where to, +1c timer, +1e points, +20 shown), +5d84 arrow at the open goal,
+# +5d90 timer, +5d94 height of the ledges and +5d98 their aim, +5d9c they
+# shake, +5da4 and +5da8 how far the two doors are, +5db0 line being drawn,
+# +5db8 drawing allowed, +5dba open goal, +5dbc until the doors change.
+ov006:0213b504 GoalPointsShown
+ov006:0213b508 GoalPoints
+ov006:0213b510 GoalPointsCount
+ov006:0211a094 GoalPoints__dtor
+ov006:0211a098 GoalArrow__draw
+ov006:0211a108 GoalArrow__update
+ov006:0211a174 GoalArrow__start
+ov006:0211a1a0 GoalArrow__hide
+ov006:0211a1b0 GoalArrow__ctor
+ov006:0211a1c0 GoalPoints__draw
+ov006:0211a214 GoalPoints__update
+ov006:0211a28c GoalPoints__start
+    r1 height, r2 points. Flies in from the right.
+ov006:0211a2d8 GoalPoints__unlink
+ov006:0211a324 GoalPoints__link
+    Moves all older ones up.
+ov006:0211a364 DrawGoalPoints
+ov006:0211a39c UpdateGoalPoints
+ov006:0211a3fc ClearGoalPoints
+ov006:0211a468 AddGoalPoints
+    r0 height, r1 points. Trampoline Terror prepares, updates and draws the
+    list too, but never adds anything to it.
+ov006:0211a4e8 SetGoalPoints
+ov006:0211a674 dScMgTrampoline_c__prepareLineLayer
+    r1 background on which the stylus draws.
+ov006:0211acd0 dScMgTrampoline_c__readStylus
+ov006:0211aea4 dScMgTrampoline_c__setOpenGoal
+ov006:0211aebc dScMgTrampoline_c__openGoal
+ov006:0211aec8 dScMgTrampoline_c__updateEnd
+ov006:0211aecc dScMgTrampoline_c__updateGameOver
+ov006:0211af9c dScMgTrampoline_c__updateAllLost
+ov006:0211b018 dScMgTrampoline_c__startAllLost
+ov006:0211b050 dScMgTrampoline_c__updateGame
+ov006:0211b31c dScMgTrampoline_c__updateLevel
+    Every ten Marios they get faster and the ledges move.
+ov006:0211b448 dScMgTrampoline_c__startGame
+ov006:0211b4b8 dScMgTrampoline_c__updateDemoLine
+    Draws the fixed trampoline as if with a stylus.
+ov006:0211b658 dScMgTrampoline_c__startDemoLine
+ov006:0211ba58 dScMgTrampoline_c__loadGraphics
+ov006:0211bcd8 GoalPoints__ctor
+
+# ==== dScMgTrampoline2_c: Trampoline Terror ================================
+# +5004 state, +500c five Marios, +5444 trampolines, +5dc8 ten rings, +6fe8
+# floating numbers, +7150 twenty models (78h bytes) that fly up when rings
+# are passed, +7abc list of points (never filled), +7ab0 particles whose
+# strength (+7ab4) drops with each ring, +7b70 timer, +7b74 next set of
+# rings, +7b7c points for the next Mario, +7b80 fixed sets are over, +7b84
+# random sets since the last set, +7b88 line being drawn.
+ov006:0213b518 RingSparkCount
+ov006:0213b51c RingSparks
+ov006:0213b520 RingSparkFile
+ov006:0211bef8 Ring__dtor
+ov006:0211bf44 RingSpark__draw
+ov006:0211bfac RingSpark__update
+ov006:0211bfec RingSpark__start
+    r1 how many rings in a row: they get bigger. One of four colours.
+ov006:0211c14c RingSpark__create
+ov006:0211c17c DrawRingSparks
+ov006:0211c1e8 UpdateRingSparks
+ov006:0211c254 ClearRingSparks
+ov006:0211c2b8 AddRingSpark
+ov006:0211c334 CreateRingSparks
+ov006:0211c398 RingSpark__dtor
+ov006:0211c3c0 RingSpark__ctor
+ov006:0211c550 dScMgTrampoline2_c__prepareLineLayer
+ov006:0211cb34 dScMgTrampoline2_c__addRandomRings
+    Five rings in places that do not get in each other's way.
+ov006:0211ce48 ChooseRingMotion
+    r0 one of 11 places; the first five are for 4, 5 and 8, the others for
+    6, 7 and 8.
+ov006:0211ced4 ChooseRingMotionInOneLane
+    The same without 8.
+ov006:0211cf38 GetLanesTakenByRing
+    r0 lane, r1 1 if the ring only moves up and down. Returns two bits for
+    each lane.
+ov006:0211cfdc GetLaneOfRingPlace
+ov006:0211d044 dScMgTrampoline2_c__readStylus
+ov006:0211d22c dScMgTrampoline2_c__updateEnd
+ov006:0211d230 dScMgTrampoline2_c__updateGameOver
+ov006:0211d300 dScMgTrampoline2_c__updateAllLost
+ov006:0211d384 dScMgTrampoline2_c__startAllLost
+ov006:0211d3c0 dScMgTrampoline2_c__updateGame
+    First the six sets of rings in order, then three random groups and one
+    of the six in turns.
+ov006:0211d74c dScMgTrampoline2_c__startGame
+ov006:0211d794 dScMgTrampoline2_c__updateDemoLine
+ov006:0211d934 dScMgTrampoline2_c__startDemoLine
+ov006:0211dc9c dScMgTrampoline2_c__loadGraphics
+ov006:0211df90 Ring__ctor
+
+# ==== dScMgBSC_c: Lucky Stars ==============================================
+# +4f38 dealer, +51a8 places of the two cards, +51b8 state, +51bc timer,
+# +51c0 card of the player, +51c4 the other, +51c8 cards dealt, +51ca stars
+# (0 to 4), +51cc how far they are turned.
+ov006:0211e0ec dScMgBSC_c__updateNothing
+    States 0ch and 0dh.
+ov006:0211e0f0 dScMgBSC_c__updateCardsAway
+ov006:0211e1cc dScMgBSC_c__updatePayment
+ov006:0211e240 dScMgBSC_c__startDealerAnswer
+    States 7 (won) and 8. Nothing sets them: showing the result goes
+    straight to 0dh.
+ov006:0211e29c dScMgBSC_c__updateShowResult
+ov006:0211e39c dScMgBSC_c__updateTurningCards
+ov006:0211e4a8 dScMgBSC_c__updateBeforeTurning
+ov006:0211e504 dScMgBSC_c__updateMovingCards
+ov006:0211e5ac dScMgBSC_c__updateChoice
+ov006:0211e6c0 dScMgBSC_c__updateDealing
+ov006:0211e7cc dScMgBSC_c__dealCards
+    Two different numbers of stars.
+
+# ==== dScMgSnowball_c: Snowball Slalom, Giant Snowball =====================
+# +4f38 map: 16 columns of 5c0h bytes, one halfword for a field of 16 by 16
+# pixels (0 snow, 1 bank, 2 to 0bh edges of it, 0ch obstacle, 0dh to 0fh the
+# same at the finish, 10h to 1ch holes, 1dh to 20h bank with a pattern).
+# +ab38 ball, +ab40 where it was, +ab58 how far it has rolled back, +ab60 its
+# speed, +ab6c scroll place, +ab70 stylus, +ab78 angles, +aba0 radius, +aba4
+# model, +abf8, +ac18 and +ac38 directions (32) that touch something, +ac58
+# obstacles (128; +acd8 places, +b0d8 1 for a penguin, +b2d8 hit), +b358
+# trees and snowmen, +b9dc frames left, +b9e0 frames used, +b9e4 hit an
+# obstacle, +b9e5 fell into a hole, +b9f4 state, +b9f8 which screen is above,
+# +ba00 start and +ba04 finish, +ba08 rows of the map, +ba14 32 bits of snow,
+# +be94 50 snowflakes.
+ov006:0211eedc SnowBit__dtor
+ov006:0211eee0 dScMgSnowball_c__drawSnowBits
+    Nothing ever makes one: +ba34 is only cleared.
+ov006:0211ef6c dScMgSnowball_c__updateSnowBits
+ov006:0211f070 dScMgSnowball_c__clearSnowBits
+ov006:0211f0b4 dScMgSnowball_c__isHoleAt
+    Fields 10h to 1ch. buildCourse never places them, so the ball never
+    falls (+b9e5).
+ov006:0211f298 dScMgSnowball_c__isObstacleAt
+ov006:0211f3b8 dScMgSnowball_c__isBankAt
+ov006:0211f644 dScMgSnowball_c__collide
+    Moves the ball out of banks and obstacles; obstacles make it smaller.
+ov006:02120024 dScMgSnowball_c__updateBallMatrix
+ov006:02120174 dScMgSnowball_c__drawMap
+ov006:02120228 dScMgSnowball_c__drawMapRow
+    r1 row, r2 1 for the first of the two screens of tiles.
+ov006:021205c0 dScMgSnowball_c__buildCourse
+ov006:0212108c dScMgSnowball_c__startGame
+ov006:02122c3c dScMgSnowball_c__ctor
+ov006:02122d1c SnowBit__ctor
+ov006:02122d20 dScMgSnowball_c__drawSnowflakes
+ov006:02122dbc dScMgSnowball_c__slowSnowflake
+ov006:02122e50 dScMgSnowball_c__speedUpSnowflake
+ov006:02122f24 dScMgSnowball_c__startSnowflakeFall
+ov006:02122fbc dScMgSnowball_c__stopGentleDrift
+ov006:021230c4 dScMgSnowball_c__driftGentlyLeft
+ov006:02123204 dScMgSnowball_c__driftGentlyRight
+ov006:02123340 dScMgSnowball_c__startGentleDrift
+ov006:02123424 dScMgSnowball_c__updateGentleSnowflake
+ov006:021234b8 dScMgSnowball_c__stopFastDrift
+ov006:0212357c dScMgSnowball_c__driftFastLeft
+ov006:02123690 dScMgSnowball_c__driftFastRight
+ov006:021237a0 dScMgSnowball_c__startFastDrift
+ov006:021238b4 dScMgSnowball_c__updateFastSnowflake
+ov006:02123904 dScMgSnowball_c__chooseSnowflakeKind
+ov006:02123970 dScMgSnowball_c__updateSnowflakes
+ov006:02123a50 dScMgSnowball_c__placeSnowflakes
+
+# ==== dScMgFlower_c: Loves Me...? ==========================================
+# +4f38 22 petals of 32 bytes (+0 exists, +1 let go, +2 held, +3 counted, +4
+# place, +c speed, +14 where the stylus took it, +1c angle), +51f8 Yoshi,
+# +5fb8 stylus and +5fc0 where it was, +5fc8 held petal, +5fcc 1 for "loves
+# me", +5fcd all have fallen, +5fd0 and +5fd4 timers, +5fd8 petals left,
+# +5fdc and +5fe0 how often in a row it was yes or no, +5fe4 flowers so far,
+# +5fe8 state, +5fec face of the flower, +5ff0 points, which are counted but
+# never shown or stored, +5ff4 angle of the background.
+ov006:02123ce0 FlowerPetal__dtor
+ov006:02123ce4 dScMgFlower_c__updatePetals
+ov006:02123df4 dScMgFlower_c__startFlower
+    8 to 15 petals, one time in ten 20 or 21. The flower started when +5fe4
+    is 14h has one or two; all petals of the one after that fall by
+    themselves.
+ov006:02124f1c FlowerPetal__ctor

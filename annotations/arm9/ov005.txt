@@ -1,0 +1,45 @@
+# Overlay 5: the menu of the minigames, dScMiniGm_c. USA addresses.
+#
+# +50 position of the page while it moves, +54 it is moving, +58 character
+# touched, +5c level handed to the game, +64 next palette row, +68 palette
+# row of each of nine pictures, +90 and +94 frames until the page turns, +98
+# frames until the way back, +a0 frames until the character may change, +ac a
+# game was chosen.
+#
+# Each of the four characters owns nine games on two pages, six and three.
+# The number of a game is the column of its character plus four times its row.
+
+ov005:020bc3d8 MinigameTable
+    36 records of 0x34 bytes: +0 profile, +4 parameter (variant, record, text
+    of the rules), +8 record kind, +c most points, +10 1 if the record is a
+    number of coins and no list, +14 first records, +28 music, +2c music
+    mode, +30 level.
+ov005:020bc144 CharacterColumns
+ov005:020b9f4c dScMiniGm_c__saveIfNeeded
+    Not while the picture fades.
+ov005:020b9fbc dScMiniGm_c__setRecord
+    r1 game, r2 place, r3 value.
+ov005:020b9fe8 dScMiniGm_c__getRecord
+ov005:020ba004 dScMiniGm_c__recordNumber
+ov005:020ba024 dScMiniGm_c__markPlayed
+    r1 game.
+ov005:020ba070 dScMiniGm_c__isNew
+    1 as long as the game has not been played.
+ov005:020ba0a8 dScMiniGm_c__isUnlocked
+    r1 game. The first eight, two for each character, always are.
+ov005:020ba0d8 dScMiniGm_c__hasSecondPage
+ov005:020ba134 dScMiniGm_c__movePage
+ov005:020ba244 dScMiniGm_c__checkBackButton
+ov005:020ba36c dScMiniGm_c__checkGames
+    Copies the record of the game touched from MinigameTable and changes to
+    its scene.
+ov005:020ba6c0 dScMiniGm_c__checkPageArrows
+ov005:020ba86c dScMiniGm_c__checkCharacters
+ov005:020baf2c dScMiniGm_c__drawNewMarks
+ov005:020bb024 dScMiniGm_c__drawNumber
+    r1 x, r2 y, r3 number.
+ov005:020bb124 dScMiniGm_c__drawRecords
+    The icon depends on the record kind; kind 4 is in the code, but no game
+    has it.
+ov005:020bb67c dScMiniGm_c__loadChosenPalette
+ov005:020bb6d8 dScMiniGm_c__loadCharacterPage

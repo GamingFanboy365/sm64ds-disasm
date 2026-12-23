@@ -1,0 +1,386 @@
+# Overlay 4: what all minigames share. USA addresses.
+#
+# dScMgBase_c is the scene every minigame derives from. The low 16 bits of its
+# parameter are a number of the variant (low byte) and of the record (next
+# byte); the high half is the number of the game in the menu, which selects
+# the text of the rules.
+#
+# Screens: the upper one belongs to engine A, the lower one to engine B, also
+# while the pause menu is open. A game whose threeDMode is 2 draws both screens
+# with engine A in turns; +4664 of the scene says whose turn it is (1 upper).
+
+ov004:020b8c60 CurrentMinigame
+    The scene, 0 outside the minigames. +50 to +58 column of stars, +5c frame
+    counter 0-27h, +64 rank reached or -1, +a8 coins, +ac coins as shown,
+    +b4 wins in a row, +bc level, +c8 music, +cc end sequence, +f4 options
+    page, +4628 paused, +464c score, +4650 record, +4654 high score,
+    +4658 score to show, +465c new record.
+ov004:020b8c68 MinigameScreenGap
+    Pixels between the two screens in coordinates that span both.
+ov004:020b8c70 MinigameBuffer
+    16 KB, there as long as the scene.
+
+# ---- records and score ----------------------------------------------------
+ov004:020a4454 dScMgBase_c__rank
+ov004:020a445c dScMgBase_c__rankOf
+    Place 0-4 of the value r1 among the five records, or -1. For times (record
+    kind 5) less is better and 0 is no time.
+ov004:020a44fc RecordCoinsAndSecond
+    r0 for record 0 and r1 for record 1 of the current game, both limited to
+    9999. A value of 0 or less stands for the default from the menu table.
+ov004:020a45d8 SecondMinigameRecord
+ov004:020a4618 FirstMinigameRecord
+    The default from the menu table if it is 0.
+ov004:020a466c EnterMinigameScore
+ov004:020a46a0 dScMgBase_c__enterScore
+    Puts the score into the list of five, moving the worse ones down, and
+    clears the marker for a new record if it does not make the list.
+ov004:020a4780 ClearNewRecordMark
+ov004:020a47a0 SetMinigameHighScore
+    Also marks a new record if r0 beats it.
+ov004:020a485c MinigameHighScore
+ov004:020a487c SetMinigameScore
+    Limited to the most the menu table allows; the high score follows.
+ov004:020a4920 MinigameScore
+ov004:020a4940 IsNewMinigameRecord
+ov004:020a4960 SetMinigameRecordToBeat
+ov004:020a497c MinigameRecordToBeat
+ov004:020a499c dScMgBase_c__recordNumber
+ov004:020a49ac GetMinigameBuffer
+ov004:020a49bc FreeMinigameFile
+ov004:020a49c8 LoadMinigameFile
+ov004:020a49d4 LoadMinigameFileByPath
+ov004:020a4efc MinigameRecordKind
+    1 stars, 2 coins, 3 points, 4 Bob-ombs (no game has it), 5 time in frames.
+ov004:020a8220 dScMgBase_c__drawRecordList
+    The five records come in one after another, the own one blinks.
+ov004:020a8440 dScMgBase_c__drawRecord
+    r1 x, r2 y, r3 value or -1 for nothing. Draws it the way its kind wants.
+ov004:020a8730 DrawMinigameHighScore
+ov004:020a8794 DrawMinigameScore
+    r0 score, r1 how many digits there is room for.
+ov004:020a8818 GetMinigameLevel
+
+# ---- particles ------------------------------------------------------------
+ov004:020b8ce8 MinigameParticles
+    64 of 0x20 bytes: position, two vectors, +18 frame, +1a frames left,
+    +1c life, +1e kind.
+ov004:020a49e0 MinigameParticle__drawCoin
+ov004:020a4a1c MinigameParticle__drawSpark
+ov004:020a4adc MinigameParticle__draw
+ov004:020a4b20 MinigameParticle__flyToPurse
+    Kind 1: a curve from +8 to +10 that adds a coin at its end.
+ov004:020a4c04 MinigameParticle__fly
+    Kind 0: velocity +8, acceleration +10.
+ov004:020a4c80 MinigameParticle__update
+ov004:020a4cc4 MinigameParticle__init
+ov004:020a4d18 SpawnMinigameParticle
+    r0 kind, r1 frames, r2 position, r3 and stack the vectors for +8 and +10.
+    Does nothing if all are in use.
+
+# ---- music ----------------------------------------------------------------
+ov004:020a4f20 MinigameMusicMode
+    0 none, 1 set again after each jingle, 2 left alone.
+ov004:020a4f44 GetMinigameMusic
+ov004:020a4f60 EndMinigameJingle
+ov004:020a4fc8 PlayMinigameJingle
+    r0 sequence, played as second music.
+ov004:020a501c ResumeMinigameMusic
+ov004:020a5084 StartMinigameMusic
+    With mode 0 only dScMgSound_c gets its music here.
+
+# ---- pause menu -----------------------------------------------------------
+ov004:020a55ac dScMgBase_c__drawPauseMenu
+ov004:020a576c DrawPauseSprites
+ov004:020a57b4 DrawPauseSprite
+    r0 sprite, r1 x, r2 y, r3 matrix.
+ov004:020a5860 dScMgBase_c__updatePauseMenu
+    Three buttons slide in at +4634. +4646 is the one touched: 0 goes on, 1
+    leaves for the menu, 2 opens the options page.
+ov004:020af554 dMgPsOpt_c__TouchIcon_c__init
+ov004:020af5b0 dMgPsOpt_c__isIdle
+    1 if none of the icons is being pressed.
+ov004:020af5e8 dMgPsOpt_c__draw
+    Returns 0 if the page is closed.
+ov004:020af648 dMgPsOpt_c__update
+    Arrows and the name for the sound mode, two icons for the backlight, one
+    to go back. Returns 0 if the page is closed.
+ov004:020af8cc dMgPsOpt_c__close
+ov004:020af8f0 dMgPsOpt_c__open
+ov004:020af950 dMgPsOpt_c__TouchIcon_c__dtorBase
+ov004:020af96c dMgPsOpt_c__dtor
+ov004:020af994 dMgPsOpt_c__ctor
+ov004:020afac8 dMgPsOpt_c__TouchIcon_c__ctor
+
+# ---- drawing --------------------------------------------------------------
+ov004:020a4e58 dScMgBase_c__graphCallback_c__ctor
+ov004:020a5318 dScMgBase_c__drawLine
+    r1-r3 and stack from and to, then size and colour. Plots the points of a
+    Bresenham line with drawDot.
+ov004:020a602c dScMgBase_c__prepareCanvas
+    r1 on both screens, r2 background, r3 palette row. Gives every place of
+    the screen its own empty tile, so that drawDot can paint on it.
+ov004:020a6314 CopySprites
+    r0 list, r1 destination, r2 number added to the tiles. At most 32 sprites;
+    returns how many.
+ov004:020a63c0 DrawSpritesLower
+    r0 list, r1 x, r2 y, r3 palette, stack priority. The functions down to
+    020a6a2c draw nothing while the other screen has its turn.
+ov004:020a64a4 DrawSpriteLower
+    r3 palette, stack priority, scale, angle.
+ov004:020a659c DrawSpriteLowerWithMatrix
+    r3 palette, stack priority, matrix.
+ov004:020a667c DrawSpriteLowerAsIs
+    r3 matrix.
+ov004:020a6754 DrawSpritesUpper
+ov004:020a6854 DrawSpriteUpper
+ov004:020a694c DrawSpriteUpperWithMatrix
+ov004:020a6a2c DrawSpriteUpperAsIs
+ov004:020a6b04 DrawSpritesBoth
+    A negative y means the upper screen, counted from the lower edge of it
+    plus the gap.
+ov004:020a6c6c DrawSpriteBoth
+ov004:020a6e38 DrawSpriteBothWithMatrix
+ov004:020a6f70 DrawSpriteBothWithPalette
+ov004:020a70b4 DrawSpriteBothAsIs
+ov004:020a8994 DrawSpriteOnWithMatrix
+    r3 screen: -1 both, 0 lower, else upper; stack palette, priority, matrix.
+ov004:020a8a1c DrawSpritesOn
+ov004:020a8a8c DrawSpriteOn
+ov004:020a8b14 DrawCoinOn
+ov004:020a8bb8 DrawMinigameNumber
+    r0 x, r1 y, r2 number up to 999999, r3 screen, stack palette, x is the
+    middle (0), right end (1) or left end (2), place of the font in the table
+    of digits. Digits are 8 pixels wide.
+ov004:020a8f34 DrawMinigameNumberTurned
+    Digits of 32 pixels with a scale and an angle.
+ov004:020a9158 DrawMinigameNumberWide
+    As DrawMinigameNumber with digits of 16 pixels.
+ov004:020a88f4 dScMgBase_c__drawCoins
+ov004:020a8b60 DrawMinigameTime
+ov004:020a9288 DrawHearts
+    r0 how many, r1 0 as heart and number, 1 as a column.
+ov004:020a7b90 dScMgBase_c__drawStarColumn
+    r1 number of stars. Five small ones fall together into a big one.
+ov004:020a8b50 dScMgBase_c__drawWins
+ov004:020a7ab8 dScMgBase_c__drawTouchHint
+    The console with the hand that taps on it, r1 x, r2 y.
+ov004:020a7af4 dScMgBase_c__drawRulesHint
+    "A RULES" blinks four times while +c3 is set.
+ov004:020a71f4 GetMinigameScreenGap
+ov004:020a7204 SetMinigameScreenGap
+
+# ---- the scene ------------------------------------------------------------
+ov004:020a7764 ContinueMinigameSequence
+    Clears the flag (+f0 of the scene) that stops messages and the sequence.
+    Only sequence 6 sets it.
+ov004:020a7780 StartMinigameSequence
+    r0 number of the sequence, see MinigameSequences.
+ov004:020a7a5c ClearMinigameEffects
+    Removes all messages and particles.
+ov004:020a8834 SpendMinigameCoins
+ov004:020a886c AddMinigameCoins
+ov004:020a88a4 dScMgBase_c__spendCoins
+ov004:020a88cc dScMgBase_c__addCoins
+ov004:020a95f0 ResetBackgroundOffsets
+ov004:020a9664 DisableMinigameBanks
+ov004:020a9684 dScMgBase_c__callStartRound
+ov004:020a96a4 dScMgBase_c__dtorBase
+ov004:020a97c0 dScMgBase_c__ctor
+
+# ---- messages -------------------------------------------------------------
+# Up to three words such as "CLEAR" at a time, 0x134 bytes each: +0 and +8
+# update and draw function, +10 position, +14 where it goes, +18 priority,
+# +1c palette, +20 kind, +24 time, +28 its end, +2c sprites, +2e movement,
+# +30 place of its tiles, +32 has arrived, +34 the sprites. The kinds:
+#   0 play again, 1 give up, 2 quit, 3 clear, 4 goal, 5 high score (large),
+#   6 perfect, 7 high score, 8 game over, 9 you win, 10 too bad, 11 draw,
+#   12 start, 13 level, 14 time's up, 15 where's Yoshi, 16 loves me,
+#   17 really loves me not, 18 really loves me, 19 loves me not, 20 lucky,
+#   21 psych, 22 junk, 23 one pair, 24 two pairs, 25 three of a kind,
+#   26 full house, 27 four of a kind, 28 flush, 29 none.
+ov004:020b96d4 MinigameMessages
+ov004:020b80ec MessagesTakeTouches
+ov004:020a77cc RemoveMinigameMessages
+    r0 kind, 29 for all.
+ov004:020a7848 IsMinigameMessageTouched
+    r0 kind. Starts its reaction when it is touched and returns 1 when that
+    has ended.
+ov004:020a79d8 ShowMinigameMessage
+    r0 kind, r1 x, r2 y, r3 palette, stack priority, movement or 13 for the
+    usual one of the kind.
+ov004:020a9968 MinigameMessage__remove
+ov004:020a9988 MinigameMessage__draw
+ov004:020a99f0 MinigameMessage__update
+ov004:020a9a4c MinigameMessage__start
+    Large messages take the place of 0x1000 bytes of tiles, the others one of
+    two smaller places. Without a free place nothing is shown.
+ov004:020a9dac MinigameMessage__drawWithLevel
+ov004:020a9e6c MinigameMessage__startAtRest
+ov004:020a9e70 MinigameMessage__drawSwinging
+ov004:020a9f98 MinigameMessage__updateSwinging
+ov004:020a9fc4 MinigameMessage__beginSwinging
+ov004:020aa008 MinigameMessage__updateDropThenSwing
+ov004:020aa05c MinigameMessage__startDropThenSwing
+ov004:020aa080 MinigameMessage__drawWave
+ov004:020aa14c MinigameMessage__updateWave
+ov004:020aa178 MinigameMessage__burst
+    32 sparks all around, then the letters swell one after another.
+ov004:020aa30c MinigameMessage__drawUnfolding
+ov004:020aa42c MinigameMessage__updateUnfoldThenBurst
+ov004:020aa470 MinigameMessage__startUnfoldThenBurst
+ov004:020aa48c MinigameMessage__drawGrowThenSwing
+ov004:020aa670 MinigameMessage__drawGrowThenSwing2
+    The same code as 020aa48c.
+ov004:020aa854 MinigameMessage__updateGrowThenSwing
+ov004:020aa880 MinigameMessage__startGrowThenSwing
+ov004:020aa894 MinigameMessage__hasReacted
+ov004:020aa8e0 MinigameMessage__drawReaction
+ov004:020aa9e8 MinigameMessage__updateReaction
+ov004:020aaa00 MinigameMessage__react
+ov004:020aaa94 MinigameMessage__drawPlain
+    The kinds 0 to 2 get a frame around them.
+ov004:020aab10 MinigameMessage__startUnfoldThenWave
+ov004:020aab34 MinigameMessage__drawUnfoldThenWave
+ov004:020aad94 MinigameMessage__drawUnfoldThenWave2
+    The same code as 020aab34.
+ov004:020aaff4 MinigameMessage__updateUnfoldThenWave
+ov004:020ab020 MinigameMessage__startWithSparks
+ov004:020ab18c MinigameMessage__updateFromRight
+ov004:020ab1b8 MinigameMessage__startFromRight
+ov004:020ab1c4 MinigameMessage__updateFromLeft
+ov004:020ab1f0 MinigameMessage__startFromLeft
+ov004:020ab1fc MinigameMessage__updateFromBelow
+ov004:020ab214 MinigameMessage__startFromBelow
+ov004:020ab220 MinigameMessage__updateFromAbove
+ov004:020ab238 MinigameMessage__startFromAbove
+ov004:020ab244 MinigameMessage__ctor
+
+# ---- coins of the betting games -------------------------------------------
+# 20 coins of 0x24 bytes: +0 update function, +8 position, +10 where it goes,
+# +18 speed, +20 frames to wait, +22 visible. The purse is at (12, 12).
+ov004:020b9ac0 BetCoins
+ov004:020b9a8c CoinsBet
+ov004:020b8298 MostCoinsBet
+ov004:020b9a70 BetState
+    1 at rest, 2 coins are being lost, 3 won, 4 returned.
+ov004:020b9a78 BetUpdateFunction
+ov004:020ab278 BetCoin__updateWon
+ov004:020ab358 BetCoin__startWon
+    r1 where it starts. Adds a coin when it reaches the purse.
+ov004:020ab404 BetCoin__updateReturning
+ov004:020ab498 BetCoin__startReturning
+ov004:020ab524 BetCoin__hopFromPurse
+ov004:020ab5d0 BetCoin__updateLeavingPurse
+ov004:020ab64c BetCoin__startLeavingPurse
+    Takes a coin from the purse to the middle of the upper screen.
+ov004:020ab718 BetCoin__hopFromTable
+ov004:020ab7c4 BetCoin__updateLeavingTable
+ov004:020ab840 BetCoin__startLeavingTable
+ov004:020ab8dc BetCoin__startPlacing
+    r1 its place on the table. Spends a coin.
+ov004:020ab9b8 BetCoin__hide
+ov004:020ab9c4 BetCoin__updateTakenBack
+    Never set as update function.
+ov004:020aba5c BetCoin__move
+ov004:020aba8c BetCoin__draw
+ov004:020abad0 BetCoin__update
+ov004:020abb08 BetCoin__reset
+ov004:020abb3c FinishWinningCoins
+ov004:020abbc4 UpdateNextWonCoins
+ov004:020abd40 UpdateFirstWonCoins
+ov004:020abe9c WinCoins
+    r0 how many; they come in rows of five, at most 20 at once.
+ov004:020abf3c UpdateReturningBet
+ov004:020ac040 WaitAfterLosingCoins
+ov004:020ac098 UpdateLosingCoins
+ov004:020ac228 WaitAfterLosingBet
+ov004:020ac280 UpdateLosingOneOfBet
+ov004:020ac3ec UpdateLosingBet
+ov004:020ac548 ReturnBet
+ov004:020ac5a8 LoseOneOfBet
+ov004:020ac614 LoseCoins
+    r0 how many, from the purse.
+ov004:020ac6a4 LoseBet
+ov004:020ac740 UpdatePlacingBet
+ov004:020ac900 UpdatePlacingFixedBet
+ov004:020aca08 RaiseBet
+ov004:020acaf8 StartBet
+    r0 coins to begin with; the player may raise it up to five.
+ov004:020acb74 PlaceFixedBet
+    r0 coins, or all there are if it is more. Cannot be raised.
+ov004:020acc04 DrawBetCoins
+ov004:020accf8 DrawCoinChange
+    r0 coins won, negative if lost: a coin, a sign and the number.
+ov004:020acd88 UpdateBetCoins
+    A touch into the upper left corner of the lower screen raises the bet.
+ov004:020ace78 ResetBetCoins
+
+# ---- what happens at the end of a round -----------------------------------
+# +cc of the scene: +0 start, +8 update and +10 draw function, +18 number of
+# the sequence or -1, +1c frames to wait. mayEndSequence of the game is asked
+# before a sequence ends; then startRound gets its number.
+ov004:020b9d94 MinigameSequences
+    Start functions of 20 sequences: 0 clear, 1 fade out, 2 new high score,
+    3 game over with a menu, 4 you win, 5 and 6 too bad, 7 draw, 8 nothing
+    to see, 9 clear on the upper screen, 10 game over with "give up", 11
+    score alone, 12 and 13 menu, 14 high score as a time, 15 short game over,
+    16 and 17 list of records, 18 game over, 19 clear, then the list. No code
+    starts 2, 6, 9, 10, 11, 14 and 15.
+ov004:020aeea8 MinigameSequence__draw
+ov004:020aef0c MinigameSequence__update
+ov004:020aef74 MinigameSequence__start
+ov004:020af204 MinigameSequence__ctor
+ov004:020af220 ResetMessagePlaces
+ov004:020acf8c SetNextMinigameMessage
+    r0 kind that the next sequence shows instead of its own message.
+ov004:020acf9c MakeNextMessagePerfect
+ov004:020acfac PutListMessageUp
+ov004:020acfd0 PutResultMessagesUp
+    Moves the messages of the betting games to the upper screen.
+ov004:020ad08c MinigameSequence__drawRecordList
+ov004:020ad0ec MinigameSequence__drawScoreAsTime
+ov004:020ad26c MinigameSequence__drawScore
+ov004:020ad2d4 MinigameSequence__updateClearThenList
+ov004:020ad3a4 MinigameSequence__startClearThenList
+ov004:020ad430 MinigameSequence__updateGameOverThenList
+ov004:020ad500 MinigameSequence__startGameOverThenList
+ov004:020ad570 MinigameSequence__updateNewRecordList
+ov004:020ad6a8 MinigameSequence__startNewRecordList
+ov004:020ad71c MinigameSequence__updateRecordList
+ov004:020ad7b4 MinigameSequence__startRecordList
+ov004:020ad848 MinigameSequence__startShortGameOver
+ov004:020ad8b8 MinigameSequence__updateFadeAndRestart
+ov004:020ad9e0 MinigameSequence__startHighScoreAsTime
+ov004:020ada68 MinigameSequence__updateEndMenu
+    "Play again" and "quit".
+ov004:020adbd0 MinigameSequence__startEndMenu
+ov004:020adbf4 MinigameSequence__startEndMenu2
+ov004:020adc00 MinigameSequence__updateScoreAlone
+ov004:020add28 MinigameSequence__startScoreAlone
+ov004:020add78 MinigameSequence__updateGiveUpMenu
+    The only place that shows "give up"; not reachable.
+ov004:020aded8 MinigameSequence__startGameOverWithGiveUp
+ov004:020adf48 MinigameSequence__updateClearUpper
+ov004:020adfe8 MinigameSequence__startClearUpper
+ov004:020ae088 MinigameSequence__updateDraw
+ov004:020ae120 MinigameSequence__startSilent
+ov004:020ae144 MinigameSequence__startDraw
+ov004:020ae1ac MinigameSequence__updateLossResult
+ov004:020ae2b4 MinigameSequence__updateLossBeforeResult
+ov004:020ae324 MinigameSequence__startLossWithResult
+ov004:020ae398 MinigameSequence__updateBroke
+    Out of coins: game over, then the menu of the minigames.
+ov004:020ae464 MinigameSequence__updateLoss
+ov004:020ae5cc MinigameSequence__startLoss
+ov004:020ae640 MinigameSequence__updateWin
+ov004:020ae6f0 MinigameSequence__startWin
+ov004:020ae780 MinigameSequence__restartWhenDark
+ov004:020ae82c MinigameSequence__updateGameOverMenu
+ov004:020ae98c MinigameSequence__startGameOverMenu
+ov004:020aea18 MinigameSequence__updateHighScore
+ov004:020aeb40 MinigameSequence__startHighScore
+ov004:020aebb0 MinigameSequence__updateFade
+ov004:020aecd0 MinigameSequence__startFade
+ov004:020aecf4 MinigameSequence__updateClear
+ov004:020aee1c MinigameSequence__startClear
