@@ -1,0 +1,2076 @@
+# The game engine: actors, camera, models, collision, sound, particles, text,
+# level scenes and files.
+
+# dCamera_c: +80 point looked at, +8c position, +98 position of the player,
+# +110 player, +138 state, +13c settings, +154 flags.
+main:0200c944 -
+    Flag 0x10000 or 0x20000 replaces the values at r1 and r2 by a fixed one.
+main:0200c9b4 dCamera_c__runState
+main:0200ca48 dCamera_c__startState
+main:0200cabc dCamera_c__setSettings
+    r1 number of a set of distances and angles.
+main:02084cac CameraSettings
+main:0200cad4 dCamera_c__setState
+    r1 pair of member functions (start, run). Refused while flag 0x10 is set.
+main:0200cb44 dCamera_c__returnToSavedView
+main:0200cbc0 dCamera_c__saveView
+main:0200cc10 dCamera_c__setPosition
+main:0200cc2c dCamera_c__setTarget
+main:0200cc48 dCamera_c__placeBehindPlayer
+    Not behind a wall and not below the floor.
+main:0200cfac -
+    Sets flag 8 of +154 and takes the second wipe away.
+main:0200d7bc dCamera_c__shift
+    r1 vector, added to the position and the target.
+main:0200d82c dCamera_c__shakeFrom
+    r1 point, r2 range: shakes more the nearer the camera is, but never less
+    than it does already.
+main:0201003c ShakeCameraFrom
+    r1 point, r2 range.
+main:0200d8b8 dCamera_c__setViewAngle
+    r1 half the vertical angle; also sets up the clipper.
+main:0200d934 -
+    Frees +148, which create allocates if the level has a camera point of
+    type 7.
+
+# Cutscenes: a script of commands with a first and a last frame.
+main:0200e3f8 RunCutsceneActorCommand
+main:0200e448 SpawnCutsceneActor
+    r0 number, passed on as the parameter of profile 0x160. At most 16 actors.
+main:0200e4c0 FindCutsceneActor
+    r0 number.
+main:020933a4 CutsceneActors
+main:0200e510 RunCutscenePlayerCommand
+main:0200e560 SpawnCutscenePlayer
+    r0 character.
+main:0200e63c FindCutscenePlayer
+main:02093384 CutscenePlayers
+main:0200e68c ReadWord
+    From four bytes at any address, lowest first.
+main:0200e6ac ReadWord2
+main:0200e6cc ReadSignedHalfword
+main:0200e6e4 ReadHalfword
+main:0200e6fc EndCutscene
+    Removes the actors made for it.
+main:0200e854 UpdateCutscene
+main:0200ee0c StartCutsceneByNumber
+    r0 number; negative: chosen by the level.
+main:0200ee84 StartCutscene
+    r0 script. Returns 0 if one is running already.
+main:0200ef00 StartNextCutscene
+main:0200efb4 InitCutscene
+main:02097d44 CutsceneScript
+main:02097d48 NextCutsceneScript
+main:02093374 CutsceneFrame
+
+# View and 3D set-up
+main:0200f338 SetViewMatrix
+    Also computes the inverse.
+main:020934ec ViewMatrix
+main:0209351c InverseViewMatrix
+main:0200f37c StartGeometryFrame
+main:0200f3bc InitRendering
+main:0200f420 Init3D
+    r0 clear colour. Fog, edges and the default projection.
+main:0200f520 IsLineBlocked
+    r1 start, r2 end (r0 is not used). r3 not 0: moves the end point to where
+    the line hits, plus the normal of the surface. Looks at the level and all
+    moving platforms.
+main:0200f5d4 dActor_c__isHiddenAndFar
+    Outside the view and no player nearer than r1. Always 0 in game mode 1.
+main:0200f318 SetPlayerCount
+
+# dActor_c: +50 entry in the list of actors, +5c position, +68 position of the
+# frame before, +74 position seen from the camera, +8c three angles, +92 three
+# angles for the movement, +98 forward speed, +9c vertical acceleration, +a0
+# lowest vertical speed, +a4 velocity, +b0 flags, +b4..+c0 clipping sphere and
+# distances, +cc area, +ce number for "already collected".
+main:0200f634 dActor_c__updateCylinderForPlayer
+    r1 cylinder: switched off (flag 2) while the nearest player has the byte
+    +6fb set.
+main:0200f67c dActor_c__updateCylinderForPlayer2
+    The same code.
+main:0200f88c dActor_c__removeForGood
+    Marks the actor as gone for the rest of the level and requests removal.
+main:0200f8a8 dActor_c__clearGone
+main:0200f8b8 dActor_c__markGone
+main:0200f8c8 dActor_c__isGone
+main:0200f8d8 dActor_c__emitEffect1bAt
+    r1 point, r2 not 0: on the ground below it. Particle system 0x1b.
+main:0200f960 dActor_c__emitEffect1b
+main:0200f998 dActor_c__emitEffectB1At
+main:0200fa20 dActor_c__emitEffectB1
+main:0200fa58 dActor_c__emitEffectB2At
+main:0200fae0 dActor_c__emitEffectB2
+main:0200fb18 dActor_c__emitEffectB3At
+main:0200fba0 dActor_c__emitEffectB3
+main:0200fbd8 dActor_c__emitEffect127At
+    Particle systems 0x127 and 0x128.
+main:0200fc14 dActor_c__emitEffect127
+main:0200fc48 dActor_c__emitEffect124At
+    Particle systems 0x124 to 0x126.
+main:0200fc9c dActor_c__emitEffect124
+main:0200fcd0 dActor_c__emitEffect122At
+    Particle systems 0x122 and 0x123.
+main:0200fd10 dActor_c__emitEffect122
+main:0200fde8 dActor_c__spawnStar
+    r1 pointer to the reserved star slot, r2 star number, r3 position, stack
+    upper four bits of the parameter. Frees the slot, then makes a daStar_c.
+main:0200fe34 dActor_c__freeStarSlot
+    r1 pointer to a slot number; becomes -1.
+main:0200fe68 dActor_c__reserveStarSlot
+    r1 star number, r2 kind. Returns one of 12 slots or -1.
+main:0200ff18 dActor_c__spawnNumber
+    r1 position, r2 number, r3 not 0: sets bit 4 of the parameter. Makes a
+    daObjNumber_c.
+main:0200ffb0 -
+    Writes the position to r0, raised by what slot 74 returns.
+main:02010054 dActor_c__placeAtPlayerBone
+    r1 player, r2 offset. Takes the angle of the player and a position
+    relative to bone 14 of its model.
+main:02010184 dActor_c__spawnFireball
+    r1 position, r2 angles, r3 speed, two words on the stack: word at +35c and
+    parameter. Makes a daFPknBall_c (profile 0xfe).
+main:020101d8 dActor_c__findAttackingPlayer
+    r1 cylinder. The player it was hit by with flag 0x1000, or 0.
+main:02010248 dActor_c__findHitterWithFlag4000
+main:02010288 dActor_c__findHitterWithFlag2000
+main:020102c8 dActor_c__angleDistance
+    Absolute difference of the angles r1 and r2, at most 0x7fff.
+main:020102fc dActor_c__mirrorAngle
+    r1, r2 x and z of the normal of a wall, r3 angle. The angle after bouncing
+    off that wall.
+main:02010330 dActor_c__isPlayerNearPoint
+    r1 point, r2 distance in whole units.
+main:0201036c dActor_c__isPlayerNearXYZ
+main:020103b0 dActor_c__isPlayerNear
+    r1 distance in whole units.
+main:02010420 dActor_c__isJumpedOn
+    r1 cylinder, r2 player: 1 if the player falls (+a8 below 0) and its feet
+    are more than 10 units higher, or, for a cylinder that pushes, if it was
+    pushed down more slowly than the player moves.
+main:020104a0 dActor_c__playHitSound
+    r1 hit flags: sound 10 for any of 0x380, sound 9 for 0x40.
+main:020104f0 dActor_c__giveCoins
+    r1 player, r2 number, r3 kind 0-2 with the values 1, 2 and 5. Counts the
+    coins, heals the player and makes the coin that floats above it.
+main:020105e8 dActor_c__scatterCoins
+    r1 position, r2 number, r3 speed, stack angle. Makes daCoin_c objects with
+    random directions and speeds.
+main:02010718 dActor_c__slopeAlongAngle
+    r1 normal of a floor, r2 angle: slope of the floor in that direction.
+main:02010798 dActor_c__findNearestByProfile
+    r1 profile number.
+main:02010800 dActor_c__angleToFarthestPlayer
+main:0201082c dActor_c__farthestPlayer
+main:02010850 dActor_c__angleToNearestPlayerOrOwn
+    Its own angle if there is no player.
+main:0201088c dActor_c__angleToNearestPlayer
+main:020108b8 dActor_c__distanceToNearestPlayer
+main:020108dc dActor_c__nearestPlayerWithout6fb
+    nearestPlayer, but only among players whose byte +6fb is 0.
+main:020109ac dActor_c__nearestPlayer
+    Kept until the next actor executes, so repeated calls are cheap. Also
+    finds the player that is farthest away.
+main:02093558 NearestPlayer
+main:02093550 FarthestPlayer
+main:0208bfd8 NearestPlayerDistance
+main:0208bfd4 FarthestPlayerDistance
+main:02010a70 dActor_c__enqueueShadow
+    r1 shadow model, r2 matrix, r3 width, stack height, depth, alpha. Not for
+    an actor that is far away (flag 0x10).
+main:02010abc dActor_c__enqueueRoundShadow
+    r1 shadow model, r2 matrix, r3 radius, stack height, alpha.
+main:02010b04 dActor_c__move
+    r1 cylinder or 0: adds the way it was pushed.
+main:02010b30 dActor_c__updateVelocity
+    From the speed +98 and the angle +94; gravity acts down to the limit +a0.
+main:02010c14 dActor_c__applyVelocity
+main:02010c78 dActor_c__limitPosition
+    Each coordinate to 32000 units.
+main:02010cdc dActor_c__setClipping
+    r1 height of the centre, r2 radius, r3 and stack the distances for "do not
+    draw" and "far". The lengths are stored divided by 8.
+main:02010d00 SpawnActor
+    r0 profile, r1 parameter, r2 position, r3 angles or 0, stack area and
+    number for "already collected" (or -1). Returns the actor or 0.
+main:02010d4c SetSpawnArguments
+main:02093560 SpawnPosition
+main:0209355c SpawnAngles
+main:0209354c SpawnArea
+main:0208bfd0 SpawnNumber
+main:02093568 ActorList
+main:02010da0 NextActor
+    r0 actor, or 0 for the first one.
+main:02010dc4 FindActorByProfile
+    r0 profile, r1 actor behind which to go on, or 0.
+main:02010e4c -
+    No drawing with flag 0x20, nor with both 8 (outside the view) and 2.
+main:02010ea8 -
+    Forgets the nearest player, finds out whether the area is active and the
+    clipping sphere in view (flags 8, 0x10, 0x20), and keeps the actor from
+    running if it is clipped and has flag 0x10000 or if actors are halted.
+main:02011140 -
+    Does not create an actor that is gone for good, unless it has the flag
+    0x8000000.
+
+# dBase_c
+main:02013db8 CreateScene
+main:02013dc4 CreateGameObject
+
+# Sounds that go on while an actor asks for them every frame: 64 entries (+00
+# id, +04 frames to fade out, +06 asked for, +08 handle, +0c and +10 list).
+main:0201152c KeptSounds__free
+main:02011570 KeptSounds__link
+main:0201159c KeptSounds__startWithVolume
+main:02011674 KeptSounds__startAt
+main:02011744 KeptSounds__start
+main:0201180c KeptSounds__find
+    r1 id.
+main:0201184c KeptSounds__stopAll
+main:020118a0 KeptSounds__update
+    Stops what nobody has asked for since the last call.
+main:02011900 KeptSounds__initHandles
+main:02011934 KeptSounds__ctor
+main:0209363c KeptSounds
+main:02011a54 ResetMusicState
+main:02011af0 PauseMusicPlayers
+main:02011b20 StopSoundEffects
+main:02011b58 AllowSounds
+    Gives ten sequence players their usual number of sequences.
+main:02011b94 ForbidSounds
+main:02011bc8 UseHearingRange0
+    Distances up to which positional sounds are heard: near, far. Overlays
+    choose one of the pairs by number.
+main:02011bd4 UseHearingRange7
+main:02011be0 UseHearingRange6
+main:02011bec UseHearingRange5
+main:02011bf8 UseHearingRange4
+main:02011c04 UseHearingRange3
+main:02011c10 UseHearingRange2
+main:02011c1c UseHearingRange1
+main:02011c28 SetSoundOutput
+    r0 = 1, 2 or other: number of voices for one of the players, and the
+    filter that runs over the mixed output.
+main:02011c80 ResumeSoundOutput
+main:02011c8c SuspendSoundOutput
+main:02011c98 StartMusic
+    r0 handle, r1 sequence.
+main:02011cf4 StartSoundEffect
+    r0 handle, r1 sequence set, r2 number in it.
+main:02011d60 TakeFreeSoundMemory
+    Allocates all that is left of the sound heap; its size goes to r0.
+main:02011ec8 LoadSoundGroup
+main:02011ed8 LoadSoundGroupForPlayer
+    r0 group, r1 sequence player for set 3. Group 0 drops everything but the
+    basic sounds; any other replaces the group loaded before.
+main:02012020 PlayCharacterSoundAt
+    r0 character, r1 sound, r2 position. Set 1, shifted by a table.
+main:02012040 PlayCharacterSound
+main:02012060 KeepSoundAtWithPitch
+    r0 id from the last call or 0, r1 set, r2 number, r3 pitch, stack track
+    mask, position, frames to fade out. Returns the id.
+main:02012138 KeepSoundAtWithVolume
+main:020121f4 KeepSoundAt
+    r0 id from the last call or 0, r1 set, r2 number, r3 position, stack frames
+    to fade out. To be called every frame; returns the id for the next call,
+    0 if the sound is out of hearing.
+main:02012294 PlaceKeptSound
+main:02012334 KeepSoundWithSettings
+main:02012390 KeepSound
+    KeepSoundAt without a position; r3 frames to fade out.
+main:0201245c PlaySoundAt
+    r0 set, r1 number, r2 position as seen from the camera (+74 of an actor).
+main:02012518 PlaySet0SoundAt
+    r0 number, r1 position.
+main:02012530 PlaySet3SoundAt
+main:02012548 PlaySet3SoundAt2
+main:02012560 PlaySet3SoundAt3
+main:020125b4 PanForScreenX
+main:020125e4 PlaySet2SoundAtX
+    r0 number, r1 horizontal place on the screen.
+main:02012620 PlaySet2Sound
+main:02012634 PlaySet3Sound
+main:02012648 PlaySet3Sound2
+main:0201265c PlaySet2Sound2
+    r0 number. Menus and other sounds without a place.
+main:02012670 PlaySoundWithPan
+    r0 set, r1 number, r2 track mask, r3 pan.
+main:020126b8 PlaySoundWithSettings
+main:0201270c PlaySound
+    r0 set, r1 number.
+main:0201272c ApplySoundSettings
+    r1 bit 0 volume (r2), bit 1 pitch (r3), bit 2 pan (stack, 0x40 is the
+    middle).
+main:02012790 EndEventMusic
+main:0201280c StartEventMusic
+    r0 sequence, used in place of the music of the level.
+main:02012864 EndPlayerMusic
+main:02012934 StartPlayerMusic
+    r0 player, r1 sequence. Only the player at this console hears it.
+main:020129c4 EndPriorityMusic
+main:02012a80 StartPriorityMusic
+    Beats the other kinds of music.
+main:02012aa4 FadeSecondMusic
+    r0 sequence, r1 volume to leave for the music of the level, r2 volume of
+    the second music, r3 step per frame, stack 1: even if another one plays.
+    Returns 1 when both volumes are reached.
+main:02012bf0 FadeMusicVolume
+    r0 volume 0-0x7f, r1 step per frame. Returns 1 when it is reached.
+main:02012c28 UpdateMusicVolume
+main:02012c80 StopPlayer14
+main:02012c94 StopAllMusic
+main:02012ce0 RestoreMusicVolume
+main:02012d3c LowerMusicVolume
+    To half, until RestoreMusicVolume.
+main:02012da8 ResumeMusic
+main:02012e54 PauseMusic
+    In a few levels the music only becomes softer.
+main:02012f14 StopMusic
+    r0 frames to fade out.
+main:02012f3c ChooseMusicLayer
+    Which of the variants inside a sequence fits the level, the room and the
+    height or state of the player. Returns it if it changed, else -1.
+main:020130e8 SetLevelMusic
+    r0 sequence; a negative number stops the music.
+main:020131b4 UpdateSound
+    Once per frame.
+main:02013298 StartSoundSystem
+    Opens /data/sound_data.sdat with a heap of 1 MB and loads group 1.
+main:020133a4 InitGameSound
+main:020133b4 LoadSoundGroupInto
+    r0 group, r1 heap.
+main:02013400 SetMusicVolume
+main:020935a0 MusicHandle
+main:020935b0 SecondMusicHandle
+main:020935a4 EffectHandle
+main:02093598 SoundHeap
+main:020935ac PlayerMusic
+main:0208c094 LevelMusic
+main:0208c098 EventMusic
+main:0208c09c PriorityMusic
+main:0208c0a0 PlayerSequenceLimits
+
+# Sounds with a place. The position is relative to the camera.
+main:020466cc PlaceDistantSound
+    A few sounds of set 3 that carry farther.
+main:020467fc ReserveNearestVoice
+    r0 position, r1 set, r2 number. Players 2 and 9 have a fixed number of
+    voices; a new sound takes the one with the lowest priority that is
+    farthest away. Returns its handle or 0.
+main:020469e4 PlaceReservedSound
+main:02046af8 IsSoundInRange
+    r0 position, r1 set, r2 number.
+main:02046bd0 PlaceSoundWithSpeed
+main:02046d0c PlaceSoundWithVolume
+main:02046e5c PlaceSound
+    r0 handle, r1 position: volume from the distance, pan from x.
+main:02046f30 SetVoicesDefault
+main:02046f50 SetVoicesOutput2
+main:02046f70 SetVoicesOutput1
+main:02046f90 HearingRange0
+main:02046fa0 HearingRange7
+main:02046fb0 HearingRange6
+main:02046fc0 HearingRange5
+main:02046fd0 HearingRange4
+main:02046fe0 HearingRange3
+main:02046ff0 HearingRange2
+main:02047000 HearingRange1
+main:02047010 InitPlacedSounds
+main:020470b0 SetHearingRange
+    r0 = 0-8: sets the distance of full volume and that of silence.
+main:020928b8 HearingRangeNear
+main:020928bc HearingRangeFar
+main:020470f4 SoundDistance
+    Length of the vector r0 in whole units.
+main:02047188 UpdateMusicLayers
+main:020472f4 StartMusicLayers
+    r0 handle, r1 variant. Three sequences (0x3b, 0x3d, 0x3e) have two groups
+    of tracks that are faded against each other.
+main:020475a4 FadeToMusicLayer
+main:0204783c ResetMusicLayers
+main:02047878 HeadphoneFilter
+main:02047a94 WideningFilter
+main:02047c80 OutputFilter
+    Called for every piece of the mixed output; r0 and r1 the two channels.
+main:02047d20 SetOutputFilter
+main:02047db0 InitOutputFilter
+
+# Sequence players. A handle is one word that points to the playing sequence:
+# +00 handle, +04 player, +08 heap, +1c volume fader, +2c 0 free 1 playing 2
+# fading out, +2e paused, +30 tag, +34 1 sequence 2 from a set, +38 +3a its
+# number, +3c hardware player, +3d priority, +40 +41 volumes.
+main:0204d114 UpdateSoundPlayers
+main:0204d148 InitSoundLibrary
+main:0204d190 ReleaseSoundAlarm
+main:0204d1b0 ReserveSoundAlarm
+    Returns a number 0-7 or -1.
+main:0204d1f4 ReleaseCaptureUnits
+main:0204d210 ReserveCaptureUnits
+main:0204d234 ReleaseSoundChannels
+main:0204d26c ReserveSoundChannels
+main:0204d2c0 InitSoundReservations
+main:0204d2ec SetSequencePriority
+main:0204d350 PlayerHeapFreed
+main:0204d3ac FreeSequence
+main:0204d43c TakeSequence
+    r0 priority. A free one, or the one with the lowest priority.
+main:0204d4b8 StopSequenceNow
+main:0204d4d8 SortSequence
+main:0204d538 SortSequenceInPlayer
+main:0204d594 ResetSequence
+main:0204d5dc TakePlayerHeap
+main:0204d630 PauseSequence
+main:0204d678 FadeOutSequence
+    r1 frames, 0 for at once.
+main:0204d6d8 StartSequence
+main:0204d714 BindHandle
+    r0 handle, r1 player, r2 priority. Returns 0 if everything that plays is
+    more important.
+main:0204d7d0 SetSequenceSetNumber
+main:0204d7f8 SetSequenceNumber
+main:0204d8a4 SetTrackPan
+    r0 handle, r1 track mask, r2 pan.
+main:0204d8d4 SetTrackPitch
+main:0204d904 SetTrackVolume
+    r2 volume 0-0x7f, converted to decibels by a table.
+main:0204d944 SetTrackMute
+main:0204d974 SetHandlePriority
+main:0204d9a4 FadeVolume
+    r0 handle, r1 volume, r2 frames.
+main:0204d9ec SetInitialVolume
+main:0204d9fc SetHandleVolume
+main:0204da0c ReleaseHandle
+main:0204da24 InitHandle
+main:0204da30 PausePlayer
+    r0 player, r1 on or off.
+main:0204da9c StopPlayer
+    r0 player, r1 frames to fade out.
+main:0204db04 StopHandle
+main:0204db14 CreatePlayerHeap
+main:0204dbb4 SetPlayerLimit
+    r0 player, r1 number of sequences that may play at once.
+main:0204dbd4 UpdateSequences
+main:0204dd18 InitSequencePlayers
+
+# The sound archive (the .sdat file).
+main:0204ea6c SetArchiveFileMemory
+main:0204ea88 GetArchiveFileMemory
+    r0 file number; 0 if the file is not in memory.
+main:0204eab0 ReadArchiveFile
+main:0204eb34 GetArchiveFileSize
+main:0204eb5c GetSoundGroupInfo
+main:0204ebc0 GetSequencePlayerInfo
+main:0204ec24 GetWaveArchiveInfo
+main:0204ec88 GetBankInfo
+main:0204ecec GetSequenceSetInfo
+main:0204ed50 GetSequenceInfo
+main:0204edb4 GetSequenceOfSet
+    r0 set, r1 number: its entry with player (+5) and priority (+4).
+main:0204ee04 GetSoundArchive
+main:0204ee14 SetSoundArchive
+main:0204ee2c LoadSoundArchiveTables
+main:0204f00c OpenSoundArchive
+    r0 archive, r1 path, r2 heap, r3 not 0: with the names.
+main:0209dc78 SoundArchive
+main:0204f088 FinishSoundCommands
+main:0204f0ac SoundHeapAddLevel
+main:0204f0fc SoundHeapInit
+main:0204f14c SoundHeapFreeSize
+main:0204f17c SoundHeapRestore
+    r1 level from SoundHeapSave. Calls the clean-up function of every block
+    that is dropped.
+main:0204f254 SoundHeapSave
+    Returns the number of the level, -1 on failure.
+main:0204f2ac SoundHeapAllocate
+    r0 heap, r1 size, r2 clean-up function, r3 and stack its arguments.
+main:0204f31c SoundHeapClear
+main:0204f3c8 SoundHeapDestroy
+main:0204f3e4 SoundHeapCreate
+    r0 address, r1 size.
+main:0204f480 BankFreed
+main:0204f4bc WaveArchiveFreed
+main:0204f4f8 SequenceFreed
+main:0204f52c ForgetFileMemory
+main:0204f58c LoadWaveArchiveFile
+main:0204f5ec LoadBankFile
+main:0204f64c LoadSequenceSetFile
+main:0204f6ac LoadSequenceFile
+main:0204f70c LoadSoundFile
+main:0204f7ac LoadBank
+    r1 bit 1: the bank, bit 2: its wave archives.
+main:0204f874 LoadSequence
+    r1 bit 0: the sequence, bits 1 and 2 as for LoadBank.
+main:0204f978 LoadWaveArchive
+main:0204f9b4 LoadSequenceSet
+main:0204f9f0 LoadGroup
+    r0 group, r1 heap. A group lists sequences, banks, wave archives and
+    sequence sets.
+main:0204fb00 TakeClearedPlayerHeap
+main:0204fb70 StartSequenceData
+main:0204fca8 StartSequenceOfPlayer
+main:0204ff38 PlayFromSetWith
+    r1 player, r2 bank, r3 priority, stack set, number. Negative: as in the
+    archive.
+main:0204fff4 PlayFromSet
+    r0 handle, r1 set, r2 number.
+main:0204bdd4 PreviousInList
+main:0204bde8 NextInList
+    r0 list (+00 first, +04 last, +08 count, +0a place of the links in an
+    entry), r1 entry or 0 for the first one.
+main:0204be00 RemoveFromList
+main:0204be70 InsertInList
+    r1 entry to insert before, or 0 for the end; r2 new entry.
+main:0204bee4 PrependToList
+main:0204bf4c AppendToList
+main:0204bfb8 SetOnlyListEntry
+main:0204bff8 InitList
+    r1 place of the links in an entry.
+
+# Streams that capture the output
+main:0204ddc0 PlayStreamPiece
+main:0204de7c FreeStream
+main:0204dec0 CloseStream
+main:0204df34 SetStreamVolume
+main:0204dfa8 ResumeStream
+main:0204e020 SuspendStream
+main:0204e290 ResumeCapture
+main:0204e330 SuspendCapture
+main:0204e390 StopCapture
+main:0204e47c StartCapture
+main:0204e8b8 StartOutputCapture
+main:0204e978 UpdateCapture
+main:0204e110 CaptureThread
+main:0204e7d4 StartCaptureThread
+main:0204ea28 InitCapture
+
+# dCc_c, the cylinder an actor is hit with: +04 radius, +08 height, +0c push,
+# +14 .. +18 own flags (1 off, 2 pushes nobody), +1c kinds it reacts to, +20
+# kinds it was hit by, +24 number of the other actor, +28 +2c list.
+main:020146b0 dCcPos_c__set
+    r1 position, r2 radius, r3 height, stack flags and kinds to react to.
+main:02014754 dCcPos_c__ctor
+main:02014778 dCcAcPos_c__update
+    r1 offset from the actor, turned with the actor.
+main:020147a4 dCcAcPos_c__set
+    r1 actor, r2 offset, r3 radius, stack height, flags, kinds.
+main:020147e8 dCcAc_c__set
+    r1 actor, r2 radius, r3 height, stack flags, kinds.
+main:02014830 dCcAc_c__dtorBase
+main:020148a4 dCcAc_c__ctor
+main:020148d0 dCcAc_c__ctorBase
+main:02014960 dCcAcPos_c__ctor
+main:02014984 CheckCylinders
+    Once per frame: compares every pair of the list, notes hits on both sides,
+    computes the push that separates them and empties the list.
+main:02014e80 dCc_c__unlink
+main:02014ecc dCc_c__enqueue
+    Takes part in the check of this frame, unless it is switched off.
+main:02014f00 dCc_c__clearHits
+    To be called before enqueue.
+main:02014f1c dCc_c__set
+main:02014f34 dCc_c__dtorBase
+main:02014fa8 dCc_c__ctor
+main:02094fe8 CylinderList
+main:02014fc4 dClipper__clipSphere
+    r1 centre as seen by the camera, r2 radius, r3 byte that remembers the
+    plane that failed last (or 0). Returns the depth or 0x7fffffff if the
+    sphere is out of view.
+main:0201543c dClipper__clipSphereInWorld
+    r1 matrix, r2 centre, r3 radius, stack result: centre as seen by the
+    camera.
+main:02015478 dClipper__computePlanes
+main:020155b8 dClipper__set
+    r1 aspect ratio, r2 half the vertical angle, r3 near, stack far distance.
+main:0201560c dClipper__ctor
+main:02097538 Clipper
+
+# The error screen
+main:02013e04 ErrorScreenLoop
+    Interrupts off; never returns.
+main:02013e28 UpdateErrorScreen
+    The text only appears after a series of keys: L+R+Left+A, B+Down,
+    Select+Start, with everything released in between.
+main:0201402c ShowErrorScreen
+main:020140f0 ClearErrorText
+main:02014120 PrintErrorReport
+    Level, running process, file, registers, heaps.
+main:020145e8 PrintErrorFormat
+    r0 column, r1 line, r2 format.
+main:02014618 PrintErrorFormatV
+main:0201464c PrintErrorText
+main:02014698 PutErrorCharacter
+main:02094ecc ErrorScreenState
+main:02094edc ErrorRegisters
+
+# Save data. SaveData is the file in use: +04 +08 flags, +0c bits for 28
+# rabbits, +10 bits per course, +14 star bits per course, +32 most coins per
+# course, +41 character, +42 controls; from +44 on what all files share.
+main:02094ba0 SaveData
+main:02013424 ActGroupOfLevel
+main:02013434 CourseOfLevel
+main:02013444 SetMinigameRecord
+    r0 minigame, r1 place, r2 score.
+main:0201345c GetMinigameRecord
+main:02013474 SetMinigameFlag
+main:020134ac HasMinigameFlag
+main:0201352c RecordCoins
+    r0 course, r1 coins: kept if it is more than before.
+main:02013548 GetCoinRecord
+main:02013558 CountStars
+main:020135b8 SetStarOfLevel
+    r0 level, r1 star.
+main:020135d4 HasStarOfLevel
+main:020135f0 CountStarsOfCourse
+    Courses from 15 on are counted together.
+main:02013684 SetStar
+    r0 course, r1 star.
+main:020136bc HasStar
+main:020136d8 SetCourseFlagOfLevel
+main:020136f4 HasCourseFlagOfLevel
+main:02013710 SetCourseFlag
+main:0201372c HasCourseFlag
+main:02013744 SetRabbitCaught
+    r0 character, r1 number 0-6.
+main:0201376c IsRabbitCaught
+main:020137b8 CountRabbits
+    r0 character, negative for all.
+main:020137ec UnlockCharacter
+main:02013808 IsCharacterUnlocked
+main:020139f4 -
+    Tests bit 24 + character of +04.
+main:020139b0 -
+    Sets bit 24 + character of +04.
+main:02013a78 SaveGame
+main:02013abc SaveSettings
+main:02013ae8 LoadSettings
+main:02013b38 InitSettings
+main:02013b60 CopySaveFile
+main:02013bb0 EraseSaveFile
+main:02013bf0 WriteSaveFile
+main:02013c30 LoadSaveFile
+main:02013ca0 InitSaveFile
+main:02013ce8 EraseAllSaves
+main:02013d40 ClearSaveData
+
+# Small helpers: stepping values, lists, angles, matrices, vectors.
+main:02039080 StepShortTowards
+    StepTowards for a signed halfword, used for angles. No wrap-around: the
+    direction comes from comparing the two values.
+main:020390dc StepByteTowards
+    StepTowards for a byte.
+main:02039138 ApproachAngle
+    r0 halfword, r1 target, r2 divisor, r3 limit. Adds the wrapped difference
+    divided by r2, at most r3 either way.
+main:020391b0 ApproachAngleAtLeast
+    ApproachAngle with a smallest step on the stack; the smallest step never
+    overshoots. Returns what is left of the difference.
+main:02039290 AngleDistance
+    Absolute value of the wrapped difference of two angles.
+main:020392a4 ApproachValue
+    r0 word, r1 target, r2 factor (20.12), r3 limit. Adds the difference times
+    the factor, at most r3 either way.
+main:020392f4 ApproachValueAtLeast
+    ApproachValue with a smallest step on the stack that does not overshoot.
+    Returns the distance that is left.
+main:020393b4 ListAppend
+    r0 list (+0 last, +4 first), r1 entry (+0 next, +4 previous). Returns 0 if
+    the entry is 0.
+main:020393ec ListPrepend
+main:02039424 ListRemove
+    Unlinks the entry r1 and clears both of its links.
+main:02039494 ListInsertBefore
+    Puts r1 in front of r2, or at the end if r2 is 0.
+main:02039500 TreeNextAfterChildren
+    Next node in tree order without entering the children of r0: its sibling,
+    or that of the closest parent that has one. Nodes: +0 parent, +4 first
+    child, +8 previous sibling, +0c next sibling.
+main:0203953c TreeNext
+    The first child, or else TreeNextAfterChildren.
+main:02039568 TreeRemove
+    r0 pointer to the root, r1 node. Fails (0) if the node still has children.
+main:020395e0 TreeInsert
+    r0 pointer to the root, r1 node, r2 parent. The node becomes the last
+    child. Without a parent it becomes the root; fails if there is one.
+main:02039654 TreeNodeClear
+main:0203966c TreeNode__ctor
+main:02039684 Atan2
+    r0 and r1 are the sine-side and the cosine-side; returns the angle as a
+    signed halfword (0x10000 is a full turn), 0 for (0, 0). Looks the smaller
+    quotient up in a table for an eighth of a turn.
+main:02091df0 ArctangentTable
+main:0203984c AddTurnedOffset
+    r0 = r1 + r3 turned by the angle r2 about the y axis.
+main:02039918 VerticalAngleBetween
+    Angle by which the point r0 lies above the point r1.
+main:02039984 StepPointTowardsXZ
+    Moves the point r0 by r2 towards r1 in the x-z plane. Returns 1 once it is
+    there, with a step of 0 only if it was there already.
+main:02039a44 StepPointTowards
+    The same in three dimensions.
+main:02039b00 SubtractShortPairs
+    r0 = r1 - r2, two halfwords each.
+main:02039ed4 MakeRotationZ
+    r0 matrix, r1 angle. The sine and cosine come from a table with 0x1000
+    pairs; the low four bits of the angle are dropped.
+main:02039f18 MakeRotationY
+main:02039f5c MakeRotationX
+main:02039fa0 MakeRotationZXY
+    r1-r3 angles about x, y, z. The product is Z * X * Y; an angle of 0 costs
+    nothing.
+main:0203a048 MakeRotationXYZ
+    The product is X * Y * Z.
+main:0203a13c RotateMatrixZ
+    r0 = rotation by r1 * r0.
+main:0203a16c RotateMatrixY
+main:0203a19c RotateMatrixX
+main:0203a1cc RotateMatrixZXY
+    r0 = Z(r3) * X(r1) * Y(r2) * r0.
+main:0203a260 RotateMatrixXYZ
+    r0 = X(r1) * Y(r2) * Z(r3) * r0.
+main:0203a2f4 ScaleMatrix
+    r0 = scale (r1-r3) * r0.
+main:0203a324 MakeScale
+main:0203a330 TranslateMatrix
+    r0 = translation (r1-r3) * r0.
+main:0203ad7c RotateVectorZ
+    Turns the vector r0 in place by the angle r1.
+main:0203ae28 RotateVectorY
+main:0203aed4 RotateVectorX
+main:0203af80 NormalizeVector
+    In place. Returns 0 and leaves the vector alone if it is zero.
+main:0203afd4 NormalizeVectorAndCopy
+    Normalizes r1 in place and copies it to r0.
+main:0203b010 CrossProductAndCopy
+    r1 = r2 x r3, copied to r0.
+main:0203b054 CrossProduct
+    r0 = r1 x r2, which may be the same vector.
+main:0203b094 DistanceXZ
+main:0203b0cc LengthXZ
+main:0203b0e8 DistanceSquared
+main:0203b130 Distance
+    Distance of the points r0 and r1.
+main:0203b178 VectorsDiffer
+main:0203b1b8 VectorsEqual
+main:0203b1f4 ShiftVectorLeft
+main:0203b224 ShiftedVectorLeft
+    r0 = r1 << r2.
+main:0203b25c ShiftVectorRight
+main:0203b28c ShiftedVectorRight
+    r0 = r1 >> r2.
+main:0203b2c4 DivideVector
+    In place, by a 20.12 number. Dividing by 0 gives the largest value of the
+    same sign.
+main:0203b378 ScaleVector
+    r0 *= r1, in place and rounded.
+main:0203b3e4 ScaledVector
+    r0 = r1 * r2.
+main:0203b450 SubtractVectors
+    r0 = r1 - r2.
+main:0203b494 AddVectors
+    r0 = r1 + r2.
+main:0203b4dc RotatePoint2
+    RotateVectorZ again, for a pair (x, y).
+main:0203b588 NormalizePoint2
+    Returns 0 if the pair is zero.
+main:0203b5d4 NormalizePoint2AndCopy
+main:0203b624 CrossOfPoints2
+    r1.x * r2.y - r1.y * r2.x; r0 is ignored.
+main:0203b678 Cross2
+    r0.x * r1.y - r0.y * r1.x.
+main:0203b6c4 Dot2
+main:0203b710 LengthSquared2
+main:0203b730 Distance2
+main:0203b768 Length2
+main:0203b784 ScalePoint2
+main:0203b7d4 ScaledPoint2
+main:0203b824 SubtractPoints2
+main:0203b858 AddPoints2
+main:0203b898 SquareRoot64
+    r0-r1 value. Hardware root of four times the value, so that the result can
+    be rounded to the nearest integer.
+
+main:02018b80 ReadFileOrFail
+    Like ReadFile; stops with an error if fewer bytes arrive.
+main:02018bd0 OpenFileOrFail
+main:02018bfc OpenFileByNumberOrFail
+main:02018c38 OpenFileRangeOrFail
+main:02018c74 FindFileNumberOrFail
+main:02018ca0 WaitAfterFileError
+    r0 message. In a download game the thread sleeps for good and the
+    connection is reported as broken.
+main:02018cf8 UpdateSecondFader
+main:02018d34 UpdateFader
+main:02018d70 SetBg3OffsetB
+    r0 x, r1 y; taken over in the next vertical blank.
+main:02018d8c SetBg2OffsetB
+main:02018da8 SetBg1OffsetB
+main:02018dc4 SetBg0OffsetB
+main:02018de0 SetBg3OffsetA
+main:02018dfc SetBg2OffsetA
+main:02018e18 SetBg1OffsetA
+main:02018e34 SetBg0OffsetA
+main:02018e50 Is3DOn
+main:02018e60 Switch3DOff
+main:02018ea8 Switch3DOn
+main:0208c97c Use3D
+main:02018ef0 SwapGeometryBuffers
+main:02018f38 RunAfterVBlankCallback
+main:02018f7c UpdateScreens
+    In the vertical blank: sprites, visible layers, offsets.
+main:020191c8 DrawFrame
+main:0201923c RunAfterDrawCallback
+main:02019278 InitGraphics
+main:020955a8 GraphicsCallback
+main:020955ac Fader
+main:020955b0 SecondFader
+main:0209555c VisibleLayersA
+main:02095554 VisibleLayersB
+main:02019348 SetSoundMode
+    0, 1 or 2 as chosen by the player.
+main:020193ac GetSoundMode
+
+# A stop watch: +00 64-bit time, +08 running.
+main:020193bc StopWatch__read
+main:020193f8 StopWatch__stop
+main:0201943c StopWatch__start
+main:02019470 StopWatch__reset
+main:02019484 StopWatch__ctor
+main:0201949c BacklightsOff
+main:020194d0 BacklightsOn
+main:02019578 Fail
+    Shows the error screen; never returns.
+main:020195b8 InitProgram
+main:020195f0 MainLoop
+    One turn per frame: closed lid, drawing, communication, touch screen, keys,
+    scene, processes, screens; then waits.
+main:0209561c MainLoopStep
+main:020197c0 WaitForever
+    Goes on with the sound, and after 180 frames also with closing the lid.
+main:02019844 SwitchDisplayOn
+main:020198b0 HandleLid
+    Closing it plays a sound, stops the clocks after two seconds and restores
+    everything when it is opened.
+main:02019be8 RestoreBacklights
+main:02019c4c DimBacklights
+    Off, after noting their state.
+main:02019ca8 WatchCard
+main:02019cbc SleepUntilLidOpens
+main:02019cfc CardPulled
+main:02019d38 StopForever
+main:02019d4c ReportFatalError
+main:02019d74 InitGame
+main:02019edc IsLoadingFinished
+main:02019f64 StartLoading
+    r0 function, r1 argument, r2 priority, r3 stack or 0 to allocate one, stack
+    its size. The function runs in a thread of its own, or at once if one is
+    running already (returns 1).
+main:020956b8 LoadingThread
+main:0201a018 LoadCommonData
+main:0201a1dc WaitForFrame
+main:0201a1f0 WaitForVBlank
+main:0201a204 InitFrameTiming
+main:0201a254 VBlankInterrupt
+main:0208c9c0 FrameLength
+    Vertical blanks per frame.
+main:02098ea8 FrameCounter
+main:0201a2ec InitProfileOverlays
+main:0201a318 PreloadProfileOverlay
+main:0201a334 ProfileRemoved
+    r0 profile. Its overlay stays loaded until another one is needed.
+main:0201a3b4 ProfileCreated
+    r0 profile: loads the overlay its code is in.
+main:0201a474 UnloadProfileOverlay
+main:0201a4b8 LoadProfileOverlay
+main:0201a4fc OverlayOfProfile
+    r0 profile. -1 if there is nothing to load.
+main:0208c9c8 IdleProfileOverlay
+
+# An alarm that shows the error screen when the game does not call back.
+main:0201a5d4 Watchdog__onAlarm
+    Sets the alarm again if there is time left.
+main:0201a690 Watchdog__setPaused
+    r1 0 lets it run; returns the former state.
+main:0201a710 Watchdog__pause
+main:0201a720 Watchdog__restart
+main:0201a73c Watchdog__ctor
+main:0201a810 -
+    Finds the name of the running process for an empty function.
+main:02095674 Watchdog
+main:02022edc GetProfileName
+
+# Messages. A character is drawn into a buffer four bits per dot, then copied
+# to a background layer. 0xfd ends a line, 0xfe starts a control code, 0xff
+# ends the message.
+main:0201a8e0 MessageChoice
+main:0201aa18 MessageStarCount
+    Writes how many stars or rabbits there are, or how many are missing.
+main:0201ab20 MessageSymbol
+main:0201ab70 ScrollMessage
+main:0201ae74 DrawMessageLine
+main:0201b0fc CopyTextLine
+    r0 width in tiles.
+main:0201b31c PutCharacter
+    r0 character, drawn at the current place.
+main:0201b46c MeasureTextLine
+    r0 0: with the narrow font. Leaves width and length in two globals.
+main:0208cbf0 CharacterWidths
+main:0208ccf0 WideCharacterWidths
+main:0201b540 DrawTextLine
+    Up to the end of the line; runs the control codes on the way.
+main:0201b93c OpenMessageWindow
+    One step of the window growing or closing; returns 1 when it is open.
+main:0201be2c StepMessage
+    Prints, waits for keys, scrolls, or asks a question with 2 or 3 answers.
+main:0201c8a0 FindMessageTables
+main:0201c8f0 UpdateMessage
+main:0201d18c PutTextLinesB
+    r0 place, r1 middle: all lines of the current message, centred, on the
+    lower screen.
+main:0201d304 PutTextLineA
+main:0201d414 PutTextLineB
+    r0 place, r1 middle.
+main:0201e78c ResetMessageState
+main:0201e868 ShowMenuMessage
+    r0 message, printed at once in a window as large as the text.
+main:0201f000 ShowMessage
+    r0 message.
+main:0201f820 NeedsQuietMusic
+    1 for the messages during which the music is turned down.
+main:0201a878 TurnMusicUp
+main:0201a8ac TurnMusicDown
+main:0201f8e4 MessageOfCode
+    r0 code used by level data; numbers come in ranges.
+main:0201f95c ShowMessageByCode
+main:0201f980 LoadFont
+main:0201fab4 LoadMessages
+main:020957fc MessageFile
+main:020957d4 CurrentMessage
+main:020957f4 MessageText
+main:0201fae4 StartCommunication
+main:0201fb5c UpdateCommunication
+main:0209674c CommunicationStarted
+
+# Animated sprites: +00 frames (sprite, duration), +08 +0c scale, +10 count,
+# +14 frame, +18 duration, +1c time, +20 angle, +22 palette, +23 priority, +24
+# repeats, +25 running, +26 visible, +28 screens.
+main:0201ff44 SpriteAnimation__rewind
+main:0201ff54 SpriteAnimation__setFrame
+    Returns 0 behind the last one.
+main:0201ff94 SpriteAnimation__draw
+    r1 x, r2 y.
+main:02020270 SpriteAnimation__update
+main:02020328 SpriteAnimation__init
+    r1 frames and count, r2 screens (0, 1, 2 for both), r3 repeats, stack
+    running, visible.
+
+# Sprites. Two lists of 128 are filled during a frame and copied in the
+# vertical blank.
+main:0202038c FindSpriteMatrix
+    r0 list, r1 count of its values, r2 matrix. Shares equal ones; -1 if all
+    32 are in use.
+main:02020474 SpriteHeight
+    r0 size, r1 shape.
+main:02020488 SpriteWidth
+main:0202049c DrawSprites
+    r0 screen, r1 list that ends with 0xffff in the fourth halfword, r2 x, r3
+    y, stack palette, priority, scale x, scale y, angle, mode. -1 (0 for the
+    mode too) keeps what the list says.
+main:02020b2c DrawSprite
+    One sprite; like DrawSprites with one scale. Returns its entry or 0.
+main:02020fac DrawSpriteWithMatrix
+    r0 screen, r1 sprite, r2 x, r3 y, stack palette, priority, matrix or 0.
+main:02021290 ClearSprites
+main:0202136c FlushSprites
+main:020213a0 UploadSprites
+main:02021454 DrawSpritesPlain
+    r0 list, r1 x, r2 y.
+main:020214a4 DrawSpritesWithPalette
+    r3 palette, stack priority.
+main:020214f8 UseTwoSpriteLists
+main:02096760 OneSpriteList
+main:02096774 SpritesA
+main:02096b74 SpritesB
+main:02096764 SpriteCountA
+main:02096770 SpriteCountB
+
+# Particles of a level: +00 file, +04 particle manager, +08 emitters that are
+# kept alive (64 entries: +00 id, +04 effect, +0a used, +0c emitter, +10
+# callback).
+main:0202150c KeptEmitters__free
+main:02021550 KeptEmitters__link
+main:0202157c KeptEmitters__add
+main:02021660 KeptEmitters__find
+    r1 id.
+main:020216a0 KeptEmitters__freeAll
+main:020216f4 KeptEmitters__update
+    Ends those that were not asked for since the last call.
+main:02021798 KeptEmitters__ctor
+main:020217dc KeptEmitter__end
+main:02021824 KeptEmitter__start
+main:02021948 -
+    Slot 04 of the callbacks runs when the emitter was not asked for (r2 0) or
+    was; returning 0 keeps it waiting for its last particles.
+main:02021978 -
+    Moves the particles that left the view to the opposite side of it.
+main:02021b34 -
+    Keeps the particles at the height of the water.
+main:02021bac -
+    Particles that fall into the water become ripples.
+main:02021c68 -
+    Ends the particles that rise above the water.
+main:02021da0 dPa_c__level_c__cleanParticleCallback_c__ctor
+main:02021e30 -
+    Puts the particles on the ground if it is of kind 1, else ends them.
+main:02022104 dPa_c__level_c__scaleCallback_c__ctor
+main:02022188 dPa_c__level_c__simpleCallback_c__ctor
+main:020221ac dPa_c__level_c__simpleCallback_c__ctorBase
+main:020220d8 -
+    Sets +50 and +4c of the emitter from +06 and +08.
+main:020224a0 KeepWaterRipples
+    r0 x, r1 y, r2 z. Effect 0x109.
+main:02022888 KeepEmitter
+    r0 id from the last call or 0, r1 effect, r2 x, r3 y, stack z, direction or
+    0, callback or 0. To be called every frame; returns the id for the next.
+main:020226bc KeepEmitterClean
+    Arguments as KeepEmitter, up to the direction: when the emitter ends its
+    particles vanish at once.
+main:02022700 KeepEmitterAroundCamera
+    One more argument, a byte: particles that leave the view come back on the
+    other side while it is 1.
+main:020227c4 KeepEmitterOnWater
+main:02022808 KeepEmitterAboveWater
+    Particles that fall into the water make ripples.
+main:0202284c KeepEmitterUnderWater
+    Particles that rise out of the water end.
+main:02022970 GetKeptEmitter
+    r0 id, which must be valid.
+main:020229a0 SpawnEffect
+    r0 effect, r1 x, r2 y, r3 z. Lengths are divided by 8 for the library.
+main:020229e8 DrawParticles
+main:02022a28 dPa_c__level_c__update
+main:02022a48 dPa_c__level_c__load
+    Reads the particle file and sends its pictures to video memory.
+main:02022bf4 TakeParticleTextureSpace
+main:02022c3c TakeParticlePaletteSpace
+main:02022c80 TakeParticleMemory
+main:02022c9c dPa_c__level_c__dtor
+main:02022d0c dPa_c__level_c__ctor
+main:02096f74 LevelParticles
+
+# L, R, Start and Select together lead back to the title.
+main:02022fa0 CheckSoftReset
+main:02023048 FinishSoftReset
+main:020972e0 SoftResetRunning
+main:02047ee4 CreateEmitter
+    r0 particle manager, r1 effect, r2 position. 0 if no emitter is free.
+main:02047fc0 DrawEmitters
+main:02048030 UpdateEmitters
+
+# The scene that runs a level
+main:0202485c DrawNumber
+    r0 number up to three digits, r1 x, r2 y, r3 screen, stack palette.
+main:02025754 ResumeGame
+main:02025820 UpdatePauseMenu
+main:02028718 PauseGame
+main:020973bc GamePaused
+main:02093554 HaltReasons
+    0x80000000 a message, 0x40000000 a menu, 0x20000000 a cutscene.
+main:02093564 HaltReasonsOfFrame
+main:02028940 -
+    Whether a key that goes on was pressed: which ones count depends on the
+    controls; while the game is paused only Start and Select, and any other key
+    makes a noise.
+main:02028b8c UseWipeCovered
+    r0 number of a wipe.
+main:02028be8 UseWipeClear
+main:02028bc4 UseWipeOfCharacter
+main:02028c6c OpenWipe4
+main:02028ce0 CloseWipe4
+    As the second fader.
+main:02028d30 RemoveWipe4
+main:0209741c Wipes
+main:02028dd8 LeaveAfterDeath
+    Without lives left scene 8 follows.
+main:02028e9c LeaveToReturnPoint
+    r0 how the level was left.
+main:02029064 ClearActorGone
+main:020290b4 SetActorGone
+main:02029100 IsActorGone
+    r0 number of the actor in the level; negative: always 0.
+main:020975f4 GoneActors
+main:0202914c ClearLevelSwitch
+    r0 bit 0-31.
+main:0202916c SetLevelSwitch
+main:02029188 IsLevelSwitchSet
+main:02097448 LevelSwitches
+main:02029588 SetStarSlot
+main:02097508 StarSlots
+main:020295d4 CollectStar
+    r0 star of this level.
+main:020295f0 IsStarCollected
+main:02029698 CountCoins
+    Of all players.
+main:020296e0 AddCoins
+    r0 player, r1 number; at most 255.
+main:02097454 PlayerCoins
+main:0202973c AddHealth
+    r0 player, r1 change; 0x880 is all.
+main:0208fce4 PlayerHealth
+main:020297a4 SetControls
+    r0 player, r1 kind.
+main:020297d8 SetOwnControls
+main:02097594 PlayerInputs
+main:02029864 GetSkyNumber
+main:02029954 HideArea
+main:02029974 ShowArea
+main:02029994 IsAreaShown
+    r0 area.
+main:020299b0 EnterArea
+    Shows area r0 in place of the current one.
+main:0208fcc0 CurrentArea
+main:02097418 LevelAreas
+main:020299e8 AddLives
+    r0 change; stays within 0 and 100.
+main:020973ec Lives
+main:02029a14 SetNextLevelAndReturn
+    r0 level, r1 entrance, r2 star, r3 how the level was left, stack entrance
+    of this level to come back to, or -1.
+main:02029be8 SetNextLevel
+main:0208fccc NextLevel
+main:020973f8 NextEntrance
+main:02029c24 ResetPlayers
+    Four lives, full health.
+main:02029d54 StartMinigameMode
+main:02029db0 StartGame
+    r0 level, r1 entrance.
+main:02029f88 SetFogEntries
+main:02029fd4 GetCameraPoint
+main:02029fec SetCameraPoints
+main:02097360 CurrentLevel
+main:0209735c OwnPlayer
+main:020973cc GameMode
+main:020973e4 PlayerCount
+main:02097490 Players
+main:02097434 Camera
+main:02097438 LevelData
+main:02097414 LevelModel
+main:02097444 WaterHeight
+main:0202a024 LoadSky
+main:0202a08c DrawLevelTranslucent
+main:0202a190 DrawLevelOpaque
+    Only the areas that are shown.
+main:0202a300 ShareLevelTextures
+    r0 model: materials with textures of the same name use the pictures the
+    level has loaded. Returns 0 if one is missing.
+main:0202a45c LoadLevelAnimations
+main:0202a514 LoadLevelModel
+main:0202a5a4 ApplyFog
+main:0202a638 InitFog
+main:0202b74c SetFogEntry
+    r0 entry, r1 colour, r2 distance of its start, r3 of its end.
+main:0202b814 InitPlayerInputs
+main:0202caa4 GetSoundGroupOfLevel
+main:0202cae4 UnloadLevel
+main:0202cb2c PreloadLevel
+main:0202cb54 LoadLevel
+    r0 level: its overlay and those of the objects in it.
+main:0202cbf0 ForEachLevelOverlay
+    r0 function, r1 level.
+main:0208fcd8 LevelOverlay
+main:02073594 LevelOverlays
+main:02073664 LevelObjectOverlays
+main:0202cd98 GetLevelName
+    Only for the error screen.
+
+# Scenes
+main:0202ce34 UseMainFader
+main:0202ce60 SetFader
+    r0 fader; takes over whether the screen is covered.
+main:020976b8 CurrentFader
+main:020976e4 MainFader
+main:0202ceec CreateNextScene
+main:0202cf80 InitScenes
+main:0202cfc8 ChangeScene
+    r0 profile, r1 parameter, r2 colour of the fader.
+main:0202cfec SetNextScene
+    Returns 0 if it was requested already.
+main:0209020c NextScene
+main:020976b4 NextSceneParameter
+main:020976bc CurrentScene
+main:0202d054 -
+    Fades out and removes the scene when another one is asked for; holds it
+    until its children are created, then fades in. Also runs the soft reset.
+main:0202d348 InitSceneGraphics
+main:0202d3bc AssignLevelBanks
+main:0202d40c DisableAllBanks
+
+# dWipe_c: +0f running, +10 phase (1 closing 2 closed 3 opening 4 open), +14
+# shape (2 circle, else star; 1 plain fade), +18 next shape, +1c size, +20
+# speed, +24 acceleration.
+main:0202d91c dWipe_c__setShape
+    r1 shape; waits while the wipe is moving.
+main:0202d994 dWipe_c__reset
+main:0202d9c8 StopMainWipe
+main:0202db14 dWipe_c__computeCircle
+main:0202dc20 dWipe_c__computeStar
+main:0202df10 dWipe_c__computeRows
+main:0202df44 WipeHBlankInterrupt
+    Gives the two windows new borders in every line.
+main:0202e024 SwapWipeRows
+main:02097744 WipeRows
+main:0202e20c dWipe_c__startWindows
+main:0202e7b0 dWipe_c__stopWindows
+main:0202e8c0 dWipe_c__ctor
+
+# Quaternions: x, y, z, w
+main:0202e9cc QuaternionBetween
+    r0 result, r1 and r2 directions: the turn from one to the other.
+main:0202eb78 BlendQuaternions
+    r0, r1, r2 weight of the second, r3 result; not normalized.
+main:0202ec6c MultiplyQuaternions
+main:0202ee44 QuaternionToMatrix43
+main:0202ee68 QuaternionToMatrix33
+main:0202f0d0 NormalizeQuaternion
+main:0202f180 DrawConnectionError
+main:0202f3e0 ShowConnectionError
+    The connection to the other consoles is lost; never returns.
+main:0202f488 DrawSignalStrength
+main:0202f520 InitPlayerSlots
+    r0 number of players.
+main:0202f5a8 FindPlayerSlot
+
+# Collision. A dBgCh asks, the dBgW objects (0 the level, 1-23 platforms)
+# answer, a dBgPi describes the polygon that was found.
+# dBgCh: +04 which special polygons to notice, +08 +0c an actor whose own
+# platform is ignored.
+main:02033d18 dBgCh__isOwnPlatform
+main:02033d58 dBgCh__copySettings
+main:02033d74 dBgCh__setActor
+main:02033e94 dBgCh__dtorBase
+main:02033ed8 dBgCh__ctor
+main:02033e60 dBgCh__noticeBit5Polygons
+main:02033e4c dBgCh__ignoreBit5Polygons
+
+# dBgCh_Actr, all an actor needs: +10 flags, +14 actor, +18 radius, +1c height
+# of the centre, +20 sphere, +90 what was touched, +94 floor, +134 line.
+main:02033fac -
+    Bit 5 of the attributes of the floor.
+main:02033fbc dBgCh_Actr__touchesFloor
+main:02033fc8 dBgCh_Actr__touchesWall
+main:02033fd4 dBgCh_Actr__touchesCeiling
+main:02033fe8 dBgCh_Actr__getCeiling
+    A dBgPi.
+main:02033ff8 dBgCh_Actr__getWall
+main:02034008 dBgCh_Actr__getFloor
+main:02034020 dBgCh_Actr__setHeight
+main:02034028 dBgCh_Actr__setRadius
+main:0203403c dBgCh_Actr__stopOnLanding
+main:02034050 dBgCh_Actr__keepSpeedOnLanding
+main:02034064 dBgCh_Actr__hasLeftGround
+main:02034070 dBgCh_Actr__setLeftGround
+main:02034084 dBgCh_Actr__isOnGround
+main:02034090 dBgCh_Actr__clearOnGround
+main:020340a4 dBgCh_Actr__setOnGround
+main:020340b8 dBgCh_Actr__hasLanded
+    Only in the frame it happens.
+main:020340c4 dBgCh_Actr__clearLanded
+main:020340d8 dBgCh_Actr__setLanded
+main:020340ec dBgCh_Actr__clearGroundState
+main:020341dc dBgCh_Actr__noticeBit5Polygons
+main:020341bc dBgCh_Actr__ignoreBit5Polygons
+main:020341fc dBgCh_Actr__setPosition
+    r1 new position of the actor, taken as its last one too, so that nothing
+    is checked on the way.
+main:02034238 dBgCh_Actr__clear
+main:02035718 dBgCh_Actr__land
+    r1 whether it was on the ground before. Stops the fall unless flag 0x80 is
+    set.
+main:020358f0 dBgCh_Actr__set
+    r1 actor, r2 radius, r3 height of the centre, stack pointers to the angles
+    that a moving platform turns.
+main:02035998 dBgCh_Actr__ctor
+main:02036964 dBgCh_Actr__updateInLevel
+    The sphere against the level only. All of these push the actor out of
+    walls, set the ground state and put it on the floor.
+main:02036970 dBgCh_Actr__update
+    The sphere against the level and the platforms; carried along by the
+    platform it stands on.
+main:0203694c dBgCh_Actr__updateInLevelFast
+    Also a line from the last position, for things that move faster than their
+    size.
+main:02036958 dBgCh_Actr__updateFast
+main:02036940 dBgCh_Actr__updatePlayer
+
+# dBgCh_Gnd, the floor below a point: +38 point, +44 height found, +4c how far
+# to look down
+main:020359cc dBgCh_Gnd__clear
+main:020359f4 dBgCh_Gnd__set
+    r1 point, r2 actor or 0.
+main:02035ad8 dBgCh_Gnd__ctor
+main:02037110 dBgCh_Gnd__check
+    Returns whether there is one; the height is at +44, the polygon at +10.
+main:02037070 dBgCh_Gnd__checkLevel
+
+# dBgCh_Lin, the first polygon a line hits: +38 line, +54 point, +60 length
+main:02035b38 dBgCh_Lin__getPoint
+    r0 result.
+main:02035b54 dBgCh_Lin__setPoint
+main:02035bd8 dBgCh_Lin__set
+    r1 start, r2 end, r3 actor or 0.
+main:02035d18 dBgCh_Lin__ctor
+main:02036a18 dBgCh_Lin__check
+main:0203697c dBgCh_Lin__checkLevel
+
+# dBgCh_SphCrr, a sphere to be pushed out: +38 sphere, +4c push, +58 +64 its
+# limits, +70 what was touched, +74 floor, +9c wall, +c4 ceiling
+main:02035d94 dBgCh_SphCrr__setCeiling
+main:02035de8 dBgCh_SphCrr__getCeiling
+main:02035df0 dBgCh_SphCrr__setWall
+main:02035e44 dBgCh_SphCrr__getWall
+main:02035e4c dBgCh_SphCrr__setFloor
+main:02035ea0 dBgCh_SphCrr__getFloor
+main:02035f6c dBgCh_SphCrr__getLimits
+main:02035fa0 dBgCh_SphCrr__computePush
+main:02035fd4 dBgCh_SphCrr__extendLimits
+main:02036084 dBgCh_SphCrr__clearPush
+main:020360c4 dBgCh_SphCrr__clear
+main:0203615c dBgCh_SphCrr__set
+    r1 centre, r2 radius, r3 actor or 0.
+main:02036274 dBgCh_SphCrr__ctor
+main:02036d44 dBgCh_SphCrr__check
+main:02036c04 dBgCh_SphCrr__checkLevel
+
+# dBgPi: +04 attribute word of the polygon, +08 .., +0c normal, +18 number of
+# the polygon, +1a of the dBgW, +1c +20 +24 its file number, actor and object
+main:02036320 dBgPi__getNormal
+main:02036328 dBgPi__copyNormal
+    r0 the part from +04 on, r1 result.
+main:02036394 -
+    Bits 19-23 of the attributes.
+main:020363a4 -
+    Bits 15-18 of the attributes.
+main:020363b4 -
+    Bits 12-14 of the attributes.
+main:020363c4 -
+    Bits 6-11 of the attributes.
+main:020363d4 -
+    Bit 5 of the attributes: only noticed by a dBgCh with flag 2 at +04.
+main:020363e0 -
+    Bits 0-4 of the attributes.
+main:020364a0 dBgPi__getActor
+main:020364a8 dBgPi__getActorSerial
+main:020364b0 dBgPi__getPlatform
+main:020364f0 dBgPi__isValid
+main:02036548 dBgPi__setPlatform
+main:02036574 dBgPi__copyFrom
+main:020365c8 dBgPi__copyTo
+main:0203661c dBgPi__clear
+main:020366c8 dBgPi__ctor
+main:020366f8 dBgPi__ctorBase
+main:02036648 dBgPi__dtorBase
+main:02036790 dBgPi__touchPlatform
+    r1 actor that landed: calls the function at +1c of the platform.
+main:020367f4 dBgPi__isPlatformThere
+main:02036880 dBgPi__carry
+    r1 position, r2 and r3 angles or 0: moves them along with the platform.
+main:0203795c SlopeKind
+    r0 height of a normal: 0 floor (above 0.375), 1 wall, 2 ceiling (-0.8 and
+    below).
+
+# dBgW: +04 actor, +08 file number, +0c radius or -1.0, +10 height of the
+# centre, +14 place in the list (24 none), +18 function that carries an actor,
+# +1c function called when one lands
+main:0203730c dBgW__remove
+main:02037350 dBgW__add
+    r1 actor. Returns 0 if all 24 places are in use.
+main:020373c0 ClearPlatforms
+main:020373e4 InitPlatforms
+main:02098d78 Platforms
+main:02037408 CarryByMovement
+    Functions for +18 of a platform: r3 position, stack two angles.
+main:02037468 CarryAndTurn
+main:020374c4 TurnWithPlatform
+main:02037514 CarryPosition
+main:02037560 dBgW__setCentreHeight
+main:02037558 dBgW__getCentreHeight
+main:02037568 dBgW__getRadius
+main:02037578 dBgW__getActorSerial
+main:02037588 dBgW__getLandingFunction
+main:02037598 dBgW__getCarryFunction
+main:02037570 dBgW__setRadius
+main:02037580 dBgW__getActor
+main:02037590 dBgW__setLandingFunction
+main:020375a0 dBgW__setCarryFunction
+main:020375a8 dBgW__isAdded
+main:02037654 IsPolygonIgnored
+main:020377c8 dBgW__setActor
+main:020377f0 dBgW__init
+main:02037824 dBgW__dtorBase
+main:02037868 dBgW__ctor
+
+# dBgW_Kc: +20 collision file, +54 matrix of a dBgW_KcMbg, +e4 the inverse of
+# its last one, +50 scale, +114 +116 angle and turn, +118 +124 position and
+# movement
+main:020378bc dBgW_Kc__set
+main:020379c4 dBgW_Kc__dtorBase
+main:02037a5c dBgW_Kc__ctor
+main:02037a90 dBgW_Kc__ctorBase
+main:020380d8 dBgW_KcMbg__move
+    r1 new matrix, r2 new angle.
+main:02038398 dBgW_KcMbg__set
+    r1 file, r2 matrix, r3 scale, stack angle, material table.
+main:0203864c dBgW_KcMbg__ctor
+main:02038670 dBgW_KcMbg__ctorBase
+main:020385d8 dBgW_KcMbg__dtorBase
+main:02038c80 dBgW_KcMbgSclY__setHeight
+main:02038c78 dBgW_KcMbgSclY__getHeight
+main:02038cac dBgW_KcMbgSclY__set
+main:02038d34 dBgW_KcMbgSclY__ctor
+main:02038d58 dM3dGSph__getCentre
+main:02038d74 dM3dGSph__setRadius
+main:02038d7c dM3dGSph__set
+main:02038da8 dM3dGSph__setCentre
+main:02038dc4 dM3dGSph__dtorBase
+main:02038e08 dM3dGSph__ctor
+main:02038e18 dM3dGSph__ctorBase
+
+# Paths: +00 first point, +02 number of points, +05 bit 7 and seven more bits
+main:02038e28 Path__set
+    r1 number of the path in the level.
+main:02038e48 SetPaths
+main:02038e64 GetPathPoints
+main:02038e74 SetPathPoints
+main:02038e84 Path__getPoint
+    r1 result, r2 number of the point.
+main:02038f08 Path__getPointCount
+main:02038f1c Path__ctor
+main:02038f64 CountDownHalfword
+    Returns the new value; stays 0.
+main:02038f7c CountDownByte
+main:02038f94 TurnTowards
+    r0 pointer to an angle, r1 target, r2 step. Returns 1 when it is there.
+
+main:02039b5c SetRandomSeed
+main:02039b64 GetTouchPoint
+main:02039cbc ClearTouchState
+main:02039d08 UpdateTouchState
+main:02039d68 StartTouchScreen
+main:02039df8 ClearKeys
+main:02039e24 UpdateKeys
+    For four players. Opposite directions cancel each other.
+main:02098f50 PlayerKeys
+    Per player: held, newly pressed.
+main:02098f40 ReleasedKeys
+main:02098f3c SoftResetKeys
+main:02098ee0 TouchState
+    Per player: touching, changed, x, y.
+main:02098f38 KeyPlayer
+
+# What the consoles tell each other every frame, 0x24 bytes per player: +00
+# frame, +04 touch, +0c flags, +0e keys, +10 angle of the camera, +12 18 bytes.
+main:0203b928 ReportConnectionError
+    Unless r0 is set. Returns whether to go on waiting: always in a download
+    game or with r0 set.
+main:0203bab8 IsDownloadGame
+    Or a console that joined one.
+main:0203baf8 IsNotDownloadGame
+main:0203bb70 SetConnectionMode
+main:0203bb80 GetConnectionMode
+main:0203bbc4 TestConnectionStatus
+    r0 bits.
+main:0203bbe0 GetOwnPlayerNumber
+main:0203bbf0 GetConnectedPlayers
+main:0203bc00 GetPlayerTouch
+main:0203bc18 GetExchangeFrame
+main:0203bc28 GetPlayerKeys
+main:0203bc40 SendCameraAngle
+main:0203bc68 GetPlayerCameraAngle
+main:0203bc50 SetPlayerCameraAngle
+main:0203bc80 SendByte
+    r0 place 0-17, r1 value.
+main:0203bc90 GetPlayerByte
+    r0 player, r1 place.
+main:0203bca8 InitExchange
+main:0203c074 ExchangeInput
+main:0203c1e0 ExchangeWithSelf
+main:02099008 ConnectionStatus
+main:02099214 PlayerPackets
+main:02099100 OwnPacket
+
+# Heaps: free functions and the classes mHeap::Heap_t, ExpHeap_t, SolidHeap_t.
+main:02098f98 DefaultHeap
+main:02098f9c RootHeap
+main:02098fa4 SavedDefaultHeap
+main:0203a360 FreeToDefaultHeap
+main:0203a370 Allocate
+    r0 size; default heap, alignment 4.
+main:0203a384 AllocateAligned
+    r0 size, r1 alignment; default heap.
+main:0203a3bc AllocateFromHeap
+    r0 size, r1 alignment (negative: from the far end), r2 heap or 0 for the
+    default heap.
+main:0203a420 GetBlockSize
+    r0 heap, r1 block.
+main:0203a42c HeapFree
+    r0 heap, r1 block.
+main:0203a438 HeapAllocate4
+main:0203a448 HeapAllocate
+    r0 heap, r1 size, r2 alignment.
+main:0203a454 RestoreDefaultHeap
+    Undoes CreateSolidHeapAsDefault.
+main:0203a490 CreateSolidHeapAsDefault
+    CreateSolidHeap, then makes the new heap the default one. The old one goes
+    to 02098fa4, so this does not nest.
+main:0203a4d0 SetDefaultHeap
+    Returns the previous one.
+main:0203a544 ShrinkHeap
+main:0203a5a4 SetHeapGroup
+    Returns the previous group number.
+main:0203a5f0 mHeap__Heap_t__callBlockSize
+main:0203a6ac mHeap__Heap_t__callFree
+main:0203a6ec ResizeHeapBlock
+    r0 heap, r1 block, r2 new size.
+main:0203a780 LargestFreeBlock
+main:0203a7a8 mHeap__Heap_t__callV1c
+main:0203a840 mHeap__Heap_t__callAllocate
+    Reports an error through 02019578 if there is no room, and still returns 0.
+main:0203a8a8 DestroyHeapVeneer
+main:0203a8b4 DestroyHeap
+    Also gives the memory back to the parent heap, if there is one.
+main:0203a8fc CreateSolidHeap
+    r0 size, r1 parent heap or 0 for the default heap, r2 alignment. The heap
+    object takes the first 0x18 bytes of the block. Returns 0 on failure.
+main:0203a9a0 CreateExpHeap
+    The same for an expandable heap.
+main:0203aa44 CreateExpHeapAt
+    r0 address, r1 size. The heap has no parent.
+main:0203ab6c mHeap__Heap_t__dtorBase
+main:0203abb0 mHeap__SolidHeap_t__ctor
+main:0203abdc mHeap__ExpHeap_t__ctor
+main:0203ac08 mHeap__Heap_t__ctor
+    +04 start and +08 size of the memory, +0c parent heap, +14 handle of the
+    underlying heap (set by the derived classes).
+main:0203ac3c InitRootHeap
+main:0203ac58 CreateRootHeap
+    Makes an expandable heap out of all that is left of the main arena, and
+    makes it the default heap.
+main:0203ad14 OperatorDelete2
+main:0203ad2c OperatorNew2
+main:0203ad38 OperatorNew
+main:0203ad44 OperatorDeleteBody
+main:0203ad60 OperatorNewBody
+    Default heap, alignment 4.
+
+# The heaps underneath. The handle starts with one of the magics EXPH and
+# FRMH.
+main:0204c010 UnlinkHeap
+main:0204c02c InitHeapHeader
+    r0 heap, r1 magic, r2 start, r3 end, option byte on the stack. Enters the
+    heap in the list of the heap around it.
+main:0204c0c0 HeapListFor
+    The child list of the innermost heap that contains r0, or the root list.
+main:0204c0ec FindHeapAround
+    r0 list, r1 address. Searches the children as well.
+main:0204c15c ExpHeapBlockSize
+main:0204c164 ExpHeapVisitBlocks
+    r0 heap, r1 function (block, heap, argument), r2 argument.
+main:0204c1b8 ExpHeapGetGroup
+main:0204c1c0 ExpHeapSetGroup
+main:0204c1d0 ExpHeapLargestFree
+    r0 heap, r1 alignment.
+main:0204c258 ExpHeapTotalFree
+main:0204c280 ExpHeapFree
+main:0204c2c0 ExpHeapResize
+main:0204c448 ExpHeapAllocate
+    r0 heap, r1 size, r2 alignment; negative alignment allocates from the end.
+main:0204c48c ExpHeapDestroy
+main:0204c498 ExpHeapCreate
+    r0 address, r1 size, r2 options. Returns 0 below 0x4c usable bytes.
+main:0204c4e4 ExpHeapReleaseRegion
+    r0 heap, r1 (start, end). Joins the region with free neighbours. Returns 0
+    if the result is too small for a block header.
+main:0204c5dc ExpHeapAllocateFromEnd
+main:0204c6a0 ExpHeapAllocateFromStart
+    Takes the smallest block that fits, or the first one if bit 0 of the
+    halfword at heap +36 is clear.
+main:0204c768 ExpHeapCarveBlock
+main:0204c900 ExpHeapInit
+main:0204c988 ExpHeapMakeBlock
+    r0 (start, end), r1 magic. Header: 16 bytes with magic, size, previous and
+    next block.
+main:0204c9b8 ExpHeapInsertBlock
+main:0204c9e8 ExpHeapRemoveBlock
+main:0204ca10 ExpHeapBlockRegion
+    r0 result (start, end), r1 block; includes the alignment gap before it.
+main:0204ca3c FrameHeapResize
+main:0204cae0 FrameHeapFit
+    Moves the end of the heap down to what is used and returns the new size, or
+    0 if something was allocated from the end.
+main:0204cb14 FrameHeapRestoreState
+    r0 heap, r1 tag or 0 for the newest state. Returns 0 if there is none.
+main:0204cb70 FrameHeapSaveState
+main:0204cbc8 FrameHeapLargestFree
+main:0204cc08 FrameHeapFree
+    r0 heap, r1 bit 0: everything allocated from the start, bit 1: from the end.
+main:0204cc48 FrameHeapAllocate
+main:0204cc90 FrameHeapDestroy
+main:0204cc9c FrameHeapCreate
+main:0204cce8 FrameHeapFreeEnd
+main:0204cd18 FrameHeapFreeStart
+main:0204cd30 FrameHeapAllocateFromEnd
+main:0204cdac FrameHeapAllocateFromStart
+main:0204ce2c FrameHeapInit
+
+# Animation frames: dExtFrameCtrl_c (+04 length in frames << 12 with the mode
+# in the top two bits, +08 frame and +0c speed, both 20.12).
+main:02015658 dExtAnmMaterial_c__bind
+    r0 model file, r1 animation: replaces the names in the animation by
+    material numbers. Static.
+main:02015664 dExtAnmMaterial_c__apply
+    Writes the current frame to the materials of the instance r1.
+main:02015688 dExtAnmMaterial_c__setAnimation
+    r1 animation, r2 mode, r3 speed, start frame on the stack. If r1 is
+    already playing only the mode and the speed change.
+main:0201572c dExtAnmMaterial_c__ctor
+main:02015758 dExtAnmTexSRT_c__bind
+main:02015764 dExtAnmTexSRT_c__apply
+main:02015788 dExtAnmTexSRT_c__setAnimation
+main:0201582c dExtAnmTexSRT_c__ctor
+main:02015858 dExtAnmTexPat_c__bind
+main:02015864 dExtAnmTexPat_c__apply
+main:02015888 dExtAnmTexPat_c__setAnimation
+main:0201592c dExtAnmTexPat_c__ctor
+main:02015958 dExtFrameCtrl_c__copy
+main:02015974 dExtFrameCtrl_c__passes
+    r1 frame number: 1 if the next step will reach or cross it. Handles both
+    directions and the wrap of a looping animation.
+main:02015aa8 dExtFrameCtrl_c__isAtEnd
+main:02015ac8 dExtFrameCtrl_c__getMode
+main:02015ad4 dExtFrameCtrl_c__setMode
+    r1 = 0 loops, anything else in the top two bits stops at the end.
+main:02015ae8 dExtFrameCtrl_c__getLength
+main:02015afc dExtFrameCtrl_c__start
+    r1 length, r2 mode, r3 speed, start frame (halfword) on the stack.
+main:02015b18 dExtFrameCtrl_c__advance
+    Adds the speed. Looping: modulo the length, also backwards; otherwise the
+    frame stays between 0 and just below the length.
+main:02015b90 dExtFrameCtrl_c__dtorBase
+main:02015bd4 dExtFrameCtrl_c__ctor
+main:02015bf4 dExtFrameCtrl_c__ctorBase
+
+# Models. The classes from dExtSimpleModel_c on hold a model instance at +08
+# (see 020443ac) and the world matrix at +1c.
+main:02015c14 DrawShadows
+    Draws every queued shadow volume twice, first its back and then its front
+    faces, and closes the queue.
+main:02015cf0 ClearShadowQueue
+    Empties the queue at 02094ff4 and opens it again.
+main:02015d40 dExtShadowModel_c__enqueue
+    r1 pointer to the world matrix, r2 r3 and stack the size, then the alpha
+    byte. Does nothing once the queue has been drawn.
+main:02094ff4 ShadowQueue
+main:02094fec ShadowsDrawn
+main:02015d98 dExtShadowModel_c__useModelA
+    Takes one of the two shadow volumes that lie in overlay 1.
+main:02015db4 dExtShadowModel_c__useModelB
+main:02015dd0 -
+    All instances of one shadow file share a render instance.
+main:02015f44 dExtShadowModel_c__ctor
+main:02015f78 dExtCommonModel_c__setPolygonId
+main:02015f88 dExtCommonModel_c__setPolygonFlags
+main:02015fe0 dExtCommonModel_c__draw
+    r1 scale vector or 0.
+main:020160e0 dExtCommonModel_c__ctor
+main:02016130 dExtAnm2Model_c__copyAnimations
+    From r1; r2 and r3 are animations to use instead, or 0.
+main:02016168 dExtAnm2Model_c__releaseBone
+    Bone r1 follows the main animation again.
+main:02016180 dExtAnm2Model_c__overrideBone
+    From bone r1 downwards the second animation is used, at its present frame.
+main:020161a0 dExtAnm2Model_c__setSecondAnimation
+main:0201627c dExtAnm2Model_c__ctor
+    +64 second animation, +68 its frame control.
+main:020162bc dExtBlendAnmModel_c__setAnimation
+    r1 animation, r2 frames to blend over, r3 mode, then speed and start frame
+    on the stack.
+main:02016358 dExtBlendAnmModel_c__advance
+main:020164a0 dExtBlendAnmModel_c__allocateBlend
+    A second set of bone matrices; returns 0 if there is no memory.
+main:020165b0 dExtBlendAnmModel_c__ctor
+    +64 weight of the new animation (0x1000: blending is over), +68 step of
+    the weight, +6c second set of matrices.
+main:020165f0 dExtAnmModel_c__copyAnimation
+main:02016624 dExtAnmModel_c__setAnimation
+    r1 animation, r2 mode, r3 speed, start frame on the stack. If r1 is
+    already playing only the mode and the speed change.
+main:02016680 dExtAnmModel_c__applyAnimation
+main:02016778 dExtAnmModel_c__dtorBase
+main:02016834 dExtAnmModel_c__ctor
+    +50 frame control, +60 animation.
+main:02016874 dExtAnmModel_c__ctorBase
+main:020168b4 dExtSimpleModel_c__setMaterialEmission
+main:020168d0 dExtSimpleModel_c__setEmission
+main:020168e0 dExtSimpleModel_c__setAmbient
+main:020168f0 dExtSimpleModel_c__setDiffuse
+main:02016900 dExtSimpleModel_c__showPart
+    r1 bone, r2 which of the shapes of that bone.
+main:02016934 dExtSimpleModel_c__hidePart
+main:02016968 dExtSimpleModel_c__setPolygonMode
+main:02016978 dExtSimpleModel_c__setAlpha
+main:02016988 dExtSimpleModel_c__setMaterialPolygonId
+main:02016998 dExtSimpleModel_c__setPolygonId
+main:020169a8 dExtSimpleModel_c__clearPolygonFlags
+    Clears the bits r1 of the polygon attributes of all materials.
+main:02016a00 dExtSimpleModel_c__setPolygonFlags
+main:02016a54 -
+    World matrix times the camera matrix at 020934ec, then draws. r1 is a
+    scale vector or 0.
+main:02016a94 -
+    r1 matrix for the root bone.
+main:02016ad4 -
+    r1 model file, r2 not 0: with fog, r3 polygon id or a negative number.
+    Returns 0 if there is no memory for the instance.
+main:02016b84 dExtSimpleModel_c__dtorBase
+main:02016c34 dExtSimpleModel_c__ctor
+main:02016c84 dExtSimpleModel_c__ctorBase
+main:02016cd4 ClearModelTable
+    Forgets every known model file and frees the shared render instances.
+main:02016d4c GetSharedModelInstance
+    r0 model file. Makes the instance on the first call.
+main:02016de4 FindOrRegisterModel
+    Looks the model file r0 up in a table of (file, shared instance, its
+    memory). A new one is entered and, if the word at 0208c390 is not 0, its
+    textures are sent to video memory.
+main:02094ff8 ModelTableCount
+main:02094ffc ModelTable
+main:02016e78 dExtModel_c__load
+    r1 file id, r2 and r3 as for setModel. The object owns the file (+04).
+main:02016eb0 dExtModel_c__callSetModel
+main:02016ed0 dExtModel_c__setLoadedModel
+main:02016f3c DropModelTextures
+    Shrinks the block of a loaded model file to the part that is still needed
+    once the textures are in video memory.
+main:02016f94 dExtModel_c__dtorBase
+main:0201702c dExtModel_c__ctor
+
+# Screen fades. dFader_c: +04 level (0 clear to 0x1000 covered), +08 step.
+main:02017154 dFdDummy_c__ctor
+main:0201719c dFdWipe_c__loadModel
+main:0201735c dFdWipe_c__ctor
+main:020173bc -
+    Blends both screens with black, or with white if the halfword +0c is set.
+main:02017450 dFdColor_c__dtorBase
+main:020174c4 dFdBrightness_c__step
+    Moves the level by the size of the step to 0x1000 or, for a negative step,
+    to 0.
+main:020176a0 dFdBrightness_c__dtorBase
+main:02017714 dFader_c__dtorBase
+
+# Shared files: +00 file id, +02 number of users, +04 data.
+main:02017758 AcquireModelOnly
+    AcquireModel without entering the file in the model table.
+main:020177a8 ModelOnlyRef__ctor
+main:020177c0 AcquireTexturePattern
+main:020177f8 TexturePatternRef__dtor
+main:02017810 TexturePatternRef__ctor
+main:02017828 AcquireAnimation
+    Loads a bone animation for the first user.
+main:02017860 AnimationRef__dtor
+main:02017878 AnimationRef__ctor
+    r0 object, r1 file id. Static constructors build hundreds of these.
+main:02017890 AcquireModelInto
+    r0 reference, r1 model object, r2 fog. Releases the file again if the
+    model object cannot be set up.
+main:02017918 AcquireModel
+    Returns the file. For the first user the offsets in it become pointers,
+    it enters the model table and its textures are dropped from main memory.
+main:02017968 DropFileRefTextures
+main:02017978 ModelRef__dtorBase
+main:02017990 ModelRef__dtor
+main:020179a8 ModelRef__ctor
+main:020179c0 ModelRef__ctorBase
+main:020179d8 AcquireCollision
+main:02017a10 CollisionRef__dtor
+main:02017a28 CollisionRef__ctor
+main:02017a40 ReleaseFile
+    One user less; the last one frees the data.
+main:02017aa0 AcquireFile
+    Loads the file for the first user, returns the data. Fails at 255 users.
+main:02017b00 FreeFileRef
+main:02017b30 LoadFileRef
+    Loads and, if necessary, decompresses the file to a block aligned to 32
+    bytes (or 4 for a compressed one).
+main:02017ce8 InitFileRef
+main:02017d10 FileRef__dtor
+    Frees nothing.
+main:02017d24 FileRef__ctor
+
+# Overlays: a table of 12 entries (id, start, size).
+main:020954c4 LoadedOverlays
+main:02017d40 ClearLoadedOverlays
+main:02017d74 UnloadOverlayIfLoaded
+main:02017e14 UnloadOverlayAndErase
+    An error if the overlay r0 is not loaded. Runs its destructors and
+    overwrites its memory.
+main:02017eb0 EraseOverlayMemory
+    Fills it with 0xe6000010, an undefined instruction.
+main:02017f08 LoadOverlay
+    r0 overlay id. An error if it overlaps one that is loaded.
+main:02018940 ReadAndStartOverlay
+main:0201899c ReadOverlay
+main:02018a38 FindOverlayInfo
+    r0 result, r1 processor (0 ARM9), r2 id; from memory if the overlay table
+    was preloaded, else from the card.
+main:02018af4 ReadOverlayInfoFromCard
+
+# Files. An id below 0x8000 goes through the table at 020954c0 to the number in
+# the ROM; from 0x8000 on it is a file in one of eight archives.
+main:0208c8d4 Archives
+    Eight entries: +00 loaded archive, +04 its heap, +08 first and +0a behind
+    the last file id, +0c name, +10 path.
+main:0208c7ac TemporaryArchive
+main:020954c0 RomFileNumbers
+main:020954b8 RomArchive
+main:02017fe0 LoadCompressedFileTo
+    r0 file id, r1 destination; returns the size. The file must be compressed.
+main:02018024 FreeFile
+    0 is allowed.
+main:0201804c LoadFile
+    r0 file id; returns a new block. Decompresses files that start with the
+    magic LZ77. Writes the data cache back.
+main:0201805c LoadFileNoFlush
+main:0201806c LoadFileById
+    r1 not 0: write the data cache back.
+main:02018150 LoadFileToLimited
+    r0 file id, r1 destination, r2 most bytes. Copies the file as it is.
+main:0201818c LoadFileTo
+main:0201819c LoadFileByPath
+main:020181cc LoadFileByRomId
+main:0201822c LoadOpenFile
+main:02018314 LoadPathToLimited
+main:02018354 LoadRomIdToLimited
+main:020183c0 ReadOpenFileTo
+main:02018448 IsCompressed
+    1 if the data starts with the four letters LZ77.
+main:02018478 MakeRomFileId
+main:020184a0 OpenFileById
+    r0 file object, r1 file id. Loads the archive for the time being if it is
+    not there.
+main:020185a0 FindInArchive
+    Returns where a file of an archive lies in memory, 0 for other files.
+main:02018650 UnloadTemporaryArchive
+main:02018690 UnloadAllArchives
+main:020186d4 UnloadArchive
+main:02018718 LoadArchive
+    r0 archive number; into the present default heap. Returns 1 if loaded.
+main:02018778 UnmountAndFreeArchive
+main:020187a4 ReadAndMountArchive
+    r0 name, r1 path, r2 heap.
+main:02018860 SetRomArchiveFromPath
+main:02018894 RomFileNumber
+main:020188b0 SetRomFileNumber
+main:020188c8 AllocateRomFileNumbers
+main:02018914 InitFiles
+main:02018934 UncompressedSize
+    From the word behind the magic.
+main:0204ce7c OpenArchiveFile
+main:0204cec0 ArchiveFileData
+    r0 archive, r1 file number; 0 if there is no such file.
+main:0204cee8 UnmountNarc
+main:0204cf18 MountNarc
+main:0204d074 IsArchiveValid
+    Checks the magic NARC, the byte order and the version.
+
+# Particle library. A manager holds +04 the running emitters, +0c free
+# emitters (0x78 bytes), +14 free particles (0x44 bytes), +1c effects (0x20
+# each), +20 textures (0x14 each), +24 +26 their numbers. A particle: +08
+# place, +14 offset from it, +20 speed, +2c life, +2e age, +30 +34 scale,
+# +36 +38 angle and turn, +3a colour, +40 opacity. Ages are passed as 0-255.
+main:02047e38 EmitNow
+main:02047e50 RemoveEmitter
+    r0 manager, r1 emitter: its particles are freed at once.
+main:02048100 LoadParticlePalettes
+    r1 function that finds the space.
+main:020481b4 LoadParticleTextures
+    r1 function that finds the space.
+main:02048254 ReadParticleFile
+    r0 manager, r1 file: finds the parts of every effect and texture.
+main:020485a0 CreateParticleManager
+    r0 function that finds memory, r1 number of emitters, r2 of particles, r3
+    and stack first and last polygon number.
+main:020486a0 DrawEmitter
+main:02048808 UpdateEmitter
+main:02048f04 InitEmitter
+    r1 effect, r2 position.
+main:02049014 SetParticleTexture
+main:0204a3dc EmitChildParticles
+    r0 particle they come from, r1 emitter, r2 free particles.
+main:0204a65c EmitParticles
+    r0 emitter, r1 free particles.
+main:0204b190 FadeChildParticle
+main:0204b1dc ScaleChildParticle
+main:0204b228 AnimateParticleTexture
+main:0204b28c AnimateParticleOpacity
+main:0204b36c AnimateParticleColour
+main:0204b518 AnimateParticleScale
+main:0204b5a8 PullParticleTogether
+    Moves the particle a fraction of the way to a point.
+main:0204b654 ParticleHitsPlane
+    At a certain height the particle ends or bounces.
+main:0204b758 TurnParticle
+    Around the x, y or z axis.
+main:0204b830 AttractParticle
+    Changes the speed towards a point.
+main:0204b8c4 ShakeParticle
+    Adds a random speed every few frames.
+main:0204b988 AccelerateParticle
+main:0204b9c0 ParticleList__remove
+    Returns the element.
+main:0204ba30 ParticleList__takeFirst
+    0 if the list is empty.
+main:0204ba78 ParticleList__addFirst
+main:0204bac8 RandomDirectionInPlane
+    r0 result, of length 1; z is 0.
+main:0204bb24 RandomDirection
+
+# Processes and the lists they are in
+main:020410c0 CreateRootObject
+    r0 profile, r1 parameter, r2 group.
+main:020410d8 CreateChildObject
+    r0 profile, r1 parent, which must not be 0, r2 parameter, r3 group.
+main:02041108 CallProfileRemoved
+main:0204113c CallProfileCreated
+main:0209cc18 ProfileCreatedHook
+main:0209cc1c ProfileRemovedHook
+main:020412a0 HasUncreatedChild
+main:02041494 StartObject
+    Runs create; if it is not finished the object is put in the list of those
+    that are asked again in the next frames.
+main:020418ec GetParentObject
+main:0204195c UpdateObjectLists
+    Hands the pause flags down from the parent, moves the object into the lists
+    it belongs to, or to that of removal together with its children.
+main:02042138 InsertByPriority
+main:020420b8 RunObjectList
+main:020422a8 RunObjectTree
+main:020421fc RunObjects
+    One frame: removal, create, execute, draw, then the tree.
+main:02092834 ObjectPhase
+main:02042298 GetPhaseName
+    Only for the error screen.
+main:02042360 RunSteps
+    Calls the functions of a list in order until one is not finished.
+main:02042328 AreStepsUnfinished
+main:02042410 UndoSteps
+    Backwards, for those that ran.
+main:0209cc2c ObjectTree
+main:0209cc38 ExecuteList
+main:0209cc48 CreateList
+main:0209cc58 DrawList
+main:0209cc68 RemoveList
+main:0204e0a4 StartStream
+main:0204e0e0 FreeStreamChannels
+
+# Drawing models. A model instance: +00 file, +04 materials (0x30 bytes each),
+# +08 poses of the bones (0x34 each), +0c bone matrices, +10 second matrices.
+main:020424a4 DrawModel
+    r0 instance, r1 view matrix or 0 for none, r2 scale vector or 0.
+main:02042610 DrawBillboardShape
+main:02042968 DrawShape
+    Loads the bone matrices a shape needs into the matrix stack and sends its
+    display lists.
+main:02042c0c SendMaterial
+main:02042fd8 ComputeInverseBindMatrices
+main:02043050 ComputeBindMatrix
+main:02043128 UpdateBoneMatrices
+    With an identity matrix above the root bone.
+main:02043150 UpdateBoneMatrix
+    r0 instance, r1 bone; goes on with its children and siblings.
+main:02043254 MakeRotationTranslation
+    r1-r3 angles about x, y, z; the offset is on the stack.
+main:020433f8 BlendBoneMatrices
+    r1 weight. Computes the matrices of the present pose in the second set and
+    mixes them into the first one.
+main:02043470 ApplyBoneAnimation
+    r0 instance, r1 animation, r2 frame.
+main:0204349c ApplyAnimationToBone
+    r1 bone, r2 animation, r3 frame. A bone with an animation of its own at
+    +2c of its pose passes that on to its children.
+main:02043558 EvaluateBoneTracks
+    Scale, rotation and translation, each with a base, a flag for "changes
+    over time" and a spacing of the keys as a power of two.
+main:0204377c SampleAngleTrack
+    Interpolates across the wrap of the 12-bit angle.
+main:020438cc SampleTrack
+main:02043984 NormalizedMatrix33
+    r1 = r0 with rows of length 1. The matrix r0 changes as well.
+main:020439bc UploadModelTextures
+main:02043b2c UploadPaletteAtEnd
+    r0 data, r1 size. Returns the address, a multiple of 16.
+main:02043bb4 UploadPalette
+main:02043c34 UploadCompressedTexture
+    r0 data, r1 size, r2 the palette indices of the blocks. Returns the
+    address.
+main:02043cec UploadTexture
+    r0 data, r1 size. Returns the address.
+main:02043d3c AllocateTextureVram
+    Takes the space from the end of one of two regions.
+main:02043dbc GetPaletteVramEnd
+main:02043dcc GetPaletteVramStart
+main:02043ddc GetSecondTextureVramEnd
+main:02043dec GetTextureVramStart
+main:02043dfc ResetTextureVram
+main:0209cc98 PaletteVramEnd
+main:0209cc8c PaletteVramStart
+main:0209cc9c SecondTextureVramEnd
+main:0209cca0 SecondTextureVramStart
+main:0209cca8 TextureVramEnd
+main:0209cc88 TextureVramStart
+main:0209cca4 TextureBytesUploaded
+main:02043e78 SetUpGeometry
+    Fails if no memory is assigned to textures or their palettes.
+main:02043f08 SetBoneAnimation
+    r1 bone, r2 animation or 0, r3 frame.
+main:02043f20 SetTexgenMode
+    r1 mode, r2 material.
+main:02043f4c SetEmission
+main:02043fa0 SetMaterialEmission
+    r1 colour, r2 material.
+main:02043fd4 SetAmbient
+main:02044028 SetMaterialAmbient
+main:0204405c SetDiffuse
+main:020440b0 SetMaterialDiffuse
+main:020440e4 SetPolygonId
+main:02044138 SetMaterialPolygonId
+main:02044164 SetShadowFrontFaces
+    r1 alpha, r2 polygon id. Polygon mode "shadow", only front faces.
+main:020441fc SetShadowBackFaces
+    r1 alpha. Polygon mode "shadow", polygon id 0, only back faces.
+main:02044290 SetAlpha
+main:020442e4 SetMaterialAlpha
+main:02044310 SetPolygonMode
+main:02044364 SetMaterialPolygonMode
+main:02044390 SetSecondBoneMatrices
+main:02044398 BoneMatricesSize
+main:020443ac InitModelInstance
+    r0 instance, r1 model file, r2 memory of the size given by 02044640.
+main:02044640 ModelInstanceSize
+main:0204466c FindMaterial
+    r0 model file, r1 name. An error, and -1, if there is none.
+main:020446d8 RelocateModel
+    Turns the offsets in a loaded model file into pointers. Must run once.
+main:0204497c RelocateTexturePattern
+main:02044a88 RelocateAnimation
+main:02044abc ModelResidentSize
+    The size of a model file without its textures (word +38).
+main:02044ac4 ApplyTextureMatrices
+    r0 instance, r1 animation, r2 frame.
+main:02044c40 BindTextureMatrices
+main:02044c98 ApplyTexturePattern
+main:02044e2c BindTexturePattern
+main:02044f04 ApplyMaterialAnimation
+    Diffuse, ambient, specular, emission and alpha, each constant or per frame.
+main:020451c4 BindMaterialAnimation
+main:02045220 FindPalette
+main:02045288 FindTexture

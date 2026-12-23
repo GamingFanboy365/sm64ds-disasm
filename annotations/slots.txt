@@ -49,3 +49,58 @@ abi____class_type_info 00 dtor
 abi____class_type_info 04 dtorFree
 dCapIcon_c 00 dtor
 dCapIcon_c 04 dtorFree
+#
+# Models and faders. A fader covers and uncovers the screen.
+dExtModel_c 08 setModel
+dExtSimpleModel_c 0c updateBones
+dExtSimpleModel_c 10 updateBonesFrom
+dExtSimpleModel_c 14 draw
+dExtAnmModel_c 18 drawFrom
+dFader_c 08 update
+dFader_c 0c fadeIn
+dFader_c 10 fadeOut
+dFader_c 14 isClear
+dFader_c 18 isCovered
+dFader_c 1c isFading
+dFader_c 20 setCovered
+dFader_c 24 setClear
+#
+# Heaps.
+mHeap__Heap_t 08 destroy
+mHeap__Heap_t 0c allocate
+mHeap__Heap_t 10 free
+mHeap__Heap_t 14 freeAll
+mHeap__Heap_t 20 resize
+mHeap__Heap_t 24 blockSize
+mHeap__Heap_t 28 largestFree
+mHeap__Heap_t 30 totalFree
+mHeap__Heap_t 34 setGroup
+mHeap__Heap_t 38 getGroup
+mHeap__Heap_t 3c shrink
+#
+# Actors, their collision cylinders and collision maps. The slots from carry
+# to getMovement do something only for maps that move (dBgW_KcMbg).
+dActor_c 4c removeForGood
+dActor_c 74 getHeight
+dActor_c 78 getTopPosition
+dCc_c 08 getPosition
+dCc_c 0c getActorSerial
+dBgW 0c getPolygonData
+dBgW 10 getNormal
+dBgW 14 getVertex
+dBgW 18 checkGround
+dBgW 1c checkLine
+dBgW 20 checkSphere
+dBgW 24 carry
+dBgW 28 carryPosition
+dBgW 2c getTurn
+dBgW 30 getMovement
+#
+# Callbacks of the main loop: returning 0 from beforeDraw or
+# beforeVBlankUpdate skips the step. And of particles.
+dGraph_c__callback_c 00 beforeDraw
+dGraph_c__callback_c 04 afterDraw
+dGraph_c__callback_c 08 beforeVBlankUpdate
+dGraph_c__callback_c 0c afterVBlank
+dPa_c__level_c__callback_c 00 start
+dPa_c__level_c__callback_c 04 update
