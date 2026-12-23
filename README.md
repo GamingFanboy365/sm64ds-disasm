@@ -25,6 +25,8 @@ The result is in `build/<release>/`: `arm9/*.s` and `arm7/*.s`, linked
 
 ```
 python3 tools/models.py roms/us.nds     # 3D models, textures, animations, previews
+python3 tools/collision.py roms/us.nds  # collision maps as OBJ, JSON and pictures
+python3 tools/levels.py roms/us.nds     # objects, exits, paths, cameras of every level
 ```
 
 The files go to `build/assets/<release>/`. See `docs/` for the formats.
