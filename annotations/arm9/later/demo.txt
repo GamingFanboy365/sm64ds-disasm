@@ -1,0 +1,25 @@
+# What the kiosk demo rewrote, addresses of `demo`. It saves nothing and goes
+# back to the title by itself.
+
+main:0201349c SetDemoSettings
+    The words +48 and +4c of the save data are 0xf, the byte +50 0xff; the last
+    two are the flags of SetMinigameFlag.
+main:02013b54 SaveSettings
+    Only returns 1.
+main:02013b5c LoadSettings
+    The settings are always SetDemoSettings.
+main:02013c30 WriteSaveFile
+    Only returns 1.
+main:02013c38 LoadSaveFile
+    r1 where to. The same made-up file every time: all stars of the first six
+    courses, two of the seventh, 100 coins in each.
+main:02019390 SetSoundMode
+    Always mode 0.
+main:020194ac BacklightsOff
+    Does nothing.
+main:020230d4 StartDemoTime
+    The time from which 600 seconds may pass.
+main:020230fc StartIdleTime
+    The time from which 120 seconds may pass without a key or a touch.
+main:020040b4 SoftwareInterruptB
+    svc 0xb.

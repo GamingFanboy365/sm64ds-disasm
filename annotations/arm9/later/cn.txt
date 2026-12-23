@@ -1,0 +1,123 @@
+# The Chinese release (cn): functions that no earlier release has in this
+# form. Addresses are those of cn.
+
+# Start of the program
+main:020043b4 SoftwareInterruptB
+    svc 0xb.
+main:0200419c SoftwareInterruptC
+    svc 0xc.
+main:02004212 SoftwareInterrupt10
+    svc 0x10.
+main:0200447e SoftwareInterruptE
+    svc 0xe: checksum with r0 start value, r1 data, r2 size.
+main:0200471c SoftwareInterrupt5
+    svc 5 with r2 = 0: waits for the next VBlank.
+
+# ---- check of the console settings and start screens ----------------------
+# The settings are 0x74 bytes at 027ffc80. Each of the two copies in the flash
+# memory has 0x100 bytes: +64 language (bits 0-2), +70 counter (0-7f), +72
+# checksum of the first 0x70 bytes; with extended settings also +75 second
+# language number, +76 mask of the languages the console knows, +fe checksum
+# of the bytes from +74 on.
+main:0201ba0c InitSystemAndCheckConsole
+    r0 four texts for ShowApprovalScreen. InitSystem, the settings, their
+    check and that screen, in this order.
+main:0201aaf4 ReadConsoleSettings
+    Reads both copies through the ARM7 and puts the valid one at 027ffc80. The
+    halfword at 0x20 of the flash memory, times 8, is the place. All zeros if
+    no copy is valid, all ff if ChooseConsoleSettings returns 3. What follows
+    the end of the name and of the message is cleared.
+main:0201acf0 ChooseConsoleSettings
+    r0 the two copies. Returns 1 or 2 for the newer valid one, 0 for none, 3
+    if the region asks for a language and the console has no extended
+    settings. With extended settings, and if the mask has the bit the region
+    asks for, the second language number replaces the first.
+main:0201ae9c GetLanguageMaskOfRegion
+    0x40 if the region in the cartridge header (027ffe1d) is 0x80, else 0.
+main:0201aec0 HasExtendedSettings
+    1 if byte 0x1d of the flash memory has bit 6 and is not ff.
+main:0201af10 RequestFlashRead
+    r0 address in the flash memory, r1 size, r2 destination. Six messages on
+    channel 4 (command 0x23), then waits for the answer; starts again after a
+    failure.
+main:0201b0b4 FlashAnswerReceived
+    r1 message, r2 not 0 for an error. Notes 1 done or 2 failed for
+    RequestFlashRead.
+main:0201b0e4 InitFlashMessages
+    Waits until the ARM7 listens on channel 4, then sets FlashAnswerReceived
+    as its counterpart and allows interrupts.
+main:0201b9bc CheckConsoleSettings
+    Calls ShowWrongConsoleNotice if the settings start with ff and their
+    language number is 7.
+main:0201b774 ShowWrongConsoleNotice
+    Never returns. Changes colour 1 up and down, 31 frames each way; closing
+    the lid turns the console off.
+main:0201b138 ShowApprovalScreen
+    r0 four texts for DrawApprovalNumbers. Fades in from white for 32 frames,
+    stays 64 frames or until a key is pressed, fades out for 32, then clears
+    the video memory it used and puts the display registers back.
+main:0201ba34 DrawApprovalNumbers
+    r0 four texts of digits and hyphens, each character a sprite on screen B.
+    Anything else becomes picture 0xb. Places and lengths are at 0208cb90.
+main:0201bb10 NoteVBlankForWait
+    Interrupt handler: sets bit 0 of the word at 3ff8 in dtcm.
+main:0201bb30 WaitForVBlankOrOpenLid
+    Sleeps first if the lid is closed.
+main:0201bb70 GetStartScreenGraphics
+    r0 number 0-5, r1 receives the size unless it is 0. Returns the address.
+    0 characters for screen B, 1 its map, 2 digits, 3 picture for screen A,
+    4 its map of 12 by 12, 5 its colours.
+
+# ---- text with 16 bits per character --------------------------------------
+# Two bytes per character, the higher one first; only fc (gap), fd (end of
+# line), fe (control code) and ff (end) are single bytes. Below 0x64 it is an
+# ordinary letter, from there on a Chinese character, 12 dots wide and made of
+# two pictures: number * 2 is 8 dots wide, number * 2 + 1 the other 4.
+main:0201c1b4 DrawMessageLine
+    r0 1 screen A, 0 screen B. In the wide font; characters from 0x64 on are
+    looked up in the list of 42 at 0209a464 and drawn as 0x90 + place.
+main:0201c714 PutCharacter
+    r0 number of a picture (character * 2, + 1 for the narrow half), drawn at
+    the current place; bit 15: only a gap of 6 dots. The pictures have one bit
+    per dot, 8 by 16.
+main:0201c8cc MeasureTextLine
+    r0 0: with the narrow font, 12 dots for a Chinese character. Leaves width
+    and length in two globals.
+main:0201f650 PrintLevelName
+    r0 message, on screen A. For message 0x1b3 the first six bytes are left
+    out and the rest is centred.
+  +114 Always goes on at +134: only message 0x1b3 gets here.
+main:02021130 LoadMessages
+    By language: 5 the Chinese file, 4 Italian, 3 German, 2 French, else
+    English.
+main:020322d8 GetErrorPictureLanguage
+    4, whatever the language is: the place of the picture in the tables of
+    DrawConnectionError.
+main:020322f4 GetPlayerNameLetters
+    r0 -1 only the letters, 0 with the widths of narrow, 1 of wide letters. Of
+    the player in 020aaf1c. A character that is not among the 82 at 02073d64
+    becomes letter 0x47.
+main:02032ee8 VersusAddLetter
+    As PutCharacter; into the line buffer of the versus menus.
+main:020330a0 VersusMeasureTextLine
+    r0 0 narrow, 1 wide letters.
+ov007:020c3f10 DrawLetter
+    r0 target, r1 picture as for PutCharacter. a2 is a gap of 12 dots, bit 15
+    one of 6. a4 and a8 always have colour d.
+ov007:020c3bec DrawText
+    r0 target, r1 text, r2 0 centred, 1 from the left, 2 to the right.
+ov007:020c3b64 DrawTextNumber
+    r1 number, up to three digits.
+
+# ---- the rest -------------------------------------------------------------
+main:0205a1d4 AllocateFromRegionEnd
+    r0 region, r1 size, r2 alignment, a power of two. Moves the upper end of
+    the region down; 0 if it would pass the lower end.
+main:0205f094 SetOverlayTable
+    r0 0 ARM9, 1 ARM7, r1 table, r2 size. The table for the ARM9 must have the
+    digest at 020a5a14, else Fail.
+ov000:020b5660 FillRomFileNumbers
+    Looks up the 80bh paths of the table 020c8718 and notes their numbers with
+    SetRomFileNumber, at the lowest priority and with the watchdog paused.
+ov007:020bfce4 CreateButton
+    r0 number 0-17. A mover, a layer with its texture and a glide.

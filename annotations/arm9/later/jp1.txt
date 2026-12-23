@@ -1,0 +1,17 @@
+# What the second Japanese release added or rewrote, addresses of `jp1`.
+
+main:0205c8d4 SetOverlayTable
+    r0 0 for the ARM9, r1 table, r2 size. Unless r1 is 0, the table of the ARM9
+    must have the digest kept in the program; otherwise the program ends.
+main:0205cae8 StartOverlay
+    In a program started from another console, a signed overlay with a wrong
+    digest is wiped and the program ends.
+main:0205cbe8 HasDigest
+    r0 digest of 20 bytes, r1 data, r2 size. HMAC-SHA1 with the key 020933b8
+    points to.
+main:0205d120 Sha1Block
+    r0 state. If 020a0484 holds an address, the words 6 and 14 of the block are
+    taken as 0.
+  +2c the two words are kept
+main:0205d650 SetSha1BlankWords
+    r0 not 0: Sha1Block leaves out two words. Returns the old value.

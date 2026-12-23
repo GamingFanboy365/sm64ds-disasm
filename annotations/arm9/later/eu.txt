@@ -1,0 +1,113 @@
+# What the European release added or rewrote. Many functions here do the work
+# of a USA function for five languages and keep its name.
+
+# Language: 1 English, 2 French, 3 German, 4 Italian, 5 Spanish, as the console
+# counts them. Tables use another order: the versus menus and the connection
+# error have 0 English, 1 French, 2 German, 3 Italian, 4 Spanish; minigames 0
+# English, 1 Spanish, 2 French, 3 German, 4 Italian. The title has its own
+# number (+3a of the block at TitleState +28): 1 English, 2 French, 3 German, 4
+# Spanish, 5 Italian.
+main:020a0f00 GameLanguage
+main:0203d880 GetGameLanguage
+    The language from the console settings (InitExchange), 0 to 5. In a
+    program received from another console, ExchangeOverWireless takes the
+    language of the first player instead.
+main:0200f0bc GetVersusLanguageIndex
+    Place of the language in the tables of the versus menus, 0 to 4.
+main:02030fa8 GetErrorLanguageIndex
+    The same code as 0200f0bc, for DrawConnectionError only.
+ov004:020ad674 GetMinigameLanguageIndex
+    Place of the language in the tables of the minigames, 0 to 4.
+main:020187f4 LoadLanguageArchives
+    Archive 6 (c2d), then the one of the language: 8 cee, 9 cef, 10 ceg, 11 cei,
+    12 ces. If the first was not loaded, the second is left out.
+main:0201fe08 LoadMessages
+    One of five files by language; English for 0 and 1.
+main:0209fd14 VersusMessageFile
+main:020349e0 VersusSelectMessages
+    The messages of the versus menus are five blocks in the program itself.
+    Takes the one of the language and finds its tables.
+
+main:0200f220 LoadEntryBackgroundB
+    The tiles at 0 of background 2 and at 0x6000 of background 3 are chosen by
+    language.
+main:0201e36c PrintLevelName
+    r0 message. Message 0x1b3, for the stars of the castle, has no course
+    number: the three characters in front, blanks, are left out, and the line is
+    centred on the screen. The others start at column 7.
+  +d4 the castle
+main:02023db8 DrawCourseClear
+    Both signs are sprites of ov002, one of five by language.
+main:02025d20 PaintMenuButtons
+    r0 not 0: none is marked. Place and width of the two buttons depend on the
+    language: one set for German and Spanish, one for the others.
+
+ov000:020aa420 FillRomFileNumbers
+    Looks up the 80ah paths of the table 020bd4b8 and notes their numbers with
+    SetRomFileNumber, at the lowest priority and with the watchdog paused.
+
+main:0200438a SoftwareInterruptB
+    svc 0xb.
+
+# Player
+ov002:020ca8f8 daPly_c__checkFirstPerson
+    1 in the first person view, 2 in PlayerStateEmpty, which nothing sets, 0
+    otherwise. Only dMap_c__execute asks: with 1 it does not turn on background
+    2 of the lower screen, which it otherwise shows where the screen is touched.
+ov002:020cd0d0 daPly_c__enterWalkUnderWater
+    Lets go of a carried MONKEY_THIEF or MONKEY_STAR, makes sound 0x2e and
+    limits the forward speed to 20.
+  +50 its flags 0x4000 and 0x100 are cleared
+ov002:020db54c daPly_c__beThrown
+    r1 speed, r2 vertical speed, r3 direction. If another player carried this
+    one, the last position, from which the collision check starts, becomes the
+    point 100 above that player.
+
+ov002:020e72d8 daStarBase_c__checkRedCoins
+    Makes the star when eight red coins were collected, once. The star gets the
+    serial of this marker and flag 0x1000.
+ov002:020f2990 CreditsCake__drawLastPicture
+    Only while +1d9 is set. Four pictures: English, German, French and Spanish
+    together, Italian.
+
+# Minigames
+ov004:020adc80 MinigameParticle__drawCoin
+ov004:020b0d8c dScMgBase_c__drawTouchHint
+    The console with the hand that taps on it, r1 x, r2 y. Sprite 0x11 of the
+    language, 0x12 if +5c is 20 or more.
+ov004:020b1de8 DrawCoinOn
+    r0 x, r1 y, r2 screen, r3 palette.
+ov004:020bf560 MinigameMessageFiles
+    29 loaded files, by kind of message.
+ov004:020b2cb8 LoadMinigameMessages
+    Loads the letters of all 29 messages in the language and notes their
+    sprites. "Give up" (1) is the only one with a single picture for all
+    languages.
+  +2c kind 0, then 2 to 28, two words each: file and address of the sprites
+ov004:020b2c84 FreeMinigameMessages
+ov004:020b8dc0 dMgPsOpt_c__TouchIcon_c__init
+    r1 kind, r2 number, r3 x, stack y. The size of the kinds 4 and 5 depends on
+    the language.
+ov006:020c8af4 LostMarioCount__draw
+    The sprite is number +1a of the list set by ResetLostMarioSigns, or of the
+    one of the language if there is none. It swings sideways by +10 with the
+    angle +1c.
+
+# Title
+ov007:020b4c04 CreateButton
+    r0 number. In Italian the title buttons 0 to 2 have other places; button 8
+    has another texture, width and place in German and in Spanish.
+ov007:020b22e0 SetBankTexture
+    r0 texture, r1 file with textures, r2 number. Points a texture that exists
+    already at the data and the palette of another file.
+ov007:020bcdb8 LoadScreenObjects
+    r0 1 title, 2 files. Tiles and palette for the objects of the lower screen.
+    Then, in other languages than English, tiles of the language are put over
+    them: files 0x18 to 0x1f, title and files in turn, for French, German,
+    Spanish and Italian.
+  +54 nothing more for English
+
+# Versus menus
+ov075:02115e8c dScEntry_c__icon_c__init
+    r1 kind, r2 number, r3 x, stack y. The size of the kinds 5, 6 and 11 depends
+    on the language.

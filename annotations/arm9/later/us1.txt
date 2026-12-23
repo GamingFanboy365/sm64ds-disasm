@@ -1,0 +1,15 @@
+# What the second USA release added or rewrote, addresses of `us1`.
+
+main:0202f9d0 StartDownloads
+    Only StartDownloadHost.
+main:0203719c dBgCh_Actr__updateFastOnPlatforms
+    As dBgCh_Actr__updateFast, but against the platforms only, not the level.
+    Bowser, while he is free in the second fight.
+main:02035860 dBgCh_Actr__updateFastOnPlatformsNow
+main:020371c0 dBgCh_Lin__checkPlatforms
+main:020375b8 dBgCh_SphCrr__checkPlatforms
+ov075:0210ee90 dScEntry_c__enterWaitToContinue
+    Without the choice to go on if a player was lost.
+ov102:021400f8 daObjHatenaBlock_c__dropStar
+    The star is an object of its own, 0xb2 with 0x40 added to its number, and
+    the block goes away without being ticked off.

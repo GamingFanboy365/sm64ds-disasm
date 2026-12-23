@@ -1,5 +1,5 @@
-# Written by tools/annotations.py port. Address in the USA release,
-# address in this one, = same code / ~ changed code.
+# Written by tools/annotations.py port. Address in the USA release
+# or the one named, address in this one, = same code / ~ changed code.
 arm9 itcm:01ff8000 itcm:01ff8000 =
 arm9 itcm:01ff8010 itcm:01ff8010 =
 arm9 itcm:01ff859c itcm:01ff859c =
@@ -312,10 +312,10 @@ arm9 main:0200ff18 main:0200ff98 =
 arm9 main:0200ffb0 main:02010030 =
 arm9 main:02010028 main:020100a8 =
 arm9 main:0201003c main:020100bc =
-arm9 main:02010070 main:020100d4 ~
+arm9 main:02010054 main:020100d4 =
 arm9 main:02010184 main:02010204 =
 arm9 main:020101d8 main:02010258 =
-arm9 main:02010248 main:020102c8 ~
+arm9 main:02010248 main:020102c8 =
 arm9 main:02010288 main:02010308 =
 arm9 main:020102c8 main:02010348 =
 arm9 main:020102fc main:0201037c =
@@ -427,7 +427,7 @@ arm9 main:02012864 main:020128ec =
 arm9 main:02012934 main:020129bc =
 arm9 main:020129c4 main:02012a4c ~
 arm9 main:02012a80 main:02012b10 =
-arm9 main:02012aa4 main:02012b34 ~
+arm9 main:02012aa4 main:02012b34 =
 arm9 main:02012bf0 main:02012c80 =
 arm9 main:02012c28 main:02012cb8 =
 arm9 main:02012c80 main:02012d10 =
@@ -833,9 +833,6 @@ arm9 main:02020488 main:02020698 =
 arm9 main:0202049c main:020206ac =
 arm9 main:02020b2c main:02020d3c =
 arm9 main:02020fac main:020211bc =
-arm9 main:02020fe0 main:020211f0 =
-arm9 main:02020ff0 main:02021200 =
-arm9 main:02021010 main:020211bc ~
 arm9 main:02021290 main:020214a0 =
 arm9 main:0202136c main:0202157c =
 arm9 main:020213a0 main:020215b0 =

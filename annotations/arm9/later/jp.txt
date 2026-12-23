@@ -1,0 +1,60 @@
+# What the first Japanese release added or rewrote, addresses of `jp`. A
+# rewritten function keeps the name of the USA one that did its work.
+
+main:02009d30 dCamera_c__enterFixedShoulderView
+    What is left of dCamera_c__enterShoulderView after the view is saved: +13c
+    settings at 0208551c, +1a6 is 1, +186 the angle of the player turned
+    round, bit 8 of +154 cleared.
+main:02019e10 CardPulledThread
+    While the console sleeps, power off. Otherwise LED pattern 3 and the LED
+    lit steadily until the wireless connection is closed. Never returns.
+main:02019ea0 StopBothProcessors
+    Message 2 on channel 13 until the ARM7 takes it, then StopForever.
+main:0201fae4 CloseMessage
+    ResetMessageState, and UpdateMessage has nothing to do from then on.
+main:0201ff2c SendRemainingPlayers
+    r0 bit for each player that is still there. Only the first player sends
+    it, in the low half of byte 2.
+main:0201ff6c GetRemainingPlayers
+    The bits the first player sent.
+main:0201ff94 IsPlayerRemaining
+    r0 player.
+main:020342b0 dBgCh_Actr__isBit14Clear
+    Flag 0x4000. If it is clear, dBgCh_Actr__updateFastNow sets bit 6 of +70 of
+    the sphere.
+main:020342c4 dBgCh_Actr__setBit14
+    Only daBombking_c__create.
+main:0203a960 ShrinkHeap
+    With the flag 0x4000 of the heap set, failing is reported and ends the
+    program.
+main:02057450 InitExtraMemoryRegion
+    If the low two bits of GetConsoleType are 2: start and end of memory region
+    2, and protection region 1 becomes 8 MB from 02000000.
+main:02057974 SetProtectionRegion1
+main:0205da6c SetLedPattern
+    r0 pattern, see the ARM7. Waits for the answer.
+main:0205daa8 SetLedPatternAsync
+    r0 pattern, r1 callback, r2 its argument. Returns 1 if another request is
+    running.
+main:02065498 SetStationState
+
+ov002:020a4058 dEnemyBase_c__updateInMouth
+ov002:020cd33c daPly_c__leaveTongue
+ov002:020d1310 daPly_c__leaveCarried
+ov002:020dde34 daStar_c__endAppearMusic
+    Only clears the mark that it was played.
+ov002:020dde44 daStar_c__playAppearMusic
+    As a sound object of kind 6, once; +49e is 0xff until then.
+ov006:020f02a0 PreparePairCards
+    r0 cards. Columns, rows and number of kinds by the stage: 6, 6, 5 up to the
+    fifth, 8, 7, 8 up to the tenth, then 10, 8, 10.
+  +1d0 deals again until there is a pair
+ov006:020f1de4 PrepareEndlessCards
+  +128 deals again until there is a pair
+ov007:020b73bc CreateTexture
+ov007:020b737c ClearTexture
+ov030:02106a24 daMky_c__handleHits
+    Picked up, pulled into the mouth of Yoshi, hit. Returns 1 if something
+    happened.
+ov075:0210ad64 dScEntry_c__graphCallback_c__setScreenBase
+    r1 for background 2 of the lower screen, set before the next picture.

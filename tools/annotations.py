@@ -12,6 +12,11 @@ A name line has a module, an address and optionally a name ("-" keeps the
 automatic one). Indented lines are comment lines for it; lines that start
 with "+offset" (hex) are comments on one instruction and must not be blank.
 
+What the USA release does not have is described in the same way in
+annotations/arm9/later/<release>.txt, for the first release that has it. The
+order is that of tools/releases.py. A rewritten function may keep the name it
+has in the USA release.
+
 symbols/<release>.txt holds the addresses of the same names in the other
 releases. It is written by
 
@@ -22,7 +27,8 @@ which needs the USA ROM and the ROM of each release in roms/.
     python3 tools/annotations.py check
 
 looks for duplicate names and addresses, and, with the USA ROM at hand, for
-names on addresses that are not a function or data.
+names on addresses that are not a function or data. With the other ROMs it
+does the same for later/, and looks for entries that are not needed there.
 """
 
 import argparse
@@ -33,6 +39,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+
+import releases  # noqa: E402
 
 BASE = "us"
 LINE = re.compile(r"^(\w+):([0-9a-f]{8})(?:\s+(\S+))?\s*$")
@@ -51,10 +59,12 @@ class Entry:
         self.notes, self.inline = [], []
 
 
-def read(side, root=ROOT):
-    """All annotations of one processor, checked for duplicates."""
+def read(side, root=ROOT, release=BASE):
+    """The annotations of one processor written for a release, checked for
+    duplicates."""
     entries, names, addresses = [], {}, {}
-    for path in sorted(glob.glob(os.path.join(root, "annotations", side, "*.txt"))):
+    files = "*.txt" if release == BASE else os.path.join("later", release + ".txt")
+    for path in sorted(glob.glob(os.path.join(root, "annotations", side, files))):
         short = os.path.relpath(path, root)
         with open(path, encoding="utf-8") as f:
             entry = None
@@ -94,12 +104,19 @@ def read(side, root=ROOT):
     return entries
 
 
+def bases(release):
+    """The releases whose annotations a release can use, oldest first."""
+    names = list(releases.RELEASES)
+    return names[:names.index(release) + 1]
+
+
 def symbol_file(release, root=ROOT):
     return os.path.join(root, "symbols", release + ".txt")
 
 
 def read_symbols(release, side, root=ROOT):
-    """{(module, address in the USA release): (module, address, same code)}"""
+    """{(release written for, module, address there):
+        (module, address, same code)}"""
     out, path = {}, symbol_file(release, root)
     if not os.path.exists(path):
         return out
@@ -108,9 +125,10 @@ def read_symbols(release, side, root=ROOT):
             parts = line.split()
             if not parts or parts[0].startswith("#") or parts[0] != side:
                 continue
-            module, addr = parts[1].split(":")
+            base, _, place = parts[1].rpartition("/")
+            module, addr = place.split(":")
             other, there = parts[2].split(":")
-            out[module, int(addr, 16)] = other, int(there, 16), parts[3] == "="
+            out[base or BASE, module, int(addr, 16)] = other, int(there, 16), parts[3] == "="
     return out
 
 
@@ -119,22 +137,31 @@ def load(release, side, root=ROOT):
     names, comments = {}, {}
     if release is None:
         return names, comments
-    moved = None if release == BASE else read_symbols(release, side, root)
-    for entry in read(side, root):
-        key, same = (entry.module, entry.addr), True
-        if moved is not None:
-            got = moved.get(key)
-            if got is None:
-                continue
-            key, same = got[:2], got[2]
+    moved, found = read_symbols(release, side, root), []
+    for age, base in enumerate(reversed(bases(release))):
+        for entry in read(side, root, base):
+            got = (entry.module, entry.addr, True)
+            if base != release:
+                got = moved.get((base, entry.module, entry.addr))
+            if got is not None:
+                found.append((base != release, not got[2], age, len(found),
+                              base, entry, got[:2]))
+    # What was written for this very release counts first, then what was
+    # written for functions with the same code, then the newer.
+    used = set()
+    for _, changed, _, _, base, entry, key in sorted(found, key=lambda f: f[:4]):
+        if key in used or entry.name and entry.name in used:
+            continue
+        used |= {key, entry.name} if entry.name else {key}
         if entry.name:
             names[key] = entry.name
         notes = list(entry.notes)
-        if notes and not same:
-            notes.append("(written for the USA release; this function differs from it)")
+        if notes and changed:
+            notes.append("(written for the %s release; this function differs"
+                         " from it)" % ("USA" if base == BASE else base))
         if notes:
             comments[key] = notes
-        if same:
+        if not changed:
             for offset, text in entry.inline:
                 comments[key[0], key[1] + offset, "inline"] = text
     return names, comments
@@ -163,24 +190,28 @@ def port_one(release):
     import match
     lines, lost = [], []
     for side in ("arm9", "arm7"):
-        entries = read(side)
-        if not entries:
-            continue
-        matcher = match.Matcher(match.load(rom_path(BASE), side),
-                                match.load(rom_path(release), side))
-        for entry in sorted(entries, key=lambda e: (e.module, e.addr)):
-            got = matcher.locate(entry.module, entry.addr)
-            if got is None:
-                lost.append(entry.name or "%s:%08x" % (entry.module, entry.addr))
+        there = match.load(rom_path(release), side)
+        for base in bases(release)[:-1]:
+            entries = read(side, release=base)
+            if not entries:
                 continue
-            full = matcher.functions.get((entry.module, entry.addr))
-            lines.append("%s %s:%08x %s:%08x %s" % (
-                side, entry.module, entry.addr, got[0], got[1],
-                "~" if full and not full[2] else "="))
+            matcher = match.Matcher(match.load(rom_path(base), side), there)
+            for entry in sorted(entries, key=lambda e: (e.module, e.addr)):
+                got = matcher.locate(entry.module, entry.addr)
+                if got is None:
+                    if base == BASE:
+                        lost.append(entry.name or
+                                    "%s:%08x" % (entry.module, entry.addr))
+                    continue
+                full = matcher.functions.get((entry.module, entry.addr))
+                lines.append("%s %s%s:%08x %s:%08x %s" % (
+                    side, "" if base == BASE else base + "/",
+                    entry.module, entry.addr, got[0], got[1],
+                    "~" if full and not full[2] else "="))
     os.makedirs(os.path.join(ROOT, "symbols"), exist_ok=True)
     with open(symbol_file(release), "w", encoding="utf-8") as f:
-        f.write("# Written by tools/annotations.py port. Address in the USA release,\n"
-                "# address in this one, = same code / ~ changed code.\n")
+        f.write("# Written by tools/annotations.py port. Address in the USA release\n"
+                "# or the one named, address in this one, = same code / ~ changed code.\n")
         f.write("\n".join(lines) + "\n")
     return release, len(lines), lost
 
@@ -191,7 +222,6 @@ def rom_path(release):
 
 def port(names):
     import multiprocessing
-    import releases
     if not os.path.exists(rom_path(BASE)):
         sys.exit("roms/%s.nds is needed for this" % BASE)
     names = names or [n for n in releases.RELEASES
@@ -202,16 +232,30 @@ def port(names):
                 release, count, len(lost), ": " + ", ".join(sorted(lost)[:8]) if lost else ""))
 
 
-def check():
-    problems = 0
+def check_one(release_name):
+    """Problems of the annotations written for one release, as text."""
+    problems = []
     for side in ("arm9", "arm7"):
-        entries = read(side)
-        print("%s: %d entries, %d names" % (side, len(entries),
-                                            sum(1 for e in entries if e.name)))
-        if not os.path.exists(rom_path(BASE)):
+        entries = read(side, release=release_name)
+        if release_name == BASE:
+            print("%s: %d entries, %d names" % (side, len(entries),
+                                                sum(1 for e in entries if e.name)))
+        names = {name: key for key, name in load(release_name, side)[0].items()}
+        for e in entries:
+            if e.name and names[e.name] != (e.module, e.addr):
+                problems.append("%s: %s is somewhere else already" % (e.where, e.name))
+        if release_name != BASE:
+            moved = read_symbols(release_name, side)
+            same = {got[:2] for (base, _, _), got in moved.items()
+                    if base == BASE and got[2]}
+            for e in entries:
+                if (e.module, e.addr) in same:
+                    problems.append("%s: %s:%08x is as in the USA release"
+                                    % (e.where, e.module, e.addr))
+        if not entries or not os.path.exists(rom_path(release_name)):
             continue
         import match
-        release = match.load(rom_path(BASE), side)
+        release = match.load(rom_path(release_name), side)
         modules = {m.name: m for m in release.modules}
         for e in entries:
             m, text = modules.get(e.module), None
@@ -222,9 +266,14 @@ def check():
             elif not m.base <= e.addr < m.bss_end:
                 text = "outside the module"
             if text:
-                problems += 1
-                print("%s: %s:%08x is %s" % (e.where, e.module, e.addr, text))
+                problems.append("%s: %s:%08x is %s" % (e.where, e.module, e.addr, text))
     return problems
+
+
+def check():
+    problems = [text for release in releases.RELEASES for text in check_one(release)]
+    print("\n".join(problems))
+    return len(problems)
 
 
 def main():

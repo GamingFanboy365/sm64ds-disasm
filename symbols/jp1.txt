@@ -1,5 +1,5 @@
-# Written by tools/annotations.py port. Address in the USA release,
-# address in this one, = same code / ~ changed code.
+# Written by tools/annotations.py port. Address in the USA release
+# or the one named, address in this one, = same code / ~ changed code.
 arm9 itcm:01ff8000 itcm:01ff8000 =
 arm9 itcm:01ff8010 itcm:01ff8010 =
 arm9 itcm:01ff859c itcm:01ff859c =
@@ -312,10 +312,10 @@ arm9 main:0200ff18 main:0200ff98 =
 arm9 main:0200ffb0 main:02010030 =
 arm9 main:02010028 main:020100a8 =
 arm9 main:0201003c main:020100bc =
-arm9 main:02010070 main:020100d4 ~
+arm9 main:02010054 main:020100d4 =
 arm9 main:02010184 main:02010204 =
 arm9 main:020101d8 main:02010258 =
-arm9 main:02010248 main:020102c8 ~
+arm9 main:02010248 main:020102c8 =
 arm9 main:02010288 main:02010308 =
 arm9 main:020102c8 main:02010348 =
 arm9 main:020102fc main:0201037c =
@@ -427,7 +427,7 @@ arm9 main:02012864 main:020128ec =
 arm9 main:02012934 main:020129bc =
 arm9 main:020129c4 main:02012a4c ~
 arm9 main:02012a80 main:02012b10 =
-arm9 main:02012aa4 main:02012b34 ~
+arm9 main:02012aa4 main:02012b34 =
 arm9 main:02012bf0 main:02012c80 =
 arm9 main:02012c28 main:02012cb8 =
 arm9 main:02012c80 main:02012d10 =
@@ -833,9 +833,6 @@ arm9 main:02020488 main:020206d0 =
 arm9 main:0202049c main:020206e4 =
 arm9 main:02020b2c main:02020d74 =
 arm9 main:02020fac main:020211f4 =
-arm9 main:02020fe0 main:02021228 =
-arm9 main:02020ff0 main:02021238 =
-arm9 main:02021010 main:020211f4 ~
 arm9 main:02021290 main:020214d8 =
 arm9 main:0202136c main:020215b4 =
 arm9 main:020213a0 main:020215e8 =
@@ -2775,7 +2772,7 @@ arm9 main:0206e80c main:0206f600 =
 arm9 main:0206eaf0 main:0206f8e4 =
 arm9 main:0206ebc0 main:0206f9b4 =
 arm9 main:0206ee18 main:0206fc0c =
-arm9 main:0206f1f8 main:02070000 ~
+arm9 main:0206f1f8 main:0206ffec =
 arm9 main:0206f2bc main:020700b0 =
 arm9 main:0206f468 main:0207025c =
 arm9 main:0206f538 main:0207032c =
@@ -9670,6 +9667,39 @@ arm9 ov102:02142f74 ov102:02143a10 =
 arm9 ov102:021430b4 ov102:02143b50 =
 arm9 ov102:02143970 ov102:02144410 =
 arm9 ov102:021439c0 ov102:02144460 =
+arm9 jp/main:02009d30 main:02009d30 =
+arm9 jp/main:02019e10 main:02019e48 =
+arm9 jp/main:02019ea0 main:02019ed8 =
+arm9 jp/main:0201fae4 main:0201fb1c =
+arm9 jp/main:0201ff2c main:0201ff64 =
+arm9 jp/main:0201ff6c main:0201ffa4 =
+arm9 jp/main:0201ff94 main:0201ffcc =
+arm9 jp/main:020342b0 main:020342cc =
+arm9 jp/main:020342c4 main:020342e0 =
+arm9 jp/main:0203a960 main:0203b124 =
+arm9 jp/main:02057450 main:02057c14 =
+arm9 jp/main:02057974 main:02058138 =
+arm9 jp/main:0205da6c main:0205e30c =
+arm9 jp/main:0205daa8 main:0205e348 =
+arm9 jp/main:02065498 main:02065d38 =
+arm9 jp/ov002:020a4058 ov002:020a5118 =
+arm9 jp/ov002:020cd33c ov002:020ce444 =
+arm9 jp/ov002:020d1310 ov002:020d2440 =
+arm9 jp/ov002:020dde34 ov002:020def80 =
+arm9 jp/ov002:020dde44 ov002:020def90 =
+arm9 jp/ov006:020f02a0 ov006:020f1360 =
+arm9 jp/ov006:020f1de4 ov006:020f2ea4 =
+arm9 jp/ov007:020b737c ov007:020b8464 =
+arm9 jp/ov007:020b73bc ov007:020b84a4 =
+arm9 jp/ov030:02106a24 ov030:02107c04 =
+arm9 jp/ov075:0210ad64 ov075:0210bf44 =
+arm9 us1/main:0202f9d0 main:0202f9cc =
+arm9 us1/main:02035860 main:0203585c =
+arm9 us1/main:0203719c main:02037198 =
+arm9 us1/main:020371c0 main:020371bc =
+arm9 us1/main:020375b8 main:020375b4 =
+arm9 us1/ov075:0210ee90 ov075:0210ddb0 =
+arm9 us1/ov102:021400f8 ov102:0213f018 =
 arm7 main7:02380000 main7:02380000 =
 arm7 main7:023800a0 main7:023800a0 =
 arm7 main7:02380114 main7:02380114 =
@@ -10547,3 +10577,4 @@ arm7 wram7:03807604 wram7:038075c4 =
 arm7 wram7:03807b44 wram7:03807b04 =
 arm7 wram7:03807d84 wram7:03807d44 =
 arm7 wram7:03808584 wram7:03808544 =
+arm7 jp/wram7:037fa47c wram7:037fa47c =

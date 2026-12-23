@@ -1,0 +1,123 @@
+# The Korean release (kr): functions that no earlier release has in this form.
+# Addresses are those of kr.
+
+# ---- start of a loaded game (itcm) ----------------------------------------
+itcm:01ffdbd8 ClearMemoryBlocks
+    r0 address, r1 size, rounded down to 32 bytes. Destroys r4-r10. In itcm
+    here; before, StartLoadedGame called it in main memory.
+itcm:01ffdd44 LoadGameFromCard
+    ARM9 and ARM7 part, by the header at 027ffe00. The word at 027ffc2c is where
+    the game begins on the card: from 0x8000 on, its header is read first, and
+    it is added to the places in the header. The first 0x8000 bytes of the card
+    are left out.
+
+main:0201a7f4 HasExtendedSettings
+    1 if byte 0x1d of the flash memory has bit 4 or bit 6 and is not ff.
+main:0201a5e8 ChooseConsoleSettings
+    As in the Chinese release, but a mask without bit 6 also gives 3 if the
+    region asks for that bit.
+
+# ---- text and language ----------------------------------------------------
+main:0200f0c0 GetEntryPictureLanguage
+    4: the place of the picture in the tables of the entry screen.
+main:0202fac8 GetErrorPictureLanguage
+    4: the place of the picture in the tables of DrawConnectionError.
+main:0202fad0 GetPlayerNameLetters
+    r0 -1 only the letters, 0 with the widths of narrow, 1 of wide letters. Of
+    the player in 0209ed2c. The wide space 0x3000 becomes letter 0x51; what is
+    not among the 82 characters at 020703d0 becomes 0x47.
+main:020336d4 VersusLoadMessages
+    Takes the message file for the versus menus from 0209371c in the program.
+main:020180ac Load2DArchives
+    Archives 6 (c2d) and, if that worked, 12 (ces, the Korean pictures).
+
+# ---- saved data and screens -----------------------------------------------
+main:02040e94 ReadBackupBlock
+    r0 destination, r1 size, r2 number of the block, 0x50 bytes each. A good
+    second copy is written over a bad first one. 0 ok, 1 memory not readable, 2
+    damaged, 3 neither copy has the signature.
+main:02041264 WriteBackupBlock
+    r0 source, r1 size, r2 number of the block. Writes the second copy first.
+    0 ok, 1 failed.
+main:020133c8 SetRabbitCaught
+    r0 character, r1 number 0-6. Sets the bit in +0c of the save data only.
+main:020136a8 SaveGame
+    Writes the save file, but not the settings.
+main:02019220 WaitForeverWithoutLid
+    Never returns and keeps the watchdog paused; the sound goes on. Closing
+    the lid is not looked at.
+ov007:020cb8a4 StopAtSaveMessage
+    Leaves the message about unreadable saved data on the screen for good.
+main:020197e8 StopBlankingDma
+    Stops those of the DMA channels 0 to 2 that start at VBlank or HBlank.
+main:0201a1ac IsMinigameProfile
+    0: there are no minigames in this release.
+
+# ---- title screen, objects ------------------------------------------------
+ov007:020b27fc GetNextButton
+    By button and direction. Button 2 is never reached.
+ov007:020b3f80 HideButton
+    r0 button. CreateButton calls it for button 2.
+ov002:020b335c daObjBlockItemTag_c__makeMegaMushroom
+ov091:02131518 daObjPile_c__notifyTag
+    Sets +10c of the KINOKO_TAG.
+ov102:02147938 daObjHatenaBlock_c__enterGiveLife
+    State 3, for contents 8 (ITEM_BLOCK): one life and an OBJ_1UPLOGO 180 units
+    higher.
+ov102:02147904 daObjHatenaBlock_c__stateGiveLife
+    Back to state 0 when the block has fallen to its home height.
+
+# ---- caches, debugger -----------------------------------------------------
+main:02056478 InvalidateDataCache
+    All of it, without writing it back.
+main:0205653c InvalidateInstructionCache
+# The functions of the debugger for its list of overlays. In older releases the
+# list was kept by the program; here the address of a function is taken from
+# bss, where nothing in the program writes one.
+main:020682d4 AddOverlayToDebugger
+    r0 0 ARM9, 1 ARM7, r1 address, r2 load address, r3 size. Returns 1 if the
+    word at 020a8f40 is 0, 0 if the one at 020a8f48 is 0, else what the
+    function at 020a8f4c returns.
+main:02068254 RemoveOverlayFromDebugger
+    r0 0 ARM9, 1 ARM7, r1 address, r2 size. As AddOverlayToDebugger, with the
+    function at 020a8f50.
+main:02068390 LockDebugList
+    r0 receives five words: IRQ, FIQ, protection region 7, access rights for
+    data and code. Turns the interrupts off, sets region 7 from 020a8f44 if that
+    is not 0 and allows every access to it.
+main:020684e4 GetDataAccessRights
+    Protection unit, c5, c0, 2: four bits per region.
+main:020684ec SetDataAccessRights
+main:020684f4 GetCodeAccessRights
+    Protection unit, c5, c0, 3: four bits per region.
+main:020684fc SetCodeAccessRights
+# Nothing refers to the functions from here on.
+main:02068504 FindProtectionRegion
+    r0 address. Returns the first protection region it lies in, -1 for none.
+    Looks only at the lower half of each region, see IsInProtectionRegion, and
+    not at whether the region is on.
+main:0206857c IsInProtectionRegion
+    r0 address, r1 register of the region. Result in the flags: equal if it is
+    inside. The mask is one bit too short, so the upper half counts as outside.
+main:0206859c GetSystemControl
+    c1, c0, 0: bit 0 protection unit.
+main:020685a4 GetCodeCacheRegions
+    c2, c0, 1: a bit for each region.
+main:020685ac GetDataCacheRegions
+    c2, c0, 0.
+main:020685b4 GetWriteBufferRegions
+    c3, c0, 0.
+main:020685bc SetDataCacheRegions
+main:020685c4 SetWriteBufferRegions
+main:020685cc ReadHalfwordUnprotected
+    r0 address. With the protection unit off for that moment.
+main:020685e4 WriteHalfwordUnprotected
+    r0 address, r1 value.
+main:020685fc ReadWordUnprotected
+    r0 address.
+main:02068614 WriteWordUnprotected
+    r0 address, r1 value.
+main:0206862c DisableIrqAndProtection
+    r0 receives the former state: bit 0 IRQ, bit 1 protection unit enabled.
+main:02068660 RestoreIrqAndProtection
+    r0 state as from DisableIrqAndProtection, here the value itself.
