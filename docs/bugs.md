@@ -1,8 +1,9 @@
 # Slips in the program
 
 Places where the code does something other than it was evidently meant to do.
-Found while reading; addresses are those of the USA release. None of them has
-been tested by changing it.
+Found while reading; addresses are those of the first USA release. None of them
+has been tested by changing it. Slips that a later release corrected are in
+[the releases compared](releases.md).
 
 ## Heading of an eel
 
@@ -65,6 +66,8 @@ iron ball at the end of its path and then asks whether the state is 4.
 when the player has not turned for 150 frames. It can only be reached if a
 counter (+116) is zero, and then asks for the same counter not to be zero
 (ov060:0210b29c and on). So the player can hold on for as long as they like.
+Only the first USA release has this; from `jp` on (ov060:0210aa64 there) the tail
+slips away.
 
 ## The way home of the small penguin
 
