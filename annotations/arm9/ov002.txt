@@ -1,0 +1,1620 @@
+# Overlay 2, loaded in every level: the player, common objects, items, the
+# status display and the code that creates the objects of a level.
+
+# daPly_c, the player. Characters: 0 Mario, 1 Luigi, 2 Wario, 3 Yoshi.
+# +8 current character, +2ac shadow, +2d4 cylinder of the body, +314 cylinder
+# of the attack, +354 shell ridden, +358 actor carried, +35c player or actor
+# that carries this one, +360 actor in Yoshi's mouth, +364 other actor of the
+# current state, +368 speaker, +370 state, +374 previous state, +378 state
+# asked for, +37c pole, +380 collision with the level, +548 position of the
+# last frame, +554 normal of the floor, +560 normal of the wall, +588 eggs,
+# +644 height of the ground, +64c height of the water, +650 height of the gas,
+# +664 effect of the surface, +670 path of a current, +674 damage taken,
+# +684 highest point of a fall, +68c depth in quicksand.
+# Timers: +6a0 cannot be hurt, +6a4, +6a6, +6a8 of the state, +6ae metal,
+# vanish and wings, +6be fire, +6c0 balloon, +6c2 mega, +6c4 can jump out of
+# quicksand, +6c6 actor in the mouth.
+# +6ce requests, +6d2 direction of the stick, +6d8 player number, +6d9
+# character of his own, +6de in the air, +6e3 step of the state, +6e9 touches
+# (1 floor, 2 wall, 4 ceiling), +6f5 opacity, +6f8 fire, +6f9 metal,
+# +6fb vanish, +6fd balloon, +6ff wings, +703 mega, +706 in water, +707 at
+# the surface, +709 not touchable and not controlled, +70a event.
+#
+# A state is three member functions: enter, run and leave. setState calls
+# leave and enter, execute calls run.
+ov002:020d9850 daPly_c__wasState
+ov002:020d9864 daPly_c__isState
+ov002:020d9878 daPly_c__setState
+    r1 state. Refused if leave returns 0, and during an event unless the new
+    state is walking, swimming or walking under water. Walking with an actor
+    in the hands becomes the carry state.
+ov002:0210560c PlayerStateHangOnLedge
+ov002:02105624 PlayerStateClimbLedge
+ov002:0210563c PlayerStateHangFromCeiling
+ov002:02105654 PlayerStateTongue
+    Yoshi's tongue, spitting out, breathing fire and throwing an egg.
+ov002:0210566c PlayerStateSwallow
+ov002:02105684 PlayerStateInMouth
+ov002:0210569c PlayerStateHopOut
+ov002:021056b4 PlayerStateKnockedBack
+ov002:021056cc PlayerStateHurtInWater
+ov002:021056e4 PlayerStateShocked
+ov002:021056fc PlayerStateOnFire
+ov002:02105714 PlayerStateBurntByLava
+ov002:0210572c PlayerStateKnockedOut
+ov002:02105744 PlayerStateDying
+ov002:0210575c PlayerStateWalk
+ov002:02105774 PlayerStateIdle
+ov002:0210578c PlayerStateCarried
+ov002:021057a4 PlayerStateTurnAround
+ov002:021057bc PlayerStateJump
+ov002:021057d4 PlayerStateFall
+ov002:021057ec PlayerStateThrown
+ov002:02105804 PlayerStateSideJump
+ov002:0210581c PlayerStateJumpFromSlide
+ov002:02105834 PlayerStateFly
+ov002:0210584c PlayerStateEvent
+ov002:02105864 PlayerStateHangOnBird
+ov002:0210587c PlayerStateFreeMove
+    Flies: control pad, B up, A down to the ground, X ends it.
+    Nothing sets this state.
+ov002:02105894 PlayerStateUpdraft
+ov002:021058ac PlayerStateBalloon
+ov002:021058c4 PlayerStateTeleport
+ov002:021058dc PlayerStateTornado
+ov002:021058f4 PlayerStateCannon
+ov002:0210590c PlayerStateSquashed
+ov002:02105924 PlayerStateRideShell
+ov002:0210593c PlayerStateSlideOnBelly
+ov002:02105954 PlayerStateSlideOnSeat
+ov002:0210596c PlayerStateStunned
+ov002:02105984 PlayerStateCarry
+ov002:0210599c PlayerStateBlownAway
+ov002:021059b4 PlayerStateHoldLarge
+ov002:021059cc PlayerStateAgainstWall
+ov002:021059fc PlayerStateWallJump
+ov002:02105a14 PlayerStateJumpOffSteepSlope
+ov002:02105a2c PlayerStateStuckInGround
+ov002:02105a44 PlayerStateLand
+ov002:02105a5c PlayerStatePushWall
+ov002:02105a74 PlayerStateTwirl
+ov002:02105a8c PlayerStateTalk
+ov002:02105aa4 PlayerStateBounceOnBlock
+ov002:02105abc PlayerStateStandInQuicksand
+ov002:02105ad4 PlayerStateEnterLevel
+ov002:02105aec PlayerStateJumpInQuicksand
+ov002:02105b04 PlayerStateCrouch
+ov002:02105b1c PlayerStateComeBack
+ov002:02105b34 PlayerStateCrawl
+ov002:02105b4c PlayerStateBackflip
+ov002:02105b7c PlayerStateLongJump
+ov002:02105b94 PlayerStatePunch
+ov002:02105bac PlayerStateEndingFlight
+ov002:02105bc4 PlayerStateGroundPound
+ov002:02105bdc PlayerStateDive
+ov002:02105bf4 PlayerStateThrow
+ov002:02105c0c PlayerStateSwingBowser
+ov002:02105c24 PlayerStateSwingPlayer
+ov002:02105c3c PlayerStateCrouchKick
+ov002:02105c54 PlayerStateSlideKick
+ov002:02105c6c PlayerStateFirstPerson
+ov002:02105c84 PlayerStateEmpty
+    Its three functions only return 1. Nothing sets this state.
+ov002:02105c9c PlayerStateSwim
+ov002:02105cb4 PlayerStateJumpOutOfWater
+ov002:02105ccc PlayerStateWalkUnderWater
+ov002:02105ce4 PlayerStateJumpUnderWater
+ov002:02105cfc PlayerStateClimbPole
+ov002:02105d14 PlayerStateHandstand
+ov002:02105d2c PlayerStateJumpOffPole
+ov002:02105d44 PlayerStateJumpFromPoleTop
+ov002:02105d5c PlayerAirControls
+    A member function for each character, for jumps and wall jumps.
+
+# Commands of a cutscene that move the player.
+ov002:020b3944 daPly_c__cutsceneRemove
+ov002:020b3960 daPly_c__cutsceneWalk
+ov002:020b3980 daPly_c__cutsceneTurn
+ov002:020b3a38 daPly_c__updateCutsceneAnimation
+ov002:020b3cb4 daPly_c__prepareCutsceneAnimation
+    Some animations need the cap in the hand, which is an actor of its own.
+ov002:020b3e54 daPly_c__cutsceneSetAnimation
+ov002:020b3e98 daPly_c__cutsceneKnockBack
+ov002:020b3f9c daPly_c__cutsceneFly
+ov002:020b3fe8 daPly_c__cutscenePressButtons
+ov002:020b4080 daPly_c__cutscenePlaySet3Sound
+ov002:020b40a4 daPly_c__cutscenePlaySet0Sound
+ov002:020b40c8 daPly_c__cutscenePlayVoice
+ov002:020b40f4 daPly_c__cutsceneSleep
+ov002:020b4110 -
+    Command 2: sets flags 24000000 of +b0.
+ov002:020b4128 daPly_c__cutsceneWalkTo
+ov002:020b4248 daPly_c__cutsceneSetPosition
+ov002:020b42ac daPly_c__runCutsceneCommand
+    r1 command: +6 its number, 0 to 13, +7 what belongs to it.
+
+# Music, powers and the change of the character.
+ov002:020b4508 daPly_c__endStateMusic
+ov002:020b4570 daPly_c__startStateMusic
+ov002:020b45cc daPly_c__endPowerMusic
+ov002:020b4634 daPly_c__startPowerMusic
+ov002:020b4690 daPly_c__endAllPowers
+ov002:020b46e0 daPly_c__hasLostCap
+ov002:020b4860 daPly_c__breakEggs
+ov002:020b48a0 daPly_c__countMegaHit
+    Shows the number of things run over; an extra life from the eighth on.
+ov002:020b4974 daPly_c__endMega
+ov002:020b49e4 daPly_c__endMetal
+ov002:020b4a5c daPly_c__startMetal
+ov002:020b4b38 daPly_c__endVanish
+ov002:020b4b94 daPly_c__startVanish
+ov002:020b4bd4 daPly_c__startMega
+ov002:020b4d40 daPly_c__changeCharacter
+    r1 character.
+ov002:020b4e28 daPly_c__changeCharacterForGood
+ov002:020b4f6c daPly_c__restoreMaterials
+ov002:020b4ff8 daPly_c__updateCharacterChange
+ov002:020b56c4 daPly_c__isChangingCharacter
+ov002:020b56dc -
+    1 during the first steps of the change of the character.
+ov002:020b5780 daPly_c__countStruggle
+    Returns how many buttons were pressed or turns of the stick made, used to
+    get free.
+
+# Animations.
+ov002:020b58cc daPly_c__isAnimation
+ov002:020b58e4 daPly_c__setAnimationFromList
+ov002:020b5910 daPly_c__bodyModelIndex
+ov002:020b593c daPly_c__headModelIndex
+ov002:020b59e0 daPly_c__isAnimationAtEnd
+ov002:020b5a1c daPly_c__advanceAnimation
+ov002:020b5b14 daPly_c__isPlaying
+    r1 animation, without the character.
+ov002:020b5b74 daPly_c__setAnimation
+    r1 animation, r2 40000000 to play it once, r3 speed, on the stack the
+    first frame.
+ov002:020f527c PlayerAnimations
+    Four for each animation, one for each character.
+ov002:020b5d84 daPly_c__recordEggTrail
+
+# Movement.
+ov002:020b5e6c daPly_c__speedFromStick
+    r1 speed with the stick fully tilted, r2 least speed.
+ov002:020b5ec4 daPly_c__scaleAirControl
+    r1 value: Luigi a quarter of it, Yoshi 0.9, the others all.
+ov002:020b5f20 daPly_c__setJumpSpeed
+    r1 speed, scaled by the character.
+ov002:020b5f54 daPly_c__scaleSpeed
+    r1 speed, returned scaled by the character.
+ov002:020b5f88 AddClamped
+ov002:020b5fb4 daPly_c__move
+ov002:020b6054 daPly_c__loopEndlessStairs
+    With fewer than 80 stars, or as anyone but Mario, moves him back.
+ov002:020b612c daPly_c__addHealth
+ov002:020b6190 daPly_c__getHealth
+ov002:020b6228 daPly_c__makeMegaFootsteps
+ov002:020b6448 daPly_c__emitWind
+ov002:020b64d4 daPly_c__emitDust
+ov002:020b6554 daPly_c__emitSkid
+ov002:020b661c daPly_c__emitLanding
+ov002:020b66bc daPly_c__moveByWind
+    Surface effect 11.
+ov002:020b6b08 daPly_c__sinkInQuicksand
+    Surface effects 6 to 9.
+ov002:020b6d50 daPly_c__moveByCurrent
+    Along the path in +670.
+ov002:020b6f64 daPly_c__getSlipperiness
+ov002:020b6fac daPly_c__startSlide
+ov002:020b707c daPly_c__shouldSlide
+ov002:020b70f4 daPly_c__isFacingDownhill
+ov002:020b7128 daPly_c__applySlope
+ov002:020b7344 daPly_c__updateSlide
+ov002:020b7904 daPly_c__checkSteepSlope
+ov002:020b79d8 daPly_c__enterWater
+ov002:020b7bfc daPly_c__applySurface
+    Effect 1 is lava, 4, 5 and 19 are deadly, 15 and 16 start and stop a
+    stop watch that gives a star, 18 is the endless staircase.
+ov002:020b7ea0 daPly_c__blendMusicBySurface
+ov002:020b7fa8 daPly_c__breatheGas
+ov002:020b8124 daPly_c__findGroundAndWater
+ov002:020b8358 daPly_c__readSurface
+ov002:020b8408 daPly_c__slopeAngle
+ov002:020b851c daPly_c__tiltToSlope
+ov002:020b863c daPly_c__isWallAhead
+ov002:020b8744 daPly_c__startPushingWall
+ov002:020b88f0 daPly_c__hitWallInAir
+ov002:020b8aa0 daPly_c__bounceOffWallSliding
+ov002:020b8b10 daPly_c__bonk
+    r1 direction to fly to.
+ov002:020b8c68 daPly_c__checkBonk
+ov002:020b8d94 daPly_c__handleWall
+ov002:020b8f78 daPly_c__followGround
+ov002:020b9204 daPly_c__updateCollision
+ov002:020b9630 daPly_c__runOverQuicksand
+    Luigi only.
+ov002:020b9764 daPly_c__runOverWater
+    Luigi only.
+ov002:020b9a14 daPly_c__updateSurroundings
+ov002:020b9ad4 daPly_c__checkTeleporter
+ov002:020b9b4c daPly_c__isIdleOrTeleporting
+ov002:020b9bc0 daPly_c__playLandingSound
+
+# The flight of the ending, along a spline.
+ov002:020b9c48 daPly_c__advanceSpline
+ov002:020b9da4 daPly_c__startSpline
+ov002:020b9dbc SplineWeights
+ov002:020ba400 daPly_c__emitWingSparkles
+ov002:020ba978 daPly_c__endingFlight
+ov002:020ba9c8 daPly_c__enterEndingFlight
+ov002:020bab9c daPly_c__comeBack
+ov002:020bace4 daPly_c__enterComeBack
+
+# Talking and explanations.
+ov002:020bade0 daPly_c__updateExplanation
+ov002:020bb01c daPly_c__startExplanation
+    Once in a saved game: r1 1 wings, 2 balloon, 3 vanish, 4 metal, 5 fire,
+    6 change of the character.
+ov002:020bb11c daPly_c__startLevelIntro
+    Some levels show a message when they are entered.
+ov002:020bb364 daPly_c__leaveTalk
+ov002:020bb3f8 daPly_c__turnToSpeaker
+ov002:020bb4e4 daPly_c__talk
+ov002:020bb7dc daPly_c__enterTalk
+ov002:020bb864 daPly_c__startTalk
+    r1 speaker, r2 message, r3 point to look at.
+ov002:020bbad8 daPly_c__finishTalk
+ov002:020bbb7c daPly_c__askToTalk
+ov002:020bbdac daPly_c__setSpeakerPosition
+ov002:020bbe20 -
+    Always 0. The walk, idle, carry and push states call it and would stop if
+    it returned something else.
+ov002:020bbe28 daPly_c__getTalkPhase
+
+# Hindered, dying, squashed, teleported.
+ov002:020bbe98 daPly_c__stayStuckInGround
+ov002:020bc0c4 daPly_c__enterStuckInGround
+ov002:020bc35c daPly_c__dying
+ov002:020bc59c daPly_c__enterDying
+ov002:020bc810 daPly_c__jumpToDie
+ov002:020bc820 daPly_c__dieHeld
+ov002:020bc918 daPly_c__die
+    r1 how: 1 fall, 3 quicksand, 4 electricity, 5 gas, 6 held by an actor,
+    7 drowned, 8 in the water.
+ov002:020bc960 daPly_c__knockedOut
+ov002:020bcb3c daPly_c__enterKnockedOut
+ov002:020bccd8 daPly_c__checkCrushed
+ov002:020bd064 daPly_c__snapToGround
+ov002:020bd124 daPly_c__leaveSquashed
+ov002:020bd158 daPly_c__squashed
+ov002:020bd4a4 daPly_c__enterSquashed
+ov002:020bd514 daPly_c__squash
+    r1 damage.
+ov002:020bd5e0 daPly_c__checkTeleport
+ov002:020bd640 daPly_c__teleport
+ov002:020bd8c8 daPly_c__enterTeleport
+ov002:020bd918 daPly_c__showStarCountMessage
+    With 1, 3, 8, 12, 30, 50 and 80 stars.
+
+# Entering a level.
+ov002:020bda38 daPly_c__leaveEnterLevel
+ov002:020bda40 daPly_c__enteringLevel
+ov002:020be33c daPly_c__enterEnterLevel
+ov002:020be7c0 daPly_c__bringKey
+    Shows the key taken from Bowser after his level.
+ov002:020be8d4 daPly_c__startEntrance
+    r1 kind of entrance.
+ov002:020be9d8 daPly_c__isEntering
+
+# Events: the player is moved by the game. +70a is the number of the event,
+# +6e3 the step. Each event has a function that begins it, each step one that
+# runs it.
+ov002:020bea14 daPly_c__catchStarInWater
+ov002:020beab0 daPly_c__startStarDance
+ov002:020bebe0 daPly_c__leaveEvent
+ov002:020bec24 daPly_c__runEvent
+ov002:020c01d0 daPly_c__floatUp
+ov002:020c0224 daPly_c__enterEvent
+ov002:020c08d0 daPly_c__beTouchable
+ov002:020c08f8 daPly_c__beUntouchable
+ov002:020c0914 daPly_c__isInEvent
+ov002:020c0bc0 daPly_c__endEvent
+ov002:020c0c70 daPly_c__startEvent
+    r1 number.
+ov002:020c0d28 daPly_c__isFallingToDeath
+ov002:020c1084 daPly_c__openDoor
+ov002:020c11c0 daPly_c__playVoice
+
+# Camera.
+ov002:020c12ac daPly_c__moveFreely
+ov002:020c1388 daPly_c__enterFreeMove
+ov002:020c13b0 daPly_c__updateCameraMode
+ov002:020c1650 daPly_c__startFirstPerson
+ov002:020c16a8 daPly_c__leaveFirstPerson
+ov002:020c16d0 daPly_c__checkSunlight
+    Looking up on surface effect 13 with 14 stars leads to level 31.
+ov002:020c1780 daPly_c__firstPerson
+ov002:020c1880 daPly_c__turnHeadWithCamera
+ov002:020c1964 daPly_c__enterFirstPerson
+
+# Poles, trees and the shell.
+ov002:020c19d8 daPly_c__leavePole
+ov002:020c1a08 daPly_c__grabPole
+ov002:020c1bcc daPly_c__handstand
+ov002:020c1d60 daPly_c__enterHandstand
+ov002:020c1dc4 daPly_c__playClimbSound
+ov002:020c1e70 daPly_c__keepSlideSound
+ov002:020c1ee4 daPly_c__emitLeaves
+ov002:020c1fd8 daPly_c__leaveClimbPole
+ov002:020c202c daPly_c__climbPole
+ov002:020c27a4 daPly_c__enterClimbPole
+ov002:020c2918 daPly_c__pushOtherOnPole
+ov002:020c2acc daPly_c__turnOnPole
+ov002:020c2bdc daPly_c__startRidingShell
+ov002:020c2c64 daPly_c__stopRidingShell
+ov002:020c2c98 daPly_c__leaveRideShell
+ov002:020c2cec daPly_c__rideShell
+ov002:020c30c8 daPly_c__leanOnShell
+ov002:020c31e8 daPly_c__enterRideShell
+
+# Water.
+ov002:020c3238 daPly_c__hurtInWater
+ov002:020c3378 daPly_c__enterHurtInWater
+ov002:020c3428 daPly_c__jumpUnderWater
+ov002:020c36a4 daPly_c__enterJumpUnderWater
+ov002:020c3734 daPly_c__walkUnderWater
+ov002:020c3b38 daPly_c__enterWalkUnderWater
+ov002:020c3bc0 daPly_c__leaveWater
+ov002:020c3bf4 daPly_c__splitSwimSpeed
+ov002:020c3c68 daPly_c__startSwimmingWithActor
+ov002:020c3ca0 daPly_c__startSwimIdle
+ov002:020c3dbc daPly_c__startSwimStroke
+ov002:020c3f2c daPly_c__steerSwimPitch
+ov002:020c40f8 daPly_c__steerSwimTurn
+ov002:020c4328 daPly_c__swim
+ov002:020c4d00 daPly_c__jumpOutOfWater
+ov002:020c4e80 daPly_c__enterSwim
+ov002:020c4f28 daPly_c__updateSwimSurface
+ov002:020c50c8 daPly_c__limitSwimHeight
+ov002:020c51ec daPly_c__emitRipples
+ov002:020c52f8 daPly_c__splash
+ov002:020c54ac daPly_c__updateSwimCamera
+ov002:020c555c daPly_c__updateAir
+ov002:020c56e0 daPly_c__scaleSwimSpeed
+ov002:020c5710 daPly_c__isInWater
+
+# Ceilings and ledges.
+ov002:020c58b4 daPly_c__checkCeiling
+    Surface kind 3 can be held on to. An actor hit with the head is told so.
+ov002:020c5b3c daPly_c__getHangHeight
+ov002:020c5c28 daPly_c__moveHanging
+ov002:020c5cc8 daPly_c__hangFromCeiling
+ov002:020c5fec daPly_c__enterHangFromCeiling
+ov002:020c6044 daPly_c__pushWall
+ov002:020c63c0 daPly_c__enterPushWall
+ov002:020c6ad0 daPly_c__findLedge
+ov002:020c6ed8 daPly_c__grabLedge
+ov002:020c7018 daPly_c__grabLedgeBehind
+ov002:020c717c daPly_c__climbLedge
+ov002:020c7208 daPly_c__enterClimbLedge
+ov002:020c7284 daPly_c__leaveHangOnLedge
+ov002:020c72a0 daPly_c__dropFromLedge
+ov002:020c739c daPly_c__hangOnLedge
+ov002:020c75ac daPly_c__enterHangOnLedge
+ov002:020c7684 daPly_c__isOnLedge
+ov002:020c76d0 daPly_c__againstWall
+ov002:020c77e4 daPly_c__enterAgainstWall
+
+# On the ground.
+ov002:020c7838 daPly_c__crawl
+ov002:020c7a84 daPly_c__enterCrawl
+ov002:020c7abc daPly_c__hasLowCeiling
+ov002:020c7b5c daPly_c__jumpFromCrouch
+    Backflip, long jump or jump.
+ov002:020c7c08 daPly_c__attackFromCrouch
+ov002:020c7cac daPly_c__crouch
+ov002:020c7f38 daPly_c__enterCrouch
+ov002:020c8014 daPly_c__holdLarge
+    A bob-omb king or a chuckya, which need both hands.
+ov002:020c82d8 daPly_c__enterHoldLarge
+ov002:020c832c daPly_c__leaveCarry
+ov002:020c834c daPly_c__carry
+ov002:020c87a4 daPly_c__enterCarry
+ov002:020c8a80 daPly_c__standInQuicksand
+ov002:020c8b20 daPly_c__enterStandInQuicksand
+ov002:020c8b58 -
+    1 if the bubble of the sleeping player is shown.
+ov002:020c8b88 daPly_c__fallAsleep
+ov002:020c8c74 daPly_c__leaveIdle
+ov002:020c8d00 daPly_c__idle
+ov002:020c9684 daPly_c__checkWaking
+ov002:020c9758 daPly_c__popSnoreBubble
+ov002:020c9808 daPly_c__updateSnoreBubble
+ov002:020c98c0 daPly_c__chooseIdleAnimation
+ov002:020c9ba0 daPly_c__enterIdle
+ov002:020c9d7c daPly_c__startTurnAround
+ov002:020c9da0 daPly_c__turnAround
+ov002:020c9f80 daPly_c__enterTurnAround
+ov002:020c9fbc daPly_c__checkGroundActions
+ov002:020ca1a4 daPly_c__walk
+ov002:020ca480 daPly_c__updateWalk
+ov002:020caa20 daPly_c__leanIntoTurn
+ov002:020cab54 daPly_c__enterWalk
+ov002:020cadf4 daPly_c__endBraking
+ov002:020cae00 daPly_c__startBraking
+ov002:020cae74 daPly_c__emitRunDust
+ov002:020caffc daPly_c__chooseWalkAnimation
+ov002:020cb4e4 daPly_c__playFootstep
+ov002:020cb63c daPly_c__changeSpeed
+
+# Blown away, burnt, shocked.
+ov002:020cb69c daPly_c__blownAway
+ov002:020cb840 daPly_c__enterBlownAway
+ov002:020cb898 daPly_c__blowAway
+    r1 direction.
+ov002:020cb8ec daPly_c__burntByLava
+ov002:020cbb50 daPly_c__enterBurntByLava
+ov002:020cbbec daPly_c__burnByLava
+ov002:020cbc60 daPly_c__onFire
+ov002:020cc004 daPly_c__enterOnFire
+ov002:020cc08c daPly_c__setOnFire
+ov002:020cc0e8 daPly_c__shocked
+ov002:020cc264 daPly_c__enterShocked
+ov002:020cc2d0 daPly_c__shock
+    r1 damage.
+
+# Yoshi: tongue, mouth, eggs and fire.
+ov002:020cc368 daPly_c__becomeEgg
+ov002:020cc5a0 daPly_c__spitOut
+ov002:020cc7ec daPly_c__catchWithTongue
+    r1 the Yoshi that does it.
+ov002:020cc8c4 daPly_c__isInMouth
+ov002:020cc900 daPly_c__isInEgg
+ov002:020cc93c daPly_c__leaveInMouth
+ov002:020cc970 daPly_c__inMouth
+ov002:020ccb94 daPly_c__enterInMouth
+ov002:020ccbd0 daPly_c__addEgg
+ov002:020ccc04 daPly_c__layEgg
+ov002:020ccd10 daPly_c__swallow
+ov002:020ccf00 daPly_c__enterSwallow
+ov002:020ccf94 daPly_c__setEggContent
+ov002:020ccfd8 daPly_c__canSwallow
+ov002:020cd01c daPly_c__checkMouth
+ov002:020cd1d8 daPly_c__checkTongue
+ov002:020cd8a8 daPly_c__aimTongue
+ov002:020cdb88 daPly_c__leaveTongue
+ov002:020cdc50 daPly_c__releaseFromMouth
+ov002:020cdd24 daPly_c__tongue
+ov002:020ce6e8 daPly_c__enterTongue
+ov002:020ce8d0 daPly_c__endFire
+ov002:020ce918 daPly_c__startFire
+
+# Hits.
+ov002:020cea74 daPly_c__leaveStunned
+ov002:020cea8c daPly_c__stunned
+ov002:020ceacc daPly_c__enterStunned
+ov002:020ceaf0 daPly_c__canBeHurt
+ov002:020ceb60 daPly_c__checkHitByPlayer
+ov002:020cee9c daPly_c__checkHits
+ov002:020cf144 daPly_c__clashWithPlayer
+ov002:020cf250 daPly_c__updateAttack
+    r1 0 and 1 punches, 2 kick, 3 kick while crouching. The attack hits only
+    during some frames of the animation.
+ov002:020cf510 daPly_c__emitHitEffect
+ov002:020cf670 daPly_c__hurt
+    r1 where it comes from, r2 damage, r3 speed.
+ov002:020cf9b8 daPly_c__playHurtVoice
+ov002:020cf9e0 daPly_c__takeDamage
+    r1 damage. Returns 1 if no health is left.
+ov002:020cfa98 daPly_c__bounceOffEnemy
+ov002:020cfb2c daPly_c__bounce
+    r1 speed.
+ov002:020cfb9c daPly_c__loseCap
+ov002:020cfcbc daPly_c__dropStar
+ov002:020cfe44 daPly_c__leaveKnockedBack
+ov002:020cfe5c daPly_c__knockedBack
+ov002:020d0194 daPly_c__startKnockedBackLanding
+ov002:020d029c daPly_c__limitKnockedBackSpeed
+ov002:020d0358 daPly_c__enterKnockedBack
+ov002:020d0434 daPly_c__getKnockedBackKind
+    -1 in another state.
+
+# Carrying and throwing.
+ov002:020d0460 daPly_c__throwSwungPlayer
+    The faster the turn, the further.
+ov002:020d05ac daPly_c__checkSwing
+    Wario with another player in his hands: turning the stick on the spot
+    starts to swing him.
+ov002:020d07a4 daPly_c__leaveSwingPlayer
+ov002:020d07cc daPly_c__swingPlayer
+ov002:020d0b88 daPly_c__enterSwingPlayer
+ov002:020d0bf0 daPly_c__leaveSwingBowser
+ov002:020d0c0c daPly_c__swingBowser
+ov002:020d0f68 daPly_c__enterSwingBowser
+ov002:020d0fc8 daPly_c__loseCarried
+    A player carried by this one got free.
+ov002:020d1130 daPly_c__letFlyCarried
+    Sets flag 1000 of the actor.
+ov002:020d11a8 daPly_c__putDownCarried
+    Sets flag 2000 of the actor.
+ov002:020d1248 daPly_c__throwCarried
+    Sets flag 400 of the actor.
+ov002:020d12e8 daPly_c__dropCarried
+ov002:020d1374 daPly_c__tryPickUp
+    r1 actor; flag 80 of the actor allows it. Swimming, sliding on the belly
+    in a dive or with the kick that follows two punches.
+ov002:020d1488 daPly_c__pickUp
+    r1 actor.
+ov002:020d1640 daPly_c__throw
+ov002:020d17a8 daPly_c__enterThrow
+ov002:020d1878 daPly_c__leaveThrown
+ov002:020d1890 daPly_c__thrown
+ov002:020d1a94 daPly_c__enterThrown
+ov002:020d1b14 daPly_c__leaveCarried
+ov002:020d1b34 daPly_c__carried
+ov002:020d1c50 daPly_c__enterCarried
+ov002:020d1cbc daPly_c__beThrown
+    r1 speed, r2 vertical speed, r3 direction.
+ov002:020d1e38 daPly_c__beCarried
+    r1 the one that carries him.
+ov002:020d1eb8 daPly_c__knockAway
+    r1 speed, r2 vertical speed, r3 direction. No damage.
+ov002:020d1f48 daPly_c__updateScale
+ov002:020d2100 daPly_c__startScaling
+    r1 0 squeezed on an enemy, 1 after a deep fall, 2 grow, 3 shrink.
+
+# The cylinder of each attack; the flags tell the actor hit what it was.
+ov002:020d211c daPly_c__placeTongueAttack
+ov002:020d2250 daPly_c__placeDiveAttack
+ov002:020d2330 daPly_c__placeSlideKickAttack
+ov002:020d2404 daPly_c__placeCrouchKickAttack
+ov002:020d24d8 daPly_c__placeGroundPoundAttack
+ov002:020d25d8 daPly_c__placeKickAttack
+ov002:020d26b4 daPly_c__placeSecondPunchAttack
+ov002:020d2790 daPly_c__placePunchAttack
+ov002:020d28e0 daPly_c__placeFireAttack
+ov002:020d29b8 daPly_c__placeAttack
+    r1 middle, r2 radius, r3 height, on the stack two sets of flags.
+
+# Kicks, slides, dive, punches and the ground pound.
+ov002:020d2a14 daPly_c__slideKick
+ov002:020d2c24 daPly_c__enterSlideKick
+ov002:020d2cd0 daPly_c__crouchKick
+ov002:020d2d54 daPly_c__enterCrouchKick
+ov002:020d2da4 daPly_c__steerSlideInAir
+ov002:020d2f84 daPly_c__slideOnSeat
+ov002:020d3290 daPly_c__enterSlideOnSeat
+ov002:020d330c daPly_c__leanWhileSliding
+ov002:020d3438 daPly_c__slideOnBelly
+    Also runs the dive.
+ov002:020d3914 daPly_c__enterSlideOnBelly
+ov002:020d398c daPly_c__enterDive
+ov002:020d3a50 daPly_c__isDiving
+ov002:020d3b04 daPly_c__turnFromWallSliding
+ov002:020d3bd4 daPly_c__punch
+ov002:020d3dfc daPly_c__startPunch
+ov002:020d3fac daPly_c__enterPunch
+ov002:020d4034 daPly_c__checkStun
+    A hit with flag 10000 stuns him unless he is metal.
+ov002:020d40c8 daPly_c__isGroundPounding
+ov002:020d4104 daPly_c__fall
+ov002:020d4118 daPly_c__shakeOthersOffPoles
+    Versus: a ground pound near a pole.
+ov002:020d41f0 daPly_c__leaveGroundPound
+ov002:020d4208 daPly_c__groundPound
+ov002:020d4600 daPly_c__enterGroundPound
+ov002:020d4684 daPly_c__attack
+    Yoshi: tongue. Others: dive if fast enough, else punch or kick.
+
+# Carried through the air.
+ov002:020d47b4 daPly_c__inTornado
+ov002:020d4a78 daPly_c__enterTornado
+ov002:020d4b00 daPly_c__isInTornado
+ov002:020d4b14 daPly_c__startTornado
+    r1 actor to turn around.
+ov002:020d4b8c daPly_c__leaveBalloon
+ov002:020d4ba8 daPly_c__swingBalloon
+    r1 angle, r2 its speed.
+ov002:020d4c00 daPly_c__playBalloonBounce
+ov002:020d4c34 daPly_c__balloon
+    B blows him up a little; the crouch button ends it.
+ov002:020d5084 daPly_c__enterBalloon
+ov002:020d5140 daPly_c__endBalloon
+ov002:020d51d8 daPly_c__startBalloon
+ov002:020d5290 daPly_c__updraft
+ov002:020d53e4 daPly_c__enterUpdraft
+ov002:020d5448 daPly_c__checkUpdraft
+ov002:020d55c8 daPly_c__jumpInQuicksand
+ov002:020d5684 daPly_c__enterJumpInQuicksand
+ov002:020d56d4 daPly_c__leaveCannon
+ov002:020d56ec daPly_c__cannon
+ov002:020d59e0 daPly_c__enterCannonState
+ov002:020d5a60 daPly_c__isInCannon
+ov002:020d5a9c daPly_c__isShotFromCannon
+ov002:020d5ad8 daPly_c__aimCannon
+ov002:020d5b24 daPly_c__enterCannon
+ov002:020d5ba0 daPly_c__leaveHangOnBird
+ov002:020d5bc4 daPly_c__hangOnBird
+ov002:020d5f18 daPly_c__enterHangOnBird
+ov002:020d5f84 daPly_c__letGoOfBird
+ov002:020d5fcc daPly_c__getBirdPhase
+    -1 in another state, 0 while rising, then 1.
+ov002:020d6018 daPly_c__grabBird
+    r1 actor, r2 point.
+ov002:020d60c8 daPly_c__steerFlight
+ov002:020d65c8 daPly_c__fly
+ov002:020d6a54 daPly_c__enterFly
+ov002:020d6b04 daPly_c__endWings
+ov002:020d6b90 daPly_c__startWings
+    Mario only, except in versus mode. r1 not 0 to explain them.
+ov002:020d6c50 daPly_c__isFlying
+
+# Landing and jumping.
+ov002:020d6c7c daPly_c__emitDustIfTilted
+ov002:020d6cc4 daPly_c__land
+ov002:020d7064 daPly_c__enterLand
+ov002:020d723c daPly_c__getJumpLandingAnimation
+ov002:020d7280 daPly_c__hopOut
+ov002:020d72b4 daPly_c__enterHopOut
+ov002:020d7328 daPly_c__jumpOffSteepSlope
+ov002:020d73dc daPly_c__enterJumpOffSteepSlope
+ov002:020d74a4 daPly_c__checkBounceOnBlock
+    r1 actor of profile 193.
+ov002:020d7500 daPly_c__leaveBounceOnBlock
+ov002:020d7520 daPly_c__bounceOnBlock
+ov002:020d7710 daPly_c__startBounceOnBlock
+    r1 number of the bounce, 0 to 2.
+ov002:020d7784 daPly_c__enterBounceOnBlock
+ov002:020d77f8 daPly_c__startTwirl
+    r1 vertical speed.
+ov002:020d7880 daPly_c__isTwirling
+ov002:020d78ac daPly_c__leaveTwirl
+ov002:020d78c4 daPly_c__twirl
+ov002:020d7974 daPly_c__enterTwirl
+ov002:020d7a10 daPly_c__longJump
+ov002:020d7a54 daPly_c__enterLongJump
+ov002:020d7b98 daPly_c__specialJump
+    Side jump, backflip, jump from a slide, out of water and from a pole.
+    Luigi twirls down after a backflip.
+ov002:020d7e04 daPly_c__enterJumpOutOfWater
+ov002:020d7e7c daPly_c__enterJumpFromPoleTop
+ov002:020d7eec daPly_c__wallJump
+ov002:020d7fd0 daPly_c__enterWallJump
+ov002:020d8080 daPly_c__enterBackflip
+ov002:020d8168 daPly_c__enterJumpFromSlide
+ov002:020d81e8 daPly_c__enterSideJump
+ov002:020d82d0 daPly_c__falling
+ov002:020d8358 daPly_c__enterFall
+ov002:020d83f8 daPly_c__flutterAsYoshi
+    B held while falling: the fall turns into a rise for a while.
+ov002:020d8648 daPly_c__flutterAsLuigi
+    B held while falling: he falls more slowly.
+ov002:020d87e4 daPly_c__controlJump
+    Mario and Wario: B held rises longer, and wings slow the fall.
+ov002:020d88f0 daPly_c__jump
+ov002:020d8a98 daPly_c__enterJump
+    +6e1 0 to 2: single, double and triple jump.
+ov002:020d8dac daPly_c__playLandingVoice
+ov002:020d8dc8 daPly_c__playJumpSounds
+    r1 0 to 2.
+ov002:020d8e3c daPly_c__checkAirActions
+    Ground pound, throwing, attacking.
+ov002:020d90ac daPly_c__steerInAir
+    r1 acceleration, r2 deceleration.
+ov002:020d92a8 daPly_c__weakenJumpInQuicksand
+ov002:020d9344 daPly_c__checkJumpInQuicksand
+ov002:020d9380 daPly_c__checkMegaJump
+    A mega player only makes a normal jump.
+ov002:020d93bc daPly_c__checkJumpOffSteepSlope
+ov002:020d945c daPly_c__checkFallDamage
+    2 if he got stuck in the ground.
+ov002:020d9678 daPly_c__checkStuckInGround
+    Only in levels 10, 16, 19 and 34.
+ov002:020d97f4 daPly_c__shakeOnLanding
+    Wario only.
+ov002:020da5d8 daPly_c__drawMirrorImage
+    r0 model. Only in level 47 and in area 3 of level 5.
+ov002:020da768 daPly_c__placeInHands
+    Places the player at the hands of the one that carries him.
+ov002:020dab4c daPly_c__getShadowSize
+ov002:020dac24 daPly_c__placeModels
+ov002:020daf40 daPly_c__updateBones
+ov002:020db144 daPly_c__getBodyModel
+ov002:020db168 daPly_c__holdArmsUp
+    The bones of the arms keep the carry pose except in some animations.
+ov002:020db390 daPly_c__updateModels
+ov002:020dc120 daPly_c__loadFiles
+ov002:020dcb28 daPly_c__loadVoice
+ov002:020dcb7c daPly_c__resetCylinder
+ov002:020dcbe4 daPly_c__turnBones
+ov002:020dcf58 daPly_c__resetTurning
+ov002:020dd0cc daPly_c__ctor
+ov002:020dd198 RotateToonTable
+ov002:020dd1e0 BlendColor
+ov002:020dd250 BlendToonTable
+ov002:020dd2ac InitToonTable
+ov002:020dd34c RestoreMaterials
+ov002:020dd388 SaveMaterials
+ov002:020b4798 daPly_c__loseHeldThings
+    Eggs and the actor in the mouth; with r1 not 0 also the one carried.
+ov002:020b4c50 daPly_c__restoreChangedCharacter
+    After a level is entered: becomes the character of the cap worn before.
+ov002:020b5704 -
+    Starts the effect of the change of the character in its middle.
+ov002:020b581c ReleaseVersusAnimations
+ov002:020b5874 AcquireVersusAnimations
+    Animations 11 to 71 hex of all characters, which are otherwise loaded
+    when they are needed.
+ov002:020b61b4 daPly_c__scaleByGrip
+ov002:020b72d0 daPly_c__stickToGround
+    1 on the ground, or close enough above it to be placed on it.
+ov002:020b9b98 daPly_c__isInJump
+ov002:020d3a7c daPly_c__isPickingUpInDive
+ov002:020d3ac0 daPly_c__isDiveAnimation
+ov002:020dcb08 daPly_c__loadOwnVoice
+
+# dEnemyBase_c: +d4 normal of the floor, +e0 normal of the wall, +ec turning
+# while knocked away, +100 time, +102 time of the defeat, +104 time after
+# being spat out, +106 result of isAtEdge, +107 spat out by Yoshi, +108 what
+# to drop (0 nothing), +10a how many more, +10c kind of defeat (0 none,
+# 1 flattened, 4 burning, 7 kicked away flat, 8 knocked away).
+ov002:020a4440 dEnemyBase_c__updateKnockedAway
+    r1 collision, r2 model, r3 what to do at the end: 1 drop things, 2 remove.
+    0 not knocked away, 1 still flying, 2 at the end.
+ov002:020a4618 dEnemyBase_c__updateKnockedAwayBouncing
+    The same, but thrown back by walls.
+ov002:020a4820 dEnemyBase_c__startKnockedAway
+    r1 three turning speeds, r2 player.
+ov002:020a4920 dEnemyBase_c__emitHitEffect
+    r1 the other actor, r2 its cylinder or 0.
+ov002:020a4ba0 dEnemyBase_c__checkHitWhileSpat
+    r1 cylinder. An actor spat out hits what it touches, except coins.
+ov002:020a4c58 dEnemyBase_c__updateInMouth
+    r1 collision. 0 free, 1 on the tongue, 2 in the mouth, 3 spat out and
+    still rolling.
+ov002:020a4fe8 dEnemyBase_c__turnAtObstacle
+    r1 collision, r2 angle to change: mirrored by a wall, turned at an edge.
+ov002:020a505c dEnemyBase_c__isAtEdge
+    r1 collision, r2 greatest drop, r3 steepest angle.
+ov002:020a51f8 dEnemyBase_c__defeatKickedAway
+ov002:020a5270 dEnemyBase_c__defeatBurning
+ov002:020a536c dEnemyBase_c__endDefeatByTime
+ov002:020a53ac dEnemyBase_c__endDefeatOnGround
+ov002:020a53f0 dEnemyBase_c__defeatFlattened
+ov002:020a544c dEnemyBase_c__updateDefeat
+    r1 collision.
+ov002:021031e0 DefeatUpdates
+ov002:020a54e0 dEnemyBase_c__startKickedAway
+ov002:020a55b0 dEnemyBase_c__startThrownFrom
+    r1 actor, away from it.
+ov002:020a55e8 dEnemyBase_c__startThrownLowFrom
+ov002:020a5620 dEnemyBase_c__startThrownAlong
+    r1 actor, in the direction it faces.
+ov002:020a5634 dEnemyBase_c__startThrownAlongWithSound
+ov002:020a565c dEnemyBase_c__setThrowSpeed
+    Depends on the strength of the player at r1.
+ov002:020a56f8 dEnemyBase_c__startThrownLowAlong
+ov002:020a570c dEnemyBase_c__setLowThrowSpeed
+ov002:020a579c dEnemyBase_c__startFlattened
+ov002:020a57d4 dEnemyBase_c__startDefeat
+    +10c is set before.
+ov002:021031a0 DefeatStarts
+ov002:020a5860 dEnemyBase_c__dropThings
+ov002:020a599c dEnemyBase_c__updateCollision
+    r1 collision, r2 how: 0 fast, 1 fast in the level only, 2 full, 3 full in
+    the level only.
+ov002:020a5abc dEnemyBase_c__dtorBase
+ov002:020a5b3c dEnemyBase_c__ctorBase
+ov002:020a5b60 dCapEnemy_c__dtorBase
+
+# da1up_c, mushrooms (extra life and mega) and the markers that make one
+# appear: +384 kind, +388 step, +38c time of the step, +38e seen, +38f shown
+# while blinking, +390 markers left. Kinds: 0 out of a block, 1 out of a block
+# and flees, 2 slides away, 3 waits, 4 flees when the player is near,
+# 5 appears after all markers of kind 6 or 11 and flees, 7 appears after all
+# of kind 8 or 12 and follows the player, 9 makes three, 10 rises, 13 drops.
+ov002:02103220 MushroomUpdates
+ov002:020a5c88 da1up_c__emitGlow
+ov002:020a5d5c da1up_c__move
+ov002:020a5e64 da1up_c__followPlayer
+ov002:020a5f80 da1up_c__getPlayerTouching
+ov002:020a5fbc da1up_c__updateSeen
+    r1 distance.
+ov002:020a5fec da1up_c__blinkAway
+    r1 frames before it starts.
+ov002:020a614c da1up_c__checkCollected
+ov002:020a6218 da1up_c__leap
+ov002:020a6290 da1up_c__updateModel
+ov002:020a6428 da1up_c__collectMarker
+    r1 kind of the mushroom that waits for it, r2 player. The coins among the
+    markers also count as a coin.
+ov002:020a64c8 da1up_c__dropDown
+ov002:020a6570 da1up_c__rise
+ov002:020a65dc da1up_c__makeThree
+ov002:020a66ac da1up_c__followCoinMarker
+ov002:020a66c8 da1up_c__followMarker
+ov002:020a66f4 da1up_c__appearAndFollow
+ov002:020a67f4 da1up_c__fleeCoinMarker
+ov002:020a6810 da1up_c__fleeMarker
+ov002:020a683c da1up_c__appearAndFlee
+ov002:020a6958 da1up_c__fleeWhenNear
+ov002:020a69e8 da1up_c__waitThere
+ov002:020a6a0c da1up_c__speedUp
+ov002:020a6ab4 da1up_c__slideAway
+ov002:020a6b88 da1up_c__fleeFromPlayer
+ov002:020a6bf0 da1up_c__leapAndFlee
+ov002:020a6cb4 da1up_c__leapOut
+
+# Places that lead elsewhere.
+ov002:020a760c -
+    Entering the box from one side or the other shows area +90 or +8c.
+ov002:020a77b0 daChScene_c__goToLevel
+ov002:020a7828 -
+    The walls of a level that lead to another: a step through starts event 6.
+    +98 is the distance left while the screen goes dark
+
+# daCoin_c: +3a0 colour (0 yellow, 1 red, 2 blue), +3a4 state, +3a8 time
+# left, +3ab number of the star of a red coin or of the switch of a blue one,
+# +3ae flags (1 shown, bits 2-4 bounces), +398 height of the ground.
+ov002:02103290 CoinUpdates
+ov002:020a7dac daCoin_c__hideInBlock
+    A red coin in a block is not shown until the block breaks.
+ov002:020a7e44 daCoin_c__checkGone
+ov002:020a7e88 daCoin_c__findGround
+ov002:020a8090 daCoin_c__isOnTongue
+ov002:020a80cc daCoin_c__findStarBase
+ov002:020a8128 daCoin_c__bounceOffWall
+ov002:020a8184 daCoin_c__move
+ov002:020a827c daCoin_c__updateModels
+ov002:020a8418 daCoin_c__collectBlue
+    r1 player.
+ov002:020a8468 daCoin_c__collectRed
+    r1 player. The eighth makes the star.
+ov002:020a85f4 daCoin_c__collectYellow
+    r1 player.
+ov002:020a8660 MakeHundredCoinStar
+    r0 player. Once in a visit, from 100 coins on.
+ov002:020a874c daCoin_c__checkCollected
+ov002:020a87d0 daCoin_c__stayAboveActor
+ov002:020a8844 daCoin_c__runFromPlayer
+ov002:020a896c daCoin_c__hopFromPlayer
+ov002:020a8a30 daCoin_c__bounceAndRoll
+ov002:020a8de0 daCoin_c__rest
+ov002:020a8e24 daCoin_c__waitForSwitch
+ov002:020a8ec0 daCoin_c__fall
+
+ov002:020a99b4 daFeather_c__updateModel
+ov002:020aa07c daObjAbuku_c__pop
+ov002:020aa0b4 daObjAbuku_c__isUnderWater
+ov002:020aa3ac daObjBlockL_c__freeContent
+ov002:020aaf28 GetBlockItemPosition
+    r0 where to, r1 tag.
+ov002:020aaf68 daObjBlockItemTag_c__makeShell
+ov002:020aafc0 daObjBlockItemTag_c__makeMegaMushroom
+ov002:020ab00c daObjBlockItemTag_c__makeExtraLife
+ov002:020ab054 daObjBlockItemTag_c__makeSilverStar
+ov002:02103350 BlockItemMakers
+ov002:020ab484 daObjKinokoTag_c__makeMushroom
+    At the other tag with the same number.
+ov002:020ab55c daObjKinokoTag_c__checkGroundPound
+
+# Base classes of platforms. setUp and releaseFiles take in r1 a model, a
+# collision map and the table of its attributes.
+ov002:020ab8dc daObjDorifu_c__releaseFiles
+ov002:020abac8 daObjDorifu_c__setUp
+ov002:020abd40 daObjHatenaSwitch_c__updatePresence
+    Its collision counts only near the player. 1 if it is far.
+ov002:020abdac daObjHatenaSwitch_c__moveCollision
+ov002:020abe10 daObjHatenaSwitch_c__updateModel
+ov002:020ac3ec daObjHatenaSwitch_c__stepOn
+    r1 actor.
+ov002:020ac434 -
+    Function for landing on the switch: calls stepOn.
+ov002:020ac824 daObjFloatBoard_c__findWater
+ov002:020ac908 daObjFloatBoard_c__updateModel
+ov002:020acbc8 daObjFloatBoard_c__setUp
+ov002:020acd0c daObjFloatBoard_c__stepOn
+ov002:020acd34 -
+    Function for landing on the board: calls stepOn.
+ov002:020acde4 daObjGuragura_c__updateModel
+ov002:020ace6c daObjGuragura_c__releaseFiles
+ov002:020acfb4 daObjGuragura_c__setUp
+ov002:020ad03c daObjGuragura_c__stepOn
+    Tilts towards the actor at r1.
+ov002:020ad0e4 -
+    Function for landing on it: calls stepOn.
+ov002:020ad194 daObjUkiyuka_c__releaseFiles
+ov002:020ad2f4 daObjUkiyuka_c__setUp
+    r2 how far it moves up and down.
+ov002:020ad418 daObjKaitendai_c__releaseFiles
+ov002:020ad4dc daObjKaitendai_c__setUp
+    r2 turning speed; an angle +90 in the level data replaces it.
+ov002:020ad620 daObjKuruma_c__releaseFiles
+ov002:020ad6c8 daObjKuruma_c__setUp
+ov002:020ad7f0 daObjKurumajiku_c__updateModel
+ov002:020ad838 daObjKurumajiku_c__releaseFiles
+ov002:020ad9c4 daObjKurumajiku_c__setUp
+    r2 profile of the four platforms it carries.
+
+# daObjMarioCap_c: +3bc state (enter, run), +3c0 player, +3f0 kind, +3f4
+# character.
+ov002:020add3c daObjMarioCap_c__checkTaken
+ov002:020adf70 daObjMarioCap_c__cutscene
+ov002:020ae02c daObjMarioCap_c__enterCutscene
+ov002:020ae1b0 daObjMarioCap_c__taken
+ov002:020ae3a0 daObjMarioCap_c__enterTaken
+    An extra life for the player who already is this character.
+ov002:020ae4c4 daObjMarioCap_c__lie
+ov002:020ae818 daObjMarioCap_c__enterLie
+ov002:020aebd4 daObjMarioCap_c__setState
+ov002:020aec24 daObjMarioCap_c__updateModel
+ov002:02103574 CapStateTaken
+ov002:02103594 CapStateCutscene
+ov002:02103554 CapStateLie
+
+# daObjPowerUpItem_c, the flower: +3c0 state, +3ca frames left.
+ov002:020ff57c PowerUpItemStates
+ov002:020afea0 daObjPowerUpItem_c__wait
+ov002:020aff48 daObjPowerUpItem_c__enterWait
+ov002:020aff54 daObjPowerUpItem_c__bounce
+ov002:020b00e0 daObjPowerUpItem_c__enterBounce
+ov002:020b0154 daObjPowerUpItem_c__fall
+ov002:020b0350 daObjPowerUpItem_c__enterFall
+ov002:020b0394 daObjPowerUpItem_c__setState
+ov002:020b03e0 daObjPowerUpItem_c__runState
+ov002:020b042c daObjPowerUpItem_c__checkTaken
+    Mario gets the wings if +8 is 1, else the balloon; Luigi vanishes, Wario
+    becomes metal, Yoshi breathes fire.
+ov002:020b0584 daObjPowerUpItem_c__drawShadow
+ov002:020b0664 daObjPowerUpItem_c__updateModel
+
+# daObjSwitch_c: +334 volume of the music, +338 time, +33a frames it stays
+# down, +33c kind, +340 state, +344 star, +34e number of the switch, +350
+# stood on.
+ov002:0210362c SwitchStates
+ov002:020b0b48 daObjSwitch_c__findStar
+ov002:020b0bc8 daObjSwitch_c__moveCollision
+ov002:020b0c64 daObjSwitch_c__press
+    r1 axes, r2 frames, r3 height at the start, on the stack at the end.
+ov002:020b0d04 daObjSwitch_c__stayDown
+ov002:020b0d40 daObjSwitch_c__goUp
+ov002:020b0df4 daObjSwitch_c__countDown
+ov002:020b0ef4 daObjSwitch_c__enterCountDown
+ov002:020b0f18 daObjSwitch_c__goDown
+ov002:020b0ff0 daObjSwitch_c__wait
+ov002:020b1044 daObjSwitch_c__enterWait
+ov002:020b1108 daObjSwitch_c__clearTime
+ov002:020b1120 daObjSwitch_c__setState
+ov002:020b1168 daObjSwitch_c__runState
+ov002:020b1674 daObjSwitch_c__stepOn
+ov002:020b16e0 -
+    Function for landing on the switch: calls stepOn.
+ov002:020b17f0 daObjSwdoor_c__releaseFiles
+ov002:020b1860 daObjSwdoor_c__update
+    Opens when the level switch in +321 is set.
+ov002:020b1958 daObjSwdoor_c__setUp
+
+# daObjTatefuda_c, the sign: +354 state (0 stand, 1 talk, 2 held, 3 thrown,
+# 4 dropped), +3b0 its place, +58c time on fire, +58e height above the ground
+# (2 to 0), +590 broken, +59c player who carries it.
+ov002:021036a4 SignStates
+ov002:020b1ae4 daObjTatefuda_c__putBack
+ov002:020b1bc8 daObjTatefuda_c__updateShadow
+ov002:020b1c08 daObjTatefuda_c__updateModelInAir
+ov002:020b1ca8 daObjTatefuda_c__placeInHands
+ov002:020b2074 daObjTatefuda_c__checkHits
+    Wario can pull it out.
+ov002:020b2168 daObjTatefuda_c__checkReader
+ov002:020b225c daObjTatefuda_c__talk
+ov002:020b2638 daObjTatefuda_c__enterTalk
+ov002:020b2644 daObjTatefuda_c__stand
+ov002:020b2670 daObjTatefuda_c__dropped
+ov002:020b2710 daObjTatefuda_c__enterDropped
+ov002:020b275c daObjTatefuda_c__thrown
+ov002:020b28c0 daObjTatefuda_c__enterThrown
+ov002:020b2900 daObjTatefuda_c__held
+ov002:020b2998 daObjTatefuda_c__enterHeld
+ov002:020b29a4 daObjTatefuda_c__setState
+ov002:020b29ec daObjTatefuda_c__runState
+ov002:020b30d0 daObjWakame_c__updateModel
+ov002:020b32ac daObjHeart_c__updateModel
+ov002:020b35d8 daObjCannonShutter_c__open
+
+# daStar_c: +30c model (+370 transparent), +430 serial of its music object,
+# +434 serial of its marker, +438 player who took it, +43c kind from the
+# level data (0 there from the start, 1 rolls away, 2 and 4 appear and go to
+# their marker, 3 waits in a marker, 6 shown while five silver stars are
+# held, 8 and 9 only for show), +440 state, +444 first state, +460/+46c kept
+# target and position of the camera, +48c message, +490 time, +492 step of
+# growing, +496 step of the camera (ffff none), +498 place in StarSlots,
+# +49a how it is entered there, +49b step of the messages, +49d number,
+# +4a2 flags (1 stands still, 2 visible, 4 transparent, bits 4-5 water).
+ov002:02105ff8 StarStates
+ov002:020dd5d0 daStar_c__setUpAboveHead
+ov002:020dd6b4 daStar_c__setUpForStarDoor
+ov002:020dd560 daStar_c__hide
+ov002:020dd794 daStar_c__startMusic
+    r1 delay.
+ov002:020dd7e4 daStar_c__findIceBlock
+    A star near a large ice block tells the block and cannot be taken.
+ov002:020dd868 daStar_c__giveTo
+    r1 player.
+ov002:020dd8dc daStar_c__showForSwitch
+    r1 0 grow, 1 shrink.
+ov002:020dd954 ReleaseSilverStarFiles
+ov002:020dd980 AcquireSilverStarFiles
+ov002:020dd9e8 daStar_c__setDropped
+    r1 player who lost it, r2 1 without the number.
+ov002:020ddb74 daStar_c__getDance
+    What the player does with it: 3 star number 8, 2 silver star or versus
+    mode, 1 star 0 or a small course, 0 the others.
+ov002:020ddc1c daStar_c__goToMarker
+ov002:020ddd08 daStar_c__chooseMarker
+    A random one among the free markers.
+ov002:020dddf0 daStar_c__updateCamera
+ov002:020de0e8 daStar_c__placeCamera
+    r1 camera. Tries places around the star until nothing is in between.
+ov002:020de444 daStar_c__useStarCamera
+    r1 camera. 0 if the level has no STAR_CAMERA with this number.
+ov002:020de4bc daStar_c__findGround
+ov002:020de5c8 daStar_c__endAppearMusic
+ov002:020de654 daStar_c__playAppearMusic
+ov002:020de6f0 daStar_c__stopMusic
+ov002:020de74c -
+    Empty.
+ov002:020de750 daStar_c__emitSilverGlow
+ov002:020de7c4 daStar_c__emitStartTrail
+ov002:020de864 daStar_c__emitGrabEffect
+ov002:020de930 daStar_c__emitTakenGlow
+ov002:020dea78 daStar_c__emitFlightTrail
+ov002:020deadc daStar_c__getHeadPosition
+    r0 where to, r1 star.
+ov002:020dec30 daStar_c__drawShadow
+ov002:020ded84 daStar_c__updateModels
+ov002:020deeb0 daStar_c__endTaken
+ov002:020def84 daStar_c__updateWater
+ov002:020df140 daStar_c__bounce
+ov002:020df354 daStar_c__goBack
+    To where it was taken or came from. Removed if it has no marker.
+ov002:020df4cc daStar_c__checkLimits
+ov002:020df538 daStar_c__enterStarSlot
+ov002:020df670 daStar_c__enterStarSlotAtStart
+ov002:020df718 daStar_c__takeAndStop
+ov002:020df788 daStar_c__take
+    r1 player. 1 if he could take it.
+ov002:020dfb1c daStar_c__checkTaken
+ov002:020dfc58 daStar_c__setGravity
+ov002:020dfc74 daStar_c__stop
+ov002:020dfc8c daStar_c__leapTo
+    r1 point, r2 height.
+ov002:020dfda0 daStar_c__findMarker
+ov002:020dfe40 IsInSmallCourse
+    Course 15 to 20 or 29.
+ov002:020e0bbc daStar_c__getMusic
+ov002:020e11e8 daStar_c__startAppearing
+ov002:020e1124 daStar_c__rise
+ov002:020e103c daStar_c__flyToMarker
+ov002:020e0fc4 daStar_c__settle
+ov002:020e0c38 daStar_c__wait
+ov002:020e0918 daStar_c__waitForDance
+ov002:020e0884 daStar_c__startDance
+ov002:020e0530 daStar_c__dance
+ov002:020e01a8 daStar_c__rollAround
+ov002:020e0000 daStar_c__waitInMarker
+ov002:020e0c28 -
+    Takes the star again with r1.
+ov002:020e02b4 daStar_c__showMessages
+    Record of coins, then the number of stars.
+ov002:020dffc4 daStar_c__playOnce
+ov002:020dfeb0 daStar_c__followRider
+    A silver star taken by a player on a shell.
+
+# daStarBase_c, the marker below a star: +1c8 height of the ground, +1cc
+# serial of the star, +1d0 player who opened it, +1d4 time until it opens,
+# +1d8 kind, +1d9 number, +1da flags (1 opened, 2 visible, 4 star made).
+ov002:020dd9ac daStarBase_c__setStar
+    r1 star or 0.
+ov002:020ddaa8 daStarBase_c__checkRedCoins
+    Makes the star when eight red coins were collected.
+ov002:020de538 daStarBase_c__open
+
+# daYegg_c, Yoshi's egg: +38c Yoshi, +390 shadow, +3d8 place to go to,
+# +3f0 state (0 follows, 1 thrown, 2 holds Yoshi, 3 falls), +3fc actors hit so far, +410
+# target, +41c how many targets, +420 place in the list at +421, +428 bits
+# (0-1 whether it rolls, 2-5 coins inside, 6 a blue coin, 7 a silver star).
+ov002:0210607c EggStates
+ov002:020e2ddc daYegg_c__hasSilverStar
+ov002:020e2df4 daYegg_c__hasBlueCoin
+ov002:020e2e0c daYegg_c__countCoins
+ov002:020e2e20 daYegg_c__rolls
+ov002:020e2e3c daYegg_c__breakTouched
+    r1 collision.
+ov002:020e2ef4 daYegg_c__dropContent
+ov002:020e2fd8 ScatterBlueCoins
+    r0 actor, r1 point, r2 how many, r3 speed, on the stack the angle.
+ov002:020e3104 daYegg_c__fall
+ov002:020e3144 daYegg_c__enterFall
+ov002:020e3190 daYegg_c__holdYoshi
+ov002:020e32a0 daYegg_c__enterHoldYoshi
+ov002:020e32d8 daYegg_c__roll
+ov002:020e34e4 daYegg_c__fly
+ov002:020e36e4 daYegg_c__thrown
+ov002:020e3718 daYegg_c__enterThrown
+ov002:020e3824 daYegg_c__follow
+ov002:020e3d00 daYegg_c__enterFollow
+ov002:020e3d8c daYegg_c__setState
+ov002:020e3dd4 daYegg_c__runState
+ov002:020e3e1c daYegg_c__isStuck
+ov002:020e3e88 daYegg_c__leanOnSlope
+ov002:020e3f48 daYegg_c__drawShadow
+ov002:020e40e8 daYegg_c__updateModel
+ov002:020e428c daYegg_c__findTarget
+    r2 greatest distance. Up to five, none twice.
+ov002:020e43f4 daYegg_c__break
+ov002:020e4514 daYegg_c__checkHit
+
+# dBgActor_c, actors with a collision map: +d4 model, +124 map, +2ec its
+# matrix, +31c knocked over, +31d time until it breaks.
+ov002:020e4bf0 dBgActor_c__knockOver
+    r1 mega player.
+ov002:020e4c9c -
+    Breaks with a cloud.
+ov002:020e4d10 dBgActor_c__updateTurningModel
+    r1 height of the point it turns about.
+ov002:020e4db4 dBgActor_c__updateKnockedOver
+    r1-r3 turning, on the stack the height of the turning point. 0 if it was
+    not knocked over.
+ov002:020e4f0c dBgActor_c__moveCollision
+ov002:020e4f70 dBgActor_c__updateModel
+ov002:020e4fb0 dBgActor_c__updatePresence
+    Its collision counts only near the player. r1 distance (0 +b8), r2 height
+    of the middle (0 +b4). 0 if it is far.
+ov002:020e5074 dBgActor_c__updatePresenceIfVisible
+    The same, but also off while the actor is not on the screen; with r1 0 the
+    distance does not matter.
+ov002:020e5190 dBgActor_c__ctorBase
+
+# What an actor's collision touches is told to the actor it belongs to.
+# r0 collision, r1 the actor that touches; 1 if there was somebody to tell.
+ov002:020e51c4 HurtByTouchedMap
+    r1 player: KI_HASIRA above him and SLIDE_BOX at the side hurt.
+ov002:020e53e8 HitCeilingActor
+ov002:020e5464 RunOverTouchedActor
+ov002:020e5500 BonkWallActor
+ov002:020e557c PushWallActor
+ov002:020e55f8 KickActorInFront
+ov002:020e57b0 PunchActorInFront
+ov002:020e5968 ThrowAgainstWallActor
+ov002:020e59e4 PoundFloorActor
+
+# dPathLiftActor_c: +320 three markers of the path, +410 first position,
+# +428 time until it goes back, +42a stood on, +42b time of the state, +430
+# path, +438 point it goes to, +43c 1 forwards or -1 backwards, +448 state.
+ov002:02100cec PathLiftStates
+ov002:020e5b2c -
+    Empty.
+ov002:020e5b30 dPathLiftActor_c__enterWait
+ov002:020e5b48 dPathLiftActor_c__fall
+ov002:020e5cbc dPathLiftActor_c__enterFall
+ov002:020e5db0 dPathLiftActor_c__move
+ov002:020e6184 dPathLiftActor_c__enterMove
+ov002:020e6194 dPathLiftActor_c__setState
+ov002:020e61e0 dPathLiftActor_c__runState
+ov002:020e6230 dPathLiftActor_c__setUp
+ov002:020e631c dPathLiftActor_c__goToStart
+ov002:020e63ac dPathLiftActor_c__drawMarkers
+ov002:020e642c dPathLiftActor_c__updateMarkers
+ov002:020e65a0 dPathLiftActor_c__isTilted
+ov002:020e65b4 dPathLiftActor_c__fallsAtEnd
+ov002:020e65d4 dPathLiftActor_c__showsMarkers
+ov002:020e65f4 dPathLiftActor_c__comesBack
+ov002:020e6614 dPathLiftActor_c__waitsForPlayer
+ov002:020e663c dPathLiftActor_c__isRestored
+ov002:020e66c8 -
+    Function for landing on the lift: calls slot 80 of the actor.
+ov002:020e66f0 InterpolateSpline
+    r0 where to, r1 fraction, then four points of a cubic B-spline.
+
+ov002:020e6a00 GetSlideAcceleration
+    r0 how slippery the ground is.
+ov002:020e6a44 GetSlideFriction
+ov002:020e6a94 IsSteepEnoughToSlide
+    r1 height of the normal.
+
+# daSCoin_c, five points that make a star: +108 first of them, +10d number of
+# the star, +10e place in the order (f any), +110 how many were touched.
+ov002:020e6b70 daSCoin_c__collect
+ov002:020e6c54 daSCoin_c__findBlock
+    One inside a block waits until the block is gone.
+ov002:020e6d2c daSCoin_c__makeStar
+ov002:020e7050 daObjNumber_c__followActor
+ov002:020e758c daObj1UpLogo_c__followActor
+ov002:020e7cb0 daObjBC_Switch_c__stepOn
+    Only a ground pound presses it.
+ov002:020e7cf0 -
+    Function for landing on the switch: calls stepOn.
+ov002:020e8358 GetFogOfArea
+    Fog that daMugenBGM_c changes in its area, else 0.
+
+# Steps and beginnings of the events of the player (see PlayerStateEvent).
+ov002:02105ea4 PlayerEvents
+    By number: 0-3 dance with a star, 4 begins after landing, 5 looks up,
+    6 leaves the level, 7 opens a door, 9 is pulled up and shrinks (basket),
+    10 passes a star gate, 11 unlocks a door, 13 grows, 14 opens a star door,
+    16 gets a cap, 17 gets a star from a door, 18 looks at +744, 19 stands.
+ov002:020be988 -
+    1 while the player enters the level in the ways 8, 9 or 16.
+ov002:020bef68 daPly_c__lookAtTarget
+ov002:020beff8 daPly_c__showCap
+ov002:020bf1cc daPly_c__getPrize
+    Event 16 makes the cap of the character, 17 a star over the head.
+ov002:020bf434 daPly_c__unlockDoor
+ov002:020bf504 daPly_c__walkToTarget
+ov002:020bf60c daPly_c__startWalkToTarget
+ov002:020bf630 daPly_c__unlockStarDoor
+ov002:020bf768 daPly_c__passDoor
+ov002:020bf7cc daPly_c__growMega
+ov002:020bf9c4 daPly_c__shrinkIntoBasket
+ov002:020bfa38 daPly_c__startShrinking
+ov002:020bfb04 daPly_c__riseToBasket
+ov002:020bfbe0 daPly_c__lookUp
+ov002:020bfc74 daPly_c__waitForMessage
+ov002:020bfd04 daPly_c__showEventMessage
+    Message +688.
+ov002:020bfd40 daPly_c__endFirstChange
+ov002:020bfdb4 daPly_c__danceAndStay
+ov002:020bff5c daPly_c__danceAndLeave
+    Chooses where to go after a fight against Bowser or in a small level.
+ov002:020c0114 daPly_c__waitForLanding
+ov002:020c0298 daPly_c__startStandStill
+ov002:020c02b0 daPly_c__startLookAtTarget
+ov002:020c02f8 daPly_c__startGetStar
+ov002:020c035c daPly_c__startGetCap
+ov002:020c0450 daPly_c__startUnlockStarDoor
+ov002:020c04bc daPly_c__startGrowMega
+ov002:020c0578 daPly_c__startUnlockDoor
+ov002:020c05c8 daPly_c__startWaitToWalk
+ov002:020c0614 daPly_c__startPassStarGate
+ov002:020c0634 daPly_c__startRiseToBasket
+ov002:020c0704 daPly_c__startPassDoor
+ov002:020c0778 daPly_c__startLeaveLevel
+ov002:020c07d4 daPly_c__startLookUp
+ov002:020c0820 daPly_c__startWaitForLanding
+ov002:020c089c daPly_c__startStarEvent
+    Ends the effects of all power-ups first.
+ov002:020c0bac daPly_c__isInEventState
+ov002:020c0bfc daPly_c__standAfterEvent
+    The event then ends in step 19 (standing) and not in walking.
+ov002:020c0c08 daPly_c__stopEvent
+    r1 number: 4 ends it, 5 makes the player look up.
+ov002:020c0d64 daPly_c__enterBasket
+    r1 position of the basket.
+ov002:020c0dfc daPly_c__openWithStars
+ov002:020c0e88 daPly_c__isOpeningWithStars
+ov002:020c0ec8 daPly_c__openWithKey
+ov002:020c0f40 daPly_c__isOpeningWithKey
+ov002:020c0f50 daPly_c__passStarGate
+    r1 point, r2 angle. 1 if the player was free to do it.
+ov002:020c11dc daPly_c__getStarFromDoor
+ov002:020c1244 daPly_c__getCapFromDoor
+ov002:020c2bb0 daPly_c__isRidingShell
+
+# More of the player.
+ov002:02105b64 PlayerStateEnding
+    With the princess in the last cutscene; ov085 sets it.
+ov002:021059e4 PlayerStateShaken
+    By Bowser landing nearby. Step 0 knocked over, step 1 only bobs.
+ov002:020b4470 daPly_c__canPause
+ov002:020b44f4 daPly_c__isTouchable
+ov002:020b8ecc daPly_c__findFloorBetween
+    r1, r2 points. Puts the player on a floor of kind 1.
+ov002:020ba4fc daPly_c__flyAlongPath
+ov002:020ba6a4 daPly_c__flyAhead
+ov002:020ba838 daPly_c__takeOffAtEnding
+ov002:020ba94c daPly_c__nextEndingPart
+ov002:020baa18 daPly_c__startEndingFlight
+ov002:020baa2c daPly_c__ending
+ov002:020baae8 daPly_c__startWalking
+ov002:020baafc daPly_c__startSecondEndingPart
+ov002:020bab34 daPly_c__enterEnding
+ov002:020bab74 -
+    Called in the ending: sets +6e6 and pops the snore bubble.
+ov002:020bab88 daPly_c__startEnding
+ov002:020bba9c daPly_c__startTalkOnce
+    startTalk, and marks it in +6e5.
+ov002:020bbb1c daPly_c__endTalk
+    r1 frames until he is free again. 0 if the message is still shown.
+ov002:020bc020 daPly_c__emitGroundDust
+    +70c 0, 1 or other: which.
+ov002:020bc13c daPly_c__shaken
+ov002:020bc268 daPly_c__enterShaken
+ov002:020bc2cc daPly_c__shake
+    r1 1 for the light kind. The other takes three parts of the power.
+ov002:020bc854 daPly_c__fallToDeath
+ov002:020bc8a8 daPly_c__checkBottomOfWorld
+ov002:020bcba8 daPly_c__findCrusher
+    r1, r2 heights to look between, r3 height found. 1 or 2 by the flag of the
+    actor there, which goes to +36c.
+ov002:020bcfa8 daPly_c__measureRoomAbove
+    r1 height. In whole units, up to 160, -64 if nothing is there.
+ov002:020bd40c daPly_c__stickToGroundSquashed
+ov002:020bdae8 daPly_c__enterLevelLand
+ov002:020bdbb0 daPly_c__enterLevelLeap
+    Speed and direction by the kind of entrance.
+ov002:020bdc98 daPly_c__enterLevelToFlight
+ov002:020bdce4 daPly_c__endEnterLevel
+ov002:020bdda8 daPly_c__enterLevelInWater
+ov002:020bde54 daPly_c__enterLevelGesture
+ov002:020be0f4 daPly_c__enterLevelFall
+ov002:020c2a8c daPly_c__checkPoleLost
+ov002:020c3b6c daPly_c__emitMegaRipples
+ov002:020c3ce4 daPly_c__swingSwimPunch
+ov002:020c3d40 daPly_c__startSwimPunch
+ov002:020c3d78 daPly_c__startSwimGlide
+ov002:020c3e24 daPly_c__tiltWhileSwimming
+ov002:020c5424 daPly_c__getFloatSpeed
+ov002:020c5484 daPly_c__isAtWaterSurface
+ov002:020c5cb4 daPly_c__stopAll
+ov002:020c6030 daPly_c__isHangingFromCeiling
+ov002:020c6420 daPly_c__isLedgeBlocked
+ov002:020c650c daPly_c__checkLedgeStillThere
+ov002:020c66dc daPly_c__isActorBetween
+    r1, r2 points. DOKAN does not count.
+ov002:020c67fc daPly_c__checkLedgeSurroundings
+ov002:020c8874 daPly_c__animateCarryWalk
+    r1 animation.
+ov002:020c8be8 daPly_c__checkIdleEnd
+    r1 how far the stick may be moved.
+ov002:020cc520 daPly_c__checkMouthFull
+ov002:020cc788 daPly_c__letGoFromMouth
+ov002:020cc850 daPly_c__getEggStruggle
+    r0 player in the egg, r1 direction, r2 strength.
+ov002:020cd47c daPly_c__catchPlayer
+    r1 player. Takes his cap first if he wears a strange one.
+ov002:020cd5c8 daPly_c__tongueHitsWall
+ov002:020cd84c daPly_c__catchActor
+ov002:020cd9a8 daPly_c__loseCaught
+ov002:020cd9bc daPly_c__pullTongueIn
+ov002:020cda08 daPly_c__setTongueStep
+    r1 0 out, 1 back with something, 2 back.
+ov002:020ce958 daPly_c__checkFireFlower
+ov002:020cea28 daPly_c__requestFire
+ov002:020ced3c daPly_c__isOpenToHit
+    r1 other player. 0 while hitting towards him.
+ov002:020cedfc daPly_c__checkPickedUp
+    r1 other player, r2 flags of the hit.
+ov002:020cf038 daPly_c__markWallHit
+ov002:020cf054 daPly_c__checkAttackHit
+ov002:020d00a4 daPly_c__updateStun
+ov002:020d023c daPly_c__checkKnockDownFrame
+ov002:020d2864 daPly_c__placeBodyAttack
+
+# daDemo_c, actors of the cutscenes: +8 which one (12-19 and 1a-2d models, 2e
+# and 2f the lower screen), +d4 or +d8 what they draw there, +dc still model,
+# +e0 animated model, +f4 speed or way, +102 alpha, +103 flags.
+ov002:0210666c DemoCommands
+    By the number at +6 of a command in the script; its data follows.
+ov002:020ee3a4 daDemo_c__runCommand
+    r1 command, r2 and r3 first and last frame.
+ov002:020ed0cc daDemo_c__demoRemove
+ov002:020ed0e8 daDemo_c__demoPlayActionSound
+ov002:020ed114 daDemo_c__demoKeepSound
+ov002:020ed158 daDemo_c__demoPlaySound
+ov002:020ed17c daDemo_c__demoGoTowards
+    Three coordinates and a speed.
+ov002:020ed1f0 daDemo_c__demoSetPosition
+ov002:020ed254 daDemo_c__demoSetAlpha
+ov002:020ed264 daDemo_c__demoSetAnimation
+ov002:020ed290 daDemo_c__demoFlyToPoint
+ov002:020ed478 daDemo_c__demoSetFlight
+ov002:020ed578 daDemo_c__flyTowards
+    r1 point, r2 how slowly it turns.
+ov002:020ed650 daDemo_c__demoClearFlag
+ov002:020ed668 daDemo_c__demoFallWithTrail
+ov002:020ed7f4 daDemo_c__demoGlow
+ov002:020ed8ec daDemo_c__demoSpinAndGlow
+ov002:020ed9b4 daDemo_c__demoSink
+    Between two heights; data 1 up, 0 down and out of sight.
+ov002:020eda40 daDemo_c__demoFadeInFrontOfCamera
+ov002:020edb68 daDemo_c__demoSlideInFrontOfCamera
+ov002:020eddb0 daDemo_c__demoLeaveCamera
+ov002:020edff0 daDemo_c__demoCircle
+ov002:020ee1e8 daDemo_c__demoFollowPath
+    Two paths: of the actor and of the point it faces.
+ov002:020ecadc daDemo_c__anmModel_c__updateAnimation
+    r1 table: the animation that follows each.
+ov002:020ecb44 daDemo_c__anmModel_c__setAnimation
+    r1 table, r2 number.
+ov002:020ecbe8 daDemo_c__anmModel_c__applyTexture
+ov002:020ecc1c daDemo_c__anmModel_c__advanceTexture
+ov002:020ecc48 daDemo_c__anmModel_c__load
+    r1 model, r2 how many animations, r3 which, on the stack whether it stands
+    on the ground, then the same two for texture animations.
+ov002:020ecf90 daDemo_c__simpleModel_c__load
+ov002:020ed080 daDemo_c__vectorArray__ctor
+    One vector, set to 0.
+
+# Actor 2f: two layers drifting apart, three things that fly across, two bars.
+# +2c, +2e fading, +34 step.
+ov002:020e86c0 daDemo_c__fadeDrift
+ov002:020e87e8 daDemo_c__drawDriftFlyers
+ov002:020e8904 daDemo_c__startDriftFlyers
+    Randomly from the left or the right.
+ov002:020e8a34 daDemo_c__drawDriftBars
+ov002:020e8a70 daDemo_c__scrollDrift
+ov002:020e8ac4 daDemo_c__removeDrift
+ov002:020e8ae4 daDemo_c__updateDrift
+ov002:020e8d24 daDemo_c__createDrift
+ov002:020e8db8 daDemo_c__demoSetDriftStep
+ov002:020e8dc8 -
+    Command that calls createDrift.
+
+# Actor 2e: the cake below the names of the staff. Its data (+d8): four stars
+# of 4c bytes (one per character that can be played), window at +130, dolls at
+# +160 (five of 14 bytes), names at +1c8, last picture +1cc, light +1e4,
+# sparks +200, picture file +510.
+ov002:020ec9d0 daDemo_c__removeCake
+ov002:020eca04 daDemo_c__updateCake
+ov002:020eca28 daDemo_c__demoSetCakePart
+ov002:020eca54 daDemo_c__setCakeWindow
+ov002:020eca78 daDemo_c__demoCreateCake
+ov002:020ec694 CreditsCake__load
+ov002:020ec610 CreditsCake__free
+ov002:020ec63c CreditsCake__draw
+ov002:020ec668 CreditsCake__update
+ov002:020ec184 CreditsCake__clear
+ov002:02106554 CreditsStarCommands
+ov002:020ec488 CreditsCake__moveStars
+    r1 part of the credits.
+ov002:021065bc CreditsWindowCommands
+ov002:020ec5bc CreditsCake__startPart
+    r1 part: what the window shows and which names.
+ov002:020ec5ac -
+    Loads the font.
+ov002:020e8dd4 CreditsCake__drawSparks
+ov002:020e8e84 CreditsCake__emitSparks
+    r1, r2 position, r3 size, on the stack the speed.
+ov002:020e8edc CreditsCake__updateLight
+ov002:020e904c CreditsCake__startLight
+ov002:020e9078 CreditsCake__stopLight
+ov002:020e9084 CreditsCake__drawLastPicture
+ov002:020e90f8 CreditsCake__showLastPicture
+ov002:020e9118 CreditsCake__hideLastPicture
+ov002:021064dc CreditsNameSteps
+ov002:020e9128 CreditsCake__endNames
+ov002:020e9138 CreditsCake__waitWithSecondNames
+ov002:020e919c CreditsCake__fadeNamesIn
+ov002:020e92a4 CreditsCake__fadeNamesOut
+ov002:020e93bc CreditsCake__waitWithNames
+ov002:020e9420 CreditsCake__waitForNames
+ov002:020e9484 CreditsCake__updateNames
+ov002:020e94e0 CreditsCake__startNames
+    r1 part; two pages of names each.
+ov002:020e9550 CreditsCake__stopNames
+ov002:020e955c CreditsCake__drawDolls
+ov002:020e95c8 CreditsCake__shiftDolls
+ov002:020e9614 CreditsCake__nextDollPose
+ov002:020e964c CreditsCake__placeDolls
+    r1 how many; two of them only if the character was found.
+ov002:020e9784 CreditsCake__hideDolls
+ov002:020e97a8 CreditsCake__widenWindow
+ov002:020e9994 CreditsCake__startWidenWindow
+ov002:020e99c0 CreditsCake__runWidenWindow
+ov002:020e9b6c CreditsCake__growWindow
+ov002:020e9c94 CreditsCake__startGrowWindow
+ov002:020e9df0 CreditsCake__runGrowWindow
+ov002:020e9e50 CreditsCake__updateWindow
+ov002:020e9eac CreditsCake__startLastWindow
+ov002:020e9ed8 CreditsCake__setWindow
+ov002:020ea004 CreditsCake__openWindow
+ov002:020ea01c CreditsCake__stopWindow
+ov002:020ea028 CreditsCake__drawStars
+ov002:020ea09c CreditsCake__animateStar
+    r1 star.
+ov002:020ec040 CreditsCake__updateStars
+ov002:020ec11c CreditsCake__clearStars
+ov002:020ec144 CountUnlockedCharacters
+ov002:020ec3e4 CreditsCake__createStars
+
+# daFPknBall_c, a ball of fire: +358 nearest player, +35c greatest speed,
+# +360 way so far, +364 longest way, +36d kind, +36e shown mirrored.
+ov002:020eef1c daFPknBall_c__dropCoin
+    In four of ten cases.
+ov002:020eefac daFPknBall_c__dropPrize
+    A coin; or, for Yoshi in a fight against Bowser, once the cap of a
+    character that was found.
+ov002:020ef154 daFPknBall_c__emitFire
+
+# daSoundObj_c, music for a short time: +8 which, +d4 music, +d8 fade, +dc
+# frames so far, +de how long.
+ov002:0210672c SoundObjUpdates
+ov002:020ef9d8 -
+    Fades the music +d4 in; when +dc has reached +de fades it out. 1 at the end.
+ov002:020efa98 daSoundObj_c__playForTime
+
+# dMap_c, the map below: places in pixels +70/+80 players, +a0/+d0 stars,
+# +178/+17c the rabbit; +1d4 scale of the level, +1d8/+1dc middle in pixels,
+# +1f4 middle in the level, +214 zoom to reach, +218 zoom, +21c angle, +21e
+# and +222 maps the players and stars are on, +251 1 turning or 2 fixed map,
+# +254 time the touch cross stays, +255 zooming in at the first start.
+ov002:02106760 MapNumber
+    The map shown, by the height of the player.
+ov002:020efdd0 BendMapPosition
+    r0 position. On map 2 of level 5 two far parts are drawn compressed.
+ov002:020effa8 PatchMapPicture
+    Replaces tiles where the level has changed (stars, keys, switches).
+ov002:020f1db4 MapToWorld
+    r0 pixels, r1 middle, r2 scale, r3 angle, on the stack where to.
+ov002:020f1e0c WorldToMap
+
+# dMeter_c, what is shown over the game: +60 seconds left in versus mode,
+# +66 their height, +68 height of the power meter, +6a and +6c its times,
+# +6e column of the lives, +70 of the stars, +73 step of the meter, +74 three
+# digits (-1 empty).
+ov002:02106790 ButtonFlashTime
+ov002:02106794 StopWatchShown
+ov002:02106798 MeterStep
+    Of the lives and stars: 0 shown, 3 coming in, 5 going out, 6 going in.
+ov002:0210679c ShownHealth
+    Follows the health one by one.
+ov002:021067a0 SecondTime
+ov002:020f1f1c dMeter_c__drawStopWatch
+ov002:020f2270 dMeter_c__splitNumber
+    r1 number. Leading zeros become -1.
+ov002:020f22fc dMeter_c__drawLives
+ov002:020f2510 DrawTouchButtons
+ov002:020f286c DrawSilverStars
+ov002:020f2900 dMeter_c__drawStars
+ov002:020f2c24 DrawRedCoins
+ov002:020f2cc4 dMeter_c__drawCoins
+ov002:020f2ec0 dMeter_c__drawTimeLeft
+ov002:020f30d4 dMeter_c__updateTimeLeft
+ov002:020f3224 dMeter_c__drawHealth
+ov002:020f331c dMeter_c__updateHealth
+
+# Loading a level (docs/formats-levels.md). A function for each kind of
+# record: r0 the list, r1 area, r2 number of the entrance.
+ov002:021067a4 LevelObjectNumber
+    Counts the objects made; dActor_c keeps it to be gone for good.
+ov002:020f3f8c PopulateLevel
+    r0 level data, r1 number of the entrance, r2 collision map. Also makes the
+    map and the meter.
+ov002:020f4138 LoadLevelRecords
+    Skips lists for another star.
+ov002:021028b8 LevelRecordLoaders
+ov002:020f41c8 LoadScripts
+ov002:020f41e0 LoadKind13
+ov002:020f41f4 LoadMapZooms
+ov002:020f4208 LoadMapFiles
+ov002:020f421c LoadExits
+ov002:020f42ec LoadDoors
+ov002:020f43c8 LoadFogs
+ov002:020f43dc LoadTeleportPoints
+ov002:020f43f0 LoadTeleporters
+ov002:020f448c LoadViews
+ov002:020f44a0 LoadPaths
+ov002:020f44b4 LoadPathNodes
+ov002:020f44c4 LoadEntrances
+    Makes the players, then the camera, and opens the picture.
+ov002:020f46a8 LoadObjects
+ov002:020f475c LoadSimpleObjects
+ov002:021028f4 ObjectActors
+    The actor for each object number.
+ov002:02102888 DoorActors
+ov002:02102870 DoorParameters
+
+# For dBgCh_Lin.
+ov002:020f4848 CopyBoxEnd
+    r1 box; its second corner.
+ov002:020f4864 CopyBoxStart
+ov002:020f4880 SetBox
+    r1, r2 corners.
+ov002:020f48b4 -
+    Empty.
+
+ov002:021067a8 PropellerFireStateFly
+ov002:020f494c daPropeller_Heyho_Fire_c__checkHit
+    Bounces off a player made of metal.
+ov002:020f4a90 daPropeller_Heyho_Fire_c__fly
+ov002:020f4b14 daPropeller_Heyho_Fire_c__enterFly
+ov002:020f4b28 daPropeller_Heyho_Fire_c__setState
+ov002:020f4b78 daPropeller_Heyho_Fire_c__updateModel

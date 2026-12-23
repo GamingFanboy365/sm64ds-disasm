@@ -122,10 +122,11 @@ and no code uses that value (the same in all releases):
 ## Free flight of the player
 
 One state of the player (ov002:0210587c, functions ov002:020c1388 and
-ov002:020c12ac) moves the character through the air without collision: the
-stick for the direction, B up, A down, X back to walking. The program asks in
-two places whether this state is on, but nothing ever switches to it. Not
-tested.
+ov002:020c12ac) lets the character fly: the control pad for the direction, B up,
+A down, X back to walking. The program asks in two places whether this state is
+on, but nothing ever switches to it. Tested by putting it in place of another
+state (main argument of ov002:020d9878) in front of the castle: it works as
+described, and the ground still stops the way down.
 
 ## Files
 

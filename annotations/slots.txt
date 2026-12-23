@@ -145,3 +145,20 @@ dMgMCarloCardObj_c 00 draw
 dMgMCarloCardObj_c 04 update
 dMgMCarlo2CardObj_c 00 draw
 dMgMCarlo2CardObj_c 04 update
+#
+# Objects in a level. 54 to 70 are called by the player or another object that
+# touches this one, which is r1; as they stand in dActor_c they do nothing.
+# getTongueKind, for Yoshi's tongue: 0 nothing, 1-4 held, 5 fire, 6 becomes an
+# egg or is taken whole.
+dActor_c 48 getTongueKind
+dActor_c 50 canBeAimedAt
+dActor_c 54 onGroundPound
+dActor_c 58 onThrownHit
+dActor_c 5c onPunch
+dActor_c 60 onKick
+dActor_c 64 onPush
+dActor_c 68 onBonk
+dActor_c 6c onMegaTouch
+dActor_c 70 onHitFromBelow
+dBgActor_c 7c breakApart
+dPathLiftActor_c 80 onStoodOn
