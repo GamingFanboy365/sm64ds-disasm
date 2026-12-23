@@ -1006,14 +1006,14 @@ main:0205fb28 CopyWirelessStatus
 main:0205fb90 SetPortCallback
     r0 port, r1 function, r2 argument for it.
 main:0205fbec SetIndicationCallback
-main:0205fc38 -
+main:0205fc38 DisconnectStations
     Sends wireless command 0xd. r0 callback, r1 station.
-main:0205fd40 -
+main:0205fd40 ConnectToParent
     Sends wireless command 0xc (state 2 only).
-main:0205fdec -
+main:0205fdec ScanForParent
     Sends wireless command 0xa (states 2, 3 and 5). r1 parameters, with a
     channel from 1 to 14.
-main:0205fee4 -
+main:0205fee4 StartAsParent
     Sends wireless command 8 (state 2 only).
 main:0205ff2c CheckParentParameters
     Returns 1 if channel, sizes and the time they take are within the limits.
@@ -1021,26 +1021,26 @@ main:0205ffb8 SetParentParameters
     r0 callback, r1 parameters: +0 and +4 extra data and its size, +0x32 send
     size, +0x34 receive size. Wireless command 7.
     The result of CheckParentParameters is not used.
-main:020600c0 -
+main:020600c0 EndWireless
     Sends wireless command 2 (state 2 only).
-main:02060108 -
+main:02060108 ResetWireless
     Sends wireless command 1 (any state from 2 on).
-main:02060148 -
+main:02060148 EnableAndPowerOnWireless
     r0 buffer, r1 callback, r2 DMA channel. SetUpWireless, then wireless
     command 0.
-main:020601b0 -
+main:020601b0 PowerOffWireless
     Sends wireless command 6 (state 2 only).
-main:020601f8 -
+main:020601f8 PowerOnWireless
     Sends wireless command 5 (state 1 only).
-main:02060240 -
+main:02060240 DisableWireless
     Sends wireless command 4 (state 1 only).
-main:02060288 -
+main:02060288 EnableWireless
     Sends wireless command 3 (state 0 only).
 main:020602f4 SendPortData
     r0 callback, r1 data, r2 size, r3 set of stations; stack: port, priority.
 main:02060330 SendPortDataWithArgument
     As SendPortData, with an argument for the callback in r1.
-main:020604a4 -
+main:020604a4 SetExchangesPerFrame
     Sends wireless command 0x23 (state 9 only).
 main:02060504 StartStationExchange
     r0 callback, r1 receive buffer, r2 its size (multiple of 64), r3 send
@@ -1048,13 +1048,13 @@ main:02060504 StartStationExchange
     7 and 8.
 main:0206063c StartStationExchangeSimple
     The last five options are 0.
-main:02061444 -
+main:02061444 MeasureChannel
     Sends wireless command 0x1e (state 2 only).
-main:020614bc -
+main:020614bc SetWirelessLifetimes
     Sends wireless command 0x1d with three arguments.
-main:02061520 -
+main:02061520 SetBeaconReports
     Sends wireless command 0x19. r0 callback, r1 0 or 1.
-main:02061590 -
+main:02061590 SetParentBeaconData
     Sends wireless command 0x18 with a copy of the data.
 
 # ---- wireless: the same data for all stations ---
@@ -1678,43 +1678,59 @@ itcm:01ffddfc SendCommandListInPieces
 
 # ---- sound commands whose meaning only the ARM7 side shows ---
 
-main:02058938 -
+main:02058938 SetSideReduction
     Sends sound command 0x13.
-main:02058964 -
+main:02058964 SetTrackField
     Sends sound command 4.
-main:02058998 -
+main:02058998 SetPlayerField
     Sends sound command 3.
-main:020589cc -
+main:020589cc SendSetSoundOutput
     Sends sound command 0x15.
-main:02058a00 -
+main:02058a00 StopChannelsUsingData
     Sends sound command 0x1d.
-main:02058a2c -
+main:02058a2c StopPlayersUsingBank
     Sends sound command 0x1c.
-main:02058a58 -
+main:02058a58 StopPlayersUsingSequence
     Sends sound command 0x1b.
-main:02058a84 -
+main:02058a84 SetUpSampleChannel
     Sends sound command 0xb.
-main:02058adc -
+main:02058adc SetChannelsVolume
     Sends sound command 0x11.
-main:02058b10 -
+main:02058b10 UnlockChannels
     Sends sound command 0x17.
-main:02058b3c -
+main:02058b3c LockChannels
     Sends sound command 0x16.
-main:02058b68 -
+main:02058b68 MuteTracks
     Sends sound command 5.
-main:02058b9c -
+main:02058b9c SetUpSoundAlarm
     Sends sound command 0xf.
-main:02058be0 -
+main:02058be0 SetUpCapture
     Sends sound command 0xe.
-main:02058c2c -
+main:02058c2c StopTogether
     Sends sound command 0xa.
-main:02058c9c -
+main:02058c9c StartTogether
     Sends sound command 9.
-main:02058de0 -
+main:02058cd0 SetTracksModulationSpeed
+    r0 player, r1 set of tracks, r2 value.
+main:02058cf8 SetTracksModulationDepth
+    As above.
+main:02058d20 SetTracksPanning
+    As above; added to the panning of the sequence.
+main:02058d48 SetTracksPitch
+    As above; added to the pitch, in 1/64 semitones.
+main:02058d70 SetTracksVolume
+    As above; added to the volume, in tenths of a decibel.
+main:02058d98 SetPlayerPriority
+    r0 player, r1 priority for getting channels.
+main:02058db0 SetPlayerVolume
+    r0 player, r1 volume in tenths of a decibel.
+main:02058dc8 SetPlayerTempo
+    r0 player, r1 factor, 0x100 is normal.
+main:02058de0 SendPausePlayer
     Sends sound command 2.
-main:02058e0c -
+main:02058e0c StopSequence
     Sends sound command 1.
-main:02058e38 -
+main:02058e38 SendStartSequence
     Sends sound command 0.
 
 # ---- a few more ---

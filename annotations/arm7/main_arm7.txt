@@ -1,0 +1,1761 @@
+# The ARM7 program: start-up (main7), kernel, sound driver and serial devices
+# (wram7), wireless (ram7). USA addresses. Names are the same as those of the
+# ARM9 library (arm9/main_system.txt) where a function does the same thing.
+#
+# A tick is 64 cycles of the bus clock. "Jump" functions only reach a function
+# that is too far away for a branch, or written in Thumb.
+
+# ---- start-up -------------------------------------------------------------
+main7:02380000 Start
+    Clears working memory, sets up the stacks, moves the program to its place
+    and continues with Main.
+main7:023800a0 MoveProgramPieces
+    Copies each piece behind this code to its address and clears what follows
+    it, then clears the memory after the last one.
+main7:02380114 DetectMemorySize
+    Leaves 1 at 027ffffa if the main memory repeats every 4 MB, otherwise 2.
+wram7:037f8300 Main
+    Starts all services, then loops: halts, looks for a reset request and for
+    a pulled cartridge.
+wram7:037f8000 UpdateLedAtVBlank
+    Handler of the vertical blank set by Main.
+wram7:037f802c ComputeCrc16
+    r0 start value, r1 data, r2 size, taken in halfwords.
+wram7:037f80ac ChooseUserSettings
+    r0 points to the two copies in the flash memory. Returns the number (1 or
+    2) of the valid copy with the newer counter, 0 if both are damaged.
+wram7:037f816c LoadUserSettings
+    Copies the console settings to 027ffc80, zeros if both copies are damaged,
+    and the 6 bytes of the MAC address behind them, swapped in pairs.
+wram7:037f8260 InitWramHeap
+    One heap over the free part of region 8. Returns its number.
+wram7:03805bc4 ResetProcessor
+    Stops all sound, tells the ARM9 and jumps to the program that was loaded.
+wram7:03805b54 JumpToLoadedProgram
+    Waits for the ARM9 over IPCSYNC, then clears the registers and goes to the
+    address at 027ffe34. Does not return.
+
+# ---- interrupts -----------------------------------------------------------
+wram7:03805e34 interruptHandlers
+    One function for each bit of IE.
+wram7:037f843c InterruptEntry
+    Acknowledges the lowest pending interrupt and jumps to its handler, which
+    returns to FinishInterrupt.
+wram7:037f8490 FinishInterrupt
+    Wakes the threads waiting for this interrupt and switches to another
+    thread if that is due.
+wram7:037f85ac VBlankInterrupt
+    Calls the handler and counts the frames at 027ffc3c.
+wram7:037f8604 Timer3Interrupt
+wram7:037f8614 Timer2Interrupt
+wram7:037f8624 Timer1Interrupt
+wram7:037f8634 Timer0Interrupt
+wram7:037f8644 Dma3Interrupt
+wram7:037f8654 Dma2Interrupt
+wram7:037f8664 Dma1Interrupt
+wram7:037f8674 Dma0Interrupt
+wram7:037f8684 RunDmaOrTimerHandler
+    r0 is 0-3 for a DMA channel, 4-7 for a timer. Takes the handler out of its
+    entry (handler, stays enabled, argument) before calling it, then turns the
+    interrupt off unless the entry says it stays enabled.
+wram7:037f8718 IgnoreInterrupt
+wram7:037f871c DisableInterrupts
+    Clears the bits r0 in IE and returns what IE was.
+wram7:037f8758 EnableInterrupts
+    Sets the bits r0 in IE and returns what IE was.
+wram7:037f8790 SetEnabledInterrupts
+    Writes r0 to IE and returns what IE was.
+wram7:037f87c4 SetTimerHandler
+    r0 timer, r1 handler, r2 argument. Enables the interrupt for good.
+wram7:037f8810 SetInterruptHandler
+    Sets r1 as the handler of every interrupt whose bit is set in r0.
+wram7:037f88b8 InitInterrupts
+
+# A second interrupt entry that lets important interrupts break into others.
+# It is in use while the microphone is sampled.
+wram7:038039f8 NestedInterruptEntry
+    Picks the interrupt from a table ordered by importance, lets only those in
+    IE that may break into it, and runs its handler with interrupts on.
+wram7:03803ae4 NestedInterruptReturn
+    Restores IE except for bits the handler changed; goes on with
+    FinishInterrupt when the outermost handler is done.
+wram7:03803b7c RemoveNestedInterrupts
+    Puts the usual entry back.
+wram7:03803bc8 InstallNestedInterrupts
+wram7:03803c34 SetInterruptHandlerDirect
+    Like SetInterruptHandler, but also replaces the DMA and timer functions
+    themselves.
+
+# ---- locks shared by the processors ---------------------------------------
+# A lock is a word taken with SWP and, at +4, a halfword with the owner.
+wram7:037f88e4 AllocateLockId
+    Takes a number from 0x80 on from a bitmap in shared memory; -3 if none is
+    left.
+wram7:037f897c FreeLockId
+wram7:037f89ac WaitShortly
+    Spins for 0x1000 cycles.
+wram7:037f89bc GetLockOwner
+wram7:037f89c4 CartridgeUnlocked
+    Does nothing; stands where the ARM9 hands the cartridge over.
+wram7:037f89c8 CartridgeLocked
+    Does nothing.
+wram7:037f88d8 JumpToUnlockCartridge
+wram7:037f89cc TryLockCartridge
+    r0 owner number. Returns 0 on success, otherwise the owner.
+wram7:037f89ec UnlockCartridge
+    r0 owner number.
+wram7:037f8a0c LockCartridge
+    r0 owner number. Waits until it is free.
+wram7:037f8a2c TryLock
+    r0 owner number, r1 lock, r2 function to call on success, r3 whether fast
+    interrupts are kept out too. Returns 0 on success, otherwise what was in
+    the lock.
+wram7:037f8ab0 UnlockWithMode
+    r0 owner number, r1 lock, r2 function to call, r3 as in TryLock. -2 if
+    somebody else holds it.
+wram7:037f8b3c LockWithMode
+    Repeats TryLock until it succeeds.
+wram7:037f8b84 InitLocks
+    Waits for the ARM9 to set the lock up.
+
+# ---- threads --------------------------------------------------------------
+# A thread: +00 saved registers, +48 state (0 asleep, 1 ready, 2 finished),
+# +4c next in the list ordered by priority, +50 number, +54 priority, 0 being
+# the first to run, +5c mutex it waits for, +60 and +64 mutexes it holds,
+# +68 and +6c ends of its stack, +74 threads waiting for its end.
+# A set of waiting threads is a halfword with one bit per thread number.
+wram7:037f8c08 SetThreadSwitchCallback
+    r0 is called with the old and the new thread. Returns the previous one.
+wram7:037f8c48 SleepMilliseconds
+    The running thread, for r0 milliseconds.
+wram7:037f8c3c WakeSleeper
+    Alarm of SleepMilliseconds.
+wram7:037f8ca8 SetThreadPriority
+    r0 thread, r1 priority. Returns 0 if the thread is not in the list or is
+    the idle thread.
+wram7:037f8d58 Reschedule
+    Switches to the first thread that is ready. In an interrupt, or while
+    switching is held off, only notes that it is due.
+wram7:037f8e18 FindReadyThread
+wram7:037f8e44 WakeThread
+wram7:037f8e78 WakeWaitingThreads
+    r0 points to a set of waiting threads, which is emptied.
+wram7:037f8ee8 SleepThread
+    The running thread, in the set r0 points to, or in none if r0 is 0.
+wram7:037f8f50 ExitThread
+    Lets go of the mutexes, frees the number and wakes who waits for the end.
+wram7:037f8fa8 CreateThread
+    r0 thread, r1 function, r2 argument, r3 upper end of the stack; stack:
+    size and priority. The thread starts asleep. Clears the stack and puts a
+    marker word at both ends. Does nothing if 16 threads exist.
+wram7:037f90a8 InitThreads
+    Makes the running program a thread of priority 16. There is no idle
+    thread.
+wram7:037f91d4 RemoveFromThreadList
+wram7:037f921c InsertIntoThreadList
+wram7:037f9284 FindFreeThreadNumber
+    -1 if all 16 are taken.
+wram7:037f92b8 InitSavedRegisters
+    r0 thread, r1 function, r2 stack pointer.
+wram7:037f931c SaveRegisters
+    Returns 0 when it saves; the thread comes back from here with 1 when it is
+    resumed.
+wram7:037f9350 RestoreRegisters
+    Does not return: goes on with the thread r0.
+
+# ---- message queues and mutexes -------------------------------------------
+# A queue: +00 waiting senders, +02 waiting receivers, +04 array, +08 its
+# length, +0c first entry, +10 number of entries.
+wram7:037f937c PeekMessage
+    As ReceiveMessage, but leaves the word in the queue.
+wram7:037f93f4 ReceiveMessage
+    r0 queue, r1 where to store the word, or 0, r2 bit 0 = wait for one.
+    Returns 1, or 0 if there was none.
+wram7:037f9498 SendMessage
+    r0 queue, r1 word, r2 bit 0 = wait for room. Returns 1, or 0 if full.
+wram7:037f9530 InitMessageQueue
+    r0 queue, r1 array, r2 length.
+# A mutex: +00 waiting threads, +04 owner, +08 times locked, +0c and +10
+# neighbours in the list of its owner.
+wram7:037f9550 PopHeldMutex
+wram7:037f9578 RemoveHeldMutex
+wram7:037f959c AddHeldMutex
+wram7:037f95c4 ReleaseHeldMutexes
+wram7:037f9604 UnlockMutex
+wram7:037f9678 LockMutex
+wram7:037f970c InitMutex
+
+# ---- memory regions -------------------------------------------------------
+# Regions: 1 the part of main memory for the ARM7, 7 shared working memory,
+# 8 working memory of the ARM7. The free part of each is kept at 027ffda0 and
+# 027ffdc4.
+wram7:037f9720 InitSystem
+    Calls the set-up functions of this library.
+wram7:037f9758 SetRegionStart
+wram7:037f976c SetRegionEnd
+wram7:037f9780 GetInitialRegionStart
+wram7:037f97d8 GetInitialRegionEnd
+wram7:037f9848 GetRegionStart
+wram7:037f985c GetRegionEnd
+wram7:037f9870 InitRegions
+wram7:037f9914 AddRegionHeap
+    r0 region, r1 start, r2 end. Returns the number of the new heap, or -1.
+wram7:037f99bc InitRegionHeaps
+    r0 region, r1 start, r2 end, r3 number of heaps. Puts the table of heaps
+    at the start and returns where the usable memory begins.
+wram7:037f9a64 SetCurrentRegionHeap
+    r0 region, r1 heap. Returns the previous one.
+wram7:037f9aa0 FreeToRegionHeap
+    r0 region, r1 heap or -1 for the current one, r2 block.
+wram7:037f9b14 AllocateFromRegionHeap
+    r0 region, r1 heap or -1 for the current one, r2 size. First fit; blocks
+    have a header of 0x20 bytes and sizes are multiples of 0x20.
+wram7:037f9c2c InsertFreeBlock
+    r0 list, r1 block. Keeps the list ordered by address and joins neighbours.
+wram7:037f9ce8 UnlinkBlock
+wram7:037f9d10 PushBlock
+
+# ---- time -----------------------------------------------------------------
+# Timer 0 counts ticks, timer 1 runs the alarms.
+wram7:037f9d2c MarkTimerUsed
+wram7:037f9d48 GetTicks
+    64 bit, in r0-r1. Takes care of an overflow that is still pending.
+wram7:037f9df8 TickOverflowInterrupt
+wram7:037f9e80 AreTicksReady
+wram7:037f9e90 InitTicks
+# An alarm: +00 function, +04 argument, +0c time, +14 previous, +18 next,
+# +1c period, +24 start of the period.
+wram7:037f9f24 AlarmInterrupt
+wram7:037f9f34 RunFirstAlarm
+    Takes the first alarm out of the list and calls it, or waits on if it is
+    not due. An alarm with a period is put back.
+wram7:037fa034 CancelAlarm
+wram7:037fa0c4 SetPeriodicAlarm
+    r0 alarm, r1-r2 time of the first call, r3 and stack the period, stack
+    function and its argument.
+wram7:037fa140 SetAlarm
+    r0 alarm, r1-r2 ticks from now, r3 function, stack its argument.
+wram7:037fa1b4 InsertAlarm
+    r0 alarm, r1-r2 time. The list is ordered by time.
+wram7:037fa2e4 InitAlarm
+wram7:037fa2f4 AreAlarmsReady
+wram7:037fa304 InitAlarms
+wram7:037fa354 StartAlarmTimer
+    Lets timer 1 run until the alarm r0, or for its longest time.
+
+# Line alarms go off at a certain line of the display. One of them: +00
+# function, +04 argument, +08 tag, +0c line, +0e lines it may be late, +10
+# previous, +14 next, +18 whether it repeats, +1c already done in this pass.
+wram7:037fa3f0 VCountInterrupt
+wram7:037fa400 CancelLineAlarmsByTag
+    All alarms with the tag r0, which must not be 0.
+wram7:037fa474 SetLineAlarmTag
+wram7:037fa47c RunLineAlarms
+wram7:037fa5fc CancelLineAlarm
+wram7:037fa684 SetPeriodicLineAlarm
+    r0 alarm, r1 line, r2 lines it may be late, r3 function, stack its
+    argument.
+wram7:037fa6e8 SetLineAlarm
+    r0 alarm, r1 line, r2 function, r3 its argument. Once; may be 10 lines
+    late.
+wram7:037fa74c AppendLineAlarm
+wram7:037fa794 InsertLineAlarm
+    The list is ordered by the distance from the present line.
+wram7:037fa874 InitLineAlarm
+wram7:037fa888 AreLineAlarmsReady
+wram7:037fa898 InitLineAlarms
+wram7:037fa8e4 StartLineInterrupt
+    For the line of the alarm r0.
+wram7:037fa958 WrapLineCount
+    r0 modulo 263, never negative.
+
+# ---- processor state ------------------------------------------------------
+wram7:037fa988 EnableIrq
+    Returns the old state for RestoreIrq, as DisableIrq does.
+wram7:037fa99c DisableIrq
+wram7:037fa9b0 RestoreIrq
+wram7:037fa9c8 DisableIrqAndFiq
+wram7:037fa9dc RestoreIrqAndFiq
+wram7:037fa9f4 GetProcessorMode
+wram7:037faa00 SpinCycles
+    About r0 cycles, 4 at a time.
+wram7:037faa10 StopForever
+    For errors and after switching the console off.
+wram7:0380000c SpinLoops
+    BIOS call 3: r0 loops of 4 cycles.
+wram7:03800bb0 JumpToSpinLoops
+wram7:03800010 WaitForInterruptMask
+    BIOS call 4. r0 whether to forget earlier interrupts, r1 mask. No caller.
+wram7:03800020 WaitForVBlank
+    BIOS call 5. Behind it lie one-line functions for the other BIOS calls:
+    03800026 halt, 0380002a sleep, 03800032 and 0380003a sound bias up and
+    down, 0380004c copy or fill, 0380007c and 03800080 pitch and volume table.
+wram7:037f842c JumpToHalt
+wram7:03801c18 JumpToSleep
+wram7:037fb294 JumpToRaiseSoundBias
+wram7:037fb2e8 JumpToLowerSoundBias
+wram7:03803f60 JumpToBiosCopy
+wram7:037fb950 JumpToGetPitchEntry
+wram7:037fb818 JumpToGetVolumeEntry
+
+# ---- reset messages (channel 12) ------------------------------------------
+wram7:037faa24 SendResetMessage
+    Repeats until the ARM9 takes the message r0.
+wram7:037faa54 ResetMessageReceived
+    Message 0x10 asks for a reset; any other stops the processor.
+wram7:037faa90 IsResetRequested
+wram7:037faaa0 InitResetMessages
+
+# ---- DMA and memory -------------------------------------------------------
+wram7:037faae0 StopDma
+wram7:037fab30 WaitForDma
+wram7:037fab58 FillHalfwords
+    r0 value, r1 destination, r2 size in bytes.
+wram7:037fab70 CopyHalfwords
+    r0 source, r1 destination, r2 size in bytes; the same for the other copies.
+wram7:037fab8c FillWords
+    r0 value, r1 destination, r2 size in bytes.
+wram7:037faba0 CopyWords
+wram7:037fabb8 FillWordsFast
+    FillWords in steps of 32 bytes.
+wram7:037fac04 FillBytes
+    r0 destination, r1 value, r2 size. Never writes single bytes.
+wram7:037fac98 CopyBytes
+    r0 source, r1 destination, r2 size. Never writes single bytes.
+wram7:037fadc8 SwapWord
+    Stores r0 at r1 in one bus access and returns what was there.
+
+# ---- division -------------------------------------------------------------
+wram7:03805264 DivideUnsigned64
+    r0-r1 / r2-r3. A divisor of 0 gives the dividend back. Two more entries lie
+    inside: the unsigned remainder at +0c, the signed remainder at +48.
+wram7:038052bc Divide64
+    r0-r1 / r2-r3, signed.
+wram7:038052cc -
+    The common part of the signed 64 bit divisions.
+wram7:03805330 -
+    The common part of all 64 bit divisions: bit by bit.
+wram7:0380546c Divide
+    r0 / r1, signed 32 bit; the remainder goes to r1.
+wram7:03805678 DivideUnsigned
+    r0 / r1; the remainder goes to r1. Runs on into 03805680.
+wram7:03805680 -
+    DivideUnsigned without the test for a divisor of 0.
+wram7:038056d0 -
+    The 32 steps of DivideUnsigned.
+
+# ---- messages between the processors --------------------------------------
+# A message is a word: channel in bits 0-4, a flag in bit 5, 26 bits of data.
+# Channels: 4 flash memory, 5 clock, 6 touch screen, 7 sound, 8 power, 9
+# microphone, 10 wireless, 11 card, 12 reset, 13 cartridge.
+wram7:037fadd0 InitProcessorMessages
+wram7:037faddc MessageInterrupt
+    Calls the handler of the channel with (channel, data, flag). A message for
+    a channel without handler is sent back with the flag set.
+wram7:037faefc SendProcessorMessage
+    r0 channel, r1 data, r2 flag. Returns 0, -1 after an error or -2 if the
+    queue is full.
+wram7:037fafa0 SetMessageHandler
+    r0 channel, r1 function or 0.
+wram7:037fb014 SetUpProcessorMessages
+    Empties the queue, enables the interrupt and synchronises with the ARM9
+    over IPCSYNC.
+
+# ---- buttons X and Y, lid -------------------------------------------------
+wram7:037fb0e8 SetRcntMode
+    r0 value for the two highest bits of RCNT.
+wram7:037fb104 ChangeRcntBits
+    r0 mask, r1 value.
+wram7:037fb124 ReadExtraButtons
+    Leaves the state of X, Y, the debug button and the lid at 027fffa8, in the
+    positions of bits 10, 11, 13 and 15.
+wram7:037fb164 StartExtraButtonAlarm
+    ReadExtraButtons every 4 ms. Returns 0 if the alarms are not ready or it
+    runs already.
+
+# ---- sound hardware -------------------------------------------------------
+# Volumes and pitches are added up as numbers: volume in tenths of a decibel,
+# never above 0, pitch in 64ths of a semitone.
+wram7:037fb204 SetSoundOutput
+    r0 left and r1 right output: 0 mixer, 1 channel 1, 2 channel 3, 3 both;
+    r2 and r3 whether channel 1 and 3 bypass the mixer.
+wram7:037fb23c SetMasterVolume
+    r0 0-127.
+wram7:037fb24c PowerUpSound
+    Switches the amplifier on, raises the bias and enables the mixer.
+wram7:037fb2a4 PowerDownSound
+wram7:037fb2f8 DisableSound
+wram7:037fb310 EnableSound
+wram7:037fb328 ReduceSideVolume
+    r0 volume, r1 panning. Lowers the volume of what is far to one side, by the
+    amount set with SetSideReduction.
+wram7:037fb394 SetSideReduction
+    r0 0-0x7fff, 0 being off. Applies it to all channels except 1 and 3.
+wram7:037fb3f8 IsChannelPlaying
+wram7:037fb414 SetChannelPanning
+    r0 channel, r1 0-127.
+wram7:037fb470 SetChannelTimer
+    r0 channel, r1 timer value.
+wram7:037fb488 SetChannelVolume
+    r0 channel, r1 volume 0-127, r2 shift 0-3.
+wram7:037fb50c StopChannel
+    r0 channel, r1 bit 0 = hold the last sample.
+wram7:037fb530 SetUpNoiseChannel
+    r0 channel, r1 volume, r2 shift, r3 timer, stack panning. Not started yet;
+    the same for the next two.
+wram7:037fb5b8 SetUpSquareChannel
+    r0 channel, r1 duty, r2 volume, r3 shift, stack timer and panning.
+wram7:037fb648 SetUpSampleChannel
+    r0 channel, r1 data, r2 format, r3 repeat mode, stack start of the loop,
+    length, volume, shift, timer and panning.
+wram7:037fb700 Random16
+wram7:037fb734 SineWave
+    r0 0-127 for one full wave. -127 to 127.
+wram7:037fb7a0 DecibelToVolume
+    r0 in tenths of a decibel. Returns the volume in the low byte and the shift
+    for the channel register in the high byte.
+wram7:037fb828 TransposeTimer
+    r0 timer, r1 pitch to go up by. 0x10 to 0xffff.
+wram7:037fbb68 IsCaptureRunning
+wram7:037fbb80 SetUpCapture
+    r0 unit, r1 whether 8 bit, r2 address, r3 length in words, stack: whether
+    to repeat, source, whether to add to the channel. Not started yet.
+
+# ---- sound thread ---------------------------------------------------------
+wram7:037fb960 SoundThread
+    Wakes for a tick or when the ARM9 asks: writes the prepared changes to the
+    channels, runs the commands, then steps players and channels on ticks.
+wram7:037fb9e0 SoundTickAlarm
+    Sends message 1 to the sound thread.
+wram7:037fba2c RequestSoundProcessing
+    Sends message 2: commands without a tick.
+wram7:03805e98 soundOverrunHandler
+    Called with a text if the queue of the sound thread is full.
+wram7:037f8c04 IgnoreSoundOverrun
+wram7:037fba48 ReceiveSoundMessage
+wram7:037fba74 StartSoundTicks
+    Every 0xaa8 timer ticks, about 192 per second.
+wram7:037fbacc InitSoundThreadQueue
+wram7:037fbb04 CreateSoundThread
+    r0 priority.
+wram7:037fbb4c InitSound
+    r0 priority of the thread.
+
+# ---- sound channels -------------------------------------------------------
+# A channel (0x54 bytes): +00 number, +01 kind (0 sample, 1 square, 2 noise),
+# +02 envelope phase (0 attack, 1 decay, 2 sustain, 3 release), +03 bit 0 in
+# use, bit 1 to be started, +04 what to write (1 start, 2 stop, 4 timer,
+# 8 volume, 0x10 panning), +05 key of the recording, +08 key, +09 velocity,
+# +0a panning of the instrument, +0b of the track, +0c volume, +0e pitch, +10
+# envelope level in 128ths, +14 and +18 position and length of a pitch slide,
+# +1c attack, +1d sustain, +1e decay, +20 release, +22 priority, +23 panning,
+# +24 volume and +26 timer for the registers, +28 modulation, +32 pitch the
+# slide starts from, +34 steps left to play, +38 sample description, +44
+# sample data or duty, +48 function to call at the end with +4c, +50 next
+# channel of the track.
+# Modulation (12 bytes): +00 kind (0 pitch, 1 volume, 2 panning), +01 speed,
+# +02 depth, +03 range, +04 delay, +06 steps waited, +08 position.
+wram7:03807604 soundChannels
+wram7:038075e4 lockedChannels
+    Channels taken from the sequence player.
+wram7:038075e0 reservedChannels
+    Only for tracks that name their channels.
+wram7:037fbbd8 GetModulation
+    r0 channel, r1 whether to step. In the unit of its kind.
+wram7:037fbc74 GetPitchSlide
+    r0 channel, r1 whether to step.
+wram7:037fbcd8 StepEnvelope
+    r0 channel, r1 whether to step. Returns the level in tenths of a decibel.
+wram7:037fbd94 CompareChannelVolume
+    1 if r0 is quieter than r1, -1 if louder.
+wram7:037fbdf4 ConvertEnvelopeRate
+    Decay or release 0-127 as loss for each step.
+wram7:037fbe54 StartChannel
+    r0 channel, r1 length in steps.
+wram7:037fbea4 InitChannel
+    r0 channel, r1 function to call at the end, r2 its argument, r3 priority.
+wram7:037fbf2c GetModulationWave
+wram7:037fbf7c StepModulation
+wram7:037fbfec RestartModulation
+wram7:037fbffc InitModulation
+wram7:037fc020 StopChannelsUsingData
+    Those whose samples start between r0 and r1.
+wram7:037fc09c UnlockChannels
+    r0 set of channels, r1 bit 0 = reservedChannels, else lockedChannels.
+wram7:037fc0d8 LockChannels
+    As UnlockChannels; the player loses the notes on them.
+wram7:037fc1d0 StopUnlockedChannels
+    Those in the set r0 that are not in lockedChannels.
+wram7:037fc298 DetachChannel
+    Its track is not told about its end any more.
+wram7:037fc2ac AllocateChannel
+    r0 set to choose from, r1 priority, r2 whether reservedChannels may be
+    used, r3 function to call at the end, stack its argument. Takes the channel
+    with the lowest priority, then the quietest. 0 if all are more important.
+wram7:037fc3e0 IsChannelInUse
+wram7:037fc3f0 ReleaseChannel
+    Starts the release phase.
+wram7:037fc3fc SetChannelRelease
+wram7:037fc418 SetChannelSustain
+wram7:037fc420 SetChannelDecay
+wram7:037fc43c SetChannelAttack
+wram7:037fc460 StartNoiseChannel
+    r0 channel, r1 length. Returns 0 if the channel has no noise (only 14 and
+    15 do).
+wram7:037fc4ac StartSquareChannel
+    r0 channel, r1 duty, r2 length. Returns 0 except for the channels 8-13.
+wram7:037fc500 StartSampleChannel
+    r0 channel, r1 sample description, r2 data, r3 length.
+wram7:037fc53c StepChannels
+    r0 whether this is a tick. Works out volume, timer and panning of every
+    channel in use and ends those that have died away.
+wram7:037fc838 WriteChannelRegisters
+    What StepChannels has marked. New notes are started together at the end.
+wram7:037fca04 InitChannels
+
+# ---- sequence player ------------------------------------------------------
+# A player (0x24 bytes): +00 in use, +01 paused, +02 number, +04 priority, +05
+# volume, +06 additional volume, +08 numbers of its 16 tracks (0xff none), +18
+# tempo, +1a tempo factor (0x100 = as written), +1c time left over, +20 bank.
+# It steps its tracks once each time +1c reaches 240.
+# A track (0x40 bytes): +00 flags (1 in use, 2 waits for its notes, 4 muted, 8
+# tied notes, 0x10 waits for the end of a note, 0x20 slides from the last key,
+# 0x40 result of a comparison, 0x80 channels given), +02 instrument, +04
+# volume, +05 expression, +06 pitch bend, +07 its range, +08 panning, +09
+# additional panning, +0a volume and +0c pitch, +0e attack, +0f decay, +10
+# sustain, +11 release (0xff: that of the instrument), +12 priority, +13
+# transposition, +14 last key, +15 time of the slide, +16 its size, +18
+# modulation, +1e channels, +20 steps to wait, +24 start of the data, +28
+# position, +2c return addresses, +38 loop counters, +3b depth, +3c first
+# channel.
+wram7:03807b44 soundPlayers
+wram7:03807d84 soundTracks
+wram7:03807600 sharedSoundState
+    Address of the memory the ARM9 reads: +00 number of finished lists, +04
+    players in use, +08 channels and +0a capture units that run, +20 for each
+    player 16 variables and its number of steps, +260 global variables.
+wram7:037fca6c AllocateTrack
+    Returns its number, or -1.
+wram7:037fcab0 GetSequenceVariable
+    r0 player, r1 variable: from 16 on they are common to all players. 0 if
+    there is no shared memory.
+wram7:037fcaf4 StepTracks
+    Returns 1 if the player has no track left.
+wram7:037fcb70 StepTrack
+    r0 track, r1 player. Runs its commands until it has to wait. Returns -1 at
+    its end, else 0.
+    Below 0x80 a key, followed by velocity and length. 80 wait, 81 instrument,
+    93 start track, 94 jump, 95 call, a0 random argument, a1 argument from a
+    variable, a2 only if the comparison was true, b0-b6 set, add, subtract,
+    multiply, divide, shift, random for a variable, b8-bd compare it (= >= > <=
+    < !=), c0 panning, c1 volume, c2 volume of the player, c3 transpose, c4
+    pitch bend, c5 its range, c6 priority, c7 wait for notes, c8 tie, c9 slide
+    from key, ca-cd depth, speed, kind and range of the modulation, ce slide,
+    cf its time, d0-d3 attack, decay, sustain, release, d4 loop start, d5
+    expression, e0 modulation delay, e1 tempo, e3 pitch slide, fc loop end, fd
+    return, ff end.
+wram7:037fd450 PlayNote
+    r0 track, r1 player, r2 key, r3 velocity, stack length.
+wram7:037fd674 UpdatePlayerChannels
+wram7:037fd6b8 UpdateTrackChannels
+    r0 track, r1 player. Passes volume, pitch, panning and modulation on to the
+    channels of the track.
+wram7:037fd784 TrackChannelEnded
+    r0 channel, r1 1 at the end of its length, 2 when it is silent, 0 when it is
+    taken away, r2 track. Takes it out of the list of the track.
+wram7:037fd804 StopPlayer
+wram7:037fd840 StopTrack
+    r0 player, r1 track.
+wram7:037fd894 ReleaseTrack
+    ReleaseTrackNotes with the release rate of the notes.
+wram7:037fd8a4 GetPlayerTrack
+    r0 player, r1 0-15. 0 if it has no such track.
+wram7:037fd8d0 StepPlayer
+wram7:037fd988 ReleaseTrackNotes
+    r0 track, r1 player, r2 release rate or -1 to keep it. The channels do not
+    belong to the track any more.
+wram7:037fd9fc InitPlayer
+    r0 player, r1 bank.
+wram7:037fdaa0 SetTrackPosition
+    r0 track, r1 start of the data, r2 offset.
+wram7:037fdab4 InitTrack
+wram7:037fdba4 ReadArgument
+    r0 track, r1 player, r2 kind: 0 byte, 1 halfword, 2 variable length, 3
+    random between two halfwords, 4 variable.
+wram7:037fdc4c ReadVariableLength
+    7 bits in each byte, highest first.
+wram7:037fdc8c ReadThreeBytes
+wram7:037fdcf8 ReadTwoBytes
+wram7:037fdd50 ReadOneByte
+wram7:037fdd78 ReadSequenceData
+    The byte at r0, through a copy of 16 bytes.
+wram7:037fddc8 LoadSequenceData
+    Copies the 16 bytes from r0 on.
+wram7:037fde04 SetTrackFields
+    r0 player, r1 set of tracks, r2 offset, r3 value, stack its size.
+wram7:037fde98 SetPlayerField
+    r0 player, r1 offset, r2 value, r3 its size.
+wram7:037fdee4 StopPlayersUsingBank
+    Those whose bank lies between r0 and r1.
+wram7:037fdf40 StopPlayersUsingSequence
+    Those with a track that reads between r0 and r1.
+wram7:037fdfd8 SetTrackChannels
+    r0 player, r1 set of tracks, r2 set of channels they may use.
+wram7:037fe048 MuteTracks
+    r0 player, r1 set of tracks, r2 0 sounding again, 1 muted, 2 only ends the
+    notes that sound.
+wram7:037fe0dc PausePlayer
+    r0 player, r1 on or off. Pausing ends the notes that sound.
+wram7:037fe138 StopSequence
+    r0 player.
+wram7:037fe198 StartSequence
+    r0 player, r1 sequence data, r2 offset of the start, r3 bank. A command fe
+    at the start tells which tracks to reserve.
+wram7:037fe2c8 StepPlayers
+    r0 whether this is a tick.
+wram7:037fe354 InitPlayers
+wram7:037fe3b8 GetSampleAddress
+    r0 bank, r1 number of the wave archive 0-3, r2 sample. 0 if there is none.
+wram7:037fe3e8 StartNote
+    r0 channel, r1 key, r2 velocity, r3 length, stack bank and instrument.
+    Returns 0 if it cannot be played.
+wram7:037fe4f0 FindInstrument
+    r0 bank, r1 number, r2 key, r3 receives 12 bytes. Looks into sets with one
+    entry for each key (kind 16) or for ranges of keys (kind 17). Returns 0 if
+    there is nothing for the key.
+
+# ---- sound commands from the ARM9 -----------------------------------------
+wram7:037fe630 UpdateChannelStatus
+    Writes the running channels and capture units to the shared memory.
+wram7:037fe6d0 SetGlobalVariable
+    r0 variable, r1 value.
+wram7:037fe6ec SetPlayerVariable
+    r0 player, r1 variable, r2 value.
+# A sound alarm (0x40 bytes): +00 running, +01 count of the ARM9, +04 ticks to
+# the first call, +0c period, +14 alarm.
+wram7:03808584 soundAlarms
+wram7:037fe70c SendSoundAlarm
+    r0 alarm number and count, as message to the ARM9.
+wram7:037fe73c StopSoundAlarm
+wram7:037fe780 StartSoundAlarm
+wram7:037fe848 SetUpSoundAlarm
+    r0 alarm, r1-r2 ticks to the first call, r3 and stack the period, stack the
+    count.
+wram7:037fe8a4 InitSoundAlarms
+wram7:037fe8d0 StopTogether
+    r0 channels, r1 capture units, r2 alarms, r3 whether the channels hold the
+    last sample. All sets.
+wram7:037fe994 StartTogether
+    r0 channels, r1 capture units, r2 alarms, with interrupts off.
+wram7:037fea8c SetChannelsPanning
+    r0 set of channels, r1 panning.
+wram7:037fead4 SetChannelsVolume
+    r0 set of channels, r1 volume, r2 shift.
+wram7:037feb2c SetChannelsTimer
+    r0 set of channels, r1 timer.
+wram7:037feb74 SetSoundMessageHandler
+wram7:037feb8c SoundMessageReceived
+    An address is a list of commands and is queued; 0 asks to look at the
+    queue now.
+wram7:037febe0 RunSoundCommands
+    Runs all lists in the queue. An entry: next, number, 4 parameters.
+    0 StartSequence, 1 StopSequence, 2 PausePlayer, 3 SetPlayerField, 4
+    SetTrackFields, 5 MuteTracks, 6 SetTrackChannels, 7 SetPlayerVariable, 8
+    SetGlobalVariable, 9 StartTogether, 10 StopTogether, 11 SetUpSampleChannel,
+    12 SetUpSquareChannel, 13 SetUpNoiseChannel, 14 SetUpCapture, 15
+    SetUpSoundAlarm, 16 SetChannelsTimer, 17 SetChannelsVolume, 18
+    SetChannelsPanning, 19 SetSideReduction, 20 SetMasterVolume, 21
+    SetSoundOutput, 22 LockChannels, 23 UnlockChannels, 24 StopUnlockedChannels,
+    25 sets sharedSoundState, 26 copies the state of channels, players, tracks
+    and alarms to an address, 27 StopPlayersUsingSequence, 28
+    StopPlayersUsingBank, 29 StopChannelsUsingData.
+wram7:037ff01c InitSoundCommands
+
+# ---- card -----------------------------------------------------------------
+# The ARM9 sends the address of its card state once, then a command number for
+# each request. In the state: +00 result (0 good, 3 not supported, 4 no answer
+# in time), +04 type of the backup memory, +0c source, +10 destination, +14
+# size.
+wram7:03805a70 cardCommands
+    0 and 1 nothing, 2 type of the backup memory, 3 read the ROM number, 4 read
+    the ROM, 6 read, 7 write, 8 program, 9 compare and 11 erase the backup
+    memory; 5, 10 and 12 are refused.
+wram7:037ff05c InitCard
+wram7:037ff09c InitCardState
+wram7:037ff090 JumpToSetCardPriority
+wram7:037ff0f4 SetCardPriority
+    r0 priority of the card thread. Returns the old one.
+wram7:037ff13c CreateCardThread
+wram7:037ff1c8 CardThread
+wram7:037ff2e8 CardMessageReceived
+wram7:037fff1c CardCommandEraseBackup
+wram7:037fff30 CardCommandCompareBackup
+wram7:037fff4c CardCommandWriteBackup
+wram7:037fff68 CardCommandProgramBackup
+wram7:037fff84 CardCommandReadBackup
+wram7:037fffa0 CardCommandReadRom
+wram7:037fffc0 CardCommandReadRomId
+wram7:037fffdc CardCommandSetBackupType
+wram7:037ffff0 CardCommand1
+    Nothing to do.
+wram7:037ffff4 CardCommand0
+    Nothing to do.
+wram7:037ffff8 CardCommandRefused
+    Result 3.
+wram7:037ff3e4 EraseBackupSector
+    r0 address.
+wram7:037ff434 CompareBackup
+    r0 address in the backup memory, r1 expected data, r2 size. Result 1 if
+    they differ.
+wram7:037ff4d4 WriteBackup
+    r0 address in the backup memory, r1 source, r2 size. Split into pages, each
+    with command 0a, which erases by itself. Stops at the first error.
+wram7:037ff5a8 ProgramBackup
+    As WriteBackup, with command 02.
+wram7:037ff67c ReadBackup
+    r0 address in the backup memory, r1 destination, r2 size.
+wram7:037ff6e4 SelectBackupType
+wram7:037ff718 SendBackupAddress
+    r0 address, r1 command. One to three bytes of address; with one byte, bit 8
+    of the address goes into the command.
+wram7:037ff7c0 EnableBackupWriting
+wram7:037ff804 CompareBackupByte
+wram7:037ff870 SendBackupByte
+wram7:037ff8c0 ReceiveBackupByte
+wram7:037ff908 TransferBackup
+    r0 source, r1 destination, r2 number of bytes, r3 one of the three
+    functions above. Lets go of the chip after the last byte that was
+    announced with SetBackupTransferSize.
+wram7:037ff9a4 WaitForBackup
+    Up to 790 lines, about 50 ms.
+wram7:037ff9bc WaitForBackupWithTimes
+    r0 lines to wait before asking, r1 lines after which to give up with result
+    4.
+wram7:037ffa9c SetBackupTransferSize
+wram7:037ffaac IsBackupReady
+wram7:037ffb18 CountLines
+    r0 points to (last line, lines left). Returns 0 when none are left.
+wram7:037ffb70 FindBackupType
+    0 if the type r0 is unknown.
+wram7:037ffb98 -
+    Does nothing. No caller.
+wram7:037ffba0 InitCardRequests
+wram7:037ffc10 StartRomRead
+    r0 DMA channel, above 3 for none, r1 address in the ROM, r2 destination,
+    r3 size. Reads without DMA in any case.
+wram7:037ffc88 ReadRomId
+wram7:037ffce0 ReadRomPages
+    Pages that do not fit as they are go through a buffer.
+wram7:037ffdd8 SendCardCommand
+    The 8 bytes in r0-r1, highest byte first.
+wram7:037ffe78 CopyFromPageBuffer
+    Returns 1 if there is more to read.
+
+# ---- devices on the serial bus --------------------------------------------
+# Touch screen, flash memory, microphone and power chip share one bus and one
+# thread. A request from the ARM9 comes in pieces: each message carries a piece
+# number and 16 bits, with a mark on the first and the last. Results: 0 done, 1
+# unknown command, 2 bad argument, 3 not possible now, 4 busy.
+# Devices: 0 touch screen, 1 flash memory, 2 microphone, 3 power chip, 4
+# somebody else (the wireless part).
+wram7:03800084 DeviceMessageReceived
+wram7:038000f4 DeviceThread
+wram7:03800160 IsDeviceJobWaiting
+wram7:03800188 QueueDeviceJob
+    r0 device, r1 command, r2 number of arguments (at most 4), then these.
+    Returns 0 if the queue is full.
+wram7:0380025c ReleaseDeviceBus
+    r0 device that has it.
+wram7:038002a0 TakeDeviceBus
+wram7:038002b8 IsDeviceBusFree
+wram7:038002d4 SendDeviceAnswer
+    r0 command, r1 result. The channel follows from the command.
+wram7:038003a8 UnlockDeviceBus
+    r0 owner, as for LockDeviceBus.
+wram7:03800414 LockDeviceBus
+    Waits until it is free.
+wram7:03800478 InitDevices
+    r0 priority of the thread.
+
+# Touch screen: 0 sample, 1 start sampling, 2 stop, 3 set the filter. A sample
+# is left at 027fffaa: x and y with 12 bits, touched, validity.
+wram7:03800598 SetTouchFilter
+    r0 how far values may differ, r1 how many are taken; neither may be 0.
+wram7:038005f8 TouchLineAlarm
+wram7:03800670 RunTouchJob
+    Sampling: up to 4 times a frame, at evenly spaced lines.
+wram7:03800894 TouchRequestReceived
+wram7:03800a58 InitTouch
+wram7:03800bc0 MeasureTouch
+    r0 receives the sample, r1 how far values may differ, r2 how many are taken.
+wram7:03800e1c MeasureTouchAxis
+    r0 receives the value, r1 and r2 as before, r3 0 for x, 1 for y. Returns 0
+    when three values in a row agree, 1 with the mean of the first two if not,
+    2 if they were too far apart.
+wram7:03801160 DetectPenDown
+    Returns 0 no, 1 yes, 2 not certain.
+
+# Power chip and sleep: 61 sleep, 63 switch something, 64 write a register, 65
+# read one, 66 LED pattern, 67 get it.
+wram7:0380132c RunPowerJob
+wram7:038014b4 PowerRequestReceived
+wram7:03801688 InitPower
+wram7:038016c4 SendPowerAnswer
+    r0 piece number, r1 command, r2 result. r0 and r1 are masked before the
+    shifts, so both are lost and the message is just r2.
+wram7:038016f0 SendPowerMessage
+wram7:03801720 ClearPowerBits
+    Clears the bits r0 in register 0 of the power chip.
+wram7:0380174c SetPowerBits
+wram7:03801770 ReadPowerRegister
+wram7:03801830 WritePowerRegister
+    r0 register, r1 value.
+wram7:038018c0 SelectPowerChip
+    r0 whether it stays selected after the next byte.
+wram7:038018dc SetPowerLed
+    r0 1 steady, 2 and 3 blinking at the two speeds.
+wram7:03801944 SwitchPower
+    r0: 1-3 LED steady or blinking, 4-7 lower and upper backlight on and off, 8
+    and 9 both, 10-13 bits 0 and 1 of register 0 (sound) on and off, 14 power
+    off, 15 clears bit 6.
+wram7:03801a78 Sleep
+    Switches off LED, sound and lights and sleeps until one of the chosen events
+    (1 buttons, 2 clock, 4 lid, 8 card, 0x10 cartridge), then puts everything
+    back.
+# LED patterns: 0 none, 1-3 as SetPowerLed, 4-15 blinking after a table of 32
+# steps.
+wram7:03801c28 GetLedPattern
+wram7:03801c38 SetLedPattern
+wram7:03801c5c UpdateLedPattern
+    Once a frame. Asks for a change of the LED if the pattern needs one.
+
+# ---- clock ----------------------------------------------------------------
+# The ARM9 leaves arguments at 027ffde8 and finds results there. Commands: 0
+# reset, 1 12 or 24 hours, 10-19 read date and time, date, time, frequency,
+# alarm 1, alarm 2, status 1, status 2, adjustment, free register; 20-29 write
+# the same. Answer 30 tells of an alarm.
+wram7:03801d84 ResetClockAfterPowerLoss
+    Resets the chip if its status shows that it lost power or was in test mode,
+    and sets it to 24 hours.
+wram7:03801df4 ClockPollAlarm
+    About 100 times a second.
+wram7:03801e08 ClockAlarmThread
+    Watches the alarm flags of the chip, switches an alarm that went off back
+    off and tells the ARM9.
+wram7:03801f04 ClockThread
+wram7:038023b8 SendClockAnswer
+    r0 command, r1 result.
+wram7:038023e4 ClockRequestReceived
+wram7:03802520 InitClock
+    r0 priority of the thread.
+wram7:03802654 TransferClock
+    r0 06 to write or 86 to read, r1 register, r2 data, r3 size.
+wram7:038026b8 ConvertHourTo24
+    r0 points to a time. Digits are decimal ones; bit 14 is afternoon.
+wram7:038027d0 ConvertHourTo12
+wram7:038028f8 WriteClockFree
+    r0 data in this and the following functions.
+wram7:03802924 ReadClockFree
+wram7:03802950 WriteClockAdjustment
+wram7:0380297c ReadClockAdjustment
+wram7:038029a8 WriteClockStatus2
+wram7:038029d4 ReadClockStatus2
+wram7:03802a00 WriteClockStatus1
+wram7:03802a2c ReadClockStatus1
+wram7:03802a58 WriteClockAlarm2
+    Returns 0 if the alarm is off, as the other alarm functions do.
+wram7:03802aa4 ReadClockAlarm2
+wram7:03802af0 WriteClockAlarm1
+wram7:03802b40 ReadClockAlarm1
+wram7:03802b90 WriteClockFrequency
+    Returns 0 if the chip does not give out a frequency.
+wram7:03802be4 ReadClockFrequency
+wram7:03802c38 WriteClockTime
+wram7:03802c64 ReadClockTime
+wram7:03802c90 WriteClockDate
+wram7:03802cbc ReadClockDate
+wram7:03802ce8 WriteClockDateTime
+wram7:03802d14 ReadClockDateTime
+wram7:03802d40 SetClockHourMode
+    r0 bit 0 = 24 hours. Converts the hours of both alarms.
+wram7:03802e40 ResetClock
+wram7:03802e80 SelectClock
+wram7:03802ec0 DeselectClock
+wram7:03802ef4 SendClockCommand
+wram7:03802f64 SendClockBytes
+    r0 source, r1 number.
+wram7:03802ff4 ReceiveClockBytes
+    r0 destination, r1 number.
+
+# ---- microphone -----------------------------------------------------------
+# 40 one sample, 41 start sampling into a buffer, 42 stop, 51 the buffer is
+# full. Options: bit 0 12 bit, bit 1 signed, bit 4 start again when full.
+wram7:038030ac MicrophoneTimerInterrupt
+    Leaves out a sample while the bus is in use, and repeats the last one.
+wram7:038032c0 RunMicrophoneJob
+wram7:0380351c MicrophoneRequestReceived
+wram7:03803798 InitMicrophone
+wram7:038037d8 MeasureMicrophone12
+    12 bit in the upper part of a halfword.
+wram7:038038e8 MeasureMicrophone8
+
+# ---- cartridge in the lower slot ------------------------------------------
+# 027ffc30 holds what was there at the start: +00 number, +05 bit 0 has the
+# logo, bit 1 was pulled, +08 game code.
+wram7:03803c5c SendCartridgeMessage
+wram7:03803ca4 ReleaseCartridge
+wram7:03803ccc AcquireCartridge
+    r0 owner number, r1 keeps what ReleaseCartridge needs. Waits until the
+    cartridge is free or belongs to the ARM7.
+wram7:03803d3c RestoreCartridgeTiming
+wram7:03803d70 SaveCartridgeTiming
+    Also sets the slowest access.
+wram7:03803db8 IsSameCartridge
+    Returns 0 and notes it at 027ffc30 if the cartridge was changed or pulled.
+    Also 0 if there was none.
+wram7:03803ec8 WasCartridgePulled
+wram7:03803f20 InitCartridgeCheck
+wram7:03803f70 HaltForPulledCartridge
+wram7:03803f8c CheckCartridge
+    Every 10 frames. Sends message 0x11 to the ARM9 when the cartridge was
+    pulled.
+wram7:038040a0 CompareCartridgeLogo
+    r0 the logo to compare with. Returns 1 if they are the same.
+wram7:0380414c CartridgeMessageReceived
+    Message 2 is HaltForPulledCartridge, anything else stops the processor.
+wram7:03804178 CartridgeLogoReceived
+    Message 1 tells where the ARM9 has put the logo.
+wram7:038041b0 CheckCartridgeLogo
+wram7:0380429c InitCartridge
+
+# ---- flash memory with the console settings -------------------------------
+# 20 enable writing, 21 disable it, 22 status, 23 read, 24 read fast, 25 write,
+# 26 program, 27 erase a page, 28 a sector, 29 power down, 2a wake.
+wram7:038042f8 IsFlashWritable
+    Not busy and writing enabled.
+wram7:03804330 IsFlashIdle
+wram7:0380435c RunFlashJob
+wram7:038045e4 FlashRequestReceived
+wram7:03804778 InitFlash
+wram7:038047a0 WakeFlash
+wram7:03804810 PowerDownFlash
+wram7:03804880 EraseFlashSector
+    r0 address.
+wram7:0380499c EraseFlashPage
+    r0 address.
+wram7:03804ab8 ProgramFlashPage
+    r0 address, r1 size, cut off at the end of the page, r2 source.
+wram7:03804c38 WriteFlashPage
+    As ProgramFlashPage, erasing first.
+wram7:03804db8 ReadFlashFast
+    r0 address, r1 size, r2 destination.
+wram7:03804f5c ReadFlash
+    r0 address, r1 size, r2 destination.
+wram7:038050d4 ReadFlashStatus
+    r0 receives one byte.
+wram7:03805184 DisableFlashWriting
+wram7:038051f4 EnableFlashWriting
+
+# ---- wireless: answers ----------------------------------------------------
+wram7:03805d24 TakeWirelessAnswer
+    Waits until the ARM9 has read the last answer, marks the buffer as in use
+    and returns it. SendWirelessAnswer must follow.
+wram7:03805d80 WaitForWirelessAnswerRead
+wram7:03805dcc SendWirelessAnswer
+    r0 the buffer.
+
+# ---- wireless: work area and helpers ----------------------------------------
+# Two layers. The upper one takes the ARM9's commands, holds the connection and
+# the port data and asks the lower one, the driver, for everything. Work area of
+# the upper layer: +0 queue of requests to the driver, +0x1c of its messages,
+# +0x40 of its answers, +0x64 of commands, +0x1518 pointers to the structures
+# shared with the ARM9.
+# State (+0 of the status): 0 off, 1 on, 2 ready, 3 changing, 4 test,
+# 5 scanning, 7 parent, 8 child, 9 and 0xa the same with data exchange, 0xb
+# child receiving plain data frames.
+
+ram7:027c0000 AnswerDriverError
+    r0 command, r1 driver request, r2 its result. Answers with result 1.
+ram7:027c0034 GetSignalLevel
+    r0 signal strength. Returns 0-3.
+ram7:027c005c GetMeanSignalLevel
+    0-3 from the last 16 strengths.
+ram7:027c0098 FillSignalHistory
+    r0 strength.
+ram7:027c00d0 AddSignalStrength
+ram7:027c00fc DecodeSignalStrength
+ram7:027c0118 ChooseSpacedChannels
+    r0 set of allowed channels. Returns a set of up to three that are at least
+    five apart.
+ram7:027c0244 SendWirelessSettings
+    Driver request 0x200. r0 command, r1 buffer. Returns 1, or 0 after answering
+    with an error.
+ram7:027c03c0 BuildParentInfo
+    r0 destination, r1 parent parameters. What the beacon carries besides the
+    standard parts.
+ram7:027c0478 IsOwnAddress
+ram7:027c04f4 CopyAddressSwapped
+    r0 destination, r1 source; the two bytes of each halfword change places.
+ram7:027c0520 WirelessCommandReceived
+    Handler of message channel 10. Answers with result 8 if the queue is full.
+ram7:027c0588 CallWirelessDriver
+    Sends the request and waits for the answer. After the result 0xe the ARM9
+    is told, sound is switched off and the program stops here.
+ram7:027c0600 GetWirelessWork
+ram7:027c060c InitWireless
+
+# ---- wireless: messages of the driver ---------------------------------------
+# The function at 027c172c, which picks the handler by the message number, is
+# only called by HandleDriverMessages.
+
+ram7:027c0788 StationAuthenticated
+ram7:027c07bc StationLeft
+    For a parent a station, for a child the connection.
+ram7:027c0940 StationJoined
+ram7:027c0a84 StationRejoined
+ram7:027c0ab8 StationDisassociated
+ram7:027c0aec DriverErrorReported
+    Queues the command to disconnect.
+ram7:027c0bb8 DataFrameArrived
+ram7:027c0c7c ChildExchangeEnded
+    At the end of an exchange or when it took too long.
+ram7:027c0f44 ChildExchangeTimeout
+    Alarm function; queues the message of an ended exchange.
+ram7:027c0fc8 ChildExchangeFrameArrived
+ram7:027c1270 UpdateWeakestSignal
+ram7:027c1300 ParentExchangeFinished
+ram7:027c1570 ParentLost
+ram7:027c15a4 ParentBeaconArrived
+    Disconnects if the parent's data does not match any more.
+ram7:027c16b8 OwnBeaconSent
+ram7:027c16ec IgnoreDriverMessage
+ram7:027c16f0 ReleaseDriverMessage
+ram7:027c18b4 HandleDriverMessages
+    Thread function.
+ram7:027c1930 IgnoreWirelessCommand
+ram7:027c1934 HandleWirelessCommands
+    Thread function.
+
+# ---- wireless: requests to the driver ---------------------------------------
+# r0 buffer. Return the answer: +0 request, +4 result (0 done), +6 values.
+
+ram7:027c19b4 RequestSimple
+    r0 buffer, r1 request, r2 size of the answer.
+ram7:027c1a04 RequestTest
+ram7:027c1a78 RequestDriverState
+ram7:027c1a8c RequestCounters
+ram7:027c1aa4 RequestVersions
+ram7:027c1abc RequestClearCounters
+ram7:027c1ad4 RequestDriverReset
+ram7:027c1ae8 RequestRadioActive
+ram7:027c1b00 RequestRadioReady
+ram7:027c1b18 RequestRadioOff
+ram7:027c1b30 RequestRadioMode
+ram7:027c1b44 RequestChannels
+ram7:027c1b5c RequestOwnAddress
+ram7:027c1b74 RequestSetBeaconData
+ram7:027c1c08 RequestSetBeaconReports
+ram7:027c1c68 RequestSetStationCount
+ram7:027c1cc8 RequestSetLifetimes
+ram7:027c1d34 RequestSetMode
+ram7:027c1d90 RequestSetAll
+ram7:027c1dec RequestExchange
+ram7:027c1e88 RequestExchangeReply
+ram7:027c1ef4 RequestSendData
+ram7:027c1fac RequestMeasureChannels
+ram7:027c2038 RequestStartNetwork
+ram7:027c210c RequestAssociate
+ram7:027c218c RequestDeauthenticate
+ram7:027c2210 RequestAuthenticate
+ram7:027c2294 RequestJoin
+ram7:027c2318 RequestScan
+ram7:027c23d4 RequestPowerMode
+ram7:027c2438 RequestStopRadio
+
+# ---- wireless: commands of the ARM9 -----------------------------------------
+# r0 the command, its arguments from +4 on. The numbers are those of the table
+# at 027d63fc.
+
+ram7:027c2490 WirelessEnableAndStart
+    Command 0: 3 and 5 in one.
+ram7:027c2544 AnswerResetError
+ram7:027c257c WirelessReset
+    Command 1: back to state 2 from any later one.
+ram7:027c2758 AnswerEndError
+ram7:027c2794 WirelessEnd
+    Command 2: from state 2 to off.
+ram7:027c2838 AnswerParentParametersError
+ram7:027c2874 WirelessSetParentParameters
+    Command 7.
+ram7:027c292c AnswerStartParentError
+ram7:027c2970 WirelessStartParent
+    Command 8.
+ram7:027c2ba0 AnswerEndParentError
+ram7:027c2bdc WirelessEndParent
+    Command 9.
+ram7:027c2d14 AnswerScanError
+ram7:027c2d50 WirelessScan
+    Command 0xa.
+ram7:027c3068 AnswerEndScanError
+ram7:027c30a4 WirelessEndScan
+    Command 0xb.
+ram7:027c313c AnswerConnectError
+ram7:027c3178 WirelessConnect
+    Command 0xc: join a parent.
+ram7:027c35d4 AnswerDisconnectError
+ram7:027c3610 DisconnectStations
+    r0 command with a set of stations, r1 1 after an error: the ARM9 is then
+    told about each station. Returns 1 if it could be done.
+ram7:027c3920 WirelessDisconnect
+    Command 0xd.
+ram7:027c3978 WirelessStartExchange
+    Command 0xe. A child on a channel that is not allowed gets result 6, but the
+    function goes on and answers 0 as well.
+ram7:027c3b30 WirelessSendPortData
+    Command 0xf. Answers through command 0x81 when the data was sent.
+ram7:027c3c10 WirelessEndExchange
+    Command 0x10.
+ram7:027c3c84 WirelessStartDataFrames
+    Command 0x11.
+ram7:027c3d08 WirelessSendDataFrame
+    Command 0x12.
+ram7:027c3e0c WirelessEndDataFrames
+    Command 0x13. Only answers.
+ram7:027c3e38 WirelessSetEncryption
+    Command 0x14. Mode 0-3 and 0x50 bytes of keys.
+ram7:027c3ecc WirelessSetBeaconData
+    Command 0x18.
+ram7:027c3fd0 AnswerBeaconReportsError
+ram7:027c400c WirelessSetBeaconReports
+    Command 0x19. Whether beacons sent and received are reported.
+ram7:027c4070 AnswerStartTestError
+ram7:027c40ac WirelessStartTest
+    Command 0x1a.
+ram7:027c4168 AnswerStopTestError
+ram7:027c41a4 WirelessStopTest
+    Command 0x1b.
+ram7:027c4220 AnswerLifetimesError
+    Answers as command 7 although only command 0x1d uses it.
+ram7:027c425c WirelessSetLifetimes
+    Command 0x1d: station or 0xffff for all, how long a silent station is kept
+    in tenths of a second, how long a frame may wait in beacon intervals.
+ram7:027c42d8 AnswerMeasureChannelError
+ram7:027c4314 WirelessMeasureChannel
+    Command 0x1e.
+ram7:027c44a4 AnswerClearCountersError
+ram7:027c44e0 WirelessClearCounters
+    Command 0x1f.
+ram7:027c4534 AnswerReadCountersError
+ram7:027c4570 WirelessReadCounters
+    Command 0x20.
+ram7:027c4bf8 WirelessChildReply
+    Command 0x26, sent by this side to itself.
+ram7:027c4c2c WirelessParentExchange
+    Command 0x25, sent by this side to itself.
+ram7:027c4c68 WirelessFrameTick
+    Command 0x1c, queued by the line alarms: starts the exchanges of a frame.
+ram7:027c5cfc WirelessChangeParentInfo
+    Command 0x21: changes the value at +0xc of the parent parameters.
+ram7:027c5d98 WirelessDeauthenticate
+    Command 0x22. The argument is an address.
+ram7:027c5eb8 WirelessEnable
+    Command 3: state 0 to 1. The arguments are the shared structures.
+ram7:027c5f24 WirelessDisable
+    Command 4: state 1 to 0.
+ram7:027c61d4 WirelessPowerOn
+    Command 5: state 1 to 2.
+ram7:027c6284 WirelessPowerOff
+    Command 6: state 2 to 1.
+ram7:027c633c WirelessSetExchangesPerFrame
+    Command 0x23. 0 stands for 16.
+ram7:027c63a4 WirelessDisconnectAfterError
+    Command 0x24, sent by this side to itself.
+ram7:027c5e0c ClearWirelessStatus
+ram7:027c5f94 SetWirelessTimings
+    Three hardware registers.
+ram7:027c5fcc StartWirelessDriver
+    r0 receives the request that failed, r1 its result. Returns 1 if all went
+    well.
+
+# ---- wireless: exchange in step with the picture ----------------------------
+# Line alarms, chained: a parent uses the lines 0xd1 and 0x104, a child 0xc8,
+# 0xd0 and 0xf0. The child moves its line counter until its picture runs in step
+# with the parent's; the difference is at +0xd4 of the status.
+
+ram7:027c45e0 QueueFrameTick
+ram7:027c4650 ParentTickAlarm
+ram7:027c469c ParentTimeAlarm
+    Every 60 pictures it writes the line counter with its own value.
+ram7:027c4718 ChildTickAlarm
+ram7:027c4764 ChildAdjustAlarm
+ram7:027c47ac ChildCompareAlarm
+ram7:027c483c AdjustLineCounter
+    Repeats a line, or more, while the distance to the parent is large.
+ram7:027c4954 MeasureParentDistance
+ram7:027c4a54 StoreFrameTime
+    Wireless clock at the start of the picture, sent in the beacon.
+ram7:027c4aac FrameAlarm
+    r0 line. Calls one of the five functions above.
+ram7:027c4b34 StartFrameAlarm
+ram7:027c4bd0 InitFrameAlarm
+ram7:027c4dd0 GetTimeForExchange
+    r0 send size, r1 receive size, r2 set of stations. Returns the time left in
+    units of 10 microseconds, 0 if the exchange does not fit.
+
+# ---- wireless: port data ----------------------------------------------------
+# 64 entries of 0x18 bytes at +0x2f4 of the status, in four lists of waiting
+# data (by priority) and one of free entries. Ports from 8 on are numbered and
+# repeated until all stations have them.
+
+ram7:027c4e90 DeliverPortData
+    r0 station, r2 data, r3 size. Splits a frame and gives each part to the
+    ARM9 as answer 0x82.
+ram7:027c50a0 FinishPortData
+    r0 whether for all stations, r1 set of stations that have it. Answers for
+    complete entries, puts the others back. Returns 0 if nothing was sent.
+ram7:027c5394 QueuePortData
+    r0 priority, r1 port, r2 set of stations, r3 data; stack: size, callback,
+    argument. Returns 2, 6 if the size does not fit, 0xa if no entry is free.
+ram7:027c54d4 CollectPortData
+    r0 set of stations, r1 space, r2 receives the header, r3 buffer; stack:
+    receive the stations and the size. Returns 0, or 1 if data is under way.
+ram7:027c5a08 StartParentExchange
+    r0 set of stations.
+ram7:027c5b90 PrepareChildReply
+ram7:027c5c20 ClearPortData
+
+# ---- wireless driver: start, thread and jobs --------------------------------
+# The address of its work area is at 0380fff4. One thread runs 22 kinds of jobs
+# (table 027d6498) from four queues by priority; the interrupt functions only
+# queue jobs. Radio state (+0x310): 0 off, 0x10 ready, 0x11 and 0x12 test, 0x20
+# running, 0x30 authenticated, 0x40 connected or parent. Mode (+0x314): 0 test,
+# 1 parent, 2 child of a console, 3 child of an access point, 4 measuring.
+
+ram7:027c63b4 InitWirelessDriver
+    r0 settings. Creates the thread and tests the hardware.
+ram7:027c65a4 ResetWirelessDriver
+ram7:027c65f8 AcceptDriverRequest
+    r0 address of the message.
+ram7:027c6638 WaitForDriverRequest
+    Job with the lowest priority, always queued: here the thread sleeps.
+ram7:027c667c TakeDriverJob
+    r0 priority. Returns the job, 0xffff if there is none.
+ram7:027c66f4 QueueDriverJob
+    r0 priority 0-3, r1 job. A job that is waiting is not queued twice.
+ram7:027c67b4 RunDriverJobs
+    Thread function.
+ram7:027c6874 ClearDriverJobs
+
+# ---- wireless driver: buffers -----------------------------------------------
+# A buffer: +0 previous, +4 next, +8 its list, +0xa a marker, +0xc message
+# number, +0xe size, +0x10 contents. A list: +0 first, +4 last, +8 count, +0xa
+# its number.
+
+ram7:027c6900 FreeBufferList
+ram7:027c6954 FreeAllBuffers
+ram7:027c69b0 InitBufferLists
+    r0: +0 0 heap or 1 functions, +4 and +8 the heap or the functions.
+ram7:027c6adc InitBufferList
+    r0 list, r1 number.
+ram7:027c6af8 GetNextBuffer
+ram7:027c6b00 RemoveBuffer
+    r0 list, r1 buffer. Returns 0, 1 if it is no buffer, 2 if in another list.
+ram7:027c6be8 AppendBuffer
+    r0 list, r1 buffer.
+ram7:027c6c80 AppendNewBuffer
+    As AppendBuffer, without the tests; sets the marker.
+ram7:027c6cfc MoveBuffer
+    r0 from, r1 to, r2 buffer.
+ram7:027c6d70 FreeBuffer
+    r0 list, r1 buffer.
+ram7:027c6df4 AllocateBuffer
+    r0 list, r1 size of the contents. Returns 0 if there is no memory.
+ram7:027c6e9c ReportDriverErrors
+    Job. Sends message 0x186 with the errors noted.
+ram7:027c6f3c NoteDriverError
+    r0 bits.
+
+# ---- wireless driver: repair of the transmit memory -------------------------
+# Each area of the wireless memory for frames to be sent has two markers in
+# front. If one was overwritten by received data the frame is written again.
+
+ram7:027c6f80 RepairSendFrames
+ram7:027c708c RewriteSendFrame
+    r0 send slot.
+ram7:027c70d8 WaitForTransmitter
+    Stops it first.
+ram7:027c711c RepairSendMarkers
+    r0 send slot. Returns 1 if they were damaged.
+
+# ---- wireless driver: small helpers -----------------------------------------
+# The wireless memory cannot be written by bytes.
+
+ram7:027c71b0 AddToChecksum
+    r0 checksum (CRC-16), r1 byte. Returns the new one.
+ram7:027c7228 GetDriverRandom
+ram7:027c725c SetDriverRandomSeed
+ram7:027c7274 SetDriverRandomFactors
+    r0 makes the factor, r1 the summand.
+ram7:027c72ac ReadByte
+ram7:027c72cc WriteByte
+    r0 address, r1 value.
+ram7:027c7300 CopyFrameWithGap
+    r0 destination, r1 header, r2 body, r3 body size. Leaves four bytes for the
+    encryption between them.
+ram7:027c733c CopyFrame
+    As CopyFrameWithGap, without the gap.
+ram7:027c7378 CopyByHalfwords
+    r0 destination, r1 source, r2 bytes, rounded up.
+ram7:027c738c CopyNumberOfHalfwords
+    r0 destination, r1 source, r2 number.
+ram7:027c73ac CopyFromReceiveMemory
+    r0 destination, r1 source, r2 bytes. Goes on at the start of the ring.
+ram7:027c743c StopDriverTimeout
+ram7:027c7460 StartShortDriverTimeout
+    r0 microseconds, r1 function.
+ram7:027c74c4 StartDriverTimeout
+    r0 milliseconds, r1 function.
+ram7:027c751c DriverTickAlarm
+    Every 100 ms. Queues the jobs that let things grow old.
+ram7:027c75b8 StopDriverTick
+ram7:027c75d4 StartDriverTick
+    r0 milliseconds, r1 function.
+ram7:027c7648 WaitDriverMicroseconds
+ram7:027c76bc WaitDriverMilliseconds
+ram7:027c7730 WaitAlarm
+ram7:027c773c InitDriverAlarms
+ram7:027c88d0 CopyThreeAddresses
+    r0 destination, r1-r3 sources.
+ram7:027c891c CopyTwoAddresses
+    r0 destination, r1-r2 sources.
+ram7:027c8950 CopyAddress
+    r0 destination, r1 source.
+
+# ---- wireless driver: radio and base band -----------------------------------
+# The values come from the settings in the flash memory.
+
+ram7:027c77a8 SetUpRadioChip
+ram7:027c7958 SetUpBaseband
+    All 0x69 registers.
+ram7:027c79bc SetUpWirelessRegisters
+ram7:027c79f4 ReadRadioType
+ram7:027c7aa4 GetBasebandChecksum
+ram7:027c7b14 WriteRadioRegister
+    r0 register and value in one, as the chip wants it.
+ram7:027c7b58 WriteBasebandRegister
+    r0 register, r1 value. Returns 0, or -1 if the chip stays busy.
+ram7:027c7bec ReadBasebandRegister
+ram7:027c7c30 StopRadio
+ram7:027c7d20 StartRadio
+    Sets up the hardware for the mode.
+ram7:027c8368 GetControlRate
+    10 or 20 (1 or 2 Mbit/s), by the setting and the rates required.
+ram7:027c83b8 ReadRates
+    r0 rates element of a frame, r1 receives the set required and the set of
+    all.
+ram7:027c8474 IsOwnNetworkName
+    r0 length, r1 name. Also 1 if none is set.
+ram7:027c8520 UpdateCounters
+    Adds the hardware's counters, which start again when read.
+ram7:027c888c ClearCounters
+ram7:027c896c SetRadioState
+    r0 as described above.
+ram7:027c8a10 ForgetConnection
+    Waits for the hardware and clears the own station number.
+ram7:027c8ae0 SetConnectionNumber
+    r0 number given by the parent.
+ram7:027c8b24 SetBeaconData
+    r0 size (at most 0x80), r1 data. The beacon follows later.
+ram7:027c8bec SetFirstBeaconData
+    As SetBeaconData, before the start.
+ram7:027c8c38 -
+    Sets bit 1 of the power register 04808038; done with the first station and
+    when a child is connected.
+ram7:027c8c68 -
+    Clears bit 1 of 04808038 and the register 04808048, unless an exchange is
+    under way.
+ram7:027c8cbc SetFrameLifetime
+    r0 beacon intervals, 0xffff for no limit.
+ram7:027c8d50 WakeRadioChip
+ram7:027c8de4 PowerDownRadioChip
+ram7:027c8e60 ForceRadioPower
+    r0 value for the register.
+ram7:027c8e74 SetRadioPowerState
+    r0 value for the register.
+ram7:027c8ebc SetPowerSaving
+    r0 0 or 1.
+ram7:027c8f60 -
+    Works out a value from the flash settings and the control rate.
+ram7:027c8ff4 SetBasicRates
+    r0 two sets: required and supported.
+ram7:027c9040 SetRadioChannel
+    r0 channel, r1 whether to wait. Returns 5 if it is not allowed.
+
+# ---- wireless driver: settings ----------------------------------------------
+# Return 0, or 5 for a bad argument.
+
+ram7:027c9284 SetDefaultSettings
+ram7:027c93e0 SetBroadcastInterval
+    r0 number of beacons (1-255) between two after which frames for all stations
+    are sent.
+ram7:027c9420 SetBeaconInterval
+    r0 10-1000.
+ram7:027c9480 SetNetworkName
+    r0 length, r1 name.
+ram7:027c95b4 SetNetworkAddress
+ram7:027c961c SetBeaconReports
+    r0 0 or 1.
+ram7:027c9660 SetAntenna
+    r0 1 to change it after each failure (mode 1 only), else 0; r1 antenna.
+ram7:027c9744 SwapAntennas
+    r0 1 exchanges the two.
+ram7:027c97b0 SetCarrierDetection
+    r0 way 0-3, r1 limit 0-63.
+ram7:027c97f8 SetAuthenticationKind
+    r0 0 open or 1 with a common key.
+ram7:027c981c SetShortPreamble
+    r0 0 or 1.
+ram7:027c98f8 SetNetworkNameMask
+    Bits set in it are not compared.
+ram7:027c9928 SetActivePeriod
+    r0 the time after a beacon until interrupt bit 13, at least 10; r1 whether
+    to set the hardware at once.
+ram7:027c99f0 SetLostBeaconLimit
+    r0 number of missing beacons (0-255) after which the parent counts as lost,
+    0 for never.
+ram7:027c9a28 SetNamelessScanRefusal
+    r0 1: do not answer scan requests that name no network.
+ram7:027c9a64 SetHiddenName
+    r0 1: the beacon does not carry the network's name.
+ram7:027c9aa0 SetEncryptionKeys
+    r0 four keys of 0x14 bytes.
+ram7:027c9b04 SetKeyNumber
+    r0 0-3.
+ram7:027c9b28 SetEncryptionMode
+    r0 0 none, 1-3.
+ram7:027c9c08 SetControlRate
+    r0 0 automatic, 1 or 2 Mbit/s.
+ram7:027c9c44 SetRadioMode
+    r0 0-3.
+ram7:027c9cd8 SetAllowedChannels
+ram7:027c9d1c SetRetryLimit
+ram7:027c9d50 SetOwnAddress
+ram7:027c9db4 ClearDriverSettings
+    r0 station table, r1 its size.
+
+# ---- wireless driver: hardware tests ----------------------------------------
+# Each sets a bit in +0x302 of the work area if it finds an error.
+
+ram7:027c9e4c TestBaseband
+ram7:027ca148 TestWirelessMemory
+ram7:027ca2d0 TestWirelessRegisters
+
+# ---- wireless driver: interrupts --------------------------------------------
+
+ram7:027ca478 InitWirelessInterrupt
+ram7:027ca4a4 FinishSentReply
+    Returns 1 if one of the two prepared replies has gone out.
+ram7:027ca56c RestoreReply
+ram7:027ca5d8 WrapReceiveAddress
+ram7:027ca600 ExchangeTimeoutAlarm
+ram7:027ca66c AfterBeaconSent
+    Takes back the frames still waiting in the hardware.
+ram7:027ca6f8 WirelessReceiveStarted
+    Bit 6. Looks at a frame while it comes in and stops the reply if an exchange
+    of the own parent does not ask this station.
+ram7:027ca998 WirelessSendStarted
+    Bit 7.
+ram7:027caa44 WirelessExchangeEnded
+    Bit 12.
+ram7:027cab4c WirelessFrameReceived
+    Bit 0.
+ram7:027cae00 WirelessFrameSent
+    Bit 1.
+ram7:027cb05c WirelessReceiveCounterRaised
+    Bit 2. Looks for overwritten frames and a receiver that lost its place.
+ram7:027cb250 WirelessSendError
+    Bit 3.
+ram7:027cb384 WirelessReceiveCountersFull
+    Bit 4.
+ram7:027cb3c0 WirelessSendCountersFull
+    Bit 5.
+ram7:027cb3fc WirelessRadioWoken
+    Bit 11. Only confirms it.
+ram7:027cb410 WirelessActivePeriodEnded
+    Bit 13.
+ram7:027cb494 WirelessBeaconTime
+    Bit 14.
+ram7:027cb7ac WirelessBeforeBeacon
+    Bit 15. Queues the job for a lost parent after too many missing beacons.
+ram7:027cb858 WirelessInterrupt
+    Interrupt of the wireless hardware. Repeats until no bit is left.
+
+# ---- wireless driver: jobs --------------------------------------------------
+
+ram7:027cb948 CopyReceivedFrame
+    r0 in the wireless memory, r1 size. Returns the copy or 0.
+ram7:027cb9bc SendAfterBeacon
+ram7:027cbaa8 FinishExchange
+ram7:027cbb9c SortReceivedFrames
+    By kind: to a list with a job of its own, or straight to its function.
+ram7:027cbf84 FinishSentFrames
+ram7:027cc1a8 HandleBeaconSent
+    Puts new data into the beacon.
+ram7:027cc474 AgeStations
+    Drops those that were silent for too long.
+ram7:027ccd94 SendDelayedAnswers
+ram7:027cce94 HandleDriverRequest
+ram7:027cd7c4 ReportParentLost
+ram7:027cdadc DoNothingJob
+
+# ---- wireless driver: stations ----------------------------------------------
+# 0x1c bytes for each. +0 state (0 free, 0x20 known, 0x30 authenticated, 0x40
+# connected), +2 station number, +4 address, +0xa signal strength, +0x14 last
+# sequence number, +0x16 frames waiting, +0x18 time left. Entry 0 stands for all
+# stations.
+
+ram7:027cc1fc InitStation
+    r0 index, r1 address.
+ram7:027cc2f4 ClearOtherStations
+ram7:027cc3ac ClearStations
+ram7:027cc5c8 ClearStationWaiting
+    r0 index. Its bit in the beacon.
+ram7:027cc674 SetStationWaiting
+    r0 index. Tells the station in the beacon that data waits for it.
+ram7:027cc71c FreeStationNumber
+    r0 index.
+ram7:027cc7a8 AssignStationNumber
+    r0 index. Returns 1-15, 0 if all are taken.
+ram7:027cc870 SetStationSleeping
+    r0 index, r1 1 if it sleeps.
+ram7:027cc8e4 SetStationSignal
+    r0 index, r1 strength.
+ram7:027cc904 SetStationState
+    r0 index, r1 state.
+ram7:027cca20 ForgetStationFrame
+    r0 frame that was waiting.
+ram7:027cca98 CountStationFrame
+    r0 frame that waits.
+ram7:027ccb18 QueueBroadcast
+    r0 list, r1 buffer.
+ram7:027ccb7c AddStation
+    r0 address. Returns its index, also of one known before, 0 for a group
+    address, 0xff if there is no room.
+ram7:027cccc8 FindStation
+    r0 address. Returns the index, 0 for a group address, 0xff if unknown.
+
+# ---- wireless driver: messages to the upper layer ---------------------------
+
+ram7:027ccd78 ClearRequestState
+ram7:027ccdfc SendDriverMessage
+    r0 list, r1 buffer. Kept for SendDelayedAnswers if the queue is full.
+ram7:027cd19c ClearRunningRequest
+ram7:027cd1d4 ReportBeaconReceived
+    r0 frame.
+ram7:027cd31c ReportBeaconSent
+ram7:027cd384 ReportConnectionLost
+    r0 address.
+ram7:027cd400 ReportDisassociation
+    r0 address, r1 reason.
+ram7:027cd47c ReportReassociation
+    r0 address, r1 number, r2 name element.
+ram7:027cd56c ReportAssociation
+    r0 address, r1 number, r2 name element.
+ram7:027cd668 ReportDeauthentication
+    r0 address, r1 reason.
+ram7:027cd6e4 ReportAuthentication
+    r0 address, r1 kind.
+ram7:027cd760 AnswerRunningRequest
+
+# ---- wireless driver: requests ----------------------------------------------
+# r0 request, r1 answer. Return the result: 0 done, 1 not in this state, 3
+# unknown, 4 too short, 5 bad argument, 8 no memory or busy, 0xa no such
+# station, 0xb not in this mode, 0xe damaged settings, 0x80 and 0x81 answered
+# later. Scan, join, authenticate, associate and measure run in steps; +0x3bc is
+# the step.
+
+ram7:027cce8c DriverUnknownRequest
+ram7:027cd7e8 MeasureTimeout
+ram7:027cd814 MeasureStep
+ram7:027cdae0 AssociateTimeout
+ram7:027cdb1c AssociateStep
+ram7:027cdbdc AuthenticateTimeout
+ram7:027cdc18 AuthenticateStep
+ram7:027cdcf8 JoinTimeout
+ram7:027cdd34 JoinStep
+ram7:027cddd4 ScanTimeout
+ram7:027cde38 ScanStep
+ram7:027ce044 DriverMeasureChannels
+ram7:027ce154 DriverStartNetwork
+ram7:027ce31c DriverAssociate
+ram7:027ce41c DriverDeauthenticate
+ram7:027ce504 DriverAuthenticate
+ram7:027ce5f8 DriverJoin
+ram7:027ce7d0 DriverScan
+ram7:027ce94c DriverSetPowerMode
+ram7:027cea10 DriverStopRadio
+ram7:027cea50 DriverGetEncryptionMode
+ram7:027cea78 DriverGetMode
+ram7:027ceaa0 DriverGetChannels
+ram7:027cead8 DriverGetOwnAddress
+ram7:027ceb10 DriverSetBeaconData
+ram7:027ceb80 DriverSetBeaconReports
+ram7:027cebc8 DriverSetStationCount
+ram7:027cec24 DriverSetLifetimes
+ram7:027ced30 DriverSetMode
+ram7:027ced90 DriverSetAll
+ram7:027cee84 RepeatTestFrame
+ram7:027cef30 StartTestFrames
+ram7:027cf094 DriverTest
+    Test of sending and receiving.
+ram7:027cf31c DriverGetState
+ram7:027cf344 DriverReadCounters
+ram7:027cf3a4 DriverGetVersions
+ram7:027cf410 DriverClearCounters
+ram7:027cf454 DriverReset
+ram7:027cf498 DriverMakeRadioActive
+ram7:027cf4fc DriverMakeRadioReady
+ram7:027cf564 DriverSwitchRadioOff
+ram7:027cf5e8 DriverDropFrames
+    Bits: 0 replies, 1 exchange, 2 other frames.
+ram7:027cf634 DriverSendRawFrame
+ram7:027cf698 DriverStartExchange
+    Mode 1 only. Asks the stations of a set in one frame, which also carries
+    data for all of them.
+ram7:027cfb9c DriverSetExchangeReply
+    Mode 2 only.
+ram7:027cfd34 DriverSendData
+
+# ---- wireless driver: sending -----------------------------------------------
+# Lists: 0 data, 1 management, 2 to all stations. Slots of 0x14 bytes at +0x3e4,
+# one for each place in the wireless memory: +0 in use, +4 count, +8 place, +0xc
+# frame, +0x10 function for the end.
+
+ram7:027cf5b0 ReturnSentFrame
+    r0 list, r1 buffer. The answer to the request that sent it.
+ram7:027cffe4 SetUpSendSlots
+ram7:027d15dc StopBeacon
+ram7:027d1608 StartBeacon
+ram7:027d1650 AskForWaitingData
+    After a beacon that announced data for this station.
+ram7:027d16f0 SendManagementFrame
+ram7:027d1770 DropWaitingFrames
+    r0 list 0-2, r1 whether to report them.
+ram7:027d1808 DropAllWaitingFrames
+ram7:027d18c0 DropFramesForAddress
+ram7:027d1924 DropFramesForStation
+    r0 index.
+ram7:027d1a10 TakeBackSendSlot
+    r0 slot 0 or 1.
+ram7:027d1a98 FinishSendSlot
+    r0 slot.
+ram7:027d1b08 DropFrames
+ram7:027d1bb8 DropExchange
+ram7:027d1c08 DropReplies
+ram7:027d1c4c CountSentReply
+    r0 slot.
+ram7:027d1cbc ParentBroadcastSent
+ram7:027d1dc4 ChildPollSent
+ram7:027d1e48 ManagementFrameSent
+    r0 frame, r1 whether to send the next one. The state of the station changes
+    here, once the answer has reached it.
+ram7:027d2310 DataFrameSent
+    r0 frame, r1 whether to send the next one.
+ram7:027d251c WriteSendFrame
+    r0 place in the wireless memory, r1 buffer.
+ram7:027d2668 SendNextBroadcast
+ram7:027d2734 SendNextFrame
+    r0 list 0 or 1. Frames that waited too long are given back as failed.
+
+# ---- wireless driver: building frames ---------------------------------------
+# The elements return their size, the frames the buffer or 0.
+
+ram7:027d0570 WriteOwnElement
+ram7:027d06b4 WriteChannelElement
+ram7:027d06fc WriteRatesElement
+ram7:027d07b4 WriteNameElement
+ram7:027d0840 BuildDataPoll
+    r0 own station number.
+ram7:027d0894 BuildDeauthentication
+    r0 address, r1 reason.
+ram7:027d0938 BuildAuthentication
+    r0 address, r1 size of the challenge.
+ram7:027d0a0c BuildScanAnswer
+    r0 address.
+ram7:027d0b10 BuildScanRequest
+    r0 address.
+ram7:027d0bc0 BuildReassociationAnswer
+    r0 station, r1 result, r2 rates element or 0.
+ram7:027d0d58 BuildAssociationAnswer
+    r0 station, r1 result, r2 rates element or 0.
+ram7:027d0f00 BuildAssociationRequest
+    r0 address.
+ram7:027d0fdc BuildDisassociation
+    r0 address, r1 reason.
+ram7:027d1080 UpdateBeaconData
+ram7:027d11a0 BuildBeacon
+
+# ---- wireless driver: receiving ---------------------------------------------
+
+ram7:027d2a0c SetUpReceiveMemory
+ram7:027d2be8 AgeFramePieces
+ram7:027d2c58 AddFramePiece
+    r0 frame, r1 addresses and sequence number.
+ram7:027d2ed0 AddFirstFramePiece
+    r0 frame, r1 addresses and sequence number. Up to three frames can be put
+    together at a time.
+ram7:027d3158 JoinFramePieces
+    Job.
+ram7:027d32a4 IsChallengeSolved
+    r0 frame.
+ram7:027d3344 WriteChallenge
+    r0 station, r1 frame. The random seed is kept to check the answer.
+ram7:027d33c8 HandleManagementFrame
+    Job. One frame, by kind.
+ram7:027d37a0 ParseElements
+    r0: +0 the elements, +8 size, +0xa receives which of them fit the own
+    settings, +0xc which were found, +0x12 channel, +0x14 rates, +0x18 to
+    +0x24 addresses of single ones.
+ram7:027d3b20 IgnorePowerSaveFrame
+ram7:027d3b24 ReceiveDataPoll
+    A sleeping station asks for its data.
+ram7:027d3bb0 ReceiveDeauthentication
+ram7:027d3c94 ReceiveAuthentication
+ram7:027d42bc RecordScannedParent
+    r0 frame, r1 parsed elements or 0. Only while scanning; each parent once.
+ram7:027d465c ReceiveScanRequest
+ram7:027d4704 ReceiveReassociationAnswer
+ram7:027d48c0 ReceiveReassociationRequest
+ram7:027d4a4c ReceiveAssociationAnswer
+ram7:027d4be8 ReceiveAssociationRequest
+ram7:027d4da8 ReceiveDisassociation
+ram7:027d4ec0 ReceiveBeacon
+    Also sets the clock of the hardware by the parent's.
+ram7:027d568c ReceiveExchangeEnd
+    Returns 0 if the frame was passed on, else 1.
+ram7:027d57c0 ReceiveExchangeReply
+    For a parent.
+ram7:027d59b4 ReceiveExchangeFrame
+    For a child. Returns 0 if the frame was passed on, else 1.
+ram7:027d5c24 HandleDataFrame
+    Job. One frame.
+
+# ---- wireless driver: networks heard ----------------------------------------
+# Four entries of 0x32 bytes at +0x200.
+
+ram7:027d5fcc AgeKnownNetworks
+    Job.
+ram7:027d601c ClearKnownNetworks
+ram7:027d6054 RememberNetwork
+    r0 channel, r1 beacon, r2 its name element. Replaces the oldest.
+
+# ---- wireless driver: settings in the flash memory --------------------------
+
+ram7:027d61c4 ReadFlashSettings
+    Into memory. Returns 0 if their size is wrong or there is no memory.
+ram7:027d62b8 GetFlashSetting
+    r0 address in the flash memory, r1 size, r2 destination. From the copy.
+ram7:027d6318 WaitForFlashReady
+ram7:027d6350 CheckFlashSettings
+    r0 receives both checksums or 0. Returns 0, 1 if they differ, 2 if the size
+    is wrong.
