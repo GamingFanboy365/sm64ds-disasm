@@ -17,6 +17,7 @@ import arm          # noqa: E402
 import blz          # noqa: E402
 import lz77         # noqa: E402
 import ndsrom       # noqa: E402
+import program      # noqa: E402
 
 TOOLS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")
 AS = os.environ.get("CROSS", "arm-none-eabi-") + "as"
@@ -147,6 +148,20 @@ class Switches(unittest.TestCase):
     def test_range(self):
         # cmp r1, #0x8d; bgt out; subs r0, r1, #0x8a; addpl pc, ...
         self.check([0xE351008D, 0xCA00000E, 0xE251008A, 0x508FF100], 4)
+
+
+class Constructors(unittest.TestCase):
+    def test_list(self):
+        ram = 0x2000000
+        words = [0xE59F4010, 0xEA000000,        # ldr r4, [pc, #0x10]; b
+                 0xE12FFF30, 0xE2844004, 0xE3540000, 0xE12FFF1E,
+                 ram + 0x20, 0, ram + 0x14, ram + 0x14, 0]
+        words[6] = ram + 0x20
+        image = struct.pack("<11I", *words)
+        self.assertEqual(program.static_constructors(image, ram),
+                         [ram + 0x14] * 2)
+        self.assertEqual(program.static_constructors(image[:-4], ram), [])
+        self.assertEqual(program.static_constructors(image[12:], ram), [])
 
 
 class Overlays(unittest.TestCase):

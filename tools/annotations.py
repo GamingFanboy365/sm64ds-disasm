@@ -141,7 +141,9 @@ def load(release, side, root=ROOT):
 
 
 def all_names(release_name, side, release):
-    """Class names found in the program itself, overruled by annotations."""
+    """Class names found in the program itself, overruled by annotations.
+    What is left of the static constructors (each fills in the static objects
+    of one source file) is numbered in the order they run."""
     names, comments = load(release_name, side)
     if side == "arm9":
         import rtti
@@ -149,6 +151,10 @@ def all_names(release_name, side, release):
         for key, name in rtti.names(release).items():
             if key not in names and name not in taken:
                 names[key] = name
+        for module in release.modules:
+            for i, addr in enumerate(module.constructors):
+                names.setdefault((module.name, addr),
+                                 "StaticInit_%s_%d" % (module.name, i))
     return names, comments
 
 

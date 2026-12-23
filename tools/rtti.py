@@ -123,7 +123,8 @@ def find(release):
                 continue
             slots, pos = [], at + 4
             while pos + 4 <= m.end:
-                if slots and (pos in index[name] or pos in profiles):
+                if slots and (pos in index[name] or pos in profiles
+                              and is_profile(release, m, pos)):
                     break                   # something else starts here
                 value = m.word(pos)
                 if value == 0 and slots and function(release, m, m.word(pos + 4) if
@@ -261,6 +262,16 @@ def profile_table(release):
             table, at + 4)
 
 
+def is_profile(release, m, addr):
+    """Overlays share addresses, so the address of a profile may be anything
+    in another overlay. A profile is a function and two small priorities."""
+    if addr % 4 or addr not in m or addr + 8 > m.end:
+        return False
+    order = m.word(addr + 4)
+    return release.owner(m.word(addr), m) is not None \
+        and order & 0xffff < 0x200 and order >> 16 < 0x200
+
+
 def plain(name):
     return name.replace("_", "").lower()
 
@@ -273,8 +284,8 @@ def creators(release, classes, title, methods):
     list. The function is named after the most derived class whose virtual
     table it stores. Overlays share addresses, so an entry of the profile
     table counts only where an overlay has a function that stores a virtual
-    table of an fBase_c class there; where two have, the names decide. Classes with several profiles get
-    the profile's name added."""
+    table of an fBase_c class there; where two have, the names decide. Classes
+    with several profiles get the profile's name added."""
     tables = {}
     for cls in classes.values():
         line = chain(release, classes, cls)
@@ -313,12 +324,10 @@ def creators(release, classes, title, methods):
     for _, name, addr in profiles:
         fits = []
         for m in release.modules:
-            if addr % 4 == 0 and addr in m and addr + 8 <= m.end:
-                owner = release.owner(m.word(addr), m)
-                order = m.word(addr + 4)    # two priorities, both small
-                if owner is not None and (owner.name, m.word(addr)) in makers \
-                        and order & 0xffff < 0x200 and order >> 16 < 0x200:
-                    fits.append((m, (owner.name, m.word(addr))))
+            if is_profile(release, m, addr):
+                key = release.owner(m.word(addr), m).name, m.word(addr)
+                if key in makers:
+                    fits.append((m, key))
         shared.append((name, addr, fits))
     taken = set()
     for final in (False, True):

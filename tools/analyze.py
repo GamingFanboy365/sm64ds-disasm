@@ -34,6 +34,7 @@ class Module:
         self.literals = {}          # address of literal -> size
         self.tables = {}            # address of a jump table's first word -> n
         self.seeds = list(seeds)
+        self.constructors = []      # static constructors, in order
         self.text_end = self.fill_from = base
         self.text_limit = text_limit or self.end
         self.thumb_pointers = thumb_pointers

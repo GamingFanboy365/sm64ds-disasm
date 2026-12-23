@@ -57,6 +57,16 @@ class Rtti(unittest.TestCase):
         self.assertEqual(names["main", BASE], "aaa_c__v00")
         self.assertEqual(names["main", BASE + 0xD8], "vtable_bbb_c")
 
+    def test_profile_of_another_overlay(self):
+        """An address in the profile table may be the middle of a virtual
+        table in an overlay that shares the addresses."""
+        words = [0xE3A00001, 0xE12FFF1E, BASE, 0x00400030, BASE, BASE, BASE]
+        module = analyze.Module("main", BASE, struct.pack("<7I", *words))
+        release = analyze.Release([module])
+        self.assertTrue(rtti.is_profile(release, module, BASE + 8))
+        self.assertFalse(rtti.is_profile(release, module, BASE + 16))
+        self.assertFalse(rtti.is_profile(release, module, BASE + 0x100))
+
 
 if __name__ == "__main__":
     unittest.main()
