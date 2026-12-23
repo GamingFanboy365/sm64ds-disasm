@@ -1,0 +1,1286 @@
+# What is left of module main and the ITCM: camera, cutscene commands, caps of
+# enemies, menus of the level scene, map, versus flags, download play, wireless
+# and backup. The large systems are in the other files of this folder.
+
+# Start of the program
+main:020040dc SoftwareInterrupt3
+    svc 3. The functions with svc in this area lie between random words.
+main:0200464a SoftwareInterruptB
+    svc 0xb.
+main:02004800 Start
+    First code of the ROM: stacks, protection unit, memory cleared, interrupt
+    handler, static constructors, then Main.
+main:020048d8 DecompressBackwards
+    r0 end of the data; the two words before it give the sizes. 0: nothing.
+main:0200497c CopyStartSections
+    Copies the blocks listed at 02004ad8 (address, size, size to clear) out of
+    the program file and clears the memory behind it.
+main:020049f0 InitProtectionUnit
+    Regions, caches and the two fast memories.
+main:02007000 Main
+    Clocks, exception handler, InitGame, MainLoop.
+main:02019504 InitSoundModeAndRandom
+    Also clears 0208c9b8 if both backlights are off.
+main:0201a1b0 CallAtStart
+    Calls the function whose address is at 0209294c. It is empty in this
+    release.
+
+# Floating point helpers in the ITCM. The handlers note an invalid operation in
+# the status word, or call the fault functions if bit 8 of it is set.
+itcm:01ff9a94 FloatNanResult
+    Two floats were compared and one is a NaN that must be reported: r2 is the
+    result. The next three leave the result in the flags.
+itcm:01ff9ac0 FloatNanFlagsPositive
+itcm:01ff9aec FloatNanFlagsCarry
+itcm:01ff9b1c FloatNanFlagsZero
+itcm:01ff9b4c CheckFirstFloatNan
+    r0 is a NaN: if the kind is to be reported, the function above.
+itcm:01ff9b60 CheckSecondFloatNan
+itcm:01ff9b70 CheckFirstFloatNanFlags
+itcm:01ff9b88 CheckSecondFloatNanFlags
+    Behind it, without references: two three-way comparisons of doubles that
+    return 0 (equal), 1 (less) or 2, and one that returns whether they differ.
+itcm:01ffa1bc DoubleNanResult
+    The same for doubles; the result is in r12.
+itcm:01ffa1f0 DoubleNanFlagsPositive
+itcm:01ffa228 DoubleNanFlagsCarry
+itcm:01ffa264 DoubleNanFlagsZero
+itcm:01ffa2a0 CheckFirstDoubleNan
+itcm:01ffa2c8 CheckSecondDoubleNan
+itcm:01ffa2d0 ReturnNanResult
+itcm:01ffa2d8 CheckFirstDoubleNanFlags
+itcm:01ffa300 CheckSecondDoubleNanFlags
+itcm:01ffa308 ReturnNanFlags
+itcm:01ffa310 CallFloatNanFault
+itcm:01ffa324 CallDoubleNanFault
+itcm:01ffa538 AddOneToResult
+itcm:01ffa540 AddTopBitToResult
+    Unless bit 22 of r3 is set.
+itcm:01ffa54c AddOneIfTopBitClear
+itcm:01ffa558 CallFloatFault308
+itcm:01ffa56c CallFloatFault208
+itcm:01ffa9f0 DivideUnsigned64Body
+    r4 bit 0: the remainder instead of the quotient.
+itcm:01ffaa44 DivideSigned64Body
+itcm:01ffaaa8 DivideLoop64
+itcm:01ffae48 DivideLoop32
+    32 steps of a division, three instructions each; entered in the middle.
+itcm:01ffb07c dBgW_Kc__setField38
+    Copies the vector r1 to +38. The next four set and clear the bytes +35 and
+    +34 of a moving platform.
+itcm:01ffb098 dBgW_Kc__clearField35
+itcm:01ffb0a4 dBgW_Kc__setField35
+itcm:01ffb0b0 dBgW_Kc__clearField34
+itcm:01ffb0bc dBgW_Kc__setField34
+
+# dCapEnemy_c, an enemy that can wear the cap of a character: +108 state byte,
+# +110 the cap is one of the numbers 3-5, +111 it has come back and is hidden
+# until the player is somebody else, +113 character of the cap 0-2 (6 none; bit
+# 3 and bit 7: not on its head), +114 model of the cap, +164 dCapIcon_c.
+main:02006508 dCapEnemy_c__ctor
+main:02006494 dCapEnemy_c__releaseCapModel
+main:02006364 dCapEnemy_c__initCap
+    r1 0-5, the character is the rest of the division by 3; anything else: no
+    cap.
+main:0200626c dCapEnemy_c__placeCap
+    r1 offset from the enemy, r2 angles: matrix of the model of the cap.
+main:02006234 dCapEnemy_c__drawCap
+main:02006164 dCapEnemy_c__dropCap
+    r1 offset. Makes a daObjMarioCap_c and returns it; the enemy itself if it
+    has none.
+main:020060a8 dCapEnemy_c__leaveCapToPlayer
+    r1 offset. The cap that is made takes the place of the enemy that a player
+    holds (+d0 and +360 of the player); 0 if there is no cap.
+main:02006008 dCapEnemy_c__respawn
+    Makes another one at the present place with +111 set.
+main:02005f54 dCapEnemy_c__tryAppear
+    0 as long as it has to stay hidden, 1 in the frame it appears, 2 if it was
+    not hidden.
+main:02005ec0 dCapEnemy_c__mayExist
+    0 if the cap belongs to the character the nearest player has at +6d9.
+main:02005e8c dCapEnemy_c__unlinkIcon
+main:02005ddc dCapEnemy_c__isCapInUse
+    1 if the nearest player (in game mode 1 any player) is that character.
+main:02005d48 dCapEnemy_c__updateHiddenCap
+    Lets the cap come back, or not, while the enemy is out of view.
+
+# Commands of a cutscene for the camera. r1 arguments, r2 first frame, r3 last
+# frame of the command. The number of the command is given.
+main:02008550 dCamera_c__runCutsceneCommand
+    r1 command, which has its number at +06 and arguments from +07 on.
+main:02093238 CameraCommands
+    39 member functions, filled in at the first call.
+main:02008500 dCamera_c__cutSetTarget
+    0: three halfwords in whole units.
+main:020084b0 dCamera_c__cutSetPosition
+    1.
+main:02008474 dCamera_c__cutSetTargetAndPosition
+    2.
+main:02008450 dCamera_c__cutSetViewAngle
+    3.
+main:0200840c dCamera_c__cutStepViewAngle
+    4: angle, step.
+main:020082f8 dCamera_c__cutChangeViewport
+    5: left, bottom, right, top; from the full screen to there in the time of
+    the command.
+main:020082a0 dCamera_c__cutFollowSplines
+    6: two addresses, tracks for the position and the target.
+main:02008200 dCamera_c__cutFollowFallingPlayer
+    7: the height of the target follows the first player down to 0x190.
+main:0200814c dCamera_c__cutKeepAhead
+    8: the target stays before the first player, farther the lower it is.
+main:020080f0 dCamera_c__cutRiseWithActor13
+    9: heights only, above the cutscene actor 0x13.
+main:020080b0 dCamera_c__cutLookAtActor13
+    10: raised by +170.
+main:02008080 dCamera_c__cutAddActor13Height
+    11.
+main:02008028 dCamera_c__cutSplinesAboveActor13
+    12: the splines of command 6 plus the height of the actor 0x13.
+main:02008008 dCamera_c__cutSetHeight
+    13: word for +170.
+main:02007fcc dCamera_c__cutStepHeight
+    14: end, step.
+main:02007f14 dCamera_c__cutApproachTarget
+    15: point, then a factor (20.12) for each coordinate.
+main:02007e5c dCamera_c__cutApproachPosition
+    16: the same for the position.
+main:02007d58 dCamera_c__cutChooseStarAngle
+    17: angle to the point +148, corrected for four stars.
+main:02007b98 dCamera_c__cutApproachPointNearPlayer
+    18: offset from the player, factor.
+main:02007b0c dCamera_c__cutApproachPointBeforePlayer
+    19: the same, turned with the player.
+main:02007a8c dCamera_c__cutOrbitPlayer
+    20: distance, factor, vertical angle, divisor, angle (-1: +19a), divisor.
+main:020079ac dCamera_c__cutTurnFaster
+    21: two angles; the turn grows by them every frame.
+main:02007910 dCamera_c__cutMoveAroundPlayer
+    22: changes of the distance and of both angles.
+main:020078c4 dCamera_c__cutApproachViewAngle
+    23: angle, divisor.
+main:02007870 dCamera_c__cutShake
+    24: three values for dCamera_c__startShake.
+main:020077f0 dCamera_c__cutLimitStarAngle
+    25: changes +19a for two stars.
+main:02007758 dCamera_c__cutOrbitForStar
+    26: 0x320 units from the player at the angle +19a; higher or lower for two
+    stars.
+main:02007698 dCamera_c__cutSetViewBeforePlayer
+    27: target and position as offsets turned with the player.
+main:0200762c dCamera_c__cutSetPlaceBeforePlayer
+    28: +b0 from fixed numbers.
+main:020075b4 dCamera_c__cutCircleSetPlace
+    29: goes around the player to the place +b0.
+main:02007548 dCamera_c__cutLookAtPlayer
+    30.
+main:0200751c dCamera_c__cutClearOffsets
+    31: +b0 to +b8; the angle +186 is that of the player.
+main:020074e8 dCamera_c__cutOffsetBack
+    32.
+main:02007484 dCamera_c__cutOffsetHome
+    33: +b8 back to 0, the position over the player.
+main:02007450 dCamera_c__cutAddTurnedOffset
+    34: +b0, turned by +186, is added to the position every frame.
+main:02007414 dCamera_c__cutInitOffsets
+    35: for the next three.
+main:020073a0 dCamera_c__cutOffsetToFixedPlace
+    36.
+main:020072c4 dCamera_c__cutPullOffsetsAway
+    37: +b0 to +c4 move towards large values, faster every frame.
+main:020071e0 dCamera_c__cutUseOffsets
+    38: position and target from +b0 and +bc, turned with the player.
+main:020071a8 dCamera_c__limitStarAngle
+    r1 angle, r2 distance: +19a becomes r1 if it is farther than that from the
+    present angle.
+main:020070e8 dCamera_c__approachOrbit
+    r1 distance, r2 factor, r3 vertical angle, stack divisor, angle, divisor;
+    around the player.
+main:02007c14 PlaceOnSphere
+    r0 result, r1 centre, r2 distance, r3 vertical angle, stack angle.
+main:02007c9c GetSpherePlace
+    r0 centre, r1 point, r2 distance, r3 vertical angle, stack angle (results).
+main:02007cec ApproachPointEvenly
+    r0 point, r1 target, r2 factor.
+main:02007d0c ApproachPoint
+    r3 factor for y, stack for z.
+main:02008b4c StepAlongSpline
+    r0 result, r1 halfword with the number of the key, r2 place between two
+    keys (20.12), r3 track (+00 number of keys, +04 keys of 8 bytes: 1 divided
+    by the time and x, y, z). Returns 1 at the end.
+main:02009414 dCamera_c__stepSplines
+    +150 for the position, +14c for the target; 1 at the end.
+main:020094a8 dCamera_c__rewindSplines
+main:0200d810 dCamera_c__startShake
+    r1 strength, r2 and r3 for +190 and +194. Only if it is stronger than now.
+main:0200d800 dCamera_c__shakeLittle
+    Strength 0x180.
+main:0200ede8 IsCutscene2086690
+    That script is running.
+main:0200ee48 StartCutscene20862f0
+main:0200ee5c StartOpeningCutscene
+    Loads sound group 0x25. Called for a level when no other cutscene starts and
+    the bit 7 at +08 of the save data is not set yet.
+
+# dCamera_c. States are pairs (start, run) at 02093108 and after. Most states
+# share the run function 02009e60 and differ in the entry of CameraSettings
+# that start chooses; their names give the number of that entry (hex). The use..
+# functions are called by the player with its number in r1 and do nothing for a
+# player of another console. More fields: +118 actor to keep in view with the
+# player, +11c point to look past, +120 point and distance to look at instead
+# of the player, +13c settings, +140 +144 settings and camera point in use,
+# +148 far point, +17c horizontal and +17e vertical angle, +186 angle it turns
+# to, +19a angle of a star cutscene, +19c speed of looking around.
+main:02093108 CameraStateNormal
+main:0200d780 dCamera_c__useNormalView
+main:0200aea0 dCamera_c__enterNormal
+    Settings 0xa.
+main:0200d6cc dCamera_c__useView1
+main:02009e40 dCamera_c__enterView1
+main:0200d690 dCamera_c__useView0
+main:02009e20 dCamera_c__enterView0
+main:0200d654 dCamera_c__useView6
+main:02009e00 dCamera_c__enterView6
+main:0200d618 dCamera_c__useView2
+main:02009de0 dCamera_c__enterView2
+main:0200d5dc dCamera_c__useView3
+main:02009dc0 dCamera_c__enterView3
+main:0200d5a0 dCamera_c__useView4
+main:02009da0 dCamera_c__enterView4
+main:0200d524 dCamera_c__useView7
+main:02009d80 dCamera_c__enterView7
+main:0200d4e4 dCamera_c__useView7Settings8
+    The state of view 7, but settings 8.
+main:0200d560 dCamera_c__useView7Settings5
+main:0200d4a8 dCamera_c__useView10
+main:02009d60 dCamera_c__enterView10
+main:0200d3d8 dCamera_c__useView17
+main:0200985c dCamera_c__enterView17
+main:0200d46c dCamera_c__useView13
+main:020098b8 dCamera_c__enterView13
+main:0200987c dCamera_c__stateView13
+    Settings 0x13 for 28 frames, then 0x14.
+main:0200d0ac dCamera_c__useViewWithTarget
+main:020094e4 dCamera_c__enterViewWithTarget
+    Settings 0x1f.
+main:020094c0 dCamera_c__stateViewWithTarget
+    02009e60 with +118 set to the player itself.
+main:0200d070 dCamera_c__useTurnedView
+main:02005060 dCamera_c__enterTurnedView
+    Settings 0x20: keeps its angle relative to the player at +184.
+main:02005000 dCamera_c__stateTurnedView
+    Once that angle is down to 0, settings 0x21.
+main:0200d744 dCamera_c__useSteeredView
+main:02009d30 dCamera_c__enterSteeredView
+    Settings 0x12.
+main:02009aa8 dCamera_c__stateSteeredView
+    From behind the player. The buttons that turn it turn the player as well.
+main:0200d708 dCamera_c__useShoulderView
+main:02009a8c dCamera_c__enterShoulderView
+    Saves the view, then as dCamera_c__enterSteeredView.
+main:020098e0 dCamera_c__stateShoulderView
+    From behind the player, turned by hand up to 0x5000 to the sides and 0x1c00
+    up or down.
+main:0200d39c dCamera_c__useFirstPersonView
+main:020097ec dCamera_c__enterFirstPersonView
+    Settings 0x18, position in the player.
+main:020095e4 dCamera_c__stateFirstPersonView
+    Looks around, up to 0x4000 to the sides and 0x38e3 up. The player turns
+    along; sound 0x181 while it moves.
+main:0200d35c dCamera_c__usePointView
+    r2 point that the player faces, or 0.
+main:02005324 dCamera_c__enterPointView
+    Saves the view; settings 0x19.
+main:02005110 dCamera_c__statePointView
+    Looks at the place between the player and the point +11c from the side, at
+    most 0x30 units from the player.
+main:0200d268 dCamera_c__useCloseView
+    r1 player. Only if no other level is chosen and no camera point of kind 4
+    or 6 applies.
+main:020050dc dCamera_c__enterCloseView
+    Settings 0x1e, behind the player.
+main:02005098 dCamera_c__stateCloseView
+main:0200d0e8 dCamera_c__useSceneView
+    r1 actor to circle. Flag 0x10: no other state is accepted afterwards.
+main:020095c4 dCamera_c__enterSceneView
+    Settings 0x1d.
+main:02009540 dCamera_c__stateSceneView
+    Circles the actor at 0x300 units while the point it looks at moves towards
+    a place beside it.
+main:0200d148 dCamera_c__jumpBehindPlayer
+    Without any movement; also shows the area of the player.
+main:0200d414 dCamera_c__startPlayerCutscene
+    r1 player, r2 number of the cutscene.
+main:0200d010 dCamera_c__zoomOut
+    r1 player. Flag 2: distances times 1.5. Returns 0 if the settings in use
+    forbid it.
+main:0200cfc8 dCamera_c__zoomIn
+    r1 player.
+main:0200c978 dCamera_c__fixPitch
+    r1 player, r2 not 0: flag 0x10000, else 0x20000. See 0200c944.
+main:0200d7f4 dCamera_c__isInWater
+    Bit 0 of +154.
+main:0200cea4 dCamera_c__reset
+    Full screen, normal settings, behind the player; from the camera point
+    whose number is the parameter unless that is 0xf.
+main:0200aeb4 dCamera_c__computeFarView
+    r1 target, r2 position, r3 angle (results): from far away at a point
+    between the camera point +148 and the player. Only for levels that have
+    such a point; two levels limit the place.
+main:0200c5f0 dCamera_c__findSettings
+    r1 position, r2 camera point, r3 settings, stack: other actor (results).
+    The floor below decides: bits 15-18 of its attributes choose the settings,
+    bits 6-11 a camera point (0x3f none). Returns the height of the floor.
+main:0200c318 dCamera_c__chooseSettings
+    r1 number from the floor: 2, 6, 7, 8, 9, 0xa and 0xb have a meaning. 7 also
+    looks between the player and the camera point (kind 3) or the actor +114.
+main:0200be48 dCamera_c__moveTarget
+    r1 position of the player, r2 height of the floor, r3 settings, stack speed
+    of the player: the target stays a little before the player.
+main:0200baac dCamera_c__moveInSteps
+    r1 camera point. Settings 0x16: turned by hand in steps of 45 degrees.
+main:0200b914 dCamera_c__turnToPoint
+    r1 camera point of kind 0 or 1, r2 speed of the player: turns until it
+    sees the player with the point behind it (1) or beside it (0).
+main:0200b71c dCamera_c__watchFromPoint
+    r1 camera point of kind 4, r2 height of the floor: around the middle of an
+    arena, outside or inside the player; three sets of distances.
+main:0200b514 dCamera_c__lookAcrossPoint
+    r1 camera point of kind 5: stays on the other side of the point.
+main:0200b080 dCamera_c__followPath
+    r1 camera point of kind 6 with the number of a path: moves along the path
+    with the player. +1a7 is the number of the present piece.
+main:02009e60 dCamera_c__stateNormal
+    The usual camera. Follows with the distances of the settings, turns with L
+    and R, avoids walls and ceilings, and hands over to one of the functions
+    above.
+main:02009374 dCamera_c__isStarNear
+    An actor in a star slot is within 512 units of the player.
+main:02009138 dCamera_c__approachDistance
+    r1 distance between the target and the position. Returns 1 when it is there.
+main:020091f8 dCamera_c__approachAngles
+    r1 target point, r2 horizontal and r3 vertical angle; 1 when it is there.
+main:0200928c dCamera_c__computeAngles
+    +17c and +17e from the position and the target.
+main:020092c4 ApproachPointSmoothly
+    r1 point, r2 where it goes: 1/8 of the way, at least 8 and at most 64 units.
+    r0 is not used. Returns 1 when it is there.
+main:020093d4 dCamera_c__scaleHeight
+    r1 length times +108.
+main:020093f4 dCamera_c__scaleDistance
+    r1 length times +104.
+main:02008cb4 dCamera_c__avoidWalls
+    Moves the position before a wall between it and the player; returns whether
+    it did.
+main:0200897c dCamera_c__prepareCheck
+    r1 dBgCh: which polygons the camera notices.
+main:020089d8 dCamera_c__stayAboveFeet
+main:020089f8 dCamera_c__storePlayerPosition
+main:02008a70 dCamera_c__scaledTouchY
+    Vertical movement of the touch control times +19c.
+main:02008abc dCamera_c__scaledTouchX
+main:02008b08 dCamera_c__stepLookSpeed
+
+# Entry screen of versus games and small helpers for actors
+main:0200f024 LoadEntryBackgroundA
+main:0200f0ec LoadEntryBackgroundB
+main:0200f194 InitEntryGraphics
+    Banks and modes for the entry screen and for dScMB_c, the scene of a
+    console that has received the program from another one.
+main:0200f6c4 PlaySecondMusic21
+    r0 actor, r1 its frame counter: the piece 0x21, 0x69 frames long. Returns 1
+    when it is over.
+main:0200f748 PlaySecondMusic29
+main:0200f7cc PlaySecondMusic20
+    r1 halfword counter: plays sequence 0x20 over the music of the level for 75
+    calls, then fades back. 1 when the music of the level is back.
+main:0200f850 dActor_c__spawnSoundObject
+    r1 parameter: object 0x167 at the place of the actor.
+main:0200fd44 ReleaseSharedEnemyModels
+    The two models at ov002:02103020 and ov002:02102fe8. Used by several
+    enemies.
+main:0200fd70 AcquireSharedEnemyModels
+main:0200fd9c GetStartWaterHeight
+    r0 actor. Its own height, except in area 0 of level 0x15, where the entrance
+    (02097314) decides.
+main:02010028 dActor_c__callRemoveForGood
+    Default of the slot +4c of the vtable.
+main:02010070 dActor_c__placeAtBone14
+    r1 player. Nothing calls it.
+main:020103ec IsPlayerJumpingFromBelow
+    r0 actor, r1 player: in the air, on the way up and lower than the actor.
+# A sound that goes on as long as it is asked for: +00 key, +04 player, +06 in
+# use, +08 handle.
+main:02011978 KeptSound__stop
+main:0201199c KeptSound__startWithVolume
+main:020119d0 KeptSound__startAt
+main:02011a10 KeptSound__start
+main:02011e48 LoadLevelSoundGroup
+    r0 number, in place of the one before. Nothing is loaded in a download game.
+main:02011db0 LoadExtraSoundGroup
+    r0 number: behind the group of the level.
+main:02011dfc DropLevelSoundGroup
+main:02011eb4 ForgetLevelSoundGroup
+    Only the number at 02093578.
+main:02011fec KeepCharacterSoundAt
+main:020121dc KeepSet2Sound
+main:020123e8 PlaySoundAtWithSpeed
+    r0 set, r1 number, r2 position, r3 speed.
+main:02012578 PlaySet2SoundWithSettings
+
+# Save data
+main:020134f8 SetRabbitCaughtFlag
+    r0 0-31: bit of +48.
+main:02013514 HasRabbitCaughtFlag
+main:02013644 CountStarsOfOneCourse
+main:02013860 CountMipStars
+    Bits 20-27 of +08, up to 8.
+main:02013820 AddMipStar
+    Sets the next of these bits; with the last one also bit 7 of +04.
+main:02013a38 CanLoseCap
+    Not for character 3 and not in game mode 1.
+main:020138dc SetCapWithKinopio
+    Bit 27 + character of +04, set when the player starts without the cap; the
+    daKinopio_c actors ask for it.
+main:02013920 IsCapWithKinopio
+main:02013894 ClearCapWithKinopio
+main:02013964 ClearCapLost
+    Both bits of the character.
+
+# Error report, alarms, heaps
+main:020144fc PrintErrorNumber
+    r0 place, r1 pattern, r2 number: every digit of the pattern gives the
+    highest value of its place, letters stay.
+main:0201a774 SetAlarmIfReady
+main:0201a7c8 Alarm__cancel
+main:0201a7d4 Alarm__dtor
+main:0201a7ec Alarm__init
+main:0201a7f8 Alarm__ctor
+main:0201a860 Watchdog__dtor
+main:02017d3c NoteProcessName
+    Empty.
+main:0201a104 CreateHeapInSoundMemory
+    Only in a download game, from what the sound does not need.
+main:0201a178 CreateFixedHeap
+    Between the addresses 021127e0 and 02135e80.
+main:0201a148 DestroyFixedHeap
+main:0201a5a8 IsMinigameProfile
+    Numbers 0x169-0x186.
+main:02017790 ModelOnlyRef__dtor
+main:020178e8 ModelRef3__dtor
+main:02017900 ModelRef3__ctor
+main:020072c0 EmptyVectorDtor
+    Given to the functions for arrays, which want a destructor.
+main:020113e0 EmptyElementDtor
+main:02019574 EmptyElementDtor2
+main:0200f330 EmptyDrawHook
+main:0200f334 EmptyInitHook
+main:02005348 dScBoot_c__drawAnswers
+    The two buttons of the question, the chosen one (+53) blinking.
+main:02014e20 TellPlayerCylinderHit
+    r0 actor, r1 player, r2 cylinder. Nothing for other actors.
+main:02014e38 TellPlayerCylinderHit2
+
+# Pages of the menus on both screens, printed letter by letter into the
+# background. Message numbers are those of the text file.
+main:0201ca7c PrintBootQuestion
+main:0201cb84 PrintMessageInMiddle
+    r0 message.
+main:0201cc30 PrintGameOverMenu
+    r0 message of the first line.
+main:0201ccf4 PrintCourseClearMenu
+    r0 first message, r1 course.
+main:0201cd8c PrintOptionsPage
+main:0201cd2c PrintSoundModeLine
+main:0201ce6c PrintStageHeading
+    r0 place; three lines on the upper screen.
+main:0201d078 PrintControlsPage
+main:0201d5a4 PrintCourseHeading
+    r0 course: number, name and the star on the upper screen.
+main:0201dd98 PrintCoursePausePage
+    r1 course.
+main:0201e254 PrintPausePage
+    Outside the courses.
+main:0201de80 PrintYesNoQuestion
+main:0201df74 PrintSaveMenuLines
+    r0 order of the lines, 0 or 1.
+main:0201e068 PrintSaveMenu
+main:0201e0c0 PrintLevelName
+main:0201e39c PrintStarName
+    r0 star.
+main:0201e4fc PrintCourseName
+main:0201ec0c HideTextLayer
+    Layer 3 of the upper screen.
+main:0201ec24 PrintCreditsPage
+    r0 page, negative: clears the text.
+main:0201eddc FillScreenWithTiles
+    Tile numbers one after the other.
+main:0201ee0c PrintLetterAtOnce
+    Message 0, without the pauses.
+
+# What the players of a versus game tell each other with SendByte. Place 0:
+# bit 3 ready, bits 4-6 step of daWarpkun_c. Place 1: bits 0-2 the course the
+# host has marked. Place 2: bit 4 has continued, bit 5 the host lets all go on.
+# Place 3: bits 0-1 the choice of the host in a menu. Place 4: bits 0-1 kind of
+# controls. r0 is a player where one is asked for.
+main:0201fe6c IsReady
+main:0201fe3c SetOwnReady
+main:0201fe0c ClearOwnReady
+main:0201fe90 ClearOwnWarpStep
+    r0 player; nothing if it is not the own one.
+main:0201fecc SetOwnWarpStep
+    r0 player, r1 step.
+main:0201ff1c GetWarpStep
+main:0201fde4 GetMarkedCourse
+main:0201fda4 SetMarkedCourse
+main:0201fd80 HasContinued
+main:0201fd50 SetOwnContinued
+main:0201fd20 ClearOwnContinued
+main:0201fcf8 MayAllGoOn
+main:0201fcb4 LetAllGoOn
+    Only the host.
+main:0201fc70 StopAllGoingOn
+main:0201fc48 GetHostChoice
+main:0201fc08 SetHostChoice
+main:0201fbe4 GetPlayerControls
+main:0201fbb8 SendOwnControls
+    r0 player, r1 kind.
+
+# Pieces of DrawSpriteWithMatrix, reached by a jump table
+main:02020fe0 DrawSpriteWithMatrixA
+main:02020ff0 DrawSpriteWithMatrixB
+main:02021010 DrawSpriteWithMatrixMain
+
+# Effects that one call per frame keeps alive; the id is kept in
+# LevelParticles.
+main:02021d68 dPa_c__level_c__edStarKiraCallback_c__updateTrail
+main:020221dc MarkEffect
+    r0 id: flag 0x4000.
+main:0202227c KeepFlameEffect4f
+    r0-r2 place, r3 direction, stack two scales for a callback; daObjFlamethrower_c.
+main:02022204 KeepFlameEffect50
+main:0202236c KeepFlameEffect51
+main:020222f4 KeepFlameEffect52
+main:020223e4 KeepFireEffect117
+    daObjFire_c.
+main:02022444 KeepFireEffect118
+main:020224f8 KeepEffectC4
+main:02022554 KeepEffectDf
+    Uses the callback of effect 0xdd, not the one behind its own id.
+main:020225b0 KeepEffectDd
+main:0202260c KeepEffect61
+main:02022660 KeepEffectDa
+main:02022744 KeepLavaEffect
+main:02022788 KeepLavaEffect2
+
+main:02022ef8 EmptyInitHook2
+main:02022f24 LoadLetterFont
+    The letters of the error report into layer 1 of the upper screen, for the
+    level and for the end of the game. Nothing there prints with them.
+main:02022f10 NoteLetterFontLoaded
+    Byte 020972d5. It is written only.
+main:02022efc NoteLetterFontUnloaded
+main:02022f64 DrawSoftResetFader
+main:020972e4 SoftResetFader
+
+# The level scene: menus
+main:02023584 OpenContinueQuestion
+    After a versus round without the others: +020 of the pages, on the lower
+    screen.
+main:02023270 UpdateContinueQuestion
+    First answer back to the entry screen, second one to the title.
+main:02097390 ContinueQuestionOpen
+main:0209738c ContinueQuestionStep
+main:02023a5c UpdateCourseClear
+    The screen after a star: counts the coins, gives a life for 50 of them and
+    a record, then the menu with saving. 1 when it is done.
+main:0202389c DrawCourseClear
+main:020973c8 CourseClearOpen
+main:020973d4 CourseClearStep
+main:020236e4 DrawPauseArrows
+main:0202495c DrawPausePage
+main:020973e8 PausePage
+main:0202522c PaintMenuButtons
+    r0 not 0: none is marked. The next ones do the same for other pages.
+main:02025338 PaintOptionButtons
+main:02025424 PaintSoundModeButtons
+main:0202560c PaintButton
+main:02097348 MenuSelection
+main:020973b0 MenuButtonCount
+main:0209745c MenuButtonPlaces
+main:020973f4 MenuBlinkTime
+main:020243fc UpdateCameraButtons
+    A touch on the camera buttons of the lower screen counts as the keys 0x100,
+    0x200 and 0x8000 of PlayerInputs.
+main:020286f4 CanLookAround
+    ov002:020b4470 for the own player.
+main:020288ec IsMapOfPlayerArea
+main:02028b40 StoreMapView
+    r0 four words, r1-r3 and stack: the view of the map, kept in 020974c0.
+
+# The level scene: what the actors ask and tell it
+main:02028c20 StopSecondFaderIfIdle
+main:02028d68 UseWipeAsFrame
+    A wipe that stays half open, for the view through the eyes of the player.
+main:02028dac GoToLevelC
+main:02028e2c LeaveWithWipe6
+    r0 not 0 and no lives left: scene 8, the end of the game; else back to the
+    return point.
+main:02028e7c LeaveWithCharacterWipe
+main:02028fc4 NoteNextLevelKind
+    Sets 02097368 if the next level is not in one of the courses 0-0xe and
+    0x13.
+main:020292b8 ShowStarSign
+    For three seconds, in a versus round when a new star appears.
+main:020291a0 DrawStarSign
+main:02097400 StarSignTime
+main:020292f0 DrawVersusSigns
+    Once every player has +711 set: the countdown from 0209734c, or a sign
+    while 02097404 runs.
+main:0209740c VersusStars
+main:02097408 VersusCoins
+main:02029484 CountVersusStars
+    Of all players.
+main:020294d4 AddVersusStars
+    r0 player, r1 number.
+main:0202960c CountVersusCoins
+main:0202965c AddVersusCoins
+    r0 player, r1 number; the result stays within 0-99.
+main:020294ec IsPlayerBusy
+    ov002:020b44f4 of the first player says no: the game cannot be paused.
+main:02029550 TakeKiraiSlot
+    r0 actor. 0-7 or -1; the map draws the actors of these slots.
+main:02029530 FreeKiraiSlot
+main:020974a0 KiraiSlots
+main:020295a4 SetCourseFlagHere
+    r0 flag, for the present level.
+main:020295bc HasCourseFlagHere
+main:02029778 SetLevelHeights
+    r0 bottom, r1 top of the collision; stored 100 units further out.
+main:0208fcdc LevelBottom
+main:0208fce0 LevelTop
+main:02029808 AddMapIcon
+    r0 actor, r1 kind. Returns the place 0-8 or -1.
+main:020974e4 MapIcons
+main:0209746c MapIconKinds
+main:02029880 GetMapScale
+main:02029894 GetMapPaletteFile
+main:020298a8 GetMapTilesFile
+main:020298bc AddMapHeight
+    r0 area, r1 height, r2 map (0xf none): sorted in from the highest.
+main:02029ec4 FindMapOfActor
+    r0 actor, r1 result close to a change of the map (within 200 units above),
+    negative: not wanted. Returns the number of the map for the area and the
+    height.
+main:02029e70 GetMapZoom
+    r0 map; 0xa00 if the level gives none.
+main:02029ea8 SetMapZooms
+main:02029f6c SetMapFiles
+main:02097428 MapFiles
+main:02029fa4 GetTeleportPoint
+main:02029fb8 SetTeleportPoints
+main:0202a008 SetExits
+    Address 02097420 and number 02097354. Neither is read.
+main:02029e30 HasLevelFlag15
+    Bit 0 of +15 of the level data.
+main:02029e50 GetIntroCutscene
+    r0 star: four bits of the word that the level gives.
+main:020972fc MissionNumber
+    The star chosen for the course; part of the message number of its heading.
+main:02097314 ClockHandPosition
+    0-3, the quarter in which daObjClock_c saw its hand last.
+main:02029d1c OpenMinigames
+    r0 kept in 02097394: 1 if a level is to be entered afterwards. Scene 5.
+main:02029ca0 LeaveMinigames
+    To level 0x32 or to the title.
+main:02029d9c RestartAfterGameOver
+main:0202a740 CanPause
+    Always in a game for one; in a versus game not over the wireless and not
+    when the time is up.
+main:020972f4 VersusTimeUp
+main:0202b1c8 UpdatePlayerInputs
+    Keys and touch of every player to PlayerInputs. While the touch lasts, its
+    first point becomes the middle of a stick of 0x24 (or 0x30) dots, which is
+    dragged along. Everything stays 0 before the game has begun.
+main:0202b7d4 LiftTouch
+    The next touch is not taken as a stick for five frames.
+main:0202c560 LoadLevelMenuGraphics
+    r0 game for several players, r1 level: backgrounds of both screens for the
+    pages of the pause menu.
+main:0202ca54 IsLevel18Or19
+main:0202ca74 IsCastleGround
+    Levels 2, 4, 5 and 0x32: their music goes on from one to the next.
+
+# Scene base and connection
+main:0202d2ec dScene_c__register
+    Becomes CurrentScene; called by the function before create.
+main:0202d454 InitGraphicsRegisters
+main:0202e9ac ForgetCutscenes
+
+# State of the connection, 02097d5c: 0 none, 1 the host waits for consoles, 2
+# they receive the program, 3 the others come up, 4 all are there, 5 the same
+# but one that is lost is only taken out. 02097d64 has a byte per player that
+# is there, 02097d58 their numbers without gaps, 02097d54 bits of the lost ones
+# (0x10 0x20 other errors).
+main:02097d5c ConnectionState
+main:02097d4c ConnectedPlayerCount
+main:02097d64 ConnectedPlayers
+main:02097d58 PlayerSlots
+main:02097d54 LostPlayers
+main:0202fa1c UpdateConnection
+    Once per frame.
+main:0202f97c UpdateWaitingHost
+main:0202f88c UpdatePlayersComingUp
+main:0202f824 UpdateConnectedPlayers
+    Any player that is missing ends the game with the error screen.
+main:0202f7c4 UpdateRemainingPlayers
+main:0202f710 OpenConnection
+    r0 mode, 3 for the host of a download game.
+main:0202f6e4 CloseConnection
+main:0202f6bc StartDownloads
+main:0202f688 CancelDownloads
+main:0202f5e4 RenumberPlayers
+    After a round some of them have left.
+main:0202f4f8 WaitForAllPlayers
+    Call it every frame: tells the others that this console is ready; 1 once
+    all of them are.
+main:0202f504 BeginWaitForAllPlayers
+main:0203b970 ExchangeMeet
+main:0203b9a8 ClearExchangeMeet
+main:0203b9bc SendExchangeMeet
+main:0203b90c HasExchangeFailed
+    Bit 0x80 of ConnectionStatus.
+main:0203b9d4 GetConsoleCount
+main:0203b9e4 GetPlayerNameRecord
+    r0 player: 22 bytes, +00 colour in the low four bits, +01 length, +02 name.
+main:0203ba18 CancelDownloadHost
+main:0203ba2c StartDownloadHost
+main:0203ba40 IsExchangePaused
+main:0203ba5c PauseExchange
+    So that this console can load for a long time; the host answers with
+    IsExchangePaused.
+main:0203ba74 ResumeExchange
+main:0203ba94 IsPlayerConnected
+main:0203bb38 GetSignalStrength
+main:0203bb90 ClearConnectionErrors
+main:0203c340 UpdateDownloadHost
+    Steps 0-7 at 02099040: measure the channels, set up, accept consoles, send
+    the program, restart them, stop.
+main:0203caac DownloadChannelFound
+main:0203cadc DownloadHostEvent
+main:0203cb90 ExchangeOverWireless
+    Sends the own packet and waits for those of all players.
+
+# Text printer of the versus menus: a second copy of the one for messages with
+# its own state. 02097dc4 step 0-8, 02097dc0 width in dots, 02097dac number of
+# letters, 02097d74 next free character, 02097d78 first dot, 02097d80 player
+# whose name is put in, 02090398 the functions of the control codes.
+main:02097de4 VersusCurrentMessage
+main:02097e08 VersusMessageText
+main:02097d94 VersusMessageOpen
+main:02097e54 VersusLineBuffer
+main:0202fb5c GetPlayerNameLetters
+    r0 -1 only the letters, 0 with the widths of narrow, 1 of wide letters. Of
+    the player in 02097d80.
+main:0202fc88 VersusMessageChoice
+    Control code 2: where the answers are. 1 side by side, 2 above each other,
+    3 three of them.
+main:0202fdc0 VersusMessageNumber
+    Control code 1: 0 a number, 1 the name of a player.
+main:0202ff0c VersusMessageSymbol
+    Control code 3: a sign two letters wide.
+main:0202ff5c VersusScrollMessage
+main:0203020c VersusDrawWideLetter
+    r0 0 BG0 of screen B, 1 BG2 and 2 BG3 of screen A, r1 letter, r2 place, r3
+    font.
+main:020303d8 VersusDrawWideText
+    r0 like the one above.
+main:02030530 VersusCopyTextLine
+    r0 width in characters.
+main:020306b8 VersusAddLetter
+    r0 letter; into the line buffer.
+main:02030808 VersusMeasureTextLine
+    r0 0 narrow, 1 wide letters.
+main:02030934 VersusDrawTextLine
+main:02030d30 VersusStepWindow
+    1 when the window is open.
+main:020311e0 VersusStepMessage
+    Steps: 1 compose, 2 copy the line, 3 scroll, 4 answers side by side, 5 above
+    each other, 6 three answers with the touch screen, 7 wait for a key.
+main:02031a38 VersusFindMessageTables
+main:02031a8c VersusUpdateMessage
+main:02031ad4 PrintResultHeading
+    r0 player. Message 0x20 on screen A.
+main:02031cb0 PrintPlayerNameWide
+    r0 place, r1 width, r2 player. On screen B.
+main:02031e44 ClearResultText
+    r0 0 screen B, else A.
+main:02031f18 PrintPlayerName
+    r0 row, r1 player, r2 0 screen B, else A.
+main:020322a0 PrintLobbyPage
+main:02032364 VersusPrintMessage
+    r0 place, r1 width, r2 message, r3 player whose name it holds or -1. On
+    screen B.
+main:02032474 PrintContinuePage
+    r0 message; then message 0x22.
+main:02032534 PrintVersusOptionsText
+main:02032594 PrintVersusOptionsPage
+main:0203266c PrintVersusControlsPage
+main:02032904 VersusPutTextLinesB
+    r0 place, r1 width in characters; the same for the two below.
+main:02032b44 VersusPutTextLineA
+main:02032c4c VersusPutTextLineB
+main:02032dd4 PrintVersusPausePage
+    r0 message.
+main:02032e90 PrintQuestionPage
+    r0 message with two answers.
+main:02032f80 VersusResetMessageState
+main:0203302c VersusOpenMessageWindow
+    r0 message.
+main:020333c8 VersusLoadFont
+
+# dScMB_c, the scene of a console that got the program from another one
+main:020334f8 dScMB_c__initFader
+    r0 fader, r1 value for +04.
+main:02033748 dScMB_c__drawFader
+    Only if it covers anything.
+main:0203394c dScMB_c__loadFiles
+    Archives 0, 1, 6, 7 and overlays 0x64 and 0x66, on a thread of its own.
+
+# Settings of a collision check, dBgCh_c +04: 1 notice ordinary polygons, 2
+# those with attribute bit 5, 4 ignore those with bit 24, 8 notice those with bit
+# 25, 0x20 ignore kind 0x11, 0x40 ignore kind 0x14.
+main:02033d98 dBgCh__ignoresKind14
+main:02033da4 dBgCh__noticeKind14
+main:02033db8 dBgCh__ignoreKind14
+main:02033dcc dBgCh__ignoresKind11
+main:02033dd8 dBgCh__noticeKind11
+main:02033dec dBgCh__ignoreKind11
+main:02033e00 dBgCh__noticesBit25Polygons
+main:02033e0c dBgCh__noticeBit25Polygons
+main:02033e20 dBgCh__isForCamera
+    Bit 2: leaves out polygons with attribute bit 24.
+main:02033e2c dBgCh__setForCamera
+main:02033e40 dBgCh__noticesBit5Polygons
+main:02033e74 dBgCh__noticesPolygons
+main:02033e80 dBgCh__ignoreOrdinaryPolygons
+
+# dBgCh_Actr: +10 flags, +14 actor, +18 radius, +1c height of the centre, +20
+# the sphere check, +90 what was touched, +134 the line check.
+main:02033f00 dBgCh_Actr__movesActor
+    Flag 0x2000 not set: the push is added to the position.
+main:02033f14 dBgCh_Actr__movesActorUp
+    Flag 0x1000 not set: the height too.
+main:02033f28 dBgCh_Actr__keepHeight
+    Sets flag 0x1000.
+main:02033f3c dBgCh_Actr__isCarried
+    Flag 0x800 not set: moves with the platform it stands on.
+main:02033f50 dBgCh_Actr__stopCarrying
+main:02033f64 dBgCh_Actr__startCarrying
+main:02033f78 dBgCh_Actr__checksCeilingLine
+    Flag 0x400.
+main:02033f84 dBgCh_Actr__clearCeilingLine
+main:02033f98 dBgCh_Actr__setCeilingLine
+main:02033fe0 dBgCh_Actr__setField10c
+main:02034018 dBgCh_Actr__getTouched
+    The dBgPi_c at +30.
+main:02034030 dBgCh_Actr__keepsSpeedOnLanding
+    Flag 0x80.
+main:02034100 dBgCh_Actr__hasFlag200
+main:0203410c dBgCh_Actr__clearFlag200
+main:02034120 dBgCh_Actr__setFlag200
+main:02034134 dBgCh_Actr__setPushFactor
+    +1b8, copied into the sphere check.
+main:0203413c dBgCh_Actr__noticeKind14
+    In both checks; the same for the three below.
+main:0203415c dBgCh_Actr__ignoreKind14
+main:0203417c dBgCh_Actr__noticeKind11
+main:0203419c dBgCh_Actr__ignoreKind11
+main:02034248 dBgCh_Actr__updatePlayerNow
+    What updatePlayer jumps to. All five: carry the actor along, look along the
+    way it moved if the variant does, then push the sphere out of what it
+    touches and note floor, wall and ceiling in +90.
+main:02034cb4 dBgCh_Actr__updateInLevelFastNow
+main:02035050 dBgCh_Actr__updateFastNow
+main:0203544c dBgCh_Actr__updateInLevelNow
+main:0203558c dBgCh_Actr__updateNow
+main:02035764 dBgCh_Actr__stepDown
+    After a wall was touched: puts an actor that was on the ground (flag 0x100)
+    down on a floor less than twice the radius below.
+main:02035880 dBgCh_Actr__noteFloor
+    On the ground: keeps the normal of the floor in +1ac and sets flag 0x100.
+
+# Line, ground and sphere checks
+main:02035a20 dBgCh_Gnd__getPosition
+main:02035a3c dBgCh_Gnd__setPosition
+main:02035b70 dBgCh_Lin__computeSphere
+    +54 centre and +60 radius of the sphere around the line.
+main:02035ea8 dBgCh_SphCrr__clearTouched
+main:02035eb4 dBgCh_SphCrr__setPush
+main:02035ed0 dBgCh_SphCrr__setCeilingPlatform
+main:02035ef4 dBgCh_SphCrr__setCeilingSurface
+main:02035f04 dBgCh_SphCrr__setWallPlatform
+main:02035f28 dBgCh_SphCrr__setWallSurface
+main:02035f38 dBgCh_SphCrr__setFloorPlatform
+main:02035f5c dBgCh_SphCrr__setFloorSurface
+
+# A surface is five words: two of attributes and the normal
+main:02036344 CopySurface
+main:02036370 HasSurfaceBit26
+    Not 0 if set in the first word; the same for the two below.
+main:0203637c HasSurfaceBit25
+main:02036388 HasSurfaceBit24
+main:020363ec GetSurfaceSecondByte
+    Low byte of the second word.
+main:020363f8 SetDefaultSurfaceAttributes
+main:0203640c SetSurface
+main:02036440 SurfaceDtorBase
+main:02036444 SurfaceDtor
+main:02036448 InitSurface
+main:02036474 SurfaceCtor
+main:020364b8 dBgPi__setPlatformNumber
+main:020364c0 dBgPi__isSamePlatform
+    Compares number, actor and serial number of the actor.
+main:0203651c dBgPi__isOnPlatform
+    The number +1a is not 0x18, that of the level.
+main:02036530 dBgPi__setPolygon
+    r1 number of the polygon, r2 surface.
+main:02036728 GetSurfaceAttributes
+main:02036778 SetSurfaceTable
+main:02036780 SurfaceTableDtor
+main:02036784 InitSurfaceTable
+
+# Collision shapes
+main:020373bc EmptyCollisionHook
+main:020375bc dBgW__clearNumber
+main:020375c8 dBgW__setNumber
+main:020375d0 dBgW__getNumber
+main:0203763c dBgW__checkNothing1
+    The checks of the base class: nothing is touched.
+main:02037644 dBgW__checkNothing2
+main:0203764c dBgW__checkNothing3
+main:0203788c dBgW_Kc__setField48
+    Not below 0.
+main:0203789c dBgW_Kc__setField44
+main:020378a8 dBgW_Kc__polygonNumber
+    r1 address of the polygon.
+main:02037928 RelocateCollisionFile
+    Turns the four offsets at the start of the file into addresses.
+main:02037980 IsWallSlope
+    r0 height of the normal.
+main:020379a4 IsAlmostZero
+    r0 between -8 and 8.
+main:02037ac4 dBgW_KcMbg__setField130
+main:02037f70 dBgW_KcMbg__turnNormal
+main:02037fd0 dBgW_KcMbg__toOldLocal
+    Point through the matrix +84.
+main:02037fe8 dBgW_KcMbg__toLocal
+    Through +134.
+main:02038000 dBgW_KcMbg__toWorld
+    Through +168.
+main:02038bb8 dBgW_KcMbgSclY__toLocal
+    With the height scaled by +1c8.
+main:02038c1c dBgW_KcMbgSclY__toWorld
+
+# Paths of a level: five numbers of the record besides the points
+main:02038edc Path__isClosed
+    Bit 7 of byte +05: the last point leads back to the first.
+main:02038eec Path__getSecondByte
+    Low seven bits of byte +05. For the camera a height in units of 16.
+main:02038efc Path__getFirstByte
+    Byte +04. For the camera how far the player may go before it follows, 0xff
+    none.
+main:02038f14 Path__setRecord
+main:02038f2c LoadLanguagePath
+    Up to 31 letters to 02098e88.
+
+# Empty hooks, constructors and destructors; heap helpers
+main:0203982c ClearFrameCounter
+main:02039b34 EmptyShortPointDtor
+    Of two halfwords.
+main:02039d04 EmptyInitHook3
+main:02039ed0 EmptyInitHook4
+main:0203b4d8 EmptyVectorCtor
+main:0203b5d0 EmptyPointDtor
+    Of two words; the next one too.
+main:0203b88c EmptyPointCtor
+main:0203b890 EmptyShortVectorCtor
+main:0203b894 EmptyInitHook5
+main:0203a3f8 CreateMainHeap
+    r0 size, r1 parent. Kept in 02098f94.
+main:0203a484 CreateDefaultSolidHeap
+main:0203a53c mHeap__Heap_t__defaultZero1
+main:0203a57c mHeap__Heap_t__defaultZero2
+main:0203a59c mHeap__Heap_t__defaultZero3
+main:0203a640 FreeExpHeapBlock
+    r0 block, r1 heap.
+main:0203a7d8 mHeap__Heap_t__verify
+    Calls slot 18 and notes in 02098f90 when it finds a fault.
+
+# Search for the quietest channel
+main:0203d704 HandleDownloadMemory
+    r1 size to allocate, or r2 memory to free.
+main:0203d744 GetDownloadFileState
+main:0203d750 ReportQuietestChannel
+main:0203d7a4 SetChannelStep
+main:0203d7b4 EndChannelSearch
+main:0203d7e8 FinishChannelSearch
+main:0203d814 ChannelMeasured
+    Keeps the channel with the least noise.
+main:0203d8b8 MeasureNextChannel
+main:0203d944 StartChannelSearch
+main:0203d9c0 ChannelSearchEvent
+main:0203da74 FindQuietestChannel
+    r1 called with the result.
+
+# The link: wireless exchange of the versus games
+main:02099028 LinkState
+    0 off, 1 failed, 2 busy, 3 host, 4 child.
+main:0209902c LinkGoal
+main:0203daf0 StartLinkSharing
+main:0203db48 StartLinkExchange
+main:0203dbe0 ConnectLink
+main:0203dc1c StartLinkParent
+main:0203dc48 SetLinkParameters
+main:0203dc80 ResetLink
+main:0203dcbc SetLinkIndication
+main:0203dcf8 PowerOffLink
+main:0203dd34 PowerOnLink
+main:0203dd70 DisableLink
+main:0203ddac EnableLink
+main:0203dde8 SetLinkExchangesPerFrame
+main:0203de30 LinkExchangeEvent
+main:0203df48 LinkConnectEvent
+main:0203e098 LinkParentEvent
+    Lets in only consoles whose address is known.
+main:0203e26c LinkParametersSet
+main:0203e324 LinkReset
+main:0203e408 LinkIndication
+main:0203e40c LinkPoweredOff
+main:0203e48c LinkPoweredOn
+main:0203e588 LinkDisabled
+main:0203e638 LinkEnabled
+main:0203e6b8 LinkEmptyEvent
+main:0203e6bc CopyLinkParameters
+main:0203e710 GetLinkData
+    r0 player. The packet it shared last, 0 if none.
+main:0203e738 ShareLinkData
+main:0203e788 GetLinkNumber
+main:0203e798 GetLinkState
+main:0203e7a8 CloseLink
+main:0203e814 OpenLinkAsChild
+main:0203e8a4 OpenLinkAsHost
+main:0203e934 InitLink
+    r0 number of consoles.
+
+# Files over the air. A console that was sent the program has no card: its
+# archive asks the host for parts of files. Object at 0209a080: +00 this is the
+# host, +04 may send, +08 sending, +0c state (2 ready), +10 called at changes,
+# +14 function for memory, +18 its argument, +1c request waited for, +20 +24
+# tables, +28 +2c sizes of the packets, +30 port.
+main:0203eae0 SetAirFileStations
+    Mask of the stations that are to be served.
+main:0203eb08 GetAirFileArchive
+main:0203eb18 GetAirFileState
+main:0203eb28 EndAirFiles
+main:0203ec34 StartAirFiles
+main:0203ecb8 InitAirFiles
+    r0 this is the host, r1 port, r2 called at changes, r3 function for memory.
+main:0203efb4 AirFileChildEvent
+main:0203f300 AllocatePieceMap
+    One bit for each piece of a file part.
+main:0203f3cc AirFileHostEvent
+main:0203f838 CheckCardInterrupt
+    Enables the interrupt of the card again if it was lost.
+main:0203f8ac AirFilePortEvent
+main:0203f9cc AirFilePacketSent
+main:0203fa0c SendNextAirPacket
+main:0203fadc AskForFilePart
+main:0203fb70 FreeAirRequest
+main:0203fbc4 CloseAirRequest
+main:0203fc00 AirRequestReady
+main:0203fc3c TakeAirRequest
+main:0203fc98 MoveAirRequest
+    From one list to another.
+main:0203fd08 FindAirRequestByBlock
+main:0203fd40 GetAirRequest
+    Finds the request for a part or takes a new one.
+main:0203fdbc FindReadyAirRequest
+main:0203fe04 AirPartLoaded
+main:0203fef0 SendNextAirAnswer
+main:0204023c AirAnswerSent
+main:02040290 EndAirReader
+main:020402dc StartAirReader
+main:02040330 AirReaderThread
+    On the host: reads the parts that are asked for from the card.
+main:020404a4 WakeAirReader
+main:020404b8 MountAirArchive
+main:0204059c ReadAirTables
+    Host: reads the name, file and overlay tables. Else memory for them.
+main:02040744 AirArchiveCommand
+main:020407cc AirArchiveWrite
+    Refused, returns 1.
+main:020407d4 AirTableRead
+main:020407f8 IsAddressZero
+    r0 a wireless address of 6 bytes.
+main:02040824 AreAddressesEqual
+main:02040854 WaitForVBlankAgain
+main:02040860 GetMicroseconds
+main:020408a0 GetMilliseconds
+main:020408d4 StartTicks
+
+# Backup memory. Each block is there twice, in the two halves of the memory,
+# with a checksum and the signature at 0209cc00.
+main:020408e0 ReadBackupBlock
+    r0 destination, r1 size, r2 offset. 0 ok, 1 damaged, 2 no signature.
+main:02040d18 WriteBackupBlock
+    Writes both copies.
+main:02041044 InitBackup
+    r0 kind of memory, r1 signature of up to eight letters.
+
+# Models and kept sounds
+main:020421c4 ForgetDestroyedObject
+    Clears 0209cc28 if it holds the object r0; so does the next one, for actors.
+main:020421e0 ForgetDestroyedActor
+main:02042ea0 BlendVertexMatrices
+    For the vertices of an animated model that hang on several bones: adds up
+    their matrices by weight, one result for each entry.
+main:02042f2c BlendVertexMatrix
+    r1 number of bones, r2 first entry in the lists, r3 result.
+main:020452f4 AddWeightedMatrix
+    r3 weight.
+main:020459ec BlendMatrices
+    r3 factor.
+main:02046310 MakeBoneMatrix
+    From scale, angles and translation.
+main:02046604 PlaceHandle
+    r0 handle, r1 position: sets volume and pan by the distance.
+main:02046af4 EmptySoundSpeedHook
+main:02048694 EmitParticlesOf
+
+# Drawing of particles. r0 emitter, r1 particle. The kind is in bits 4-5 of the
+# effect; the functions for the second list draw the particles that other
+# particles gave off.
+main:020928c4 ParticleQuads
+    Two functions, upright and flat.
+main:020928cc ParticleTurns
+    Two functions, around the vertical and around the diagonal axis.
+main:02049010 KeepParticleTexture
+    Empty; for effects whose texture does not change.
+main:02049100 DrawChildParticleFree
+main:0204931c DrawParticleFree
+    Kind 2: turned in space, seen from any side.
+main:02049538 DrawChildParticleStretched
+main:020498f4 DrawParticleStretched
+    Kind 1: along the way it moves.
+main:02049cb0 DrawChildParticleFacing
+main:02049f18 DrawParticleFacing
+    Kind 0: always faces the camera.
+main:0204a180 TurnParticleVertical
+    r0 sine, r1 cosine, r2 matrix; the same for the next one.
+main:0204a1c0 TurnParticleDiagonal
+main:0204a26c DrawFlatParticleQuad
+    r0, r1 how often the texture repeats, as powers of 2.
+main:0204a324 DrawUprightParticleQuad
+main:0204ae34 PlaneToSpace
+    r0 result, r1 two numbers, r2 0 plane across Z, 1 across Y, 2 across X, 3
+    that of the emitter r3.
+main:0204af94 ComputeEmitterPlane
+    Two axes +5c and +62 at right angles to the direction +3c.
+main:0204bb8c TrackParticles
+    Follows particles on the screen: r1 entries of 12 bytes, r2 their number, r3
+    kind for new ones, on the stack the function that turns a position into
+    screen coordinates. An entry: +00 +02 place, +04 size, +06 bits 0-1 kind,
+    bit 2 seen now, +08 the particle.
+main:0204bd5c InitTrackedParticle
+main:0204bd98 ParticleToScreen
+    Used by TrackParticles if no function is given.
+
+# Sound library, what is left
+main:0204d0b8 ResumeStreamsAndCapture
+main:0204d0d4 SuspendStreamsAndCapture
+main:0204d708 DiscardSequence
+main:0204d814 SetHandleTempo
+main:0204d844 SetHandleModulationSpeed
+main:0204d874 SetHandleModulationDepth
+main:0204e074 CloseStartedStream
+main:0204e17c CapturePieceDone
+    Hands the next piece to the thread, or calls the function of the capture
+    when there is no thread.
+main:0204e870 StopOutputCapture
+main:0204ea48 ArchiveNamesFreed
+    +80 of the archive.
+main:0204ea54 ArchiveFilesFreed
+    +7c.
+main:0204ea60 ArchiveInfoFreed
+    +84.
+main:0204f13c InitSoundHeapLevel
+main:0204fb20 WaveDataLeaving
+    r0 data, r1 size: stops what still uses it.
+main:0204fb40 BankDataLeaving
+main:0204fb60 SequenceDataLeaving
+main:0205008c PlaySequence
+    r0 handle, r1 number.
+main:020500e0 SetUpSequencePlayers
+    r0 heap: limits and heaps of the 32 players as the archive says.
+main:0205017c AddFreeStreamCommand
+main:020501b4 ReleaseStreamChannels
+    When nothing uses them any more.
+main:02050204 FinishStream
+    Closes the file and takes the commands of the stream from the list.
+main:020502e0 StopStream
+main:0205030c ResumeStreams
+main:02050354 SuspendStreams
+main:0205039c UpdateStreams
+main:020504b8 FindInSequenceSet
+    r1 number. 0 if there is none.
+
+# System library, what is left
+main:02051b64 EmptyInitHook1
+main:02052044 DisableBank9e14e
+    Turns the banks of the set 0209e14e off; nothing else uses that set.
+main:02052058 DisableBank9e154
+main:02055f08 EmptyPrint
+    Function for debug text at 0209294c.
+main:02056734 -
+    1 if the halfword 027ffc14 (027ff814 if 027ffc10 is 0) is 1. GetConsoleType
+    then sets bit 30.
+main:020568b4 -
+    Always 0. If not, GetConsoleType would set bit 28 and the sound library would
+    not wait for the ARM7.
+main:02056fa0 EmptySystemHook
+main:02057d28 InitVCountInterrupt
+    Once: turns the interrupt for a line of the screen off.
+main:0205e2c8 -
+    Empty. Nothing refers to it.
+main:0205f7c0 GetWirelessSignal
+    From the status the ARM7 keeps; 0 if not connected.
+main:0205f868 GetAllowedChannels
+    Bit mask.
+main:020650e0 CountDownloadStations
+main:02065228 FillParentParameters
+    r0 structure; the first 0x3c bytes are taken from the record of the host if
+    this console got the program from another. r1 send size, r2 receive size.
+main:0206678c SetDownloadScanTime
+    r0 kept in 020a1e86; 200 is taken if it is 0.
+main:0206679c GetAnnouncementFlags
+    Bits 0-3 from +130c, +1310, +1312 and +1314 of the work area.
+main:0206680c -
+    Halfword +130a of the work area, put into each announcement.
+main:02066824 -
+    Halfword +1308, the same.
+main:0206683c -
+    Halfword +1306, the same.
+main:0206b9ec ReadCp15Register7c10a1
+    Reads c7, c10, 1. Nothing refers to it.
+main:0206b9f4 ReadCp15Register7c6a1
+    Reads c7, c6, 1. Nothing refers to it.
+main:0206ba18 -
+    Empty. Nothing refers to it.
+main:0206f5ec -
+    Empty. Nothing refers to it.
+main:02071594 abi____si_class_type_info__dtorBody
+main:02071608 std__type_info__dtorBase
+    Sets the vtable 02093054.
+main:02071618 std__type_info__dtorFree
+main:0207163c std__type_info__dtor

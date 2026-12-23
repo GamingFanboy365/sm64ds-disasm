@@ -1,0 +1,52 @@
+# Level 1 (main_castle): what only this level has.
+
+# daSBird_c: +178 number of the bird it follows (its own for the first one),
+# +17c state, +180 1 for the first bird of a flock, +160 point it flies to,
+# +16c angles towards it, +174 speed.
+ov009:021067c0 daSBird_c__dtor
+ov009:021067f8 daSBird_c__dtorFree
+ov009:02106844 daSBird_c__follow
+    r1 number of the bird to follow.
+ov009:02106854 daSBird_c__fly
+    The first bird flies to the point +160, the others to their leader; it
+    leans into turns. Removed above a height of 3000 units or without a
+    leader.
+ov009:02106a7c daSBird_c__takeOff
+    Never selected: no code sets state 2. Flies off at once, and creates the
+    followers when a player comes near.
+ov009:02106bf8 daSBird_c__sit
+    The first one flies off when a player is within 2000 units, with a sound;
+    the others when their leader does.
+ov009:02106d0c daSBird_c__makeFlock
+    Creates the other birds around the first one, bits 0-3 of the parameter
+    minus one.
+ov009:02106e5c daSBird_c__remove
+ov009:02106e8c daSBird_c__removeRequested
+ov009:02106e90 daSBird_c__draw
+ov009:02106eb8 daSBird_c__execute
+ov009:02107090 daObjMcWater_c__dtor
+ov009:021070dc daObjMcWater_c__dtorFree
+ov009:0210713c daObjMcWater_c__spawnActors
+    Seven actors 0xc5 at one of three lists of points: before the moat is
+    emptied (bit 19 of the save data flags +08), after it, or in game mode 1.
+ov009:02107294 daObjMcWater_c__create
+    700 units lower once the moat is empty (bit 19 of +08 of the save data).
+ov009:021073e4 daObjMc_Metalnet_c__dtor
+ov009:02107428 daObjMc_Metalnet_c__dtorFree
+ov009:021074c4 daObjMc_Metalnet_c__removeRequested
+ov009:02107560 daObjMc_Metalnet_c__create
+    Parameter 0xff: gone once the moat is empty. Others: gone with 150 stars
+    or more. Both stay in game mode 1.
+ov009:02107a78 ConstructSBirdFiles
+    Static objects: two files and the tables or points that are not files.
+ov009:02107b40 ConstructMcWaterFiles
+    Static objects: two files and the tables or points that are not files.
+ov009:02108078 ConstructMcMetalnetFiles
+    Static objects: two files.
+ov009:021080e4 ConstructMcFlagFiles
+    Static objects: two files.
+ov009:02109268 SBirdStates
+    Member functions by +17c.
+ov009:021093ac MoatPointsFull
+ov009:02109400 MoatPointsVersus
+ov009:02109454 MoatPointsEmpty

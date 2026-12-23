@@ -1,0 +1,27 @@
+# Level 47 (ex_luigi): what only this level has. Luigi in the mirror, in place
+# of the image of the player.
+
+ov055:02106884 ShowMirrorLuigi
+    With set 3 sound 0x179.
+
+# daLuigi_c: +d4 model of the body, +138 of the head, +188 shadow, +1b0 +1c4
+# texture patterns of both, +1d8 state (pair of member functions, enter and
+# run), +1dc matrix of the shadow.
+ov055:021068a8 daLuigi_c__mirror
+    r1 player. Stands at his place with x negated.
+ov055:021068dc daLuigi_c__enterMirror
+ov055:021068e4 daLuigi_c__setState
+    r1 state, r2 player. Returns what the first function returns.
+ov055:02106978 daLuigi_c__draw
+    Takes the pose of the player's model, turned round.
+ov055:02106b28 daLuigi_c__execute
+    Appears within 128 frames, unless SaveData +4 bit 4 is set.
+ov055:02106c94 daLuigi_c__create
+ov055:02106ef4 ConstructMirrorLuigiState
+ov055:02107184 MirrorLuigiFade
+    Bit 17 not drawn; below it what is left of the fading in.
+ov055:02107188 MirrorLuigiRequest
+    Bit 0 hide, bit 1 show.
+ov055:0210718c MirrorLuigiOpacity
+    Up to 0x1ffff. While it is 0 the level shows the image of the player.
+ov055:02107190 MirrorLuigiState

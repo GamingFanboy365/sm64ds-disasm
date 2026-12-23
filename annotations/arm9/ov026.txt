@@ -1,0 +1,63 @@
+# Level 18 (water_land): what only this level has.
+
+# daObjWlPolelift_c: The pole that moves along a path. +d4 model, +124
+# cylinder, +164 path, +16c number of points, +170 the next one, +180
+# direction, +184 time it waits, +188 shadow, +1e0 height of the floor.
+ov026:021067c0 daObjWlPolelift_c__dtor
+ov026:02106800 daObjWlPolelift_c__dtorFree
+ov026:02106854 daObjWlPolelift_c__drawShadow
+ov026:021068c4 daObjWlPolelift_c__updateModel
+ov026:02106950 daObjWlPolelift_c__execute
+    10 units per frame, waits 60 frames at the ends.
+ov026:02106bb8 daObjWlPolelift_c__create
+    Only once bit 2 or 9 of the save data at +4 is set.
+ov026:02106df8 daObjWlKoopaShutter_c__create
+    Only until bit 2 or 9 of the save data at +4 is set.
+ov026:02106fe0 daObjWlSubmarine_c__create
+    Only until bit 2 or 9 of the save data at +4 is set.
+
+# daWater_Tatumaki_c: The whirlpool. +110 state, +114 model, +164 +178
+# animations, +18c 1 once the level is left, +194 height, +198 radius, +19c
+# place and +1b4 angle of the player, +1a8 its middle (100 units below), +1b6
+# turning speed, +1b8 kept effect.
+ov026:021070c0 daWater_Tatumaki_c__dtor
+ov026:021070f8 daWater_Tatumaki_c__dtorFree
+ov026:02107144 daWater_Tatumaki_c__swallow
+    The player circles down, then it is as if dead.
+ov026:021072d4 daWater_Tatumaki_c__enterSwallow
+ov026:0210736c daWater_Tatumaki_c__pullPlayer
+    Up to 1100 units away the nearer the stronger, within 300 units it
+    swallows.
+ov026:021074f8 daWater_Tatumaki_c__enterPullPlayer
+ov026:02107500 daWater_Tatumaki_c__setState
+    r1 state: pair of member functions, enter and run. Returns what the first
+    one returns.
+ov026:02107550 daWater_Tatumaki_c__updateModel
+
+# daWater_Suikomi_c: Does nothing to what it touches. +110 cylinder, +30c
+# state, +314 parameter bits 0-7.
+ov026:0210781c daWater_Suikomi_c__dtor
+ov026:02107854 daWater_Suikomi_c__dtorFree
+ov026:021078a0 daWater_Suikomi_c__findTouched
+    Looks for the actor in its cylinder and makes no use of it.
+ov026:021078d0 daWater_Suikomi_c__wait
+ov026:021078ec daWater_Suikomi_c__enterWait
+ov026:021078f4 daWater_Suikomi_c__setState
+    r1 state.
+ov026:02107944 daWater_Suikomi_c__updateModel
+    Empty.
+ov026:02107950 daWater_Suikomi_c__removeRequested
+ov026:0210819c ConstructWlPoleliftFiles
+    Static objects: one file.
+ov026:021081dc ConstructWlKoopaShutterFiles
+    Static objects: two files.
+ov026:02108248 ConstructWlSubmarineFiles
+    Static objects: two files.
+ov026:021082b4 ConstructWaterTatumakiFiles
+    Static objects: two files and the tables or points that are not files.
+ov026:02108384 ConstructSuikomiState
+ov026:02108560 TatumakiTextureAnimation
+ov026:021090bc WlPoleliftCylinderPlace
+ov026:0210954c TatumakiStatePullPlayer
+ov026:0210955c TatumakiStateSwallow
+ov026:02109578 SuikomiStateWait

@@ -162,3 +162,5 @@ dActor_c 6c onMegaTouch
 dActor_c 70 onHitFromBelow
 dBgActor_c 7c breakApart
 dPathLiftActor_c 80 onStoodOn
+daOts_c 7c chase
+daOts_c 80 sink

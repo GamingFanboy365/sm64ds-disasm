@@ -1,0 +1,12 @@
+# Level 39 (koopa3_map): what only this level has.
+
+ov047:021069a4 daObjKm3_Kaitendai_c__create
+    Parameter bits 0-7: 1 is twice as fast.
+ov047:02106cfc ConstructKm3KurumajikuFiles
+    Static objects: two files.
+ov047:02106d68 ConstructKm3KaitendaiFiles
+    Static objects: two files.
+ov047:02106dd4 ConstructKm3KurumaFiles
+    Static objects: two files.
+ov047:02106e40 ConstructKm3DorifuFiles
+    Static objects: 10 files.

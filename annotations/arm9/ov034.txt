@@ -1,0 +1,83 @@
+# Level 26 (tibi_deka_in): what only this level has. The states of
+# daHanachan_c have names in the program itself (see the table at 02109b78);
+# the functions are named after them.
+
+# daHanachan_c: The caterpillar of five parts. +110 (+64 each) models, +368
+# (+14 each) texture patterns, +3cc (+c each) places, +408 (+c each) sizes,
+# +444 (+6 each) angles, +464 (+4 each) distances from part to part, +478 and
+# +5b8 (+40 each) cylinders, +6f8 (+2 each) phase and +702 (+1 each) time of
+# the swelling, +708 collision, +8c4 state, +8c8 player, +8cc first position,
+# +8d8 angle it turns to, +8da time, +8db lives (4 at first, beaten with 1),
+# +8dc parts that have shrunk, +8dd parts that have burst, +8de steams, +8df
+# falls through the ground, +8e0 is beaten, +8e1 the camera looks at it, +8e2
+# star (parameter), +8e3 reserved star slot, +8e4 kept effect.
+ov034:021067c0 daHanachan_c__dtor
+ov034:021068d0 daHanachan_c__dtorFree
+ov034:021069f4 daHanachan_c__damageStart
+ov034:02106b40 daHanachan_c__enterDamageStart
+ov034:02106ba8 daHanachan_c__damageWait
+ov034:02106be0 daHanachan_c__enterDamageWait
+    90 frames.
+ov034:02106bec daHanachan_c__damageStop
+    After it has hurt a player.
+ov034:02106d40 daHanachan_c__enterDamageStop
+ov034:02106da8 daHanachan_c__dead
+    The parts burst and shrink one after the other, then comes the star; the
+    small one walks on.
+ov034:02106f94 daHanachan_c__enterDead
+ov034:02106fcc daHanachan_c__damageTalk
+ov034:0210702c daHanachan_c__enterDamageTalk
+ov034:02107084 daHanachan_c__damage
+    The player has jumped on its head: messages 0xc7 to 0xc9 by the lives
+    left.
+ov034:021071d0 daHanachan_c__enterDamage
+    Takes a life, except the last one.
+ov034:02107268 daHanachan_c__move
+    Goes for the nearest player (unhurt: now and then at random), within 1500
+    units of its first position. When beaten it falls through the ground as
+    soon as a player is within 200 units.
+ov034:0210746c daHanachan_c__enterMove
+ov034:02107488 daHanachan_c__moveStart
+ov034:02107640 daHanachan_c__enterMoveStart
+ov034:021076cc daHanachan_c__moveStop
+    Its music starts.
+ov034:02107890 daHanachan_c__enterMoveStop
+ov034:021078a4 daHanachan_c__demoCall
+    Message 0xc6.
+ov034:02107950 daHanachan_c__enterDemoCall
+ov034:02107968 daHanachan_c__demoWait
+    Walks about until the nearest player is more than 300 units above it.
+ov034:02107aa4 daHanachan_c__enterDemoWait
+ov034:02107bd8 daHanachan_c__setState
+    r1 state.
+ov034:02107c24 daHanachan_c__runState
+ov034:02107c70 daHanachan_c__isJumpedOnAt
+    r1 cylinder, r2 player.
+ov034:02107ca8 daHanachan_c__checkHits
+    A jump on the head or the part behind it counts; on the others it only
+    makes them swell. All throw the player up. Touching the front hurts, two
+    units, touching the sides only pushes.
+ov034:02107e94 daHanachan_c__updateParts
+    Each part follows the one before at a fixed distance, on the ground.
+ov034:0210800c daHanachan_c__updateModel
+ov034:0210885c daHanachan_c__create
+ov034:02108e40 HanachanMessages
+ov034:02108e48 HanachanSteamEffects
+ov034:02108e58 HanachanModels
+ov034:02108e6c HanachanTexturePatterns
+ov034:02108e80 HanachanWaitAnimations
+ov034:02108e94 HanachanWalkAnimations
+ov034:02108ea8 HanachanWalkStartAnimations
+ov034:02108ebc HanachanWalkEndAnimations
+ov034:02108ed0 HanachanDamageAnimations
+ov034:02108ee4 HanachanPartDistances
+ov034:02108ef8 HanachanPartRadii
+ov034:02108f0c ConstructHanachanFiles
+    Static objects: 35 files and the tables or points that are not files.
+ov034:0210997c HanachanDemoWaitTimes
+    By the lives. The table has four bytes; with four lives the byte after it
+    is read.
+ov034:02109ac8 HanachanSpeeds
+    By the lives lost.
+ov034:02109b78 HanachanStates
+    For each state: enter, run, its name.

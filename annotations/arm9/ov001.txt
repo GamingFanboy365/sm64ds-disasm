@@ -1,0 +1,68 @@
+# Overlay 1: the icons of the caps on the map, and the buttons that are
+# touched in menus.
+
+# dCapIcon_c, one for every cap in a level and for every enemy that wears one:
+# +04 actor, +08 its serial number, +0c previous, +10 next icon of the same
+# character, +14 number of the icon on the map (-1 none), +18 character, +19
+# rank (the highest one is shown), +1a frames to blink, +1b flags (1 always
+# shown, 2 shown, 4 not in a list, 8 hint wanted).
+#
+# Per character 0-2: 020a4414 list, 020a4410 number in it, 020a4408 state (3:
+# 1 or 2 how to show it, 0x10 the character is unlocked, 0x20 a cap of rank 2
+# or more was shown, 0x40 the first test for its own character is done, 0x80
+# set as well while the player passes the test at ov002:020b56dc),
+# 020a440c flags (1 the hint was given, 2 its icons are shown).
+ov001:020a4414 CapIconLists
+ov001:020a4410 CapIconCounts
+ov001:020a4408 CapIconStates
+ov001:020a440c CapIconFlags
+ov001:020a4400 CapIconBlinkTime
+ov001:020a4404 OwnCapIsLost
+ov001:020a3370 InitCapIcons
+ov001:020a3450 dCapIcon_c__ctor
+ov001:020a32cc dCapIcon_c__link
+    r1 actor, r2 character, r3 rank, stack 1: always shown.
+ov001:020a31a4 dCapIcon_c__unlink
+    Also takes the icon off the map.
+ov001:020a2770 dCapIcon_c__showOnMap
+    r1 1 or 0. Nothing without a place on the map (+14 is -1).
+ov001:020a2fd4 UpdateCapIcons
+    Once per frame, from the draw function of the level: lets new icons blink,
+    then one of the three functions below.
+ov001:020a24e0 UpdateCapIconsVersus
+    Game mode 1: the caps of characters nobody plays at the moment.
+ov001:020a2ae8 UpdateCapIconsInLevel
+    The usual case.
+ov001:020a2e40 UpdateCapIconsWithoutCap
+    While the first player has lost its own cap (ov002:020b46e0) and does not
+    pass the test at ov002:020b56dc: only caps of rank 4.
+ov001:020a278c AllowCapHint
+    r0 character. Clears flags 1 and 2.
+ov001:020a27a4 GiveCapHint
+    r0 character, r1 rank, r2 icon or 0. Marks the character as done; for the
+    first time and a rank below 3 with a sound (0x24 of set 2) and 60 frames of
+    blinking.
+ov001:020a285c HasCapHint
+    r0 character.
+ov001:020a2878 WantsCapIconVersus
+    r0 character, r1 icon: 0 if a player has that character or passes the test
+    at ov002:020b56dc; always 1 for rank 3.
+ov001:020a2918 WantsCapIcon
+    r0 character, r1 icon, r2 state (0: only noted if it is the character the
+    level was entered with), r3 not 0: another one is shown already.
+ov001:020a2a0c MayShowCapIcon
+    r0 character, r1 first player.
+
+# A place on the touch screen: +04 +06 centre, +08 +0a half the width and
+# height, +0c time, +10 pressed, +11 can be used, +12 touched in the frame
+# before, +14 kind (1 reacts when the touch begins, 2 when it enters), +18 time
+# that +0c is set to.
+ov001:020a363c TouchIcon__init
+    r1 kind, r2 x, r3 y, stack half width, half height.
+ov001:020a34dc TouchIcon__isTouched
+    r1 player, negative for the own one. Returns 1 when it is touched as its
+    kind asks for.
+ov001:020a347c TouchIcon__toggle
+    Presses it or releases it, and makes it unusable while +0c runs.
+ov001:020a34a8 TouchIcon__press
+    Marks it as pressed; if it was so already, TouchIcon__toggle.

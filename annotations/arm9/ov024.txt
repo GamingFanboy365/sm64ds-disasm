@@ -1,0 +1,24 @@
+# Level 16 (desert_land): what only this level has.
+
+# daObjDlPyramid_c: The top of the pyramid. +320 model, +370 matrix of the
+# collision, +3a0 first position, +3ac kept effect, +3b0 turning speed, +3b2
+# time, +3b4 time of the change of music, +3b6 corners touched, +3b7 0 waits,
+# 1 and 2 rises.
+ov024:021067c0 daObjDlPyramid_c__dtor
+ov024:0210680c daObjDlPyramid_c__dtorFree
+ov024:021068e0 daObjDlPyramid_c__burst
+    And changes level switch 14 and the picture of the map.
+ov024:02106970 daObjDlPyramid_c__rise
+    Shakes for 60 frames, then turns faster and faster and goes up.
+ov024:02106aa0 daObjDlPyramid_c__updateCollision
+ov024:02106ae4 daObjDlPyramid_c__updateModel
+ov024:02106b5c daObjDlPyramid_c__draw
+ov024:02106b88 daObjDlPyramid_c__execute
+    Starts when all four corners have been touched.
+
+# daObjDlPyramidDummy_c: One corner of the top of the pyramid. +d4 cylinder,
+# +108 serial number of the top.
+ov024:02106c88 daObjDlPyramidDummy_c__execute
+    Counts itself at the top when a player touches it, once.
+ov024:02107e28 ConstructDlPyramidFiles
+    Static objects: two files.

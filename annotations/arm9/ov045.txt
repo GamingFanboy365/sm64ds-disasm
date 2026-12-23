@@ -1,0 +1,38 @@
+# Level 37 (koopa2_map): what only this level has.
+
+# daObjKm2_Agaru_c: +320 first height, +324 time, +326 stood on now, +327 0
+# waits, 1 goes up, 2 comes down.
+ov045:021068bc daObjKm2_Agaru_c__execute
+    Once stood on: 20 frames, then 1500 units up, 20 frames, and back.
+ov045:02106ac8 daObjKm2_Agaru_c__steppedOn
+ov045:02106ae8 Km2AgaruLandingFunction
+
+# daObjKm2_Ami_Bou_c: +320 cylinder, +354 phase. Moves up and down in 256
+# frames.
+ov045:02106c38 daObjKm2_Ami_Bou_c__execute
+    With a parameter other than 0xffff more than twice as far, and first
+    upwards.
+ov045:02106d58 daObjKm2_Ami_Bou_c__create
+    With a parameter other than 0xffff it starts 300 units lower.
+
+# daObjKm2_Nobiru_c: The block that grows and shrinks. +d4 grows now, +d8
+# model, +128 matrix of the collision, +158 collision with a height of its
+# own.
+ov045:02106ee4 daObjKm2_Nobiru_c__setCollisionMatrix
+ov045:02106f18 daObjKm2_Nobiru_c__updateModel
+ov045:02106fe0 daObjKm2_Nobiru_c__execute
+    Between half and full height, 256 frames each way.
+ov045:02107354 daObjKm2_Fall_Block_c__dtor
+ov045:021073a4 daObjKm2_Fall_Block_c__dtorFree
+ov045:021077b4 ConstructKm2AgaruFiles
+    Static objects: two files.
+ov045:02107820 ConstructKm2AmiBouFiles
+    Static objects: two files.
+ov045:0210788c ConstructKm2NobiruFiles
+    Static objects: two files.
+ov045:021078f8 ConstructKm2UkishimaFiles
+    Static objects: two files.
+ov045:02107964 ConstructKm2GuraFiles
+    Static objects: two files.
+ov045:021079d0 ConstructKm2FallBlockFiles
+    Static objects: two files.

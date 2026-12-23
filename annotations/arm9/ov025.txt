@@ -1,0 +1,60 @@
+# Level 17 (desert_py): what only this level has.
+
+# daDgr_c: The log that rolls to and fro. +320 first height, +324 turning
+# speed, +326 time, +328 rolls so far or -1 while it rests, +329 direction,
+# +32c +330 kept effects.
+ov025:0210685c daDgr_c__addForEgg
+    The collision, if an egg of Yoshi (profile 9) is near.
+ov025:02106900 daDgr_c__updateCollision
+ov025:02106964 daDgr_c__updateModel
+ov025:02106a10 daDgr_c__execute
+    20 rolls of an eighth of a turn and 160 units, the first ones slow (32
+    frames), the last ones fast (8), then a rest of 32 frames and back.
+ov025:02106dfc daDgr_c__create
+
+# daDkk_c: The square stone that jumps after the player (parameter bit 0
+# clear) or goes to and fro in jumps (set). +320 files, +390 height it jumps
+# to, +394 height of the floor, +398 state, +39c angle it turns to, +39e time,
+# +39f jumps so far.
+ov025:02106fbc daDkk_c__getHeight
+ov025:02106fc4 daDkk_c__turn
+ov025:02107014 daDkk_c__rest
+    40 frames after a turn, 60 after a jump. After four jumps it turns by half
+    a turn.
+ov025:021070a4 daDkk_c__jump
+ov025:02107184 daDkk_c__execute
+    States 0 to 4 are those of the base class; 5 jumps, 6 rests, 7 turns.
+ov025:02107244 daDkk_c__create
+
+# daObjDpBrock_c: The block that goes up and down, 500 units. Parameter bits
+# 0-1: 0 starts on top, 1 halfway, 2 at the bottom. +320 model, +370 time,
+# +372 1 goes up, +374 matrix of the collision.
+ov025:02107360 daObjDpBrock_c__dtor
+ov025:021073ac daObjDpBrock_c__dtorFree
+ov025:0210740c daObjDpBrock_c__updateCollision
+ov025:02107450 daObjDpBrock_c__updateModel
+ov025:021074c8 daObjDpBrock_c__draw
+ov025:021074f4 daObjDpBrock_c__execute
+    100 frames each way.
+
+# daDpLift_c: The lift on a rope. +320 a piece of the rope, +370 first
+# position, +37c places of the ten pieces, +3f4 time, +3f6 state, +3f7
+# somebody is on it, +3f8 pieces it has passed.
+ov025:02107708 daDpLift_c__dtor
+ov025:0210776c daDpLift_c__dtorFree
+ov025:02107820 daDpLift_c__draw
+    The pieces of the rope below the lift.
+ov025:021078ac daDpLift_c__execute
+    0 waits for the player, 1 rocks, 2 goes down 10 units per frame, to the
+    height of 128, 3 rocks there. It does not come up again.
+ov025:02107be0 daDpLift_c__steppedOn
+ov025:02107c00 DpLiftLandingFunction
+ov025:02107f94 ConstructDgrFiles
+    Static objects: two files.
+ov025:02108000 ConstructDkkFiles
+    Static objects: two files.
+ov025:02108068 ConstructDpBrockFiles
+    Static objects: two files.
+ov025:021080d4 ConstructDpLiftFiles
+    Static objects: two files.
+ov025:02108e34 DkkFiles

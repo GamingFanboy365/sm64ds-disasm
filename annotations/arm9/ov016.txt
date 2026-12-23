@@ -1,0 +1,79 @@
+# Level 8 (kaizoku_irie): what only this level has.
+
+# daMoray_c: The eel. Parameter: bits 0-7 path, 8-11 kind (0 swims about, 1
+# has the star at its tail, 2 looks out of the ship), 12-15 star. +110
+# cylinder that goes from bone to bone, +150 that of the head, +34c state,
+# +350 model, +36c its matrix, +3c0 matrix of the star, +3f0 its hole, +3fc
+# bone of the cylinder, +404 path, +408 kind, +40c number of points, +410 the
+# next one, +414 star, +416 turn of the star, +418 bend of each bone, +422 to
+# +426 how far it bends, +428 first angles, +43c place of the star, +448
+# places of the bones, +49c number of the star actor.
+ov016:021068a4 daMoray_c__updateCylinders
+    One bone per frame. Hurts a player it touches, three units.
+ov016:02106b54 daMoray_c__rest
+    Back to its hole after 100 frames.
+ov016:02106bc4 daMoray_c__enterRest
+ov016:02106be0 daMoray_c__swim
+    Along the path, 10 units per frame. The kind with the star rests at its
+    first point.
+ov016:02106d38 daMoray_c__enterSwim
+ov016:02106d78 daMoray_c__lookOut
+ov016:02106e80 daMoray_c__enterLookOut
+ov016:02106ed4 daMoray_c__leaveHole
+    To a point 1900 units in front of the hole.
+ov016:02106fb4 daMoray_c__enterLeaveHole
+ov016:0210700c daMoray_c__hide
+    Back in its hole; looks out when a player comes near in front of it.
+ov016:021071cc daMoray_c__enterHide
+ov016:02107210 daMoray_c__setState
+    r1 pair of member functions. Returns what the first one returns.
+ov016:02107260 daMoray_c__updateModel
+    And the places of the bones and of the star.
+ov016:02107630 daMoray_c__execute
+    The star comes off, as an actor of its own, when a player is within 250
+    units of it.
+ov016:021077e0 daMoray_c__create
+    Which kind exists: 2 for the first star or as long as it is missing, then
+    1 for the second one, then 0.
+
+# daObjKi_Fune_c: The ship: +31e 0 the upper one (KI_FUNE_UP), 1 the sunken
+# one, +320 phase of the rocking, +324 kept sound.
+ov016:02107cc8 daObjKi_Fune_c__updateModel
+ov016:02107d8c daObjKi_Fune_c__execute
+    Only the upper one rocks.
+ov016:02107e5c daObjKi_Fune_c__create
+    The sunken one exists for the first star or as long as it is missing, the
+    upper one after that.
+
+# daObjKi_Hasira_c: The pillar that falls over: +31e state, +31f time, +320
+# +322 turning speed and its growth, +324 player.
+ov016:021080bc daObjKi_Hasira_c__updateModel
+ov016:02108170 daObjKi_Hasira_c__execute
+    Turns to a player within 1300 units for 10 frames, falls and breaks.
+
+# daSlide_Box_c: The box that slides on the ship: +320 the ship, +324
+# collision, +4e0 place where it landed, +4ec distance from there, +4f0 kept
+# sound, +4f4 state (0 looks for the ship, 1 falls on it, 2 slides).
+ov016:021086c4 daSlide_Box_c__updateModel
+ov016:02108778 daSlide_Box_c__execute
+    Takes over the angles of the ship; between -50 and 1279 units from where
+    it landed.
+ov016:02108cfc ShipCollisions
+ov016:02108d04 ShipModels
+ov016:02108d0c ConstructMorayFiles
+    Static objects: four files and the tables or points that are not files.
+ov016:02108edc ConstructKiFuneFiles
+    Static objects: four files.
+ov016:02108f98 ConstructKiHasiraFiles
+    Static objects: two files.
+ov016:02109004 ConstructKiItaFiles
+    Static objects: two files.
+ov016:02109070 ConstructSlideBoxFiles
+    Static objects: two files.
+ov016:02109f28 MorayBendFactors
+ov016:0210a39c MorayStateRest
+    Member functions: enter, run.
+ov016:0210a3ac MorayStateHide
+ov016:0210a3bc MorayStateLookOut
+ov016:0210a3cc MorayStateLeaveHole
+ov016:0210a3dc MorayStateSwim

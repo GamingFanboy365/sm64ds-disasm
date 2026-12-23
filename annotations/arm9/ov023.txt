@@ -1,0 +1,12 @@
+# Level 15 (fire_mt): what only this level has.
+
+# daObjFm_Battan_c: The wall that falls over: +31e turning speed, +320 time,
+# +322 state, +324 shadow, +34c its matrix.
+ov023:0210686c daObjFm_Battan_c__drawShadow
+    As long as the wall reaches out at its present angle.
+ov023:02106928 daObjFm_Battan_c__updateModel
+ov023:021069d0 daObjFm_Battan_c__execute
+    States: 0 stands until a player is within 1000 units, 1 falls ever faster
+    to a quarter turn, 2 lies for 60 frames, 3 rises, 4 rests for 60 frames.
+ov023:021070c8 ConstructFmBattanFiles
+    Static objects: two files.

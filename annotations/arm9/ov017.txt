@@ -1,0 +1,9 @@
+# Level 9 (kaizoku_ship): what only this level has.
+
+# daObjKsWater_c: The water inside the ship: +334 first height, +338 going
+# down, +33c kept sound.
+ov017:021068e4 daObjKsWater_c__execute
+    Starts to go down when every treasure box (profile 0xd) has +16c at 1 or
+    2; 5 units per frame, 2350 units in all.
+ov017:02106fac ConstructKsWaterFiles
+    Static objects: two files.

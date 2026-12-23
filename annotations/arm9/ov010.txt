@@ -1,0 +1,48 @@
+# Level 2 (castle_1f): what only this level has.
+
+# daObjC1_Trap_c: Trap door. The one with parameter 0xff has no model: it
+# creates the two halves (0 and 1) and holds what they share. +320 model, +370
+# matrix of the collision, +3a0 state, +3a4 distance of the player, +3a8
+# turning speed, +3aa stepped on (of the first one), +3ab 1 for the first one,
+# +3ac its number, +90 angle of the half.
+ov010:0210686c daObjC1_Trap_c__stayOpen
+    When the player came in through the door: open from the start.
+ov010:0210687c daObjC1_Trap_c__close
+    Practically never reached, see waitOpen.
+ov010:021068a4 daObjC1_Trap_c__waitOpen
+    Closes when the door is stepped on again. A half only reports a step while
+    it is closed, so this does not happen.
+ov010:021068d4 daObjC1_Trap_c__fallOpen
+    Faster every frame, down to angle -0x3d00.
+ov010:02106940 daObjC1_Trap_c__waitClosed
+ov010:021069bc daObjC1_Trap_c__findMaster
+    The first one, by +3ac. Requests removal if it is gone.
+ov010:02106a10 daObjC1_Trap_c__updateCollision
+ov010:02106a8c daObjC1_Trap_c__updateModel
+ov010:02106e6c daObjC1_Trap_c__steppedOn
+    r0 half, r1 actor that landed on it. Only the player counts, within 270
+    units of the middle measured across the door.
+ov010:02106fa4 TrapLandingFunction
+    Function for landing on the collision of the trap door.
+
+# daObjC1Hikari_c: The light that the player can look up into: +124 cylinder,
+# +164 player it talks to, +168 time for the music.
+ov010:02107074 daObjC1Hikari_c__updateModel
+ov010:02107100 daObjC1Hikari_c__execute
+    A player in the light with state +664 = 0xd gets message 0x192.
+ov010:02107340 daObjC1Hikari_c__create
+    Only with 14 stars or more, and not once bit 31 of the save data flags +04
+    is set.
+
+# daObjC1Peach_c: +124 opacity.
+ov010:021074a4 daObjC1Peach_c__updateModel
+ov010:02107548 daObjC1Peach_c__execute
+    Invisible within 3060 units, not transparent from 3600 on.
+ov010:0210765c ConstructC1TrapFiles
+    Static objects: two files and the tables or points that are not files.
+ov010:02107740 ConstructC1HikariFiles
+    Static objects: one file.
+ov010:02107780 ConstructC1PeachFiles
+    Static objects: one file.
+ov010:02108348 TrapStates
+    Member functions by +3a0: closed, falling, open, closing, open for good.

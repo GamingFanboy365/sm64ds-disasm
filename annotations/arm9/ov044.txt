@@ -1,0 +1,5 @@
+# Level 36 (koopa1_boss): what only this level has.
+
+ov044:02106834 daObjKb1Billboard_c__updateModel
+ov044:02106934 ConstructKb1BillboardFiles
+    Static objects: one file.

@@ -1,0 +1,73 @@
+# Level 6 (bombhei_map): what only this level has.
+
+# daWanwan_c: The chain chomp: +110 cylinder, +150 model, +1b4 shadow, +1dc
+# models and +40c shadows of the seven links, +524 their positions, +584
+# speeds, +5d0 floor heights, +5ec point the chain is fixed to, +5f8 length of
+# a link, +5fc time, +600 angle towards the player, +604 step of the escape,
+# +605 free, +608 number of the post, +60c of the shutter, +610 state, +618
+# speed, +61c on the ground, +61d the same in the last frame.
+ov014:02106928 daWanwan_c__dtor
+ov014:021069dc daWanwan_c__dtorFree
+ov014:02106aa4 daWanwan_c__damageThrown
+    NAGE_DAMAGE in the table of states.
+ov014:02106af8 daWanwan_c__enterDamageThrown
+    Thrown in the direction the player faced.
+ov014:02106b2c daWanwan_c__damageBomb
+ov014:02106be0 daWanwan_c__enterDamageBomb
+ov014:02106c0c daWanwan_c__escapeDemo
+    Eleven steps at +604: turns to the player, jumps four times, leaps at the
+    shutter and breaks it, leaps away and is removed. The camera follows it.
+    Leaves out a part if the shutter is broken already.
+ov014:0210708c daWanwan_c__enterEscapeDemo
+ov014:02107110 daWanwan_c__attack
+ov014:02107190 daWanwan_c__enterAttack
+    Straight at a point 80 units above the feet of the player.
+ov014:021072c8 daWanwan_c__walk
+    Hops towards the player; attacks one within 1280 units when it faces him.
+ov014:021073e4 daWanwan_c__enterWalk
+ov014:02107434 daWanwan_c__wait
+    Grows back to normal size.
+ov014:02107494 daWanwan_c__enterWait
+ov014:021074dc daWanwan_c__setState
+    r1 state: 0 wait, 1 walk, 2 attack, 3 escape, 4 hit by a bomb, 5 thrown.
+ov014:02107528 daWanwan_c__runState
+ov014:02107574 daWanwan_c__checkPost
+    Starts the escape and returns 1 once the post is all the way down (its
+    +31e) and the player is free for an event.
+ov014:021075d8 daWanwan_c__landOnGround
+    Sound and dust.
+ov014:02107600 daWanwan_c__limitToChain
+    Not further from the post than 200 units plus seven links.
+ov014:02107734 daWanwan_c__checkHits
+    Bombs, players (three units of damage in front of it), eggs of Yoshi.
+ov014:021078fc daWanwan_c__straightenChain
+    Moves the links by a share of what the first one is away from the chomp,
+    more the nearer they are to it.
+ov014:0210798c daWanwan_c__pullChainFromPost
+    From the last link to the first: each at its distance from the one behind
+    it.
+ov014:02107b2c daWanwan_c__moveChain
+    From the first link to the last: they fall, stay on the floor and follow
+    the one in front.
+ov014:02107da8 daWanwan_c__updateModels
+    And the shadows.
+ov014:02107fb4 daWanwan_c__draw
+ov014:0210800c daWanwan_c__execute
+
+# daObjWanwanShutter_c: +31e broken.
+ov014:0210842c daObjWanwanShutter_c__dtor
+ov014:02108470 daObjWanwanShutter_c__dtorFree
+ov014:021084c8 daObjWanwanShutter_c__breakApart
+    Called by the chomp when it leaps at the shutter.
+ov014:0210855c daObjWanwanShutter_c__remove
+ov014:021085a0 daObjWanwanShutter_c__draw
+ov014:021085e0 daObjWanwanShutter_c__execute
+ov014:021086cc ConstructBSwdoorFiles
+    Static objects: two files.
+ov014:02108738 ConstructWanwanFiles
+    Static objects: four files and the tables or points that are not files.
+ov014:0210891c ConstructWanwanShutterFiles
+    Static objects: two files.
+ov014:02109d20 WanwanCylinderOffset
+ov014:02109d8c WanwanStates
+    Per state: member functions to enter and to run it, and its name.

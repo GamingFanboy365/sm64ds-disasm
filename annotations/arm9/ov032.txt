@@ -1,0 +1,66 @@
+# Level 24 (tibi_deka_d): what only this level has.
+
+# daBakubaku_c: The fish that swallows the player. +110 cylinder of the mouth,
+# +150 that of the body, +190 collision, +34c model, +3b0 state, +3b4 shadow,
+# +3dc its matrix, +40c first position, +418 position of the player, +424
+# step, +428 its mouth is open, +42a time in which it cares for nobody, +42c
+# kept effect, +430 angle it turns to, +434 height at which it attacked.
+ov032:021067c0 daBakubaku_c__dtor
+ov032:02106810 daBakubaku_c__dtorFree
+ov032:02106874 daBakubaku_c__canReachPlayer
+    Copies his position. The water must be 180 units deep there; except while
+    it attacks, he must be in the water and within 1200 units of its first
+    position.
+ov032:02106970 daBakubaku_c__mustTurnBack
+    At a wall or the ground, out of the water or more than 1200 units from its
+    first position.
+ov032:02106a1c daBakubaku_c__handleHits
+    With its mouth open it swallows the player. Its body hurts him, two units,
+    except while it attacks. A mega player destroys it.
+ov032:02106c40 daBakubaku_c__bite
+ov032:02106e34 daBakubaku_c__enterBite
+ov032:02106e50 daBakubaku_c__leap
+    Out of the water, at a player above it.
+ov032:02107170 daBakubaku_c__enterLeap
+ov032:021071bc daBakubaku_c__chase
+ov032:02107378 daBakubaku_c__enterChase
+ov032:0210739c daBakubaku_c__rest
+ov032:021073f8 daBakubaku_c__enterRest
+ov032:02107444 daBakubaku_c__swim
+ov032:021075bc daBakubaku_c__enterSwim
+    In a random direction, for 50 frames or more.
+ov032:02107614 daBakubaku_c__setState
+    r1 state: pair of member functions, enter and run. Returns what the first
+    one returns.
+ov032:02107664 daBakubaku_c__updateModel
+ov032:02107780 daBakubaku_c__removeRequested
+ov032:02107784 daBakubaku_c__draw
+ov032:02107a64 daBakubaku_c__getHeight
+ov032:02107ac8 daObjTdFuta_c__dtor
+ov032:02107b0c daObjTdFuta_c__dtorFree
+ov032:02107ba8 daObjTdFuta_c__draw
+ov032:02107bd0 daObjTdFuta_c__execute
+ov032:02107bf4 daObjTdFuta_c__create
+    Only until level switch 14 is set.
+
+# daObjTdWater_c: +320 texture animation.
+ov032:02107cb8 daObjTdWater_c__dtor
+ov032:02107d04 daObjTdWater_c__dtorFree
+ov032:02107da8 daObjTdWater_c__draw
+ov032:02107ddc daObjTdWater_c__execute
+ov032:02107e10 daObjTdWater_c__create
+    Only until level switch 14 is set.
+ov032:02108230 ConstructBakubakuFiles
+    Static objects: three files and the tables or points that are not files.
+ov032:021083d8 ConstructTdFutaFiles
+    Static objects: two files.
+ov032:02108444 ConstructTdWaterFiles
+    Static objects: two files.
+ov032:02108564 TdWaterTextureAnimation
+ov032:02108dcc BakubakuMouthPlace
+ov032:02108dd8 BakubakuBodyPlace
+ov032:0210907c BakubakuStateBite
+ov032:0210908c BakubakuStateSwim
+ov032:0210909c BakubakuStateRest
+ov032:021090ac BakubakuStateChase
+ov032:021090bc BakubakuStateLeap

@@ -1,0 +1,83 @@
+# Level 7 (battan_king_map): what only this level has.
+
+ov015:02106834 daObjBkBillboard_c__updateModel
+
+# daObjBk_Botaosi_c: The board that can be knocked over: +320 shadow, +348 its
+# matrix, +378 where the shadow lies, +384 height of the ground below, +388
+# first height, +38c falling speed, +390 phase and +394 strength of the
+# swaying, +392 turning speed, +396 direction, +397 state (0 stands, 1 sways,
+# 2 falls, 3 lies).
+ov015:021069e0 daObjBk_Botaosi_c__onMegaTouch
+ov015:02106a24 daObjBk_Botaosi_c__hit
+    r1 player. The first hit makes it sway. It falls after another one while
+    it still sways hard, from a player who stands more than 100 units above
+    its foot. Hits from the side do not count.
+ov015:02106b00 daObjBk_Botaosi_c__drawShadow
+ov015:02106c7c daObjBk_Botaosi_c__updateModel
+ov015:02106f70 daObjBk_Botaosi_c__create
+    In level 7 the one above 3500 units is missing in the first mission and as
+    long as star 1 is not collected.
+
+# daObjBk_Dossunbar_c: The slabs that push out of the wall: +320 first
+# position (drawn back), +32c 1 for the large one, +330 state, +334 time.
+ov015:0210724c daObjBk_Dossunbar_c__breakApart
+ov015:021072f0 daObjBk_Dossunbar_c__thrust
+    At 20 units per frame, 490 units out.
+ov015:02107338 daObjBk_Dossunbar_c__enterThrust
+ov015:0210735c daObjBk_Dossunbar_c__waitBack
+ov015:0210739c daObjBk_Dossunbar_c__enterWaitBack
+ov015:021073a8 daObjBk_Dossunbar_c__drawBackLarge
+    At 15 units per frame.
+ov015:021073e4 daObjBk_Dossunbar_c__enterDrawBackLarge
+ov015:02107404 daObjBk_Dossunbar_c__drawBackSmall
+ov015:02107470 daObjBk_Dossunbar_c__enterDrawBackSmall
+ov015:02107490 daObjBk_Dossunbar_c__waitPart
+    The large and the small ones go on differently.
+ov015:021074f0 daObjBk_Dossunbar_c__enterWaitPart
+ov015:021074fc daObjBk_Dossunbar_c__drawBackPart
+    To 360 units from the first position.
+ov015:0210755c daObjBk_Dossunbar_c__enterDrawBackPart
+ov015:0210757c daObjBk_Dossunbar_c__waitOut
+ov015:021075bc daObjBk_Dossunbar_c__enterWaitOut
+ov015:021075c8 daObjBk_Dossunbar_c__setState
+    r1 state.
+
+# daObjBk_Lift_c: Parameter bits 0-7: 1 goes to and fro, 2 goes up when stood
+# on, else it rests. +320 shadow, +348 its matrix, +378 height of the ground,
+# +37c lowest and +380 highest place, +384 +388 offset of the shadow, +38c
+# kept sound, +390 time, +391 stood on now, +392 under way.
+ov015:0210794c daObjBk_Lift_c__breakApart
+ov015:021079d8 daObjBk_Lift_c__drawShadow
+ov015:02107ae0 daObjBk_Lift_c__execute
+    To and fro: 135 frames each way. Up: 500 units, waits 90 frames, comes
+    back and rests there if nobody stands on it.
+ov015:02107cac daObjBk_Lift_c__create
+    In level 7 those above 3500 units are missing in the first mission and as
+    long as star 1 is not collected.
+ov015:02107ef8 daObjBk_Lift_c__steppedOn
+ov015:02107f08 BkLiftLandingFunction
+    Function for landing on the collision of the lift.
+
+# daObjBk_Rotebar_c: +31e time, +320 kept sound.
+ov015:0210805c daObjBk_Rotebar_c__execute
+    Half a turn, then a rest of 60 frames.
+ov015:02108304 daObjBk_Fall_Block_c__dtor
+ov015:02108354 daObjBk_Fall_Block_c__dtorFree
+ov015:021085ac ConstructBkBillboardFiles
+    Static objects: one file.
+ov015:021085e8 ConstructBkBotaosiFiles
+    Static objects: two files.
+ov015:02108654 ConstructBkDossunbarFiles
+    Static objects: four files and the tables or points that are not files.
+ov015:02108870 ConstructBkLiftFiles
+    Static objects: two files.
+ov015:021088dc ConstructBkRotebarFiles
+    Static objects: two files.
+ov015:02108948 ConstructBkUkisimaFiles
+    Static objects: two files.
+ov015:021089b4 ConstructBkFallBlockFiles
+    Static objects: two files.
+ov015:02109fcc DossunbarStates
+    Member functions by +330: wait outside, draw back in part, wait, draw back
+    (small), draw back (large), wait drawn back, thrust.
+ov015:0210a004 DossunbarStateStarts

@@ -1,0 +1,101 @@
+# Level 22 (high_mt): what only this level has.
+
+# daObjHmBskt_c: The hanging basket with the star. +98 turning speed, +9c
+# gravity (0 until the monkey sets it), +320 collision, +4dc the star in it.
+ov030:0210686c daObjHmBskt_c__checkLanding
+    Breaks on the ground and leaves the real star.
+ov030:021069a4 daObjHmBskt_c__execute
+ov030:02106a30 daObjHmBskt_c__create
+ov030:02106b7c daObjHmMaruta_c__dtor
+ov030:02106bcc daObjHmMaruta_c__dtorFree
+
+# daMky_c: One class for the monkey that steals caps (MONKEY_THIEF) and the
+# one with the basket (MONKEY_STAR). +d4 model, +138 shadow, +160 cylinder,
+# +194 collision, +350 matrix of the cap, +380 its place, +38c last place on
+# the ground, +398 path, +3a0 next point, +3a4 state, +3a8 player, +3ac serial
+# number and +3b0 character of the cap, +3b4 number of the state, +3b8 state
+# that follows, +3c6 time, +3c7 step, +3c8 has a cap, +3c9 it was the cap of
+# the player himself, +3ca number of the waiting animation, +3cb time until it
+# may go back to its place.
+ov030:02106d54 daMky_c__returnToPlace
+    When nobody can see it.
+ov030:02106eb0 daMky_c__playRunSounds
+ov030:02106f28 daMky_c__playWaitSounds
+ov030:02107020 daMky_c__playWaitAnimations
+    One after the other. Returns 1 when a new one starts.
+ov030:02107140 daMky_c__followPath
+    Returns 1 at the end.
+ov030:021071e4 daMky_c__handleHits
+    Picked up, pulled into the mouth of Yoshi, hit. Returns 1 if a player
+    touched it.
+ov030:02107380 daMky_c__stayOnLevel
+    Puts it back where it was when it has left the ground of the level.
+    Returns 1 then.
+ov030:02107454 daMky_c__stayOnGround
+    The same for all ground.
+ov030:0210751c daMky_c__collide
+    r1 collision. Stays on slopes.
+ov030:02107644 daMky_c__updateModel
+    In the hand of the player or on its own; and the cap it holds.
+ov030:02107860 daMky_c__runAway
+    30 frames.
+ov030:02107954 daMky_c__enterRunAway
+ov030:021079b0 daMky_c__waitAway
+    The thief until it is off an actor it stands on, the other one until it is
+    back near its place.
+ov030:02107b10 daMky_c__enterWaitAway
+ov030:02107b28 daMky_c__openBasket
+    Follows its path, says message 0xbd, jumps on the basket and lets it turn
+    and fall; is gone when the basket is.
+ov030:02107fc4 daMky_c__enterOpenBasket
+ov030:02108034 daMky_c__beSpatOut
+    Then the state in +3b8.
+ov030:021081c4 daMky_c__enterBeSpatOut
+ov030:02108350 daMky_c__starInMouth
+    The one with the basket in the mouth of Yoshi: message 0xc1, a yes lets it
+    go to the basket.
+ov030:021085a8 daMky_c__enterStarInMouth
+ov030:02108634 daMky_c__thiefInMouth
+    The thief in the mouth of Yoshi: message 0xc2 with a cap, which it gives
+    back, else 0xc3.
+ov030:02108834 daMky_c__enterThiefInMouth
+ov030:02108874 daMky_c__starCarried
+    The one with the basket in the hands of the player: message 0xc0, a yes
+    lets it go to the basket.
+ov030:02108b5c daMky_c__enterStarCarried
+ov030:02108c00 daMky_c__thiefCarried
+    The thief in the hands of the player: takes the cap (message 0xbe) or
+    gives it back (0xbf).
+ov030:02108fe4 daMky_c__enterThiefCarried
+ov030:0210909c daMky_c__jump
+    Then the state in +3b8.
+ov030:02109144 daMky_c__enterJump
+    The one near its place towards the player, else to its place.
+ov030:0210927c daMky_c__keepAway
+    Runs from a player within 400 units, after one further than 600 units;
+    jumps when it is caught in a corner.
+ov030:0210951c daMky_c__enterKeepAway
+ov030:02109534 daMky_c__approachPlayer
+ov030:02109668 daMky_c__enterApproachPlayer
+ov030:02109678 daMky_c__runState
+ov030:021096b4 daMky_c__enterState
+ov030:021096ec daMky_c__setState
+    r1 state.
+ov030:021098bc daMky_c__create
+ov030:02109d68 MonkeyAnimations
+ov030:02109d90 ConstructHmBsktFiles
+    Static objects: two files.
+ov030:02109df8 ConstructHmMarutaFiles
+    Static objects: two files.
+ov030:02109e64 ConstructMkyFiles
+    Static objects: 11 files and the tables or points that are not files.
+ov030:0210af54 HmMarutaRadius
+    1042 units.
+ov030:0210af64 HmMarutaFiles
+ov030:0210b128 MonkeyWaitAnimations
+ov030:0210b33c MonkeyHandPlaces
+    For dActor_c__placeAtPlayerBone; one more for a dive, two more for Wario.
+ov030:0210b36c MonkeyStates
+    Enter and run for the states 0 to 10: approach, keep away, jump, carried
+    (thief, other), in the mouth (thief, other), spat out, open the basket,
+    wait away, run away.

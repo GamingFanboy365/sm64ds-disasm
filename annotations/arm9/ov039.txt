@@ -1,0 +1,10 @@
+# Level 31 (habatake): what only this level has.
+
+# daObjKumo_c: The clouds.
+ov039:02106834 daObjKumo_c__updateModel
+ov039:021068c0 daObjKumo_c__execute
+    Gives each cloud its own polygon id, by the order of the distances.
+ov039:021069d4 ConstructKumoFiles
+    Static objects: one file.
+ov039:02106f00 KumoCount
+    Clouds made; nothing reads it.

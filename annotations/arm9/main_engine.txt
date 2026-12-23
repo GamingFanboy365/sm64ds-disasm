@@ -3,7 +3,7 @@
 
 # dCamera_c: +80 point looked at, +8c position, +98 position of the player,
 # +110 player, +138 state, +13c settings, +154 flags.
-main:0200c944 -
+main:0200c944 dCamera_c__applyFixedPitch
     Flag 0x10000 or 0x20000 replaces the values at r1 and r2 by a fixed one.
 main:0200c9b4 dCamera_c__runState
 main:0200ca48 dCamera_c__startState
@@ -638,9 +638,9 @@ main:020137b8 CountRabbits
     r0 character, negative for all.
 main:020137ec UnlockCharacter
 main:02013808 IsCharacterUnlocked
-main:020139f4 -
+main:020139f4 IsCapLost
     Tests bit 24 + character of +04.
-main:020139b0 -
+main:020139b0 SetCapLost
     Sets bit 24 + character of +04.
 main:02013a78 SaveGame
 main:02013abc SaveSettings
@@ -1078,7 +1078,7 @@ main:020973bc GamePaused
 main:02093554 HaltReasons
     0x80000000 a message, 0x40000000 a menu, 0x20000000 a cutscene.
 main:02093564 HaltReasonsOfFrame
-main:02028940 -
+main:02028940 IsGoOnKeyPressed
     Whether a key that goes on was pressed: which ones count depends on the
     controls; while the game is paused only Start and Select, and any other key
     makes a noise.
@@ -1255,7 +1255,7 @@ main:02033e4c dBgCh__ignoreBit5Polygons
 
 # dBgCh_Actr, all an actor needs: +10 flags, +14 actor, +18 radius, +1c height
 # of the centre, +20 sphere, +90 what was touched, +94 floor, +134 line.
-main:02033fac -
+main:02033fac dBgCh_Actr__isFloorBit5
     Bit 5 of the attributes of the floor.
 main:02033fbc dBgCh_Actr__touchesFloor
 main:02033fc8 dBgCh_Actr__touchesWall
@@ -1349,11 +1349,11 @@ main:02036328 dBgPi__copyNormal
     r0 the part from +04 on, r1 result.
 main:02036394 -
     Bits 19-23 of the attributes.
-main:020363a4 -
+main:020363a4 dBgPi__getCameraKind
     Bits 15-18 of the attributes.
 main:020363b4 -
     Bits 12-14 of the attributes.
-main:020363c4 -
+main:020363c4 dBgPi__getCameraPoint
     Bits 6-11 of the attributes.
 main:020363d4 -
     Bit 5 of the attributes: only noticed by a dBgCh with flag 2 at +04.

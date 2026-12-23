@@ -1,0 +1,24 @@
+# Level 4 (castle_b1): what only this level has.
+
+# daObjC0_Switch_c: +31e pressed.
+ov012:021067c0 daObjC0_Switch_c__dtor
+ov012:02106804 daObjC0_Switch_c__dtorFree
+ov012:0210685c daObjC0_Switch_c__onGroundPound
+    Goes down 100 units. When the other one is down too, bit 19 of the save
+    data flags +08 is set, which empties the moat.
+ov012:02106944 daObjC0_Switch_c__draw
+ov012:0210696c daObjC0_Switch_c__execute
+
+# daObjC0Water_c: +334 height when emptied, +338 kept sound, +33c time for the
+# music, +33e going down.
+ov012:02106a70 daObjC0Water_c__dtor
+ov012:02106abc daObjC0Water_c__dtorFree
+ov012:02106b60 daObjC0Water_c__draw
+ov012:02106b94 daObjC0Water_c__execute
+    Goes down by 5 units per frame once bit 19 of the save data flags +08 is
+    set, and carries WaterHeight along.
+ov012:02106c6c daObjC0Water_c__create
+ov012:021070a8 ConstructC0SwitchFiles
+    Static objects: two files.
+ov012:02107114 ConstructC0WaterFiles
+    Static objects: two files.

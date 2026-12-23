@@ -1,0 +1,66 @@
+# Level 11 (snow_slider): what only this level has.
+
+# daPgRcer_c: The penguin that races down the slide. +d4 model, +138 face,
+# +14c shadow, +174 cylinder, +1a8 collision, +364 path, +36c next point, +370
+# state, +374 number of the state, +378 player, +37c how far the player fell,
+# +380 distance and +38c angle to the next point, +384 kept sound, +388 kept
+# effect, +38e time until it asks again, +38f step, +390 its last point and
+# +391 that of the player, +392 at the finish, +393 the player is, +394 the
+# player took a short cut, +395 1 if there is no star, +396 reserved star
+# slot.
+ov019:021067c0 daPgRcer_c__dtor
+ov019:02106810 daPgRcer_c__dtorFree
+ov019:02106874 daPgRcer_c__getRaceSpeed
+    r1 points the player is ahead. Between 48 and 101 units per frame.
+ov019:0210689c daPgRcer_c__isAtPoint
+    r1 position, r2 number of the point: within 800 units, seen from above.
+ov019:021068d8 daPgRcer_c__checkShortCut
+    A player who falls more than 2000 units at full speed in one go has taken
+    one.
+ov019:0210693c daPgRcer_c__followPath
+    Returns 1 when the next point is reached.
+ov019:021069d0 daPgRcer_c__aimAtNextPoint
+ov019:02106a2c daPgRcer_c__collide
+    r1 collision, only of the level. Stays on slopes.
+ov019:02106b0c daPgRcer_c__updateModel
+ov019:02106b78 daPgRcer_c__judge
+    Message 0xa8 and the star if the player was first, 0xaa if not, 0xa9 for a
+    short cut.
+ov019:02106d74 daPgRcer_c__enterJudge
+ov019:02106dc8 daPgRcer_c__walkToEnd
+    To the last point of the path, then turns to the player.
+ov019:02106f24 daPgRcer_c__enterWalkToEnd
+ov019:02106f9c daPgRcer_c__race
+    Full speed once somebody took a short cut or the player is at the finish.
+    Coming near 02108b5c counts as a short cut too.
+ov019:02107378 daPgRcer_c__enterRace
+ov019:0210740c daPgRcer_c__jumpOff
+ov019:02107574 daPgRcer_c__enterJumpOff
+ov019:0210760c daPgRcer_c__ask
+    Message 0xa7, or 0xab with 150 stars. A no makes it wait 90 frames before
+    it asks again.
+ov019:0210775c daPgRcer_c__enterAsk
+ov019:02107788 daPgRcer_c__wait
+ov019:02107818 daPgRcer_c__enterWait
+ov019:02107888 daPgRcer_c__runState
+ov019:021078c4 daPgRcer_c__enterState
+ov019:021078fc daPgRcer_c__setState
+    r1 state.
+ov019:021079f4 daPgRcer_c__create
+    With exactly 150 stars it is 1.6 times as wide.
+
+# daSldMng_c: +d4 time, +d6 step.
+ov019:02107c98 daSldMng_c__execute
+    Changes the music for 120 frames when a player comes within 384 units of
+    the short cut, once.
+ov019:02107d9c PenguinRacerFaces
+ov019:02107da8 PenguinRacerAnimations
+ov019:02107dc4 ConstructPgRcerFiles
+    Static objects: 11 files and the tables or points that are not files.
+ov019:0210812c ConstructSldMngFiles
+    Static objects: no files and the tables or points that are not files.
+ov019:02108b08 SlideFinish
+ov019:02108b5c SlideShortCutPoint
+ov019:02108b8c PenguinRacerStates
+    Enter and run for wait, ask, jump off, race, walk to the end, judge.
+ov019:02108bf8 SlideManagerPosition

@@ -1,0 +1,57 @@
+# Level 28 (rainbow_cruise): what only this level has.
+
+# daObjRcBuranko_c: The swing. +31e turning speed.
+ov036:021067c0 daObjRcBuranko_c__dtor
+ov036:02106804 daObjRcBuranko_c__dtorFree
+ov036:0210685c daObjRcBuranko_c__updateModel
+ov036:02106910 daObjRcBuranko_c__execute
+    Swings about the z axis, from an eighth of a turn to each side.
+ov036:02106b2c daObjRc_Kaitendai_c__create
+    Parameter bits 0-7: 1 is twice as fast the other way round.
+
+# daObjRc_Hane_c: The flapping wings. +d4 model, +110 three angles at first,
+# +116 phase, +118 the wing on the other side (parameter bit 0), +119 makes
+# the sound (parameter bit 8).
+ov036:02106c38 daObjRc_Hane_c__updateModel
+ov036:02106ce0 daObjRc_Hane_c__execute
+    One beat in 64 frames.
+
+# daObjRc_Tikuwa_c: The block that falls. +320 collision, +4dc first position,
+# +4e8 stood on now, +4e9 time stood on, +4ea 0 waits, 1 falls, 2 gone.
+ov036:02107084 daObjRc_Tikuwa_c__execute
+    Falls after 15 frames, breaks at the ground, comes back when the nearest
+    player is between 1000 and 2000 units away.
+ov036:021072c4 daObjRc_Tikuwa_c__steppedOn
+ov036:021072e4 RcTikuwaLandingFunction
+
+# daObjRc_Guruguru_c: +31e turning speed (the z angle in the level, else
+# -0x80).
+ov036:02107378 daObjRc_Guruguru_c__dtorFree
+ov036:02107440 daObjRc_Guruguru_c__execute
+ov036:021075ac daObjRc_Dorifu_c__dtor
+ov036:0210762c daObjRc_Dorifu_c__dtorFree
+
+# daObjRcCarpet_c: +44c model, +49c its frame control, +4b8 how far it gives
+# way.
+ov036:02107778 daObjRcCarpet_c__dtor
+ov036:021077f0 daObjRcCarpet_c__dtorFree
+ov036:0210787c daObjRcCarpet_c__updateCollision
+ov036:021078f0 daObjRcCarpet_c__updateModel
+ov036:021079a8 daObjRcCarpet_c__draw
+    Flickers in the last 90 frames.
+ov036:021079fc daObjRcCarpet_c__execute
+    Gives way by 20 units while stood on.
+ov036:02107bfc ConstructRcBurankoFiles
+    Static objects: two files.
+ov036:02107c68 ConstructRcKaitendaiFiles
+    Static objects: two files.
+ov036:02107cd0 ConstructRcHaneFiles
+    Static objects: one file.
+ov036:02107d10 ConstructRcTikuwaFiles
+    Static objects: two files.
+ov036:02107d7c ConstructRcGuruguruFiles
+    Static objects: two files.
+ov036:02107de8 ConstructRcDorifuFiles
+    Static objects: 10 files.
+ov036:02107f94 ConstructRcCarpetFiles
+    Static objects: three files.

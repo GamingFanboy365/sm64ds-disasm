@@ -1,0 +1,63 @@
+# Level 13 (cave): what only this level has.
+
+# daObjCvNewsLift_c: The lift with four buttons, one for each direction. +d4
+# model, +320 +50 each models of the buttons, +520 +1c8 each their collisions,
+# +c40 first position, +c4c tilt, +c5c tilt it goes to, +c70 kept sound, +c74
+# time until it is back at its place, +c76 phase and +c78 time of the shaking,
+# +c7a button that is down or -1, +c7b the one before, +c7c time until it is
+# level again, +c7d hit a wall.
+ov021:021067c0 daObjCvNewsLift_c__dtor
+ov021:02106834 daObjCvNewsLift_c__dtorFree
+ov021:021068bc daObjCvNewsLift_c__updateCollision
+ov021:02106a54 daObjCvNewsLift_c__updateModel
+ov021:02106c70 daObjCvNewsLift_c__draw
+    Blinks for the last 45 frames before it goes back.
+ov021:02106ce8 daObjCvNewsLift_c__execute
+    5 units per frame while somebody stands on a button. At a wall it shakes
+    for 60 frames, then goes the other way.
+ov021:021074e4 daObjCvNewsLift_c__press3
+ov021:021074fc CvNewsLiftButton3LandingFunction
+    Function for landing on the collision of button 3. Only for players, as
+    the other three.
+ov021:0210753c daObjCvNewsLift_c__press2
+ov021:02107554 CvNewsLiftButton2LandingFunction
+ov021:02107594 daObjCvNewsLift_c__press1
+ov021:021075ac CvNewsLiftButton1LandingFunction
+ov021:021075ec daObjCvNewsLift_c__press0
+ov021:02107604 CvNewsLiftButton0LandingFunction
+ov021:02107644 daObjCvNewsLift_c__steppedOn
+    Tilts by where the player stands.
+ov021:02107748 CvNewsLiftLandingFunction
+
+# daGrock_c: The rolling rocks. +3be kind (bits 0-3 of the parameter): 0 makes
+# rocks, 1 does too and makes every sixth one hold a star, 2 rolls, 3 rolls
+# with a star, 4 lies there with a star. +110 model, +160 shadow, +1b8
+# cylinder, +1f8 collision, +3b4 the maker, +3b8 kept sound, +3bf rocks made,
+# +3c0 reserved star slot, +3c1 star (bits 8-11), +3c2 a rock with the star is
+# on its way, +3c4 kept effect.
+ov021:02107808 daGrock_c__dtor
+ov021:02107850 daGrock_c__dtorFree
+ov021:021078ac daGrock_c__getHeight
+ov021:021078b4 daGrock_c__giveStar
+ov021:0210791c daGrock_c__updateModel
+ov021:021079d0 daGrock_c__handleHits
+    A mega player breaks it, and so does Wario with a blow; others it hurts,
+    three units. The one that lies there hurts nobody.
+ov021:02107b64 daGrock_c__roll
+    Along the slope of the floor, at most 34 units per frame; bounces off
+    walls.
+ov021:02107dd4 daGrock_c__applyVelocity
+ov021:02107e74 daGrock_c__execute
+    Makes a rock every 112 frames for a player within 6000 units, every 224
+    further away, none within 1500.
+ov021:0210814c daGrock_c__create
+ov021:02108b20 ConstructCvNewsLiftFiles
+    Static objects: four files and the tables or points that are not files.
+ov021:02108ca4 ConstructGrockFiles
+    Static objects: one file.
+ov021:02108ce4 ConstructCvShutterFiles
+    Static objects: two files.
+ov021:02109d40 CvNewsLiftDirections
+    One angle for each button.
+ov021:02109ed0 CvShutterFiles
+ov021:0210a020 CvNewsLiftButtonPlaces

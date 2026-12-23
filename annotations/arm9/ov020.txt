@@ -1,0 +1,77 @@
+# Level 12 (teresa_house): what only this level has.
+
+# daBookGen_c: Shoots books at the player. +d4 time.
+ov020:02106874 daBookGen_c__dtor
+ov020:02106898 daBookGen_c__dtorFree
+
+# daBook_c: One class for three actors: the book that flies at the player on
+# its own (KILLER_BOOK) or is shot at him (SHOOT_BOOK), and the three books in
+# the shelf that must be pushed in the right order (BOOK_SWITCH, number in the
+# parameter). +108 coins, +110 model that opens, +174 closed model, +1c4
+# shadow, +21c cylinder, +25c collision, +418 the shelf, +41c player that
+# touched it, +420 0 flies, 1 in the shelf, +424 state, +428 state before the
+# mouth, +42c first position, +438 offset of the cylinder, +444 +446 angles to
+# the player, +448 roll, +44c size, +450 open.
+ov020:021068d0 daBook_c__aimAtPlayer
+ov020:02106960 daBook_c__shootBook
+    Another book out of the shelf, for a book pushed in the wrong order.
+ov020:02106a38 daBook_c__handleHits
+    Returns 1 if the book is gone.
+ov020:02106bcc daBook_c__checkHits
+    Returns 0 for none, 1 hit, 2 touched while the player is on fire or the
+    like (+6f9), -1 the player is hurt, -2 jumped on. +41c is the player.
+ov020:02106d6c daBook_c__executeInShelf
+    6 waits for the shelf, 7 comes out, 8 waits for a hit, 9 goes in and tells
+    the shelf, 10 in: comes out again when the shelf forgets it.
+ov020:02106ffc daBook_c__afterSpitting
+    Slows down, then goes on as before.
+ov020:021070c8 daBook_c__shootOut
+ov020:02107148 daBook_c__fly
+    Straight on until it hits something.
+ov020:02107250 daBook_c__takeAim
+    Opens, grows and turns to the player.
+ov020:02107500 daBook_c__comeOut
+ov020:021075e4 daBook_c__waitForPlayer
+    Within 400 units and in front of it.
+ov020:021076a0 daBook_c__executeFlying
+    0 waits, 1 comes out, 2 takes aim, 3 flies, 4 is shot, 5 was spat out.
+ov020:02107730 daBook_c__vanish
+    Leaves its coins.
+ov020:0210778c daBook_c__updateModel
+ov020:021078b0 daBookGen_c__remove
+ov020:02107a38 daBookGen_c__execute
+    Every 41 frames at a player within 600 units and in front of it.
+ov020:02107b04 daBook_c__create
+
+# daChair_c: The chair that flies at the player. +d4 model, +124 shadow, +17c
+# cylinder, +1bc collision, +378 state, +37c the piano or 0, +380 first
+# position, +38c offset of the cylinder, +398 +39a +39c turning speeds, +39e
+# time, +3a0 time until it flies, +3a2 angle it falls to, +3a4 the angle that
+# falls.
+ov020:02107f58 daChair_c__dtor
+ov020:02107fa0 daChair_c__dtorFree
+ov020:02107ffc daChair_c__fallOver
+    Around one of two axes, like a spring.
+ov020:02108120 daChair_c__fly
+    Rises for 50 frames, turns, then goes for the place the player is at.
+ov020:021084b4 daChair_c__wait
+    A chair by the piano falls over when the piano is within 250 units, to the
+    side away from it; another one shakes when a player comes within 500
+    units, then flies.
+ov020:021086e8 daChair_c__start
+    Looks for a piano within 300 units.
+ov020:02108768 daChair_c__springAngle
+    r1 angle, r2 its speed, r3 goal, then the smallest speed at which it goes
+    on, the acceleration and the factor for the way back. Returns 1 when it
+    has come to rest.
+ov020:02108818 daChair_c__breakApart
+ov020:02108860 daChair_c__updateModel
+ov020:021088f8 daChair_c__remove
+ov020:0210891c daChair_c__draw
+ov020:02108944 daChair_c__execute
+ov020:02108c94 ConstructBookGenAndBookFiles
+    Static objects: four files.
+ov020:02108d4c ConstructChairFiles
+    Static objects: one file.
+ov020:02109e48 BookOrder
+    One byte for each book: the bits the shelf must have before it is pushed.

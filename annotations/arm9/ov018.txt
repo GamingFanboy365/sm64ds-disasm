@@ -1,0 +1,72 @@
+# Level 10 (snow_mt): what only this level has.
+
+# daObjSm_Lift_c: The lift on a rope. +320 player on it, +324 first position,
+# +330 moving, +331 time until it starts, +334 path, +338 number of points,
+# +33c the next one, +34c direction, +350 kept sound.
+ov018:021067c0 daObjSm_Lift_c__dtor
+ov018:02106804 daObjSm_Lift_c__dtorFree
+ov018:0210685c daObjSm_Lift_c__onMegaTouch
+ov018:02106898 daObjSm_Lift_c__updateModel
+ov018:0210691c daObjSm_Lift_c__remove
+ov018:02106960 daObjSm_Lift_c__draw
+ov018:02106988 daObjSm_Lift_c__execute
+    Follows its path at up to 10 units per frame, waits 60 frames at its ends,
+    and tilts by where the player stands. With nobody on it, it waits when it
+    passes its first position again.
+ov018:02106e08 daObjSm_Lift_c__steppedOn
+ov018:02106e24 SmLiftLandingFunction
+    Function for landing on the collision of the lift.
+
+# daPgMthr_c: The mother of the lost penguin. +d4 model, +138 face, +14c
+# shadow, +174 cylinder, +1a8 collision, +364 first position, +370 state, +374
+# player, +378 player that touched it in the last frame, +37c 1 while talking,
+# 2 while chasing, +380 +382 angles of the head, +384 message, +386 has its
+# child back, +387 was shown the wrong one, +388 step of the talk, +389 time.
+ov018:02106e68 daPgMthr_c__dtor
+ov018:02106eb8 daPgMthr_c__dtorFree
+ov018:02106f1c daPgMthr_c__getNewVisitor
+    The player that touches it, only in the first frame.
+ov018:02106f88 daPgMthr_c__greet
+    r1 player, r2 the actor it carries or 0. Message 0xad for the right child
+    (parameter 0), 0xae for the other one, 0xac without a child; then starts
+    to talk.
+ov018:02107068 daPgMthr_c__lookAt
+    r1 player or 0. The head, only at players near and in front of it.
+ov018:0210715c daPgMthr_c__checkForThief
+    Chases a player within 1500 units of its place who picks up the child
+    again.
+ov018:02107210 daPgMthr_c__collide
+    r1 collision. Stays on slopes; copies the normal of a wall and does
+    nothing with it.
+ov018:02107348 daPgMthr_c__updateModel
+ov018:02107448 daPgMthr_c__chase
+ov018:0210753c daPgMthr_c__enterChase
+ov018:021075cc daPgMthr_c__talk
+    Gives the star, number in bits 0-3 of the parameter, after message 0xad.
+ov018:021077fc daPgMthr_c__enterTalk
+ov018:02107854 daPgMthr_c__wait
+ov018:0210790c daPgMthr_c__enterWait
+ov018:0210797c daPgMthr_c__runState
+ov018:021079b8 daPgMthr_c__enterState
+ov018:021079f0 daPgMthr_c__setState
+    r1 state.
+ov018:02107cf4 daSCre_c__dtor
+ov018:02107d18 daSCre_c__dtorFree
+ov018:02107d50 daSCre_c__execute
+    Runs once: makes the star, number in bits 0-3 of the parameter, if a
+    player is within 100 units, and is removed in any case. In the only place
+    it is used the player arrives at that very point by entrance 4.
+ov018:02107e78 daObjIceBoard_c__onMegaTouch
+ov018:02107ea0 daObjIceBoard_c__breakApart
+ov018:02107f00 daObjIceBoard_c__onGroundPound
+    Only Wario breaks it.
+ov018:02108224 PenguinMotherFaces
+ov018:0210822c PenguinMotherAnimations
+ov018:02108234 ConstructSmLiftFiles
+    Static objects: two files.
+ov018:021082a0 ConstructPgMthrFiles
+    Static objects: five files and the tables or points that are not files.
+ov018:0210841c ConstructIceBoardFiles
+    Static objects: two files.
+ov018:0210926c PenguinMotherStates
+    Enter and run for wait, talk, chase.

@@ -1,0 +1,13 @@
+# Level 35 (koopa1_map): what only this level has.
+
+# daObjKm1_Ukishima_c: +31e time.
+ov043:021068c8 daObjKm1_Ukishima_c__execute
+    Moves in a square: 60 frames, then a quarter turn.
+ov043:02106e1c ConstructKm1UkishimaFiles
+    Static objects: two files.
+ov043:02106e88 ConstructKm1KurumajikuFiles
+    Static objects: two files.
+ov043:02106ef4 ConstructKm1KurumaFiles
+    Static objects: two files.
+ov043:02106f60 ConstructKm1DorifuFiles
+    Static objects: 10 files.

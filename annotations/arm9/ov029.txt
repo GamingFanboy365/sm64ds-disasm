@@ -1,0 +1,88 @@
+# Level 21 (water_city): what only this level has.
+
+ov029:021067c0 daObjWcObj01_c__dtor
+ov029:02106810 daObjWcObj01_c__dtorFree
+
+# daObjWc_Obj02_c: The lift that goes to and fro on its rail, 375 units, once
+# a player has stepped on it. +320 way so far, +324 time, +326 player on it,
+# +327 state (0 waits, 1 there, 2 waits, 3 back, 4 waits).
+ov029:0210699c daObjWc_Obj02_c__dtor
+ov029:021069e0 daObjWc_Obj02_c__dtorFree
+ov029:02106a38 daObjWc_Obj02_c__remove
+ov029:02106a7c daObjWc_Obj02_c__draw
+ov029:02106aa4 daObjWc_Obj02_c__execute
+    10 units per frame, waits 60 frames at each end.
+ov029:02106ce4 daObjWc_Obj02_c__steppedOn
+ov029:02106d04 WcObj02LandingFunction
+
+# daObjWc_Obj03_c: Sets the height of the water when the player touches it.
+# +124 cylinder, +158 serial number of the water, +15c number of the water
+# (parameter bit 0), +15d turning.
+ov029:02106d48 daObjWc_Obj03_c__dtor
+ov029:02106d80 daObjWc_Obj03_c__dtorFree
+ov029:02106dcc daObjWc_Obj03_c__checkTouched
+    The water goes to the height of this actor, unless it is still moving.
+ov029:02106e70 daObjWc_Obj03_c__findWater
+ov029:02106ee8 daObjWc_Obj03_c__updateModel
+ov029:02106f4c daObjWc_Obj03_c__draw
+ov029:02106f74 daObjWc_Obj03_c__execute
+
+# daObjWc_Obj05_c: The lift that goes down under a player. +320 first height,
+# +324 kept sound, +328 time, +32a player on it, +32b so in the last frame,
+# +32c state (0 waits, 1 goes down, 2 waits and comes up, 3 does nothing).
+ov029:021070e4 daObjWc_Obj05_c__dtor
+ov029:02107128 daObjWc_Obj05_c__dtorFree
+ov029:021071c4 daObjWc_Obj05_c__draw
+ov029:021071ec daObjWc_Obj05_c__execute
+    2600 units down, 20 per frame; after 110 frames up again, 10 per frame.
+ov029:0210738c daObjWc_Obj05_c__create
+    With parameter bit 0 it never moves.
+ov029:02107460 daObjWc_Obj05_c__steppedOn
+ov029:02107480 WcObj05LandingFunction
+ov029:021074c4 daObjWcObj06_c__dtor
+ov029:02107514 daObjWcObj06_c__dtorFree
+
+# daObjWc_Mizu_c: The water. +320 texture animation, +334 height it goes to,
+# +338 number (parameter bit 0), +33c kept sound, +340 its area, +342 phase of
+# the waves, +344 height with waves.
+ov029:021077c4 daObjWc_Mizu_c__dtor
+ov029:02107810 daObjWc_Mizu_c__dtorFree
+ov029:02107870 daObjWc_Mizu_c__updateCollision
+ov029:021078d4 daObjWc_Mizu_c__updateModel
+ov029:02107940 daObjWc_Mizu_c__draw
+ov029:02107974 daObjWc_Mizu_c__execute
+    10 units per frame, waves of 15 units.
+ov029:02107af0 daObjWc_Mizu_c__create
+    The first height of water 0 depends on 02097314.
+
+# daObjWc_Obj04_c: The block that is there for a while after a switch. +320
+# model, +370 matrix of the collision, +3a0 time, +3a2 1 while it is there,
+# +3a3 visible, +3a4 number of the level switch (parameter bits 0-4).
+ov029:02107c50 daObjWc_Obj04_c__dtor
+ov029:02107c9c daObjWc_Obj04_c__dtorFree
+ov029:02107cfc daObjWc_Obj04_c__updateCollision
+ov029:02107d30 daObjWc_Obj04_c__updateModel
+ov029:02107dec daObjWc_Obj04_c__execute
+    Blinks after 360 frames and goes when the switch is cleared.
+ov029:0210814c WaterStartHeights
+ov029:02108158 ConstructWcObj01Files
+    Static objects: two files.
+ov029:021081c4 ConstructWcObj02Files
+    Static objects: two files.
+ov029:02108230 ConstructWcObj03Files
+    Static objects: one file.
+ov029:02108270 ConstructWcObj05Files
+    Static objects: two files.
+ov029:021082dc ConstructWcObj06Files
+    Static objects: two files.
+ov029:02108348 ConstructWcObj07Files
+    Static objects: two files.
+ov029:021083b0 ConstructWcMizuFiles
+    Static objects: two files.
+ov029:0210841c ConstructWcObj04Files
+    Static objects: two files.
+ov029:021085d8 WaterTextureAnimation
+ov029:02109208 WcObj01Files
+ov029:02109520 WcObj06Files
+ov029:021095e4 WcObj07TurningSpeed
+ov029:021095f4 WcObj07Files

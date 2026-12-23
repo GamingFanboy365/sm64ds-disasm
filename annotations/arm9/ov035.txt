@@ -1,0 +1,29 @@
+# Level 27 (clock_tower): what only this level has. The speed number of the
+# clock is what its hand chose (main:02097314): 3 stands still, 2 changes at
+# random.
+
+# daObjCtMecha10_c: +31e time of the rest, +320 rests until the direction
+# changes, +322 angle it turns to, +324 step, +326 step at first, +32c 0
+# CT_MECHA10, 1 the two pieces CT_MECHA12L and CT_MECHA12S, which have no
+# collision.
+ov035:0210690c daObjCtMecha10_c__execute
+    Turns by one step, 0xc8 per frame, then rests.
+
+# daObjCtMecha11_c: The rolling block. +31e direction, +320 time and +322 its
+# start, +324 height of the ground, +328 shadow, +350 its matrix.
+ov035:02106db8 daObjCtMecha11_c__drawShadow
+    Up to 2000 units above the ground.
+ov035:02106ec8 daObjCtMecha11_c__updateModel
+ov035:02106f7c daObjCtMecha11_c__execute
+    With speed number 2: 30 to 120 frames in one direction, with a stop of a
+    few frames between.
+ov035:02107510 CtMecha10Steps
+    By +32c: a sixtieth and a twentieth of a turn.
+ov035:02107514 CtMecha10Rests
+    By +32c and the speed number; four halfwords each.
+ov035:02107524 ConstructCtMecha10Files
+    Static objects: four files.
+ov035:021075e0 ConstructCtMecha11Files
+    Static objects: two files.
+ov035:021081a0 CtMecha11Speeds
+    Turning speeds by the speed number.

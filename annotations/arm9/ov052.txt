@@ -1,0 +1,16 @@
+# Level 44 (ex_m_map): what only this level has.
+
+# daObjEmmLog_c: +31e phase (starts with the x angle), +320 middle height,
+# +324 how far it moves: parameter bits 0-7 in units of 10, 0xff 100 units.
+ov052:021068cc daObjEmmLog_c__execute
+    Up and down in 128 frames.
+ov052:02106968 daObjEmmLog_c__create
+
+# daObjEmmYuka_c: +320 path (parameter bits 0-7), +328 next point, +32c 1
+# forwards or -1 backwards.
+ov052:02106b6c daObjEmmYuka_c__execute
+    10 units per frame; turns back at the ends unless the path is closed.
+ov052:02107184 ConstructEmmLogFiles
+    Static objects: two files.
+ov052:021071f0 ConstructEmmYukaFiles
+    Static objects: two files.

@@ -1,0 +1,29 @@
+# Level 25 (tibi_deka_t): what only this level has.
+
+ov033:021067c0 daObjTtFuta_c__dtor
+ov033:02106804 daObjTtFuta_c__dtorFree
+ov033:0210685c daObjTtFuta_c__onGroundPound
+    Breaks and sets level switch 14.
+ov033:021068a0 daObjTtFuta_c__remove
+ov033:021068e4 daObjTtFuta_c__draw
+ov033:0210690c daObjTtFuta_c__execute
+ov033:02106930 daObjTtFuta_c__create
+    Only until level switch 14 is set.
+
+# daObjTtWater_c: The water that runs off. +320 texture animation, +334 height
+# it sinks to (60 units below), +338 kept sound, +33c time of the change of
+# music.
+ov033:021069f4 daObjTtWater_c__dtor
+ov033:02106a40 daObjTtWater_c__dtorFree
+ov033:02106aa0 daObjTtWater_c__remove
+ov033:02106ae4 daObjTtWater_c__draw
+ov033:02106b18 daObjTtWater_c__execute
+    One unit per frame once level switch 14 is set; then changes the picture
+    of the map and is gone.
+ov033:02106bdc daObjTtWater_c__create
+    Only until level switch 14 is set.
+ov033:02107008 ConstructTtFutaFiles
+    Static objects: two files.
+ov033:02107074 ConstructTtWaterFiles
+    Static objects: two files.
+ov033:021071e8 TtWaterTextureAnimation

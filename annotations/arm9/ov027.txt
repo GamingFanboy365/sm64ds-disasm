@@ -1,0 +1,94 @@
+# Level 19 (snow_land): what only this level has.
+
+# daObjSlIceBlock_c: One class for the maker (SL_ICEBLOCK) and the sliding
+# wall of ice (SL_ICEBLOCK_SHOT). +31e time, +320 walls until the double one,
+# +324 height it sinks to, +328 kept sound.
+ov027:021067c0 daObjSlIceBlock_c__dtor
+ov027:02106804 daObjSlIceBlock_c__dtorFree
+ov027:0210685c daObjSlIceBlock_c__onMegaTouch
+ov027:02106884 daObjSlIceBlock_c__remove
+ov027:021068d4 daObjSlIceBlock_c__draw
+ov027:02106924 daObjSlIceBlock_c__execute
+    A wall slides 45 units per frame, after 100 frames slows down, sinks and
+    is gone. The maker makes one every 20 to 120 frames, each fifth time one
+    that is not lowered.
+ov027:02106a60 daObjSlIceBlock_c__create
+
+# daIDonketu_c: The ice bully. +3fa star, +3fb reserved star slot. Slots 7c
+# and 80 are those of daOts_c.
+ov027:02106be4 daIDonketu_c__dtor
+ov027:02106c38 daIDonketu_c__dtorFree
+ov027:02106ca0 daIDonketu_c__chase
+    Walks at the player: turns for 10 frames, then goes 20 units per frame
+    until frame 35.
+ov027:02106d10 daIDonketu_c__sink
+    Leaves the star when it has sunk.
+ov027:02106d90 daIDonketu_c__execute
+    Leaves the star, too, when a mega player has knocked it away.
+ov027:02106e3c daIDonketu_c__create
+
+# daPgDfdr_c: The penguin that walks to and fro in front of the breath of the
+# snowman. +320 model, +384 face, +398 cylinder, +3cc state, +3d0 number of
+# the state, +3d4 way to go, +3d8 time, +3d9 step of the walk.
+ov027:02106ee8 daPgDfdr_c__dtor
+ov027:02106f44 daPgDfdr_c__dtorFree
+ov027:02106fb4 daPgDfdr_c__updateModel
+    And the collision.
+ov027:02107048 daPgDfdr_c__walk
+ov027:0210714c daPgDfdr_c__enterWalk
+ov027:02107268 daPgDfdr_c__turn
+ov027:021072c8 daPgDfdr_c__enterTurn
+ov027:0210731c daPgDfdr_c__runState
+ov027:02107358 daPgDfdr_c__enterState
+ov027:02107390 daPgDfdr_c__setState
+    r1 state.
+ov027:0210741c daPgDfdr_c__removeRequested
+ov027:02107420 daPgDfdr_c__draw
+ov027:02107454 daPgDfdr_c__execute
+    Stays active while the player is in a cannon.
+ov027:021074d4 daPgDfdr_c__create
+    At a fixed place; its place in the level is not used.
+
+# daSnmBth_c: The breath of the snowman. +d4 fifty puffs of 0x60 bytes each
+# (+0 cylinder, +3c kept effect, +40 place, +58 angles, +5e time left), +1394
+# inverse matrix of the area, +13c4 player, +13c8 time, +13cc kept sound,
+# +13d0 has talked, +13d2 step of the talk, +13d3 next puff. Does nothing in
+# game mode 2.
+ov027:021076e4 daSnmBth_c__dtor
+ov027:02107724 daSnmBth_c__dtorFree
+ov027:02107778 SnowmanPuff__dtor
+ov027:02107790 SnowmanPuff__checkHits
+    Blows a player away. A player who wears the cap of another character loses
+    it.
+ov027:0210795c SnowmanPuff__stopAtPenguin
+    Ends the puff when it hits the penguin (profile 0x102).
+ov027:021079d0 SnowmanPuff__move
+    80 units forward.
+ov027:02107a44 SnowmanPuff__draw
+ov027:02107aa0 SnowmanPuff__execute
+ov027:02107b04 SnowmanPuff__start
+    r1 player. Returns 0 if it is still under way.
+ov027:02107bc8 SnowmanPuff__ctor
+ov027:02107c38 daSnmBth_c__isPlayerInArea
+    Finds the nearest player too.
+ov027:02107d5c daSnmBth_c__removeRequested
+ov027:02107dc4 daSnmBth_c__execute
+    Message 0xbb at first, then blows seven frames out of eight while the
+    player is in its area.
+ov027:02107ffc daSnmBth_c__create
+ov027:021082c4 PenguinDefenderAnimations
+ov027:021082d0 ConstructSlIceBlockFiles
+    Static objects: two files.
+ov027:0210833c ConstructIceDonketuFiles
+    Static objects: five files.
+ov027:0210841c ConstructPgDfdrFiles
+    Static objects: six files and the tables or points that are not files.
+ov027:02108594 ConstructSnowmanBreathFiles
+    Static objects: no files and the tables or points that are not files.
+ov027:02108f14 IceDonketuFiles
+ov027:0210903c PenguinDefenderSteps
+    Nine steps of 12 bytes: way, speed (+4), direction it goes (+8) and looks
+    (+a). Backwards if they differ.
+ov027:02109304 PenguinDefenderStates
+    Enter and run for turn and walk.
+ov027:02109330 SnowmanMouth

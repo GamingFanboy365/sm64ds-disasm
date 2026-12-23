@@ -1,0 +1,89 @@
+# Level 14 (fire_land): what only this level has.
+
+# daObjFl_Ring_c: The turning ring. +31e 0 turns, 1 stands and lets the
+# volcano erupt, +31f time to the next ball of fire, +320 somebody is on it,
+# +322 time, +324 balls in the air. +96 turning speed.
+ov022:021067c0 daObjFl_Ring_c__dtor
+ov022:02106804 daObjFl_Ring_c__dtorFree
+ov022:021068a4 daObjFl_Ring_c__draw
+ov022:021068cc daObjFl_Ring_c__execute
+    Once somebody steps on it, slows down, erupts for 150 frames, a ball every
+    other frame, then turns again for 150 frames at least.
+ov022:02106b78 daObjFl_Ring_c__steppedOn
+ov022:02106b84 FlRingLandingFunction
+ov022:02106bc8 daObjFl_Koma_D_c__dtor
+ov022:02106c18 daObjFl_Koma_D_c__dtorFree
+
+# daObjFl_Block_c: Sinks up to 200 units while a player is on it. +320 first
+# height, +324 player on it.
+ov022:02106dec daObjFl_Block_c__execute
+    2 units per frame both ways.
+ov022:02106f3c daObjFl_Block_c__steppedOn
+ov022:02106f5c FlBlockLandingFunction
+
+# daObjFl_London_c: The bridge half that opens and closes. +31e time, +31f 1
+# open. +96 angle.
+ov022:0210703c daObjFl_London_c__updateModel
+ov022:021070f0 daObjFl_London_c__execute
+    An eighth of a turn, 15 frames of waiting at each end.
+
+# daObjFl_Seesaw_c: +31e turning speed, +320 time.
+ov022:02107368 daObjFl_Seesaw_c__updateModel
+ov022:0210741c daObjFl_Seesaw_c__execute
+    Tilts slowly from side to side, up to 0x400.
+ov022:02107660 daObjFl_Ukiyuka_c__create
+    +32c: 0 FL_UKIYUKA, 1 FL_UKIYUKA_L.
+
+# daObjFl_UkiKi_c: The bobbing log. +320 height of the middle, +324 phase
+# (starts with the x angle).
+ov022:02107858 daObjFl_UkiKi_c__execute
+    30 units up and down in 64 frames.
+ov022:021079a0 daObjFl_Fall_Block_c__dtor
+ov022:021079f0 daObjFl_Fall_Block_c__dtorFree
+ov022:02107ab8 daObjFlMaruta_c__dtor
+ov022:02107b08 daObjFlMaruta_c__dtorFree
+ov022:02107b80 daObjFlMaruta_c__execute
+
+# daObj_volcanoCannon_c: One of the balls of fire over the turning ring. +d4
+# cylinder, +108 state, +10c the ring, +110 time, +114 kept effect, +118
+# height of the ring.
+ov022:02107c00 daObj_volcanoCannon_c__dtor
+ov022:02107c30 daObj_volcanoCannon_c__dtorFree
+ov022:02107c74 daObj_volcanoCannon_c__handleHits
+    Sets the player on fire.
+ov022:02107ccc daObj_volcanoCannon_c__fall
+    Until 60 frames are over or it is below the ring.
+ov022:02107d30 daObj_volcanoCannon_c__enterFall
+    Random direction, 20 to 51 units per frame forward, 40 to 103 up.
+ov022:02107db0 daObj_volcanoCannon_c__setState
+    r1 state: pair of member functions, enter and run. Returns what the first
+    one returns.
+ov022:02107e00 daObj_volcanoCannon_c__remove
+    One ball less for the ring.
+ov022:021082b8 FlMarutaRadius
+    125 units.
+ov022:021082bc FlMarutaFiles
+ov022:021082c8 ConstructFlRingFiles
+    Static objects: two files.
+ov022:02108334 ConstructFlKomaDFiles
+    Static objects: two files.
+ov022:021083a0 ConstructFlBlockFiles
+    Static objects: two files.
+ov022:0210840c ConstructFlLondonFiles
+    Static objects: two files.
+ov022:02108478 ConstructFlSeesawFiles
+    Static objects: two files.
+ov022:021084e4 ConstructFlUkiyukaFiles
+    Static objects: four files.
+ov022:021085a0 ConstructFlUkiKiFiles
+    Static objects: two files.
+ov022:0210860c ConstructFlFallBlockFiles
+    Static objects: two files.
+ov022:02108678 ConstructFlMarutaFiles
+    Static objects: two files.
+ov022:021086e4 ConstructVolcanoBallState
+ov022:021092e8 FlRingFiles
+ov022:021093c4 FlKomaDFiles
+ov022:021096f4 FlUkiyukaFiles
+ov022:0210989c FlFallBlockFiles
+ov022:02109cb0 VolcanoBallStateFall

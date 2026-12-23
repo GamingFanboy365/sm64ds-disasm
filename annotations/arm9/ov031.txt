@@ -1,0 +1,7 @@
+# Level 23 (high_slider): what only this level has.
+
+# daObjHsBillboard_c: +d4 model, +124 which picture.
+ov031:02106834 daObjHsBillboard_c__updateModel
+ov031:02106a44 HsBillboardModels
+ov031:02106a54 ConstructHsBillboardFiles
+    Static objects: four files.

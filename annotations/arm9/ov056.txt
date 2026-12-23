@@ -1,0 +1,10 @@
+# Level 48 (ex_w_map): what only this level has.
+
+# daObjEwmIceBlock_c: +320 path (parameter bits 0-7), +328 next point, +32c 1
+# forwards or -1 backwards.
+ov056:021067c0 daObjEwmIceBlock_c__dtor
+ov056:02106804 daObjEwmIceBlock_c__dtorFree
+ov056:021068cc daObjEwmIceBlock_c__execute
+    10 units per frame; turns back at the ends unless the path is closed.
+ov056:02108168 ConstructEwmIceBlockFiles
+    Static objects: two files.

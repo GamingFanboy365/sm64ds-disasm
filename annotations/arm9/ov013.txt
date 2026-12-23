@@ -1,0 +1,21 @@
+# Level 5 (castle_2f): what only this level has.
+
+# daObjClockHuriko_c: The pendulum: +90 its angle, +124 speed.
+ov013:02106858 daObjClockHuriko_c__updateModel
+ov013:021068c8 daObjClockHuriko_c__execute
+    Speed and angle pull against each other in steps of 8; a tick at a speed
+    of 16 either way. Stands still once NextLevel is set.
+
+# daObjClock_c: A hand of the clock: +90 its angle, +124 0 the hour hand
+# (CLOCK_SHORT), 1 the minute hand.
+ov013:02106a50 daObjClock_c__updateModel
+ov013:02106aec daObjClock_c__execute
+    Turns by a step from a table until NextLevel is set. From then on the hour
+    hand writes one of four numbers to 02097314, by the quarter it points to
+    (3 at the top, 0, 2, 1 going round), as long as its area is shown.
+ov013:02106ccc ClockHandSpeeds
+ov013:02106cd0 ClockHandModels
+ov013:02106cd8 ConstructClockHurikoFiles
+    Static objects: one file.
+ov013:02106d18 ConstructClockFiles
+    Static objects: two files.

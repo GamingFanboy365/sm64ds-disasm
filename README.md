@@ -13,14 +13,14 @@ image identical to the ROM you started from.
 <!-- progress:begin -->
 | Version | Rebuilds identically | Files with an extractor | Functions named | Count | Main program | Overlays | ARM7 |
 |---|---|---:|---|---:|---:|---:|---:|
-| USA | yes | 99.8 % | `##############......` 74.0 % | 9061 of 12238 | 75.7 % | 70.7 % | 98.9 % |
-| Japan | yes | 99.8 % | `##############......` 73.8 % | 9045 of 12244 | 75.4 % | 70.6 % | 98.8 % |
-| USA / Australia, revision 1 | yes | 99.8 % | `##############......` 73.7 % | 9029 of 12246 | 75.3 % | 70.4 % | 98.8 % |
-| Japan, revision 1 | yes | 99.8 % | `##############......` 73.6 % | 9027 of 12251 | 75.1 % | 70.4 % | 98.8 % |
-| USA kiosk demo | yes | 99.8 % | `##############......` 73.5 % | 9022 of 12261 | 74.7 % | 70.4 % | 98.8 % |
-| Europe | yes | 99.9 % | `##############......` 73.4 % | 9018 of 12275 | 74.7 % | 70.3 % | 98.8 % |
-| China | yes | 99.9 % | `##############......` 73.1 % | 8970 of 12257 | 73.9 % | 70.1 % | 98.8 % |
-| Korea | yes | 99.8 % | `#############.......` 68.4 % | 6849 of 10004 | 73.4 % | 61.5 % | 98.8 % |
+| USA | yes | 99.8 % | `#################...` 86.5 % | 10610 of 12261 | 98.4 % | 80.6 % | 98.9 % |
+| Japan | yes | 99.8 % | `#################...` 86.2 % | 10584 of 12267 | 97.8 % | 80.5 % | 98.8 % |
+| USA / Australia, revision 1 | yes | 99.8 % | `#################...` 86.2 % | 10581 of 12269 | 97.7 % | 80.5 % | 98.8 % |
+| Japan, revision 1 | yes | 99.8 % | `#################...` 86.1 % | 10579 of 12274 | 97.4 % | 80.5 % | 98.8 % |
+| USA kiosk demo | yes | 99.8 % | `#################...` 86.0 % | 10572 of 12284 | 96.9 % | 80.5 % | 98.8 % |
+| Europe | yes | 99.9 % | `#################...` 85.9 % | 10564 of 12298 | 96.7 % | 80.3 % | 98.8 % |
+| China | yes | 99.9 % | `#################...` 85.6 % | 10521 of 12280 | 96.0 % | 80.3 % | 98.8 % |
+| Korea | yes | 99.8 % | `################....` 83.0 % | 8325 of 10026 | 95.6 % | 74.2 % | 98.8 % |
 <!-- progress:end -->
 
 Measured by `tools/progress.py`, never by hand. Names are written for the USA
@@ -60,6 +60,7 @@ The files go to `build/assets/<release>/`. See `docs/` for the formats.
 - [The releases compared](docs/releases.md)
 - [Left over in the ROM](docs/unused.md): stage select, crash screen, test
   levels, objects nobody creates
+- [Slips in the program](docs/bugs.md)
 
 ## License
 
