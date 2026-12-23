@@ -104,6 +104,99 @@ The title screen is a machine of numbered steps in overlay 7. Steps 2 and 3
 (ov007:020a88f4, empty, and ov007:020a88d0, which makes the title shrink) exist,
 but no code was found that selects them.
 
+## Variants of objects
+
+Some objects read a parameter for which a second behaviour exists, but no level
+and no code uses that value (the same in all releases):
+
+- **Koopas and shells.** An odd parameter gives a koopa the red model and a red
+  shell (ov062:0210e960); shells have the same switch (ov102:02142650). All
+  koopas in the levels have the parameter 0. So `nokonoko_red.bmd` and
+  `shell_red.bmd` are never loaded.
+- **Rolling boxes on a path** (`ONIMASU`, ov092:02127300). The boxes in the
+  desert use the ways 0 to 2, which are fixed lists of steps. Way 3 follows a
+  path of the level; only the boxes of test level 41 have it.
+- **Power flower** (`POWER_UP_ITEM`, ov002:020b04d8). With parameter 1, Mario
+  would get what the feather gives him instead of being blown up.
+
+## Free flight of the player
+
+One state of the player (ov002:0210587c, functions ov002:020c1388 and
+ov002:020c12ac) moves the character through the air without collision: the
+stick for the direction, B up, A down, X back to walking. The program asks in
+two places whether this state is on, but nothing ever switches to it. Not
+tested.
+
+## Files
+
+For all of these the whole program was searched: numbers in calls, tables, file
+handles and path strings.
+
+25 files are mentioned nowhere (in `us`):
+
+- `eyekun_l_dead.bca`, `eyekun_r_dead.bca`, `moray_turn.bca`
+- `obj_door0_star5.bmd`, `power_up_item.bmd`, and four files of a red "?"
+  switch, `hatena_red_switch`
+- `d_2d_nintendo_logo_nsc.bin`, `d_2d_mg_bg_pause_ncl.bin`,
+  `d_2d_battle_framework_course_select_U_nsc.bin`, and
+  `d_2d_battle_upr_course_player_selsect_ncg.bin` with its twin in an archive
+- ten pictures or tile maps for minimaps of the castle, the Bowser levels and
+  Tiny-Huge Island
+- the message file of the other language, `msg_data_jpn.bin`
+
+22 more have a handle that is prepared at the start and never used, among them
+`kuribo__low_model.bmd`, `b_mario_body.bmd`, `b_mario_head_cap.bmd`, `win.bca`,
+`lose.bca`, `peach_wait.btp`, the `entry_wait` and `entry_reply` animations of
+the characters, and `ct_mecha_obj08b.bmd`.
+
+`peach_run`, `peach_wait`, `peach_walk`, `peach_jump`, `peach_jump_loop` and
+`peach_jump_end` (`.bca`) belong to the object type `PEACH_PRINCESS`, which is
+never created.
+
+The textures `wario_eye_4` (both heads of Wario) and `peach_eye_3`, `5` and `6`
+(`peach_low.bmd`) are in no material that is drawn and in no texture animation.
+
+The other releases have the same files left over; `jp` and `jp1` have the other
+language's versions of two of them, and `eu`, `cn` and `kr` have more (33, 34
+and 73 that are mentioned nowhere).
+
+## Messages
+
+Numbers in the message file that no object, script, table or function asks for
+(`us`), with what they are about:
+
+| message | about |
+|---|---|
+| 0x5-0xb, 0x15 | parts of the ending speech, a version for Yoshi alone |
+| 0x2c, 0x2f, 0x7c | three signs |
+| 0xb3 | somebody afraid of a monster |
+| 0xdb | what Big Boo says to Mario; the table has 0xeb instead |
+| 0x164-0x166 | ghost voices, one calls Luigi |
+| 0x175, 0x176 | Yoshi's controls |
+| 0x18a | whether to save and go to the title |
+| 0x194, 0x195 | finding a green and a yellow cap |
+| 0x21e | a name for the star for 100 coins |
+| 0x21f-0x223 | notices that a part of the castle has opened |
+| 0x23c, 0x23e, 0x242, 0x243, 0x245, 0x248 | instructions for minigames, replaced by others |
+| 0x2a7-0x2ae | wireless play |
+| 0x2b5, 0x2b6 | touching to start, going back to the title |
+| 0x2bb-0x2bd, 0x2c1-0x2c6 | versus mode |
+
+More than 40 others are blank.
+
+## Sound
+
+Of the 83 sequences, number 69 (`NCS_BGM_VOCAL`) is never started. All music
+goes through main:02011c98, and none of its callers can have this number.
+
+## Minigames
+
+- **`dScMgSound_c`:** there are thirteen ways for the notes to move (table
+  ov006:0213b3c0), but a new note always gets the first one (ov006:02114dc8).
+- **`dScMgSmartball_c`:** the game keeps separate counts for one to four lines
+  filled by the same ball, but always counts a line as a single one
+  (ov006:021087dc). The bonus for more never appears.
+
 ## Functions without a caller
 
 - **main:0206b9ec and main:0206b9f4** look like cache operations, but use the
