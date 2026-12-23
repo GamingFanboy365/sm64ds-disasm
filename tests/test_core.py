@@ -12,6 +12,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import synthetic    # noqa: E402  (also makes tools/ importable)
+import analyze  # noqa: E402
 import arm          # noqa: E402
 import blz          # noqa: E402
 import lz77         # noqa: E402
@@ -109,6 +110,43 @@ class Decoder(unittest.TestCase):
     def test_thumb(self):
         for v5 in (True, False):
             self.check(range(0x10000), True, v5)
+
+
+class Switches(unittest.TestCase):
+    """Branch tables, in every form of the bounds check."""
+
+    def cases(self, check, entries):
+        # check, `b out`, the table, one `mov r0, #n; bx lr` per entry, out.
+        out = len(check) + 1 + entries * 3
+        words = list(check)
+        words.append(0xEA000000 | (out - len(words) - 2))
+        for i in range(entries):
+            words.append(0xEA000000 | (len(check) + 1 + entries + 2 * i
+                                       - len(words) - 2))
+        for i in range(entries):
+            words += [0xE3A00000 | i, 0xE12FFF1E]
+        words.append(0xE12FFF1E)
+        return struct.pack("<%dI" % len(words), *words)
+
+    def check(self, words, entries):
+        data = self.cases(words, entries)
+        module = analyze.Module("m", 0x2000000, data)
+        self.assertTrue(module.add(0x2000000, False))
+        table = 0x2000000 + 4 * len(words) + 4
+        self.assertEqual(module.tables, {table: entries})
+        self.assertNotIn(0, [module.kind(a) for a in
+                             range(0x2000000, 0x2000000 + len(data), 4)])
+
+    def test_unsigned(self):
+        self.check([0xE3500004, 0x908FF100], 5)     # cmp r0, #4; addls
+
+    def test_signed(self):
+        # cmp ip, #5; bgt out; cmp ip, #0; addge pc, pc, ip, lsl #2
+        self.check([0xE35C0005, 0xCA000014, 0xE35C0000, 0xA08FF10C], 6)
+
+    def test_range(self):
+        # cmp r1, #0x8d; bgt out; subs r0, r1, #0x8a; addpl pc, ...
+        self.check([0xE351008D, 0xCA00000E, 0xE251008A, 0x508FF100], 4)
 
 
 class Image(unittest.TestCase):

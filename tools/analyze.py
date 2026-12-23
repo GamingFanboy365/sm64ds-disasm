@@ -101,7 +101,7 @@ class Module:
                         calls[pc] = ref, thumb
                     else:
                         calls[pc] = ref, thumb
-                elif not thumb and text.startswith("add") and " pc, pc, r" in text:
+                elif not thumb and text.startswith("add") and " pc, pc, " in text:
                     # Jump table made of branches, bounds check in front.
                     count = self.table_size(pc, text)
                     if count:
@@ -120,13 +120,44 @@ class Module:
         return seen, lits, edges, calls, loads
 
     def table_size(self, pc, text):
-        """Entries of the branch table behind `addls pc, pc, rN, lsl #2`."""
-        for back in range(4, 32, 4):
+        """Entries of the branch table behind `add<cond> pc, pc, rN, lsl #2`.
+
+        The bounds check in front has one of these forms:
+            cmp rN, #max                                    addls pc, ...
+            cmp rN, #max;  bgt ..;  cmp rN, #0              addge pc, ...
+            cmp rM, #max;  bgt ..;  subs rN, rM, #min       addpl pc, ...
+        """
+        word = self.word(pc)
+        cond, reg, low, start = word >> 28, word & 15, 0, 4
+        if cond in (0xA, 0x5):
+            for back in range(4, 20, 4):
+                if pc - back < self.base:
+                    return 0
+                word = self.word(pc - back)
+                if cond == 0xA and word & 0x0FFF0FFF == 0x03500000 | reg << 16:
+                    break
+                if cond == 0x5 and word & 0x0FF0F000 == 0x02500000 | reg << 12:
+                    low, reg = _immediate(word), word >> 16 & 15
+                    break
+            else:
+                return 0
+            start = back + 4
+        for back in range(start, 32 + start, 4):
             if pc - back < self.base:
                 break
             word = self.word(pc - back)
-            if word & 0x0FF00000 == 0x03500000:
-                return (word & 0xFFF) + 1
+            if word & 0x0FF00000 != 0x03500000:
+                continue
+            if cond not in (0xA, 0x5):
+                return _immediate(word) + 1
+            if word >> 16 & 15 == reg:
+                count = _immediate(word) - low + 1
+                # Not a proven bound, so the entries must look the part.
+                good = 0
+                while good < count and pc + 12 + 4 * good <= self.end \
+                        and self.word(pc + 8 + 4 * good) >> 24 == 0xEA:
+                    good += 1
+                return good
         return 0
 
     def commit(self, start, thumb, result):
@@ -269,6 +300,12 @@ class Module:
         """End of the last function that something refers to."""
         at = max(self.map.rfind(bytes((k,))) for k in (ARM, THUMB, LITERAL))
         return self.base + (at + 1) * 2
+
+
+def _immediate(word):
+    """The constant in a data processing instruction."""
+    value, turn = word & 0xFF, (word >> 8 & 15) * 2
+    return (value >> turn | value << 32 - turn) & 0xFFFFFFFF
 
 
 CONDS = ("eq", "ne", "hs", "lo", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt",
