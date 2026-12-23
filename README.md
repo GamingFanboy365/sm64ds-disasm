@@ -15,12 +15,12 @@ image identical to the ROM you started from.
 |---|---|---:|---:|
 | **ROMs rebuilt identically** | `####################` | 100.0 % | 8 of 8 |
 | **Files with an extractor** | `###################.` | 99.8 % | 1831 of 1833 |
-| **Functions named** | `#####...............` | 25.6 % | 3148 of 12285 |
-| - main program | `######..............` | 32.9 % | 1029 of 3119 |
-| - overlays | `#####...............` | 25.5 % | 2119 of 8298 |
+| **Functions named** | `#######.............` | 36.5 % | 4490 of 12285 |
+| - main program | `##############......` | 74.0 % | 2309 of 3119 |
+| - overlays | `#####...............` | 26.2 % | 2181 of 8298 |
 | - ARM7 | `....................` | 0.0 % | 0 of 868 |
-| Named or placed in a class | `#####...............` | 29.4 % | 3616 of 12285 |
-| Bytes of code in named functions | `####................` | 24.0 % | 581656 of 2413608 |
+| Named or placed in a class | `#######.............` | 38.9 % | 4786 of 12285 |
+| Bytes of code in named functions | `######..............` | 31.0 % | 749024 of 2413608 |
 <!-- progress:end -->
 
 Measured in the USA release by `tools/progress.py`, never by hand. A function
@@ -53,6 +53,12 @@ python3 tools/sound.py roms/us.nds      # music as MIDI, samples as WAV, banks, 
 ```
 
 The files go to `build/assets/<release>/`. See `docs/` for the formats.
+
+## Findings
+
+- [The releases compared](docs/releases.md)
+- [Left over in the ROM](docs/unused.md): stage select, crash screen, test
+  levels, objects nobody creates
 
 ## License
 
