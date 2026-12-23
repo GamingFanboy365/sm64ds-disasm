@@ -21,14 +21,14 @@ ARM9 functions, by `python3 tools/match.py A B`:
 
 | | identical | changed | only in the first | only in the second |
 |---|---:|---:|---:|---:|
-| `us` to `jp` | 11014 | 324 | 32 | 38 |
-| `us` to `us1` | 10929 | 406 | 35 | 43 |
-| `jp` to `jp1` | 11178 | 193 | 5 | 12 |
-| `us1` to `jp1` | 11265 | 110 | 3 | 8 |
-| `us1` to `demo` | 11268 | 98 | 12 | 27 |
-| `us1` to `eu` | 10805 | 549 | 24 | 53 |
-| `eu` to `cn` | 11009 | 335 | 63 | 45 |
-| `eu` to `kr` | 8090 | 978 | 2339 | 68 |
+| `us` to `jp` | 11036 | 325 | 32 | 38 |
+| `us` to `us1` | 10951 | 407 | 35 | 43 |
+| `jp` to `jp1` | 11201 | 193 | 5 | 12 |
+| `us1` to `jp1` | 11288 | 110 | 3 | 8 |
+| `us1` to `demo` | 11291 | 98 | 12 | 27 |
+| `us1` to `eu` | 10828 | 549 | 24 | 53 |
+| `eu` to `cn` | 11032 | 335 | 63 | 45 |
+| `eu` to `kr` | 8112 | 978 | 2340 | 68 |
 
 ## The first USA release
 

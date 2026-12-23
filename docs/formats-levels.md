@@ -107,8 +107,10 @@ together.
 ### Kinds 2 and 3: path nodes and paths, 6 bytes each
 
 A node is a position. A path is u16 first node, u8 number of nodes, then three
-bytes: 0x03 is 255 everywhere, 0x04 is unknown, 0x05 has a flag in bit 7 and
-an unknown value below it. The program keeps only the address of the nodes
+bytes: 0x03 is 255 everywhere. 0x04 is used by the camera: how far the player
+may move before it follows, 255 for no limit. 0x05 has a flag in bit 7 for a
+closed path, whose last node leads back to the first (0x2038edc); the bits
+below are a height for the camera in units of 16. The program keeps only the address of the nodes
 and ignores their number in the list entry, though it is right in every level.
 
 ### Kind 4: views, 14 bytes

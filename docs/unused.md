@@ -125,7 +125,7 @@ One state of the player (ov002:0210587c, functions ov002:020c1388 and
 ov002:020c12ac) lets the character fly: the control pad for the direction, B up,
 A down, X back to walking. The program asks in two places whether this state is
 on, but nothing ever switches to it. Tested by putting it in place of another
-state (main argument of ov002:020d9878) in front of the castle: it works as
+state (r1 of ov002:020d9878) in front of the castle: it works as
 described, and the ground still stops the way down.
 
 ## Files
