@@ -1,0 +1,24 @@
+# Names for the slots of virtual tables: class, offset (hex), name.
+# They apply to the class and everything derived from it.
+#
+# fBase_c: four phases, each run by RunPhase(object, main, before, after) at
+# 02041d64. "before" may veto the phase by returning 0; "after" learns how it
+# went (0 vetoed, 1 failed, 2 done, 3 main returned -1).
+fBase_c 00 create
+fBase_c 04 createBefore
+fBase_c 08 createAfter
+fBase_c 0c remove
+fBase_c 10 removeBefore
+fBase_c 14 removeAfter
+fBase_c 18 execute
+fBase_c 1c executeBefore
+fBase_c 20 executeAfter
+fBase_c 24 draw
+fBase_c 28 drawBefore
+fBase_c 2c drawAfter
+fBase_c 30 removeRequested
+fBase_c 34 makeHeap
+fBase_c 38 makeFixedHeap
+fBase_c 3c fillHeap
+fBase_c 40 dtor
+fBase_c 44 dtorFree

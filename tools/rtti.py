@@ -22,6 +22,7 @@ it. A function is named after the highest class that has it in that slot.
 """
 
 import argparse
+import bisect
 import collections
 import json
 import os
@@ -110,6 +111,7 @@ def find(release):
                 bases.append((m.word(at), (offset >> 8) - (offset >> 31 << 24)))
             else:
                 cls.bases = bases
+    profiles = {addr for _, _, addr in profile_table(release)[0]}
     for (name, info), cls in classes.items():
         m = cls.module
         for at in index[name].get(info, ()):
@@ -121,7 +123,7 @@ def find(release):
                 continue
             slots, pos = [], at + 4
             while pos + 4 <= m.end:
-                if slots and pos in index[name]:
+                if slots and (pos in index[name] or pos in profiles):
                     break                   # something else starts here
                 value = m.word(pos)
                 if value == 0 and slots and function(release, m, m.word(pos + 4) if
@@ -219,11 +221,127 @@ def names(release, classes=None, given=None):
                     for base in line:
                         slot = slot or given.get((base.name, i * 4))
                 out[key] = "%s__%s%s" % (title(cls), slot or "v%02x" % (i * 4), suffix)
+    for key, name in creators(release, classes, title, set(owned)).items():
+        out.setdefault(key, name)
     # A function that sits in different slots (an empty one shared by the
     # linker or the programmer) says nothing about a single slot.
     for key, uses in owned.items():
         if len(uses) > 1:
             del out[key]
+    return out
+
+
+def text(module, addr):
+    """The C string at addr, or None."""
+    at = addr - module.base
+    if not 0 <= at < len(module.data):
+        return None
+    end = module.data.find(b"\0", at)
+    raw = module.data[at:end] if 0 < end - at < 64 else b""
+    return raw.decode("ascii") if raw and all(32 < c < 127 for c in raw) else None
+
+
+def profile_table(release):
+    """The main program has a table with a pointer to the profile of every
+    kind of object and, after it, one with their names, closed by END_OF.
+    Returns [(index, name, profile address)] and the addresses of both."""
+    main = release.modules[0]
+    last = main.data.find(b"\0END_OF\0")
+    if last < 0:
+        return [], None, None
+    pointer = main.data.find(struct.pack("<I", main.base + last + 1))
+    if pointer < 0 or pointer % 4:
+        return [], None, None
+    names, at = [], main.base + pointer - 4
+    while text(main, main.word(at)):
+        names.insert(0, text(main, main.word(at)))
+        at -= 4
+    table = at + 4 - 4 * len(names)
+    return ([(i, name, main.word(table + 4 * i)) for i, name in enumerate(names)],
+            table, at + 4)
+
+
+def plain(name):
+    return name.replace("_", "").lower()
+
+
+def creators(release, classes, title, methods):
+    """The functions that make objects, and the profiles that point to them.
+
+    A profile starts with a pointer to the function; two halfwords follow, the
+    priorities the base class constructor copies into the execute and the draw
+    list. The function is named after the most derived class whose virtual
+    table it stores. Overlays share addresses, so an entry of the profile
+    table counts only where an overlay has a function that stores a virtual
+    table of an fBase_c class there; where two have, the names decide. Classes with several profiles get
+    the profile's name added."""
+    tables = {}
+    for cls in classes.values():
+        line = chain(release, classes, cls)
+        if line[-1].name == "fBase_c" and len(line) > 1:
+            for table, offset, _ in cls.vtables:
+                if offset == 0:
+                    tables[cls.module.name, table] = cls, len(line)
+    makers = {}
+    for m in release.modules:
+        starts = sorted(m.starts)
+        for pc, literal in m.loads.items():
+            value = m.word(literal)
+            owner = release.owner(value, m)
+            found = tables.get((owner.name, value)) if owner is not None else None
+            if found:
+                key = m.name, starts[bisect.bisect_right(starts, pc) - 1]
+                if key not in methods and found[1] > makers.get(key, (None, 0))[1]:
+                    makers[key] = found
+    profiles, table, name_table = profile_table(release)
+    # Some leave the tables to a constructor of their own.
+    entries = {addr for _, _, addr in profiles}
+    outer = {}
+    for m in release.modules:
+        starts = sorted(m.starts)
+        wanted = {m.word(a) for a in entries if a % 4 == 0 and a in m and a + 4 <= m.end}
+        for pc, (target, _) in m.calls.items():
+            key = m.name, starts[bisect.bisect_right(starts, pc) - 1]
+            owner = release.owner(target, m)
+            if key[1] in wanted and key not in makers and owner is not None:
+                found = makers.get((owner.name, target))
+                if found and found[1] > outer.get(key, (None, 0))[1]:
+                    outer[key] = found
+    makers.update(outer)
+    out, uses = {}, collections.defaultdict(list)
+    shared = []
+    for _, name, addr in profiles:
+        fits = []
+        for m in release.modules:
+            if addr % 4 == 0 and addr in m and addr + 8 <= m.end:
+                owner = release.owner(m.word(addr), m)
+                order = m.word(addr + 4)    # two priorities, both small
+                if owner is not None and (owner.name, m.word(addr)) in makers \
+                        and order & 0xffff < 0x200 and order >> 16 < 0x200:
+                    fits.append((m, (owner.name, m.word(addr))))
+        shared.append((name, addr, fits))
+    taken = set()
+    for final in (False, True):
+        for name, addr, fits in shared:
+            if name in taken:
+                continue
+            left = [f for f in fits if (f[0].name, addr) not in out]
+            if len(fits) > 1:       # two overlays: the names must agree
+                same = [f for f in left if plain(name) in plain(makers[f[1]][0].name)]
+                left = same or (left if final else [])
+            if len(left) == 1:
+                taken.add(name)
+                out[left[0][0].name, addr] = "profile_" + name
+                key = left[0][1]
+                uses[makers[key][0].info, key[0]].append((name, key))
+    for users in uses.values():
+        for name, key in users:
+            cls = title(makers[key][0])
+            alone = len({k for _, k in users}) == 1
+            out[key] = cls + "__new" + ("" if alone else "_" + name)
+    if table:
+        out["main", table] = "profiles"
+        out["main", name_table] = "profile_names"
     return out
 
 
@@ -233,6 +351,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("rom")
     parser.add_argument("--class", dest="cls", help="show one class with its slots")
+    parser.add_argument("--profiles", action="store_true",
+                        help="list the kinds of objects and their classes")
     parser.add_argument("--json", help="write everything to a file")
     args = parser.parse_args()
     with open(args.rom, "rb") as f:
@@ -247,6 +367,18 @@ def main():
                              "functions": [v and "%08x" % v for v in s]}
                             for a, o, s in c.vtables]}
                 for c in classes.values()], f, indent=1)
+    if args.profiles:
+        named = names(release, classes)
+        for index, name, addr in profile_table(release)[0]:
+            where = [m for m in release.modules
+                     if named.get((m.name, addr)) == "profile_" + name]
+            maker = "?"
+            if where:
+                owner = release.owner(where[0].word(addr), where[0])
+                maker = named[owner.name, where[0].word(addr)].split("__new")[0]
+            print("%3d %-24s %-6s %08x  %s" % (
+                index, name, where[0].name if where else "?", addr, maker))
+        return
     if args.cls:
         named = names(release, classes)
         for c in classes.values():

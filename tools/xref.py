@@ -51,7 +51,8 @@ class View:
                 with open(temporary, "wb") as f:
                     pickle.dump(self.release, f)
                 os.replace(temporary, cache)
-        names, notes = annotations.load(self.release_name, side)
+        names, notes = annotations.all_names(
+            self.release_name, side, self.release)
         self.writer = disasm.Writer(self.release, disasm.Names(names), notes,
                                     registers.ARM9 if side == "arm9" else registers.ARM7)
         self.modules = {m.name: m for m in self.release.modules}

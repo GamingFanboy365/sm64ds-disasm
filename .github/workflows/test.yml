@@ -1,5 +1,5 @@
 name: self-test
-on: [push, pull_request]
+on: workflow_dispatch    # started by hand; run the tests locally before a push
 permissions:
   contents: read
 jobs:

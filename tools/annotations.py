@@ -140,6 +140,18 @@ def load(release, side, root=ROOT):
     return names, comments
 
 
+def all_names(release_name, side, release):
+    """Class names found in the program itself, overruled by annotations."""
+    names, comments = load(release_name, side)
+    if side == "arm9":
+        import rtti
+        taken = set(names.values())
+        for key, name in rtti.names(release).items():
+            if key not in names and name not in taken:
+                names[key] = name
+    return names, comments
+
+
 def port_one(release):
     import match
     lines, lost = [], []

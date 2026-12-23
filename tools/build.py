@@ -118,7 +118,7 @@ def build(path, pool, out=None):
             ("arm9", program.analyze_arm9, "arm946e-s", registers.ARM9),
             ("arm7", program.analyze_arm7, "arm7tdmi", registers.ARM7)):
         release = analyse(rom)
-        names, notes = annotations.load(release_name, side)
+        names, notes = annotations.all_names(release_name, side, release)
         writer, files = source_files(release, os.path.join(folder, side), regs,
                                      notes, disasm.Names(names))
         jobs += [(p, cpu) for m in release.modules for p in files[m.name]]
