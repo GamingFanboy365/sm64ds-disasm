@@ -80,6 +80,7 @@ def files(release_name):
     done = sum(1 for path in names.values()
                if path.rsplit(".", 1)[-1] in CONVERTED
                or graphics2d.split_name(path)[0] in PICTURES
+               or path.endswith("_spa.bin")
                or path == "BUILDTIME"       # readable as it is
                or path.startswith("data/message/")
                and not ONLY_CODES.search(path))

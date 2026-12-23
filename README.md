@@ -13,14 +13,14 @@ image identical to the ROM you started from.
 <!-- progress:begin -->
 | Version | Rebuilds identically | Files with an extractor | Functions named | Count | Main program | Overlays | ARM7 |
 |---|---|---:|---|---:|---:|---:|---:|
-| USA | yes | 99.8 % | `###################.` 99.9 % | 12253 of 12261 | 99.7 % | 100.0 % | 99.8 % |
-| Japan | yes | 99.8 % | `###################.` 99.6 % | 12226 of 12267 | 99.1 % | 99.8 % | 99.7 % |
-| USA / Australia, revision 1 | yes | 99.8 % | `###################.` 99.6 % | 12222 of 12269 | 98.9 % | 99.8 % | 99.7 % |
-| Japan, revision 1 | yes | 99.8 % | `###################.` 99.5 % | 12220 of 12274 | 98.7 % | 99.8 % | 99.7 % |
-| USA kiosk demo | yes | 99.8 % | `###################.` 99.4 % | 12213 of 12284 | 98.2 % | 99.8 % | 99.7 % |
-| Europe | yes | 99.9 % | `###################.` 99.2 % | 12204 of 12298 | 98.0 % | 99.6 % | 99.7 % |
+| USA | yes | 99.9 % | `###################.` 99.9 % | 12253 of 12261 | 99.7 % | 100.0 % | 99.8 % |
+| Japan | yes | 99.9 % | `###################.` 99.6 % | 12226 of 12267 | 99.1 % | 99.8 % | 99.7 % |
+| USA / Australia, revision 1 | yes | 99.9 % | `###################.` 99.6 % | 12222 of 12269 | 98.9 % | 99.8 % | 99.7 % |
+| Japan, revision 1 | yes | 99.9 % | `###################.` 99.5 % | 12220 of 12274 | 98.7 % | 99.8 % | 99.7 % |
+| USA kiosk demo | yes | 99.9 % | `###################.` 99.4 % | 12213 of 12284 | 98.2 % | 99.8 % | 99.7 % |
+| Europe | yes | 100.0 % | `###################.` 99.2 % | 12204 of 12298 | 98.0 % | 99.6 % | 99.7 % |
 | China | yes | 99.9 % | `###################.` 99.0 % | 12159 of 12280 | 97.2 % | 99.6 % | 99.7 % |
-| Korea | yes | 99.8 % | `###################.` 98.7 % | 9902 of 10026 | 97.0 % | 99.5 % | 99.7 % |
+| Korea | yes | 99.9 % | `###################.` 98.7 % | 9902 of 10026 | 97.0 % | 99.5 % | 99.7 % |
 <!-- progress:end -->
 
 Measured by `tools/progress.py`, never by hand. Names are written for the USA
@@ -48,6 +48,7 @@ The result is in `build/<release>/`: `arm9/*.s` and `arm7/*.s`, linked
 python3 tools/models.py roms/us.nds     # 3D models, textures, animations, previews
 python3 tools/collision.py roms/us.nds  # collision maps as OBJ, JSON and pictures
 python3 tools/levels.py roms/us.nds     # objects, exits, paths, cameras of every level
+python3 tools/particles.py roms/us.nds  # particle effects as JSON, their textures
 python3 tools/graphics2d.py roms/us.nds # tiles, screens, sprites, fonts, palettes, minimaps
 python3 tools/text.py roms/us.nds       # all messages
 python3 tools/sound.py roms/us.nds      # music as MIDI, samples as WAV, banks, effects

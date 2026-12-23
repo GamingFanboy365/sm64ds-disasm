@@ -180,8 +180,3 @@ version 2 on Chinese and from version 3 on Korean.
 - `mg_bg_jokyu_curling1_mato_nsc`: never loaded; it draws nothing.
 - `koopa1_boss_icg`: minimap tiles without a palette or a screen. The tool
   draws them in grey.
-
-## Not done
-
-`data/DSMT/mdst_kira1_spa.bin` holds particle effects with small textures and
-is not read by this tool.
