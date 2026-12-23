@@ -18,7 +18,7 @@ ov027:02106a60 daObjSlIceBlock_c__create
 # and 80 are those of daOts_c.
 ov027:02106be4 daIDonketu_c__dtor
 ov027:02106c38 daIDonketu_c__dtorFree
-ov027:02106ca0 daIDonketu_c__chase
+ov027:02106ca0 daIDonketu_c__charge
     Walks at the player: turns for 10 frames, then goes 20 units per frame
     until frame 35.
 ov027:02106d10 daIDonketu_c__sink

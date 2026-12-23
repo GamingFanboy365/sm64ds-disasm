@@ -1,0 +1,226 @@
+# A ghost that spits, a bat, the sea animal Dossy with its cap, and the moving
+# parts of the clock level.
+
+# A state of daYurei_Mucho_c and daBasabasa_c is a pair of member functions:
+# one for the start, one for every frame.
+
+# daYurei_Mucho_c: +110 cylinder, +144 collision, +300 model, +364 shadow,
+# +3bc state, +3c0 place of its mouth, +3cc home, +3d8 phase of the bobbing,
+# +3dc shots made, +3e0 angle to turn to.
+ov065:02112b90 YureiMuchoAttack
+ov065:02112ba0 YureiMuchoPounded
+ov065:02112bb0 YureiMuchoFloat
+ov065:02112bc0 YureiMuchoFacePlayer
+ov065:0210b4e4 daYurei_Mucho_c__burst
+    Leaves its coins and is gone for good.
+ov065:0210b550 daYurei_Mucho_c__checkHits
+    Each kind of hit chooses the way it dies; a touch costs 2.
+ov065:0210b820 daYurei_Mucho_c__statePounded
+ov065:0210b888 daYurei_Mucho_c__enterPounded
+ov065:0210b8c4 daYurei_Mucho_c__stateAttack
+    Three PROPELLER_HEYHO_FIRE, one every four frames.
+ov065:0210bae8 daYurei_Mucho_c__enterAttack
+ov065:0210bb38 daYurei_Mucho_c__stateFacePlayer
+    Moves back when the player is within 500 units.
+ov065:0210bc8c daYurei_Mucho_c__enterFacePlayer
+ov065:0210bca4 daYurei_Mucho_c__stateFloat
+    At most 500 units from its home; sees a player within 1000.
+ov065:0210be08 daYurei_Mucho_c__enterFloat
+ov065:0210be7c daYurei_Mucho_c__setState
+    r1 pair of member functions; runs the first one.
+ov065:0210becc daYurei_Mucho_c__updateMatrix
+    Also the place of its mouth and the shadow.
+
+# daBasabasa_c, the bat: +110 cylinder, +144 collision, +300 model flying,
+# +364 model hanging, +3c8 shadow, +420 state, +424 home, +430 frames out of
+# sight, +434 angle to turn to, +43c flies.
+ov065:02112c20 BasabasaChase
+ov065:02112c30 BasabasaFlyAbout
+ov065:02112c40 BasabasaHang
+ov065:02112c50 BasabasaDrop
+ov065:0210c5a8 daBasabasa_c__checkHits
+    Each kind of hit chooses the way it dies; a touch costs 1.
+ov065:0210c960 daBasabasa_c__stateFlyAbout
+    Hangs at home again after 100 frames out of sight.
+ov065:0210cb0c daBasabasa_c__enterFlyAbout
+ov065:0210cb80 daBasabasa_c__stateChase
+    At most 100 frames and 1500 units from its home.
+ov065:0210cc58 daBasabasa_c__enterChase
+ov065:0210ccdc daBasabasa_c__stateDrop
+    Down to 80 units above the ground of the player.
+ov065:0210cd40 daBasabasa_c__enterDrop
+ov065:0210cde4 daBasabasa_c__stateHang
+    Until a player is within 1000 units.
+ov065:0210ce58 daBasabasa_c__enterHang
+ov065:0210cea0 daBasabasa_c__setState
+    r1 pair of member functions; runs the first one.
+ov065:0210cef0 daBasabasa_c__updateMatrix
+    Also the shadow.
+
+# daDossy_c swims round a point: +d4 its cap (DOSSY_CAP), +d8 place and +e4
+# tilt of the cap, +e6 frames until a player can climb on the head again, +e8
+# wears a cap (parameter low byte 1), +ec model, +150 seven parts of 200 (hex)
+# bytes, each a matrix and at +30 a collision (body, neck, head, arms, legs),
+# +f50 collision with the ground, +110c cylinder, +1140 one ahead of it, +1180
+# place on the head, +118c player on it, +1190 player it lifts, +1194 middle of
+# its round with the distance +11a0 and the angle +11a4, +11a6 turn per frame,
+# +11a8 +11ac how far it is pressed down, +11b0 step, +11b2 frames, +11b4
+# state (0 swims, 1 head down, 2 head up), +11b5 1 a player is on it, 2 on its
+# head.
+# daDossyCap_c: +d4 cap object of ov001, +f0 model, +140 cylinder, +174 Dossy.
+ov065:02112d3c DossyStates
+    Member functions by +11b4.
+ov065:021115d4 DossyPartBones
+ov065:021122a8 DossyPartCollisionInfos
+ov065:0210d614 DossyPart__dtor
+ov065:0210d630 daDossyCap_c__checkTaken
+    By a player who does not stand on the ground: puts an OBJ_MARIO_CAP
+    before him. 1 if so.
+ov065:0210d7a4 daDossy_c__updatePartCollisions
+    Only while it is in view. 1 if it is not.
+ov065:0210d840 daDossy_c__stateHeadUp
+    Lifts the player who stands on the head.
+ov065:0210d924 daDossy_c__stateHeadDown
+    Dips once. Waits until a player is on the head or has gone 500 units
+    away.
+ov065:0210db90 daDossy_c__stateSwim
+    2000 units from the middle; ahead where the player looks if one rides
+    it.
+ov065:0210dd94 daDossy_c__updateParts
+    Matrices and collisions, and the places on the head.
+ov065:0210e1a8 daDossyCap_c__updateMatrix
+ov065:0210e220 daDossy_c__updateMatrix
+ov065:0210e76c daDossyCap_c__isThere
+    1 if it is shown.
+ov065:0210eac8 daDossy_c__noteLandingOnHead
+    r1 actor.
+ov065:0210eaf0 daDossy_c__noteLanding
+    r1 actor.
+ov065:0210eb18 daDossy_c__onLandingOnHead
+    These two jump to the two above.
+ov065:0210eb2c daDossy_c__onLanding
+ov065:0210ec18 DossyPart__ctor
+
+# The parts of the clock. The byte 02097314 is the speed the clock had when the
+# level was entered: 0 slow, 1 fast, 2 changing at random, 3 stopped.
+
+# daObjCtRotateBlock_c, a block that jumps and turns: +320 second model, +370
+# height of the jump, +374 counter, +376 step, +377 1 for CT_MECHA02, +378
+# angle to turn to, +37a stands across an edge, +37c height of the floor, +380
+# shadow.
+ov065:02112510 RotateBlockInfos
+    Model, collision, collision info for each of the two.
+ov065:021124e4 RotateBlockDelays
+    By the speed of the clock.
+ov065:021124e8 RotateBlockAngles
+ov065:0210ecf0 daObjCtRotateBlock_c__enqueueShadow
+ov065:0210edfc daObjCtRotateBlock_c__updateCollision
+ov065:0210ee68 daObjCtRotateBlock_c__updateMatrix
+
+# daObjCtMecha03_c, the pendulum: +31e direction, +320 acceleration, +322
+# angle, +324 speed, +326 frames until the sound, +328 frames to wait, +32c
+# height of the floor, +330 shadow.
+ov065:0211160c PendulumAccelerations
+    By the speed of the clock.
+ov065:0210f544 daObjCtMecha03_c__enqueueShadow
+ov065:0210f670 daObjCtMecha03_c__updateMatrix
+
+# daObjCtMecha04_c, a conveyor belt: +320 texture animation, +334 shadow, +38c
+# speed, +390 speed wanted, +394 height of the floor, +398 sound, +39c counter,
+# +39e 1 for the small one.
+ov065:021126d4 ConveyorInfos
+    Model, collision, collision info for each of the two.
+ov065:02111614 ConveyorSpeeds
+    By the speed of the clock.
+ov065:0210faac daObjCtMecha04_c__enqueueShadow
+ov065:0210ff94 daObjCtMecha04_c__carry
+    r1 actor on it: moves it along.
+ov065:02110028 daObjCtMecha04_c__onLanding
+    Jumps to the one above.
+
+# daObjCtMecha05_c, which comes out of the wall: +320 home, +32c how far it is
+# out, +330 the same before, +334 counter, +336 step, +338 height of the floor,
+# +33c shadow.
+ov065:02111624 PusherDelays
+    By the speed of the clock.
+ov065:021127ac PusherRandomDelays
+ov065:02110168 daObjCtMecha05_c__enqueueShadow
+ov065:021102cc daObjCtMecha05_c__goHome
+    Back in the wall, chooses the next delay.
+
+# daObjCtKaitendai_c, a turntable: +31e 1 for CT_MECHA07, +320 height of the
+# floor, +324 shadow.
+ov065:0211289c TurntableInfos
+    Model, collision, collision info for each of the two.
+ov065:02112874 TurntableSpeeds
+    By the speed of the clock.
+ov065:02110968 daObjCtKaitendai_c__enqueueShadow
+
+# daObjCtMecha08_c, a lift with stops: +320 home, +32c counter, +32e goes down.
+ov065:0211162c StopLiftSpeeds
+    Speed and delay for up and down, by the speed of the clock.
+
+# daObjCtMecha09_c, a lift: +320 lowest and +324 highest place (parameter bits
+# 0-7 times 10 units, else 500), +328 direction, +32a counter, +32c its start,
+# +330 height of the floor, +334 shadow.
+ov065:02112a60 LiftSpeeds
+    By the speed of the clock.
+ov065:021111e4 daObjCtMecha09_c__enqueueShadow
+
+ov065:0211166c ConstructYureiMuchoFiles
+    Static objects: files and tables of member functions. So are the ones
+    below.
+ov065:02111804 ConstructBasabasaFiles
+ov065:0211199c ConstructDossyFiles
+ov065:02111bb8 ConstructRotateBlockFiles
+ov065:02111cc0 ConstructPendulumFiles
+ov065:02111d2c ConstructConveyorFiles
+ov065:02111de8 ConstructPusherFiles
+ov065:02111e54 ConstructTurntableFiles
+ov065:02111f10 ConstructStopLiftFiles
+ov065:02111fc8 ConstructLiftFiles
+
+# The files, named after what they are called on the card.
+ov065:02112b40 YureiMuchoWaitAnimation
+ov065:02112b48 YureiMuchoAttackAnimation
+ov065:02112b50 YureiMuchoBallModel
+ov065:02112b58 YureiMuchoModel
+ov065:02112bd0 BasabasaFlyAnimation
+ov065:02112bd8 BasabasaModel
+ov065:02112be0 BasabasaWaitAnimation
+ov065:02112be8 BasabasaWaitModel
+ov065:02112c60 DossyModel
+ov065:02112c68 DossyLegLCollision
+ov065:02112c70 DossyHeadCollision
+ov065:02112c78 DossyArmLCollision
+ov065:02112c80 DossyBodyCollision
+ov065:02112c88 DossyHeadUpAnimation
+ov065:02112c90 DossyArmRCollision
+ov065:02112c98 DossyNeckCollision
+ov065:02112ca0 DossyLegRCollision
+ov065:02112ca8 DossyHeadDownAnimation
+ov065:02112cb0 DossySwimAnimation
+ov065:02112d54 CtMechaObj01Model
+ov065:02112d5c CtMechaObj02aModel
+ov065:02112d64 CtMechaObj02Model
+ov065:02112d6c CtMechaObj02Collision
+ov065:02112d74 CtMechaObj01Collision
+ov065:02112d7c CtMechaObj01aModel
+ov065:02112dcc CtMechaObj03Model
+ov065:02112dd4 CtMechaObj03Collision
+ov065:02112df4 CtMechaObj04sCollision
+ov065:02112dfc CtMechaObj04lModel
+ov065:02112e04 CtMechaObj04lCollision
+ov065:02112e0c CtMechaObj04sModel
+ov065:02112e44 CtMechaObj05Model
+ov065:02112e4c CtMechaObj05Collision
+ov065:02112e6c CtMechaObj07Collision
+ov065:02112e74 CtMechaObj07Model
+ov065:02112e7c CtMechaObj06Collision
+ov065:02112e84 CtMechaObj06Model
+ov065:02112ebc CtMechaObj08aCollision
+ov065:02112ec4 CtMechaObj08bModel
+ov065:02112ecc CtMechaObj08aModel
+ov065:02112ed4 CtMechaObj08bCollision
+ov065:02112f0c CtMechaObj09Collision
+ov065:02112f14 CtMechaObj09Model

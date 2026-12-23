@@ -1,0 +1,130 @@
+# The spider, the eye that follows the player and its beam, and the coffin.
+
+# daSpd_c, the spider: +d4 model, +138 shadow, +160 cylinder, +194 collision,
+# +380 state, +384 home with the angle +3a6, +390 place where it came down,
+# +39c number of the state, +3a0 distance it will run, +3a4 angle to the
+# player, +3a8 counter, +3aa coins. With a parameter other than 0 it comes down
+# when a player is near, and comes back (without coins) after it was beaten.
+ov071:021184e8 SpiderStates
+    Two member functions each: 0 hidden, 1 falls, 2 looks round, 3 charges,
+    4 recoils, 5 goes back, 6 in a mouth, 7 spat out, 8 kicked away.
+ov071:02114614 daSpd_c__lookForPlayer
+    Straight ahead within 1500 units: charges.
+ov071:021146a8 daSpd_c__followSlope
+    r1 collision. Stops at an edge more than 50 units deep.
+ov071:021147fc daSpd_c__checkHits
+    A touch costs 1 and makes it recoil.
+ov071:021149f8 daSpd_c__beaten
+ov071:02114a84 daSpd_c__updateMatrix
+    Also the shadow.
+ov071:02114bf4 daSpd_c__stateKicked
+ov071:02114c58 daSpd_c__enterKicked
+ov071:02114d34 daSpd_c__stateSpatOut
+    Bounces with a quarter of the speed until it lies. Floor kind 4 kills
+    it.
+ov071:02114e30 daSpd_c__enterSpatOut
+    90 units ahead of the player in +d0.
+ov071:02114fb4 daSpd_c__stateInMouth
+ov071:0211506c daSpd_c__enterInMouth
+ov071:02115084 daSpd_c__stateGoBack
+ov071:02115154 daSpd_c__enterGoBack
+ov071:021151c0 daSpd_c__stateRecoil
+ov071:02115234 daSpd_c__enterRecoil
+ov071:021152b8 daSpd_c__stateCharge
+    300 units farther than the player was.
+ov071:02115398 daSpd_c__enterCharge
+ov071:02115444 daSpd_c__stateLookRound
+    Walks in a circle.
+ov071:021154e4 daSpd_c__enterLookRound
+    Goes back instead if it is more than 1500 units away.
+ov071:02115588 daSpd_c__stateFall
+ov071:02115690 daSpd_c__enterFall
+ov071:02115714 daSpd_c__stateHidden
+    Until a player is within 1500 units.
+ov071:02115760 daSpd_c__enterHidden
+ov071:021157d8 daSpd_c__runState
+ov071:02115814 daSpd_c__startState
+ov071:0211584c daSpd_c__setState
+    r1 number.
+
+# daEykn_c, the eye (EYEKUN and EYEKUN_BOSS): +d4 model, +138 pattern of the
+# lid, +14c shadow, +174 cylinder, +1e4 state, +1e8 its number, +1ec player,
+# +1f0 size, +1f4 angle it has turned after the player, +1f8 the same while it
+# dies, +1fc how far it nods with the phase +210, +200 height of the shadow,
+# +204 +208 flames, +20c angle before, +20e speed at which it spins, +213
+# frames before the next shot, +214 step of blinking or dying, +215 counter,
+# +216 frames in which it still counts the turning, +217 star slot (the boss:
+# star number in parameter bits 0-3).
+ov071:021185c8 EyekunStates
+    Two member functions each: 0 turns, 1 watches, 2 dies.
+ov071:02115c6c daEykn_c__isDizzy
+    1 once the player has led it round for one and a half turns without a
+    stop.
+ov071:02115dc0 daEykn_c__blink
+    Twice; 1 at the end.
+ov071:02115f28 daEykn_c__resetBlink
+ov071:02115f80 daEykn_c__startBlink
+    1 if it was not blinking yet.
+ov071:02115fa8 daEykn_c__lookForPlayer
+    Straight ahead within 1500 units with nothing between.
+ov071:02116074 daEykn_c__checkHits
+    Fire and flags 2000 and 4000 (hex) kill it; a touch costs 2.
+ov071:021161f0 daEykn_c__updateMatrix
+    Also the shadow.
+ov071:02116290 daEykn_c__stateDie
+    Spins, shrinks and leaves a blue coin, the boss a star.
+ov071:0211666c daEykn_c__enterDie
+ov071:02116740 daEykn_c__stateWatch
+    An EYEKUN_BEAM after two blinks when the player does not move sideways.
+ov071:02116a54 daEykn_c__enterWatch
+ov071:02116a8c daEykn_c__stateTurn
+ov071:02116ad0 daEykn_c__enterTurn
+    Goes on in the direction it was turning.
+ov071:02116b20 daEykn_c__runState
+ov071:02116b5c daEykn_c__startState
+ov071:02116b94 daEykn_c__setState
+    r1 number.
+
+# daEyBm_c, the beam: +d4 shadow, +fc cylinder, +13c collision, +328 +32c
+# effects, +330 frames left (150).
+ov071:021185f8 EyekunBeamCylinderOffset
+ov071:02117068 daEyBm_c__burst
+ov071:021170b0 daEyBm_c__checkGround
+    r1 collision. Bursts at the ground or a wall.
+ov071:02117104 daEyBm_c__checkHits
+    Costs the player 1.
+ov071:021171cc daEyBm_c__updateMatrix
+    Also the shadow.
+
+# daObjCasket_c: +320 state, +324 counter, +326 turn per frame, +328 frames.
+# With 1 in the low byte of the parameter it never moves.
+ov071:0211840c CasketClosed
+    Member functions: start, every frame.
+ov071:02118420 CasketOpen
+ov071:021175e0 daObjCasket_c__updateMatrix
+ov071:02117628 daObjCasket_c__stateOpen
+    Stands up, trembles in the last 30 of 60 frames.
+ov071:021176f4 daObjCasket_c__enterOpen
+ov071:0211771c daObjCasket_c__stateClosed
+    Falls back; rises when a player is within 300 units of its middle.
+ov071:02117910 daObjCasket_c__enterClosed
+ov071:02117928 daObjCasket_c__setState
+    r1 number.
+ov071:02117974 daObjCasket_c__runState
+
+ov071:02117c0c ConstructSpiderFiles
+    Static objects: files and tables of member functions. So are the three
+    below.
+ov071:02117e24 ConstructEyekunFiles
+ov071:02117f78 ConstructEyekunBeamOffset
+ov071:02117fc0 ConstructCasketFiles
+
+# The files, named after what they are called on the card.
+ov071:021184c0 SpiderModel
+ov071:021184c8 SpiderWalkAnimation
+ov071:02118578 EyekunClosePattern
+ov071:02118580 EyekunOpenPattern
+ov071:02118588 EyekunDeadAnimation
+ov071:02118590 EyekunModel
+ov071:02118610 CasketModel
+ov071:02118618 CasketCollision

@@ -1,0 +1,240 @@
+# Holhei, the one that throws the player; the Koopa troopas, their race and
+# its flag; Jango the bird.
+
+# A state of daHolhei_c and daJango_c is a pair of member functions: one for
+# the start, one for every frame.
+
+# daHolhei_c: +110 cylinder, +144 collision, +300 model, +364 state, +368
+# shadow, +3c0 home, +3cc where he charges to, +3d8 last position, +3e4 stands
+# at an edge, +3e5 already struggles, +3e6 +3e8 timers, +3ec sound, +3f0 step,
+# +3f4 angle to turn to, +3f8 player who carries him or is carried, +3fc
+# matrix of his hands, +42c place in the arms of the player.
+ov062:02113370 HolheiGoHome
+ov062:02113380 HolheiSpin
+ov062:02113390 HolheiCharge
+ov062:021133a0 HolheiCarried
+ov062:021133b0 HolheiThrow
+ov062:021133c0 HolheiThrown
+ov062:021133d0 HolheiPause
+ov062:021133e0 HolheiWander
+ov062:021133f0 HolheiLift
+ov062:02113400 HolheiTurnBack
+ov062:0210b4e4 daHolhei_c__checkWay
+    1 if he touches a wall, 2 if the floor is steeper than 0x1000 in his
+    direction, else 0.
+ov062:0210b570 daHolhei_c__checkHits
+    Touched from behind he is picked up, elsewhere he takes the player;
+    flag 0x10 kicks him away for good.
+ov062:0210b798 daHolhei_c__enterThrow
+ov062:0210b708 daHolhei_c__stateThrow
+    Lets the player go at frame 20.
+ov062:0210b818 daHolhei_c__enterSpin
+ov062:0210b7d4 daHolhei_c__stateSpin
+    Turns with the player for 20 to 51 frames.
+ov062:0210b8c8 daHolhei_c__enterLift
+ov062:0210b88c daHolhei_c__stateLift
+ov062:0210b9f8 daHolhei_c__enterThrown
+ov062:0210b910 daHolhei_c__stateThrown
+    Breaks on the ground and leaves five coins.
+ov062:0210bb40 daHolhei_c__enterCarried
+ov062:0210ba48 daHolhei_c__stateCarried
+    Until the player lets go. Player character 2 throws farther.
+ov062:0210bce4 daHolhei_c__enterCharge
+ov062:0210bb48 daHolhei_c__stateCharge
+    Aims, runs to where the player was and 200 units beyond.
+ov062:0210bdb0 daHolhei_c__enterGoHome
+ov062:0210bd20 daHolhei_c__stateGoHome
+    Turns to his home and goes that way for a while.
+ov062:0210bee0 daHolhei_c__enterTurnBack
+ov062:0210bdf4 daHolhei_c__stateTurnBack
+ov062:0210c0e0 daHolhei_c__enterWander
+ov062:0210bf68 daHolhei_c__stateWander
+    Any direction for 100 to 163 frames. Charges if the player is within
+    1000 units of his home.
+ov062:0210c1d8 daHolhei_c__enterPause
+ov062:0210c158 daHolhei_c__statePause
+    Stops for 60 frames, then turns to his home.
+ov062:0210c238 daHolhei_c__setState
+    r1 pair of member functions; runs the first one.
+ov062:0210c288 daHolhei_c__enqueueShadowOfPlayer
+    Under the player who carries him.
+ov062:0210c31c daHolhei_c__enqueueShadow
+ov062:0210c3e0 daHolhei_c__updateMatrix
+    Also the matrix that holds a lifted player.
+ov062:0210c43c daHolhei_c__placeInArms
+    The offset depends on whether the character is number 2.
+ov062:02113410 HolheiArmOffsets
+
+# daNknk_c: +110 cylinder, +144 collision, +300 model, +364 shadow, +38c
+# action, +390 0 in his shell, 1 without, 2 the small one, +394 bit 0 of the
+# parameter: 1 for the red one, +398 animation, +39c home, +3a8 last position,
+# +3b4 nearest player with the distance +3b8 and the angle +3c0, +3bc speed of
+# the animation, +3c2 angle he wants to go, +3c4 step, +3c6 +3c8 timers, +3ca
+# frames without a cylinder, +3cc is turning, +3cd step was heard, +3ce frames
+# until the next dust. Actions with a shell: 0 in the air, 1 waits, 2 walks, 3
+# runs, 4 slides. Without: 1 runs, 2 dives for a shell, 3 slides, 4 waits, 5
+# walks.
+ov062:021123e0 NokonokoModels
+    Green and red.
+ov062:021123f0 NokonokoAnimations
+ov062:02112414 NokonokoAnimationModes
+ov062:0210cad0 daNknk_c__dieOnFloorWithBit5
+    Leaves coins.
+ov062:0210cb20 daNknk_c__makeDust
+    At most every ten frames.
+ov062:0210cc84 daNknk_c__makeFootstep
+    r1 to r2 and r3 to the stack argument: the frames in which the left and
+    the right foot come down.
+ov062:0210cef4 daNknk_c__setAnimation
+    r1 number.
+ov062:0210cf44 daNknk_c__spawnBlueCoin
+ov062:0210cf9c daNknk_c__runWithoutShell
+    Picks the function for +38c.
+ov062:0210d02c daNknk_c__runWithShell
+    The same for one that has it, and the small one.
+ov062:0210d0a8 daNknk_c__hop
+ov062:0210d0c0 daNknk_c__distanceToPlayer
+    A very large number if there is none.
+ov062:0210d0fc daNknk_c__findNearestShell
+ov062:0210d154 daNknk_c__loseShell
+    Makes a SHELL and slides out of it.
+ov062:0210d1f8 daNknk_c__checkHits
+    The first hit costs him the shell, the next one kills; the kind of hit
+    chooses how. A touch hurts the player; the small one leaves a blue
+    coin.
+ov062:0210d564 daNknk_c__slowDown
+    r1 step. On the ground, with dust.
+ov062:0210d5b8 daNknk_c__checkAlarm
+    Starts to run if the player is within 300 units in front.
+ov062:0210d700 daNknk_c__startWalking
+ov062:0210d67c daNknk_c__walkOn
+ov062:0210d634 daNknk_c__stopWalking
+ov062:0210d7b8 daNknk_c__watchPlayer
+    r1 range around his home. Outside it the way back takes the place of
+    the player.
+ov062:0210d894 daNknk_c__updateMatrix
+ov062:0210d940 daNknk_c__actWalkBare
+    Jumps into a shell that is within 200 units.
+ov062:0210dae8 daNknk_c__actDive
+    Takes the shell if it hits one, else lies there and gets up.
+ov062:0210dc78 daNknk_c__actRunBare
+    To the nearest shell, else away from the player (the red one to him).
+ov062:0210df60 daNknk_c__actLand
+ov062:0210dfb0 daNknk_c__actSlide
+    Bounces off walls, then gets up.
+ov062:0210e0ac daNknk_c__actRun
+    Away from the player; the red one after him.
+ov062:0210e23c daNknk_c__actWalk
+ov062:0210e348 daNknk_c__actWait
+
+# daRNk_c, the one that races: +364 shadow, +38c action, +390 step, +394 the
+# flag, +398 player, +3a8 angle to turn to, +3ac what 020d5a9c said about the
+# player during the race, +3ad and +3ae points of the path at which he jumps
+# (parameter bits 4-9 and 10-15), +3af the player was at the flag first, +3b0
+# star slot, +3b1 star, +3b2 step was heard, +3b3 ask again, +3b4 the music has
+# ended, +3b8 number of points, +3bc point, +3c0 last and +3cc next point, +3d8
+# path (parameter bits 0-3).
+ov062:021135a4 RaceNokonokoActions
+ov062:0210ed40 daRNk_c__makeFootstep
+ov062:0210ee94 daRNk_c__jump
+ov062:0210eeec daRNk_c__dodgeIronBall
+    The nearest IRONBALL: 1 to jump over it, -1 to brake, else 0.
+ov062:0210f030 daRNk_c__followPath
+    1 when a point is reached, -1 behind the last one, else 0.
+ov062:0210fee8 daRNk_c__actWait
+    Until a player is there to talk to; looks for the RACE_FLAG.
+ov062:0210fc70 daRNk_c__actAsk
+    Asks whether to race. Players who are not character 0 get another
+    message and no race.
+ov062:0210f72c daRNk_c__actRace
+    Starts the clock and the music. Faster in level 24, and fastest when
+    the player has won and is more than 2000 units away.
+ov062:0210f6a0 daRNk_c__actSlowDown
+ov062:0210f628 daRNk_c__actStop
+ov062:0210f120 daRNk_c__actTalk
+    After the race. Gives the star if the player won.
+ov062:0210ffe4 daRNk_c__updateMatrix
+
+# daRFlag_c: +d4 cylinder, +108 model, +16c frames since the race was won, +16e
+# someone was here (0xff: no race).
+ov062:021104cc daRFlag_c__updateMatrix
+
+# daJango_c: +110 and +144 cylinders, +178 collision, +334 model, +3a4 shadow,
+# +42c state, +430 middle of his circle, +43c counter, +440 rounds to go, +444
+# frames in which he only flies home, +446 takes off steeply, +447 has just hit
+# the player, +448 2 with a silver star, +44a angle to turn to, +44c what he
+# carries, +450 place of his claws, +460 counter, +464 path (parameter bits
+# 0-7), +468 1 if he carries a star (bits 8-11), +46c its number (bits 12-15),
+# +470 points of the path (4), +474 point, +484 home.
+ov062:0211364c JangoHurt
+ov062:0211365c JangoChangePlace
+ov062:0211366c JangoRiseBack
+    Nothing refers to this state.
+ov062:0211367c JangoCircle
+ov062:0211368c JangoAttack
+ov062:0211080c daJango_c__updateVelocity
+    Forward by his angles; twice as fast while he carries nothing.
+ov062:021108bc daJango_c__choosePoint
+    Every eighth call: the point of the path nearest to the player. 1 if he
+    has to go there.
+ov062:02110a2c daJango_c__checkHits
+    Also hurts the player and takes the cap away.
+ov062:02110e38 daJango_c__enterHurt
+    Drops the star or the cap.
+ov062:02110de0 daJango_c__stateHurt
+ov062:02110d88 daJango_c__enterRiseBack
+ov062:02110d08 daJango_c__stateRiseBack
+ov062:0211115c daJango_c__enterAttack
+ov062:02110f8c daJango_c__stateAttack
+    Dives at the head of the player until the time is over or a wall is in
+    the way.
+ov062:02111720 daJango_c__enterCircle
+ov062:02111218 daJango_c__stateCircle
+    Attacks a player within 700 units (1000 in level 16).
+ov062:02111a9c daJango_c__enterChangePlace
+ov062:021117fc daJango_c__stateChangePlace
+ov062:02111b60 daJango_c__setState
+    r1 pair of member functions; runs the first one.
+ov062:02111bb0 daJango_c__updateMatrix
+    Also of what hangs in his claws, and the shadow.
+
+ov062:02112438 ConstructHolheiFiles
+    Static objects: files and tables of member functions. So are the four
+    below.
+ov062:021127e4 ConstructNokonokoFiles
+ov062:021129ac ConstructRaceNokonokoFiles
+ov062:02112b9c ConstructRaceFlagFiles
+ov062:02112c04 ConstructJangoFiles
+
+# The files, named after what they are called on the card.
+ov062:021132e0 HoruheiLiftLoopAnimation
+ov062:021132e8 HoruheiLiftAnimation
+ov062:021132f0 HoruheiModel
+ov062:021132f8 HoruheiWalkAnimation
+ov062:02113300 HoruheiStruggleAnimation
+ov062:02113308 HoruheiThrowAnimation
+ov062:02113428 NokonokoDiveStAnimation
+ov062:02113430 NokonokoDiveAnimation
+ov062:02113438 NokonokoWalkAnimation
+ov062:02113440 NokonokoModel
+ov062:02113448 NokonokoRedModel
+ov062:02113450 NokonokoWalkEdAnimation
+ov062:02113458 NokonokoDiveEdAnimation
+ov062:02113460 NokonokoRunAnimation
+ov062:02113468 NokonokoWait2Animation
+ov062:02113470 NokonokoWalkStAnimation
+ov062:02113478 NokonokoWait1Animation
+ov062:02113504 NokonokoJumpEdAnimation
+ov062:0211350c NokonokoModel_ov062
+ov062:02113514 NokonokoWalkStAnimation_ov062
+ov062:0211351c NokonokoWalkEdAnimation_ov062
+ov062:02113524 NokonokoWalkAnimation_ov062
+ov062:0211352c NokonokoJumpStAnimation
+ov062:02113534 NokonokoWait1Animation_ov062
+ov062:0211353c NokonokoWait2Animation_ov062
+ov062:021135d4 ObjRaceFlagModel
+ov062:021135dc ObjRaceFlagWaitAnimation
+ov062:021135fc JangoModel
+ov062:02113604 JangoFlyAnimation
+ov062:0211360c JangoDamageAnimation
+ov062:02113614 JangoAttackAnimation

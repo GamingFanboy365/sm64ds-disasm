@@ -1,0 +1,152 @@
+# daKing_Donketu_c on his ice, and daObjEwbIce_c, the pieces of the ice. For
+# both a state is a pair of member functions, for the start and every frame.
+
+# daKing_Donketu_c: +110 cylinder, +150 ground collision, +30c model, +37c
+# state, +380 shadow with the matrix +3a8, +3d8 home, +3e4 player he talks to,
+# +3e8 places of the eight pieces EWB_ICE_B, +448 those of the eight
+# EWB_ICE_C, +4b4 step, +4b8 jumps made, +4bc foot that stamps next, +4c0
+# coins given, +4c4 piece he goes to or stands on, +4c5 piece that has to sink
+# (ff: none), +4c6 direction wanted, +4c8 step of the walk, +4c9 at the edge,
+# +4cb falls left (3), +4cc pause after a hit, +4d4 places of both feet, +4ec
+# last place inside the edge, +4f8 +4fc effects, +500 sound.
+ov073:02118890 KingDonketuStateWait
+ov073:021188b0 KingDonketuStateTalk
+ov073:021188c0 KingDonketuStateWalk
+ov073:021188f0 KingDonketuStateTurnHome
+ov073:02118900 KingDonketuStateHit
+ov073:02118920 KingDonketuStateFall
+ov073:02118960 KingDonketuStateJumpToEdge
+ov073:02118880 KingDonketuStateHop
+ov073:021188a0 KingDonketuStateJumpHome
+ov073:021188e0 KingDonketuStateLand
+ov073:02118930 KingDonketuStateTotter
+ov073:02118950 KingDonketuStateKnockedOff
+ov073:02118910 KingDonketuStateBeaten
+ov073:02118940 KingDonketuStateBeginLastTalk
+ov073:02118970 KingDonketuStateLastTalk
+ov073:021188d0 KingDonketuStateShrink
+ov073:021185a0 KingDonketuCylinderOffset
+ov073:021146a4 daKing_Donketu_c__keepEffects
+    Effects 77 and 78 on him, as large as he is, after his defeat.
+ov073:02114820 daKing_Donketu_c__stamp
+    r1 strength. Shakes the camera; effects at one foot or, after a jump,
+    around him.
+ov073:021149f4 daKing_Donketu_c__emitHitEffect
+    r1 actor from whose side the effect comes; all callers give him
+    himself.
+ov073:02114b7c daKing_Donketu_c__checkHits
+    1 if a hit pushes him; the speed depends on the kind. Else he hurts the
+    player who touches him. One hit in eight gives one to three coins, and
+    SCALEUP_KINOKO after 30 coins if character 2 is unlocked.
+ov073:02114fd4 daKing_Donketu_c__stateShrink
+    At the end leaves OBJ_KEY and removes OBJ_BLUE_FIRE.
+ov073:0211514c daKing_Donketu_c__enterShrink
+    Empty.
+ov073:02115154 daKing_Donketu_c__stateLastTalk
+ov073:021151d0 daKing_Donketu_c__enterLastTalk
+    Empty.
+ov073:021151d8 daKing_Donketu_c__stateBeginLastTalk
+ov073:021153e4 daKing_Donketu_c__enterBeginLastTalk
+    Empty.
+ov073:021153ec daKing_Donketu_c__stateBeaten
+    Turns the player to him; the camera looks from the middle.
+ov073:0211556c daKing_Donketu_c__enterBeaten
+ov073:021155bc daKing_Donketu_c__stateLand
+ov073:021155f8 daKing_Donketu_c__enterLand
+ov073:02115640 daKing_Donketu_c__stateJumpHome
+    To the middle. A player below him is squashed.
+ov073:021158f0 daKing_Donketu_c__enterJumpHome
+ov073:0211590c daKing_Donketu_c__stateHop
+    From one outer piece to the next; each one he lands on sinks. Home
+    after eight.
+ov073:02115b50 daKing_Donketu_c__enterHop
+ov073:02115b70 daKing_Donketu_c__stateJumpToEdge
+    Onto the first outer piece: EWB_ICE_C after the first fall, else
+    EWB_ICE_B.
+ov073:02115d7c daKing_Donketu_c__enterJumpToEdge
+ov073:02115da4 daKing_Donketu_c__stateKnockedOff
+    Until he lies on the ground below.
+ov073:02115e44 daKing_Donketu_c__enterKnockedOff
+ov073:02115e70 daKing_Donketu_c__stateTotter
+    Moves out over the edge. A hit knocks him off; after 90 frames he jumps
+    back.
+ov073:02116038 daKing_Donketu_c__enterTotter
+ov073:021160d8 daKing_Donketu_c__stateFall
+    Until he lies on the ground below.
+ov073:02116168 daKing_Donketu_c__enterFall
+ov073:021161dc daKing_Donketu_c__stateHit
+    Slides back. At the edge he loses one of three falls: two times he
+    falls, then he totters.
+ov073:021162e0 daKing_Donketu_c__enterHit
+ov073:0211634c daKing_Donketu_c__stateTurnHome
+ov073:021163c0 daKing_Donketu_c__enterTurnHome
+ov073:02116430 daKing_Donketu_c__stateWalk
+    Turns to the player, runs at him and stops, over and over; at the edge
+    turns home.
+ov073:0211678c daKing_Donketu_c__enterWalk
+ov073:021167ec daKing_Donketu_c__stateTalk
+    Then the music of the fight.
+ov073:021168d8 daKing_Donketu_c__enterTalk
+ov073:021168e8 daKing_Donketu_c__stateWait
+    Begins the talk as soon as the player can listen.
+ov073:02116a98 daKing_Donketu_c__enterWait
+ov073:02116adc daKing_Donketu_c__setState
+    r1 pair of member functions; calls the first.
+ov073:02116b2c daKing_Donketu_c__updateMatrix
+    Also the places of the feet and the shadow.
+
+# daObjEwbIce_c: +320 state, +328 swing, +32c kind (0 EWB_ICE_A, the middle; 1
+# EWB_ICE_B; 2 EWB_ICE_C), +32d number, +330 counter, +332 phase of the swing.
+ov073:02118980 EwbIceCountC
+    Number for the next EWB_ICE_C.
+ov073:02118984 EwbIceCountB
+    Number for the next EWB_ICE_B.
+ov073:0211871c EwbIceFiles
+    Model and collision for each kind.
+ov073:02118a00 EwbIceStateSunk
+ov073:02118a10 EwbIceStateRest
+ov073:02118a20 EwbIceStateSink
+ov073:02118a30 EwbIceStateSinkMiddle
+ov073:0211758c daObjEwbIce_c__stateSunk
+    Empty.
+ov073:02117594 daObjEwbIce_c__enterSunk
+ov073:02117620 daObjEwbIce_c__stateSinkMiddle
+    Swings for 100 frames, then drops to 150 units above the height in
+    0208fcdc.
+ov073:02117740 daObjEwbIce_c__enterSinkMiddle
+ov073:02117760 daObjEwbIce_c__stateSink
+    Tilts and drops; removed below the height in 0208fcdc.
+ov073:02117828 daObjEwbIce_c__enterSink
+ov073:0211784c daObjEwbIce_c__stateRest
+    After three frames gives its place to KING_DONKETU.
+ov073:021178fc daObjEwbIce_c__enterRest
+    Empty.
+ov073:02117904 daObjEwbIce_c__setState
+    r1 pair of member functions; calls the first.
+ov073:02117954 daObjEwbIce_c__breakApart
+    Effects and a sound.
+ov073:02117c90 daObjEwbIce_c__onLanding
+    r1 actor. KING_DONKETU: sinks if it is the piece he wants to sink.
+ov073:02117d30 EwbIceOnLanding
+    The same, as the function that the collision calls.
+
+ov073:02117dd4 ConstructKingDonketuFiles
+    Static objects: files and states.
+ov073:021182a8 ConstructEwbIceFiles
+    Static objects: files and states.
+
+# The files, named after what they are called on the card.
+ov073:021187e0 KingIceDonketuDeadAnimation
+ov073:021187e8 KingIceDonketuWalkAnimation
+ov073:021187f0 KingIceDonketuJumpEdAnimation
+ov073:021187f8 KingIceDonketuModelModel
+ov073:02118800 KingIceDonketuHitAnimation
+ov073:02118808 KingIceDonketuDamageAnimation
+ov073:02118810 KingIceDonketuJumpStAnimation
+ov073:02118818 KingIceDonketuWaitAnimation
+ov073:02118988 EwbIceAModel
+ov073:02118990 EwbIceBModel
+ov073:02118998 EwbIceCCollision
+ov073:021189a0 EwbIceCModel
+ov073:021189a8 EwbIceACollision
+ov073:021189b0 EwbIceBCollision

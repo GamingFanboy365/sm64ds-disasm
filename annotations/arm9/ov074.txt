@@ -1,0 +1,151 @@
+# daKuriKing_c, the big one on the ring, and with parameter 1111 (profile
+# KURIKING_VANISH) one of the small ones he falls apart into. +110 four
+# cylinders (at his place, at bone 1, at both feet), +210 model, +260 its frame
+# control, +274 three shadows with the matrices +2ec, +37c matrix, +3ac places
+# of the three bones, +3d0 material animation (his red colour), +3e4 texture
+# pattern, +3f8 texture movement, +40c ground collision.
+# +5c8 player, +5cc number of the state, +5d0 home, +5dc mushroom he gave,
+# +5e4 size, +5e8 way in a frame, +5ec size wanted, +5f0 direction (1 or -1),
+# +5f4 angle on the ring (1350 units round the origin), +5f6 its speed, +5f8
+# speed wanted, +5fa phase of the wobble, +5fc counter, +5fe +5ff a foot has
+# just come down, +600 +601 it is down, +602 number of KURIBO or parts, +603
+# step, +604 hits left (3), +605 pause after a hit, +607 steps of growing left,
+# +608 has burst, +609 part flies, +60a is drawn, +60b all parts are there,
+# +60c his music plays.
+ov074:02118658 KuriKingStates
+    The function for the start and the one for every frame. 0 waits, 1
+    talks, 2 calls KURIBO, 3 walks, 4 stands, 5 is hit, 6 gets angry, 7
+    bursts, 8 is pushed.
+ov074:02118494 KuriKingAnimations
+    Model animation, texture movement, flags; 12 bytes each.
+ov074:02117e54 KuriKingStepShake
+    By +604. Strength of the shaking of the camera.
+ov074:02117e64 KuriKingWalkDivisor
+    By +604. Added to the divisor for the walk animation.
+ov074:02117e74 KuriKingPartAnimations
+    Seven files of the small ones.
+ov074:02117e90 KuriKingAnimationFiles
+    Twelve files.
+ov074:021182e0 KuriKingPartCounts
+    By +604, bytes. How many KURIBO he calls; 0: parts at the end.
+ov074:0211835c KuriKingSpeeds
+    By +604. Angle on the ring in a frame.
+ov074:02118364 KuriKingColourFrames
+    By +604. Frame of the material animation.
+ov074:02118384 KuriKingCylinderBones
+    Bones of cylinders 1 to 3.
+ov074:021183ac KuriKingSizes
+    By +604. Floating point, in 1/4096.
+ov074:021183bc KuriKingTextureMovements
+    Seven.
+ov074:021146b4 daKuriKing_c__viewFromFront
+    Camera for his end.
+ov074:021147a4 daKuriKing_c__throwParts
+    All parts fly up and apart.
+ov074:021148a4 daKuriKing_c__showParts
+    r1 1: they are drawn, 0: not.
+ov074:021148ec daKuriKing_c__makeParts
+    One every second frame, in four rings one above the other. 1 when all
+    are there.
+ov074:02114b18 daKuriKing_c__stateBurst
+    Talks, removes every KURIBO, grows, bursts, leaves OBJ_KEY.
+ov074:02114f54 daKuriKing_c__enterBurst
+ov074:02114fc0 daKuriKing_c__stateGetAngry
+    Turns to the player's side, grows and gets redder.
+ov074:021150d0 daKuriKing_c__enterGetAngry
+ov074:0211511c daKuriKing_c__statePushed
+    Slides along the ring, then walks.
+ov074:02115180 daKuriKing_c__enterPushed
+    Empty.
+ov074:02115184 daKuriKing_c__stateHit
+    Slides along the ring; gets angry or, after the last hit, bursts.
+ov074:02115290 daKuriKing_c__enterHit
+    One hit less.
+ov074:021152bc daKuriKing_c__stateCall
+    Makes KURIBO, one after the other, then walks. At +604 1 one more, if
+    the player is not character 3.
+ov074:021154f4 daKuriKing_c__enterCall
+ov074:02115514 daKuriKing_c__stateStand
+    Until the player is 1200 units away or in front of him.
+ov074:021155c4 daKuriKing_c__enterStand
+    Empty.
+ov074:021155c8 daKuriKing_c__stateWalk
+    Stands when the player is near and behind him; calls again when no
+    KURIBO is left.
+ov074:021156b4 daKuriKing_c__enterWalk
+ov074:021156d4 daKuriKing_c__stateTalk
+    Then the music of the fight.
+ov074:02115734 daKuriKing_c__enterTalk
+    Empty.
+ov074:02115738 daKuriKing_c__stateWait
+    Turns the player to him and begins the talk.
+ov074:02115928 daKuriKing_c__enterWait
+    Empty.
+ov074:0211592c daKuriKing_c__setState
+    r1 number; calls the function for the start.
+ov074:02115974 daKuriKing_c__runState
+ov074:021159bc daKuriKing_c__redden
+    1 when the colour for +604 is reached.
+ov074:02115a08 daKuriKing_c__grow
+    To the size for +604 in +607 steps, with a wobble. 1 at the end.
+ov074:02115c10 daKuriKing_c__stopWalking
+    1 when he stands.
+ov074:02115d00 daKuriKing_c__finishTurn
+    At the end of the animation turns him by half a turn; then 1.
+ov074:02115d50 daKuriKing_c__turnToPlayer
+    Walks round the other way, if the player is behind him.
+ov074:02115dc4 daKuriKing_c__getCallPlace
+    r0 result, r1 him, r2 number of the KURIBO. For character 3 behind him
+    in rows of three; else a row ahead of him and one behind, each of three
+    or, at +604 1, five.
+ov074:0211606c daKuriKing_c__getWalkAnimationSpeed
+    1 to 3 times, by +5f6.
+ov074:021160d8 daKuriKing_c__chooseSpeed
+    +5f8, by +604 and the direction.
+ov074:02116100 daKuriKing_c__emitHitEffect
+    r1 actor, r2 cylinder, r3 kind (0 or 1). On the side of the actor.
+ov074:021162bc daKuriKing_c__checkHits
+    Of all four cylinders. A foot squashes the player while he walks. A
+    KURIBO only counts with hit bits 22000. Hit bit 80 of the second
+    cylinder changes between standing and calling, and gives character 0
+    one SCALEUP_KINOKO.
+ov074:021167b8 daKuriKing_c__getBonePlace
+    r0 result, r1 him, r2 bone.
+ov074:02116848 daKuriKing_c__updateMatrix
+    +37c, with the size.
+ov074:021168c8 daKuriKing_c__updateCylinders
+    Also the places of the bones and the feet that come down.
+ov074:02116c3c daKuriKing_c__walkRing
+    Moves on by +5f6 and turns along the ring. Not 0 while he still turns.
+ov074:02116d48 daKuriKing_c__castShadows
+    Until he bursts.
+ov074:02116ea4 daKuriKing_c__updateModelMatrix
+ov074:02116ee4 daKuriKing_c__updateAnimation
+    Its speed by that of the walk; a sound for number 11.
+ov074:02116f68 daKuriKing_c__isAnimation
+    r1 number in KuriKingAnimations.
+ov074:02116f94 daKuriKing_c__setAnimation
+    r1 number in KuriKingAnimations.
+ov074:021177e4 daKuriKing_c__removePart
+ov074:02117828 daKuriKing_c__drawPart
+ov074:02117904 daKuriKing_c__executePart
+    Once it flies: falls, rolls and jumps three times, then goes in smoke.
+ov074:02117b7c daKuriKing_c__createPart
+ov074:02117ec0 ConstructKuriKingFiles
+    Static objects: files and states.
+
+# The files, named after what they are called on the card.
+ov074:02118540 KurikingWalkEndAnimation
+ov074:02118548 KurikingWalkStartAnimation
+ov074:02118550 KurikingDownStartAnimation
+ov074:02118558 KurikingSerchWaitAnimation
+ov074:02118560 KurikingModelModel
+ov074:02118568 KurikingDamageBAnimation
+ov074:02118570 KurikingSpawnAnimation
+ov074:02118578 KurikingDamageFAnimation
+ov074:02118580 KurikingWalkAnimation
+ov074:02118588 KurikingTurnAnimation
+ov074:02118590 KurikingWaitAnimation
+ov074:02118598 KurikingAngerAnimation
+ov074:021185a0 KurikingAngerPattern
+ov074:021185a8 KurikingDownAnimation

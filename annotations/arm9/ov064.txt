@@ -1,0 +1,217 @@
+# The bullies, things of the fire level (lift, turning cross, puzzle, bubble),
+# and things under water (water jet and its rings, treasure boxes, shell).
+
+# daOts_c, what daDonketu_c and daBDonketu_c share: +110 model, +174 collision,
+# +330 the DonketuInfo in use (files, radius +14, height +18, slowing down +1c,
+# height of the model +20, size of the collision +24, shadow +28, effect +30),
+# +334 +338 effects while it sinks, +33c cylinder, +370 shadow, +398 state (0
+# goes home, 1 charges, 2 was pushed, 3 turned at an edge, 4 sinks in lava, 5
+# is removed), +39c last position, +3a8 home, +3e4 angle to it, +3f4 height of
+# the floor, +3f9 hops made. Virtual functions of its own: +7c charge, +80
+# sink, +84 sound of the steps, +88 sound of a push, +8c sound of hitting the
+# player, +90 sound of falling in the lava.
+# daDonketu_c: +3fc serial of its boss. daBDonketu_c: +3fa counter of the music,
+# +3fc star number, +3fd star slot, +3fe small ones beaten (3: it comes down,
+# more: it is there).
+ov064:02110d74 DonketuInfo
+ov064:02110e7c BossDonketuInfo
+ov064:0210b440 daOts_c__dtor
+ov064:0210b488 daOts_c__dtorFree
+ov064:0210b4f8 daOts_c__spawnHitEffect
+    r1 actor on the other side.
+ov064:0210b670 daOts_c__turnToPlayer
+    r1 step. 1 when it looks at him, 0 before or without a player.
+ov064:0210b6cc daOts_c__sinkInLava
+    5 units per frame with effects; after 30 frames gone, then 1.
+ov064:0210b780 daOts_c__checkFloor
+    Floor kind 1 is lava. Kinds 4, 5 and 13 (hex) remove it.
+ov064:0210b91c daOts_c__nopSink
+ov064:0210b920 daOts_c__stateTurnAround
+ov064:0210b9c0 daOts_c__statePushed
+    Slides, hops twice, charges again after 10 or 20 frames.
+ov064:0210bac0 daOts_c__stateCharge
+    Until the player is farther than 1000 units from its home.
+ov064:0210bb34 daOts_c__nopCharge
+ov064:0210bb38 daOts_c__moveOnFloor
+    Turns round at an edge unless it was pushed.
+ov064:0210bc50 daOts_c__goHome
+    1 if the player is within 800 units of its home.
+ov064:0210bcb4 daOts_c__checkHits
+    Every way to push it, and it pushes the player without damage.
+ov064:0210c10c daOts_c__updateMatrix
+    Also the shadow, smaller the higher it is.
+ov064:0210c27c daOts_c__run
+ov064:0210c420 daOts_c__init
+
+# daObjFl_Amilift_c, a lift on a path: +320 how far it is pressed down, +324
+# wobble with the phase +328, +32c home, +338 frames, +33a player stands on it,
+# +33b state, +33c parameter bit 8: goes back and forth by itself, +340 points,
+# +344 point, +348 last and +354 next place, +360 path (parameter bits 0-3).
+ov064:02111c90 AmiliftStates
+    Member functions by +33b.
+ov064:0210cf5c daObjFl_Amilift_c__setDirection
+    From the place r2 to r1.
+ov064:0210cf8c daObjFl_Amilift_c__followPath
+    1 at a point, -1 at an end, else 0.
+ov064:0210d0d4 daObjFl_Amilift_c__stateBack
+ov064:0210d124 daObjFl_Amilift_c__stateForth
+ov064:0210d16c daObjFl_Amilift_c__stateWait
+    Starts 20 frames after a player got on.
+ov064:0210d4fc daObjFl_Amilift_c__noteLanding
+    r1 actor.
+ov064:0210d51c daObjFl_Amilift_c__onLanding
+    Jumps to the one above.
+
+# daBbl_c, the place that makes bubbles and the BUBBLE itself: +110 cylinder,
+# +144 collision, +300 state (two member functions, start and every frame),
+# +304 home, +310 1 for a bubble (parameter bit 0 clear), +314 +318 effects.
+ov064:02111cf8 BubbleSource
+ov064:02111d08 BubbleHopping
+ov064:0210db8c daBbl_c__stateHop
+    Until its 135 frames are over.
+ov064:0210dc84 daBbl_c__enterHop
+ov064:0210dca8 daBbl_c__stateSource
+    A new bubble every 180 frames.
+ov064:0210dd18 daBbl_c__enterSource
+ov064:0210dd34 daBbl_c__setState
+    r1 pair of member functions; runs the first one.
+
+# daObjFl_Puzzle_c, a piece of the puzzle: +320 serial of the FL_COIN, +324
+# list of its moves (-1 at the end) and +328 the place in it, +330 height it
+# trembles by, +334 frames, +336 move, +337 piece (parameter bits 0-3), +338
+# player has been on it, +339 move is not over, +33a its coin is still to come.
+# daObjFl_Coin_c watches: +d4 bit 0 a player has been on it, bit 1 the pieces
+# have reached the end of their lists, +d5 coins are out, +d6 how many.
+ov064:02111e44 PuzzleMoves
+    Member functions: look for the FL_COIN, rest, -x, +x, -z, +z.
+ov064:021116d8 PuzzleMoveLists
+    One per piece.
+ov064:0210e098 daObjFl_Puzzle_c__dtor
+ov064:0210e0dc daObjFl_Puzzle_c__dtorFree
+ov064:0210e190 daObjFl_Puzzle_c__spawnCoin
+ov064:0210e21c daObjFl_Puzzle_c__movePlusZ
+ov064:0210e234 daObjFl_Puzzle_c__moveMinusZ
+ov064:0210e250 daObjFl_Puzzle_c__movePlusX
+ov064:0210e268 daObjFl_Puzzle_c__moveMinusX
+ov064:0210e284 daObjFl_Puzzle_c__moveRest
+    24 frames. The time when the coins appear.
+ov064:0210e2e8 daObjFl_Puzzle_c__moveStart
+    Removes itself if there is no FL_COIN.
+ov064:0210e36c daObjFl_Puzzle_c__slide
+    r1 x and r2 z per frame, r3 frames; trembles for 20 frames before.
+ov064:0210e42c daObjFl_Puzzle_c__chooseMove
+ov064:0210e4ec daObjFl_Puzzle_c__updateCollision
+ov064:0210e558 daObjFl_Puzzle_c__updateMatrix
+ov064:0210e7e4 daObjFl_Puzzle_c__noteLanding
+    r1 actor.
+ov064:0210e804 daObjFl_Puzzle_c__onLanding
+    Jumps to the one above.
+
+# daWater_Hakidasi_c, a jet that pushes swimmers away: +110 cylinder, +300
+# state (two member functions), +304 effect, +30c rings taken in a row, +310
+# frames before the star, +314 star number (parameter bits 12-15), +318 1: no
+# rings (parameter low digit 1), +31c ring just taken, +320 serials of the last
+# 20 rings, +370 where the next one goes, +374 the last one taken.
+ov064:02111e74 WaterJetState
+ov064:0210e8fc daWater_Hakidasi_c__stateRun
+    A ring every 80 frames. Five in the right order give the star.
+ov064:0210ed44 daWater_Hakidasi_c__enterRun
+ov064:0210ed74 daWater_Hakidasi_c__setState
+    r1 pair of member functions; runs the first one.
+ov064:0210edc4 daWater_Hakidasi_c__nop
+
+# daWater_Ring_c: +110 cylinder, +30c model, +35c its texture animation, +370
+# state, +374 +378 phases of the wobble, +37c kind (parameter: 0, 1, 2), +380
+# alpha, +384 size, +388 angle to the player before, +38c actor that made it.
+ov064:02111e84 WaterRingTaken
+ov064:02111e94 WaterRingFloating
+ov064:02111910 WaterRingCylinderOffset
+ov064:0210f044 daWater_Ring_c__checkPlayer
+    He has to pass along its axis. Kinds 0 and 2 then heal him by one
+    (020b612c, as coins do).
+ov064:0210f1a8 daWater_Ring_c__stateTaken
+    Grows to three times its size and is gone.
+ov064:0210f22c daWater_Ring_c__enterTaken
+    Tells the maker: kind 1 at +3a8 of it, kind 2 at +31c.
+ov064:0210f270 daWater_Ring_c__stateFloat
+ov064:0210f3e8 daWater_Ring_c__enterFloat
+ov064:0210f414 daWater_Ring_c__setState
+    r1 pair of member functions; runs the first one.
+ov064:0210f464 daWater_Ring_c__updateMatrix
+
+# daObjTbox_c, a treasure box; they have to be opened in order: +d4 model, +138
+# cylinder, +16c state (0 closed, 1 opens, 2 open), +170 counter, +172 its
+# number (parameter bits 0-7), +173 it is the last, +174 star (bits 8-15, ff:
+# none), +175 star slot.
+ov064:02111ecc TreasureBoxStates
+    Two member functions for each state: start and every frame.
+ov064:0210f7cc daObjTbox_c__updateMatrix
+ov064:0210f80c daObjTbox_c__stateOpen
+    The last one leaves the star after 45 frames.
+ov064:0210f8c8 daObjTbox_c__enterOpen
+ov064:0210f8e4 daObjTbox_c__stateOpening
+    Shows its number at frame 20 (a bubble under water).
+ov064:0210f9e4 daObjTbox_c__enterOpening
+ov064:0210fa0c daObjTbox_c__stateClosed
+    Touched from the front: right if as many are open as its number says;
+    else a shock, and all close.
+ov064:0210fc28 daObjTbox_c__enterClosed
+ov064:0210fc34 daObjTbox_c__setState
+    r1 number.
+ov064:0210fc7c daObjTbox_c__runState
+
+# daObjShell_c, which snaps: +d4 model, +138 cylinder, +16c is opening, +16e
+# frames, +170 counter.
+ov064:0210fefc daObjShell_c__updateMatrix
+
+ov064:02110348 ConstructDonketuFiles
+    Static objects: files and tables of member functions. So are the ones
+    below.
+ov064:02110428 ConstructBossDonketuFiles
+ov064:02110508 ConstructAmiliftFiles
+ov064:021105c4 ConstructGuraFiles
+ov064:02110630 ConstructKomaUFiles
+ov064:02110698 ConstructBubbleStates
+ov064:0211071c ConstructPuzzleFiles
+ov064:02110a24 ConstructWaterJetState
+ov064:02110a60 ConstructWaterRingStates
+ov064:02110ae4 ConstructTreasureBoxFiles
+ov064:02110be0 ConstructObjShellFiles
+
+# The files, named after what they are called on the card.
+ov064:02111ba0 DonketuHitAnimation
+ov064:02111ba8 DonketuModel
+ov064:02111bb0 DonketuDeadAnimation
+ov064:02111bb8 DonketuTurnAnimation
+ov064:02111bc0 DonketuWalkAnimation
+ov064:02111c04 DonketuHitAnimation_ov064
+ov064:02111c0c BossDonketuModel
+ov064:02111c14 DonketuDeadAnimation_ov064
+ov064:02111c1c DonketuTurnAnimation_ov064
+ov064:02111c24 DonketuWalkAnimation_ov064
+ov064:02111c68 FlAmiliftCollision
+ov064:02111c70 FlAmiliftModel
+ov064:02111ca8 FlGuraModel
+ov064:02111cb0 FlGuraCollision
+ov064:02111cd0 FlKomaUModel
+ov064:02111cd8 FlKomaUCollision
+ov064:02111d18 Fl1408Model
+ov064:02111d20 Fl1406Model
+ov064:02111d28 Fl1402Model
+ov064:02111d30 Fl1409Model
+ov064:02111d38 Fl1411Model
+ov064:02111d40 Fl1400Collision
+ov064:02111d48 Fl1407Model
+ov064:02111d50 Fl1400Model
+ov064:02111d58 Fl1401Model
+ov064:02111d60 Fl1404Model
+ov064:02111d68 Fl1410Model
+ov064:02111d70 Fl1405Model
+ov064:02111d78 Fl1412Model
+ov064:02111d80 Fl1403Model
+ov064:02111d88 Fl1413Model
+ov064:02111ea4 TBoxOpenAnimation
+ov064:02111eac TBoxModel
+ov064:02111efc ObjShellCloseAnimation
+ov064:02111f04 ObjShellModel
+ov064:02111f0c ObjShellOpenAnimation

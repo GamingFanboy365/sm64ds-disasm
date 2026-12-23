@@ -1,0 +1,160 @@
+# The two hands. Three actors of one class: +49c is 0 for the one between the
+# hands, which leads the fight and is the picture on the wall before it, 1 for
+# the hand of the files "_r" and 2 for that of the files "_l".
+
+# daIwante_c: +320 cylinder, +360 model of a hand, +3d0 picture on the wall,
+# +420 shadow, +448 texture pattern of the eye, +48c state (two member
+# functions: start and every frame), +490 player it talks to, +494 counter,
+# +498 the eye is open or the message is shown, +4a0 step in the state, +4a4
+# place of rest, +4b0 place at the start, +4bc where it goes, +4c8
+# acceleration, +4d0 and +4d2 counters, +4d4 frames it has been burning, +4d8
+# hits left, +4d9 attacks since the last one with both hands together, +4dc
+# twenty places of flames with the effects +5cc and +61c, +66c frames until it
+# blinks, +66e the eye is shut, +672 star number (parameter bits 12-15), +673
+# star slot, +674 collision, +86c +870 serials of the hands (never read).
+ov066:02110140 IwanteHandsLeft
+    Bit 0 and bit 1: the hands that are not beaten.
+ov066:02110144 IwanteTogetherCount
+    Three more attacks than this and both hands act together.
+ov066:02110278 IwanteCylinderOffset
+    Shared by both hands.
+ov066:02110360 IwanteHandsInPlace
+    Bits of the hands that wait for the other one.
+ov066:02110364 IwantePhase
+    1 on the wall, 2 wakes, 3 between attacks, 4 out of reach, 5 pound, 6
+    sweep, 7 drop, 8 hop, 9 rush.
+ov066:02110368 IwanteHandsDone
+    Hands that are through with this attack; before the fight, touches.
+ov066:0211036c IwanteTurn
+    Bits of the hands whose turn it is.
+ov066:02110370 IwanteAlternate
+    Changes with every attack, so that the hands take turns.
+ov066:0211052c IwanteLeadPound
+ov066:0211053c IwanteLeadSweep
+ov066:0211054c IwanteHandDrop
+ov066:0211055c IwanteLeadDrop
+ov066:0211056c IwanteLeadHop
+ov066:0211057c IwanteHandHop
+ov066:0211058c IwanteLeadRush
+ov066:0211059c IwanteLeadWatch
+ov066:021105ac IwanteHandRush
+ov066:021105bc IwanteHandWake
+ov066:021105cc IwanteHandRest
+ov066:021105dc IwanteHandBeaten
+ov066:021105ec IwanteHandTap
+ov066:021105fc IwanteLeadWall
+ov066:0211060c IwanteLeadTalk
+ov066:0211061c IwanteHandPound
+ov066:0211062c IwanteLeadChoose
+ov066:0211063c IwanteLeadTap
+ov066:0211064c IwanteHandSweep
+ov066:0210b59c daIwante_c__checkEyeHits
+    From the front only: 1 hurt, 2 beaten, else 0.
+ov066:0210b848 daIwante_c__useSmallCylinder
+ov066:0210b88c daIwante_c__useTallCylinder
+ov066:0210b8f0 daIwante_c__blink
+ov066:0210ba4c daIwante_c__startStaring
+    Once it is open. From then on it can be hurt.
+ov066:0210bb2c daIwante_c__closeHand
+ov066:0210bc28 daIwante_c__openHand
+ov066:0210be10 daIwante_c__areHandsReady
+    For the leader: 1 once both hands have reported to IwanteTurn.
+ov066:0210be4c daIwante_c__followPhase
+    For a hand on the ground: takes the state for IwantePhase. 0 if nothing
+    changed.
+ov066:0210bfc8 daIwante_c__getPlayerZone
+    By z: -3154, -2896, -2664 units if he is beyond, else 0. Needs a
+    player.
+ov066:0210c024 daIwante_c__hitGround
+    r1 strength of the shaking camera.
+ov066:0210c0d8 daIwante_c__keepInField
+    1 if it was at the border. The field is wider for the last hand.
+ov066:0210c1cc daIwante_c__handBeaten
+ov066:0210c274 daIwante_c__enterHandBeaten
+ov066:0210c310 daIwante_c__handRush
+    Only the last hand: flies with an open eye 1000 units beyond the
+    player.
+ov066:0210c6f0 daIwante_c__enterHandRush
+ov066:0210c710 daIwante_c__handHop
+    Both hands side by side: down, then three hops towards the other side.
+ov066:0210cb1c daIwante_c__enterHandHop
+ov066:0210cb48 daIwante_c__handDrop
+    One falls on the player and sweeps if he is near; the other stares.
+ov066:0210d130 daIwante_c__enterHandDrop
+ov066:0210d150 daIwante_c__handSweep
+    One goes beside the player and sweeps along x; the other stares.
+ov066:0210d6c8 daIwante_c__enterHandSweep
+ov066:0210d6e8 daIwante_c__handPound
+    One jumps where it is; the other stares.
+ov066:0210da20 daIwante_c__enterHandPound
+ov066:0210da40 daIwante_c__handTap
+    Jumps on the spot while the player is out of reach.
+ov066:0210db44 daIwante_c__enterHandTap
+ov066:0210db64 daIwante_c__handRest
+ov066:0210dbb8 daIwante_c__enterHandRest
+ov066:0210dbd8 daIwante_c__handWake
+    Comes off the wall, down to its place.
+ov066:0210dd28 daIwante_c__enterHandWake
+ov066:0210de10 daIwante_c__leadWatch
+    Until two hands are done; talks when none is left.
+ov066:0210de94 daIwante_c__enterLeadWatch
+ov066:0210deb4 daIwante_c__leadRush
+ov066:0210df00 daIwante_c__enterLeadRush
+ov066:0210df20 daIwante_c__leadHop
+    The side they start from is random.
+ov066:0210df90 daIwante_c__enterLeadHop
+ov066:0210dfb0 daIwante_c__leadDrop
+ov066:0210e068 daIwante_c__enterLeadDrop
+ov066:0210e088 daIwante_c__leadSweep
+    Same code as leadDrop and leadPound.
+ov066:0210e140 daIwante_c__enterLeadSweep
+ov066:0210e160 daIwante_c__leadPound
+ov066:0210e218 daIwante_c__enterLeadPound
+ov066:0210e23c daIwante_c__leadTap
+    Until the player comes near.
+ov066:0210e340 daIwante_c__enterLeadTap
+ov066:0210e364 daIwante_c__leadChoose
+    Chooses the attack by the place of the player, the count and at random.
+ov066:0210e57c daIwante_c__enterLeadChoose
+ov066:0210e59c daIwante_c__leadTalk
+    Before and after the fight; then the star.
+ov066:0210e8a8 daIwante_c__enterLeadTalk
+ov066:0210e8f8 daIwante_c__leadWall
+    Wakes after more than two frames in which the player was close to the
+    wall or stood on it.
+ov066:0210e9ac daIwante_c__enterLeadWall
+ov066:0210e9b4 daIwante_c__setState
+    r1 pair of member functions; runs the first one.
+ov066:0210ea04 daIwante_c__updateCollision
+ov066:0210ea5c daIwante_c__updateMatrix
+    Also the shadow of a hand.
+ov066:0210f844 daIwante_c__noteLanding
+    r1 actor. Counts for leadWall.
+ov066:0210f8bc daIwante_c__onLanding
+    Jumps to the one above.
+ov066:0210f978 ConstructIwanteFiles
+    Static objects: files and the pairs of member functions.
+
+# The files, named after what they are called on the card.
+ov066:02110374 IwanteMoveRCollision
+ov066:0211037c IwanteWaitLCollision
+ov066:02110384 IwanteCollision
+ov066:0211038c IwanteOpenLPattern
+ov066:02110394 IwanteWaitRCollision
+ov066:0211039c IwanteCloseLPattern
+ov066:021103a4 IwanteWaitRAnimation
+ov066:021103ac IwanteRhandModel
+ov066:021103b4 IwanteWaitEndLAnimation
+ov066:021103bc IwanteDamageLAnimation
+ov066:021103c4 IwanteWaitLAnimation
+ov066:021103cc IwanteDummyModel
+ov066:021103d4 IwanteWakeUpLAnimation
+ov066:021103dc IwanteWakeUpRAnimation
+ov066:021103e4 IwanteDamageRAnimation
+ov066:021103ec IwanteDeadRAnimation
+ov066:021103f4 IwanteWaitEndRAnimation
+ov066:021103fc IwanteOpenRPattern
+ov066:02110404 IwanteDeadLAnimation
+ov066:0211040c IwanteMoveLCollision
+ov066:02110414 IwanteLhandModel
+ov066:0211041c IwanteCloseRPattern

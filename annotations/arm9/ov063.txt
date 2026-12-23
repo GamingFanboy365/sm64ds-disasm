@@ -1,0 +1,264 @@
+# The ghosts, the traps of their house, a falling block and the piano.
+
+# daTrs_c, the ghosts TERESA and BOSS_TERESA. +5cf is the kind: bits 0-3 of the
+# parameter, for BOSS_TERESA 12 more. What the kinds do:
+#   0, 6, 9, 10  chase the player        1  the same near the merry-go-round
+#   2   chases, tells something and counts for a boss when it is gone
+#   3   lets out the ghosts of kind 1    4, 11  fly ahead to show the way
+#   5   carries a T_BASKET away          7  turns into three of kind 6
+#   8   wanders about                    12, 13, 14  a big one with a star
+#   15  the biggest, with fire and a key
+# +184 cylinder, +1c4 collision, +380 model, +3e4 model of what is inside, +434
+# and +45c shadows, +484 nearest player with the angle +5b0 and the distance
+# +580, +488 player who hit it or listens, +490 serial of the boss, +494 of the
+# ghost that let it out, +498 of the MERRYGOROUND, +49c of the star icon, +4a0
+# profile of what is inside (187: nothing), +504 place of it, +51c home with the
+# angles +570, +528 last place above a floor, +534 middle of the cylinder, +564
+# where the thing inside sits, +584 size, +588 and +58c random parts of the
+# speed, +590 radius and +594 height for size 1, +59c range, +5a0 ghosts that
+# are gone, +5a4 0 if it stays to talk when beaten, +5ac damage, +5b4 and +5b6
+# angles while it is thrown back, +5b8 phase of the wobble, +5bc angle to turn
+# to, +5be frames until the next fire, +5c0 frames it keeps shy, +5c2 and +5c4
+# frames until it reappears and disappears, +5c6 counter of the music, +5c8
+# alpha and +5c9 the alpha wanted, +5ca hits left, +5cb ghosts let out, +5cc
+# action, +5cd action before, +5ce step of a talk, +5d0 area, +5d1 step of the
+# talk while carried, +5d2 shots left, +5d8 +5dc effects.
+# +5d4 bits: 0 the one that watches a border, 1 something is inside, 2 the body
+# turns with the direction, 3 active, 4 waits at home, 5 has been above a
+# floor, 6 hit by character 3 and so not beaten, 7 beaten, 8 seen on the other
+# side of x = 0, 9 music has been changed, 10 camera has been given back.
+ov063:02113d40 TeresaThrowBackSpeeds
+    Per frame, for 32 frames. In 210fccc they also turn it.
+ov063:02113720 BigTeresaTurnSteps
+    By the hits left.
+ov063:02113728 BigTeresaBeatenMessages
+    By player character. The two tables below too.
+ov063:02113730 BossTeresaSizes
+    By kind, from 12.
+ov063:0211373c BigTeresaMessages
+ov063:02113744 BigTeresaMessagesLater
+ov063:0211374c TeresaDamage
+    By kind.
+ov063:0211378c TeresaEndings
+    By kind, for +5a4.
+ov063:0210b634 daTrs_c__updateCylinderOffset
+    From the matrix of the first bone.
+ov063:0210b6f0 daTrs_c__isPlayerFar
+    1 if the player is outside the part of the house it belongs to.
+ov063:0210b7a4 daTrs_c__spawnStarIcon
+    Once five small ghosts are gone.
+ov063:0210b828 daTrs_c__takeHit
+    Drops what is inside. Beaten, or only thrown back if character 3 hit
+    it.
+ov063:0210b930 daTrs_c__isMerryGoRoundOn
+    Byte +153 of the MERRYGOROUND.
+ov063:0210b96c daTrs_c__updateMatrixMirrored
+    For kind 15: also draws at -x while bit 8 is set, with two shadows.
+ov063:0210bc0c daTrs_c__updateMatrix
+    Also of the thing inside.
+ov063:0210bf24 daTBasket_c__enqueueShadow
+ov063:0210bf7c daTrs_c__runKind4
+    Only with 15 stars. Waits, flies off and fades beyond z = -5000.
+ov063:0210c150 daTrs_c__nop
+ov063:0210c154 daTrs_c__runKind3
+    At most two at a time, until five are gone.
+ov063:0210c298 daTrs_c__runKind5
+ov063:0210c2f8 daTrs_c__basketHurt
+ov063:0210c31c daTrs_c__basketBeaten
+ov063:0210c350 daTrs_c__basketThrownBack
+ov063:0210c374 daTrs_c__basketFlee
+    Away from the player; the basket falls when it is hit.
+ov063:0210c4a8 daTrs_c__basketWait
+ov063:0210c50c daTrs_c__runKind11
+    Flies ahead, stops at z = -4600, rises to its home height, flies on and
+    fades.
+ov063:0210c808 daTrs_c__runKind15
+ov063:0210c8c4 daTrs_c__bigVanish
+    Disappears with an effect, comes back elsewhere, at times on the other
+    side of x = 0.
+ov063:0210cbb0 daTrs_c__bigChoosePlace
+    Random, at least 800 units from the player.
+ov063:0210cccc daTrs_c__bigLeaveKey
+ov063:0210cd10 daTrs_c__bigHurt
+    Smaller by 255 with every hit. After the last one the camera shows it
+    and it talks.
+ov063:0210d06c daTrs_c__bigTalkBeaten
+ov063:0210d23c daTrs_c__bigTalkFirst
+    Waits for the player, moves the camera, appears and starts the music.
+ov063:0210d9b8 daTrs_c__bigSpitFire
+    Up to three shots.
+ov063:0210dc9c daTrs_c__bigChase
+ov063:0210de74 daTrs_c__bigStart
+ov063:0210df54 daTrs_c__runBoss
+    Kinds 12 to 14.
+ov063:0210e08c daTrs_c__bossComeOut
+    Straight ahead for 100 frames.
+ov063:0210e0f8 daTrs_c__bossBeaten
+    Leaves the star; kind 12 makes the stairs (KAIDAN) rise.
+ov063:0210e238 daTrs_c__bossHurt
+    Three hits. Smaller by 255 with each.
+ov063:0210e33c daTrs_c__spawnKey
+ov063:0210e3bc daTrs_c__spawnStarAndStopMerryGoRound
+ov063:0210e400 daTrs_c__spawnStarOnly
+    Jumps to the next one.
+ov063:0210e40c daTrs_c__spawnStarFromIcon
+    100 units above.
+ov063:0210e484 daTrsIcon_c__spawnStar
+    r1 place.
+ov063:0210e4b0 daTrs_c__bossThrownBack
+ov063:0210e4d4 daTrs_c__bossChase
+ov063:0210e5d4 daTrs_c__bossWait
+    Until five ghosts are gone and the player is near. Kind 12 does not
+    need the ghosts.
+ov063:0210e7d4 daTrs_c__runKind8
+ov063:0210e834 daTrs_c__runSmall
+    Kinds 0, 1, 2, 6, 9 and 10.
+ov063:0210e8ac daTrs_c__vanish
+    Kind 2 first shows one message, another when it was the fifth; the rest
+    go back home or are removed.
+ov063:0210ecbc daTrs_c__beaten
+ov063:0210edd0 daTrs_c__thrownBack
+ov063:0210edf4 daTrs_c__wanderAbout
+ov063:0210eec0 daTrs_c__chaseSmall
+ov063:0210ef8c daTrs_c__hurt
+ov063:0210efb0 daTrs_c__comeOut
+    Straight ahead for 30 frames.
+ov063:0210f010 daTrs_c__updatePlaceInside
+ov063:0210f07c daTrs_c__actOnHits
+    Chooses the action that follows from checkHits.
+ov063:0210f0e4 daTrs_c__startWandering
+ov063:0210f110 daTrs_c__waitForPlayer
+ov063:0210f178 daTrs_c__findMerryGoRound
+    r1 profile. Keeps the serial.
+ov063:0210f1b8 daTrs_c__findBoss
+    Of kind 13 or 14.
+ov063:0210f220 daTrs_c__wander
+    r1 is not used, r2 turn step, r3 speed factor. Back home beyond its
+    range, to a player inside it.
+ov063:0210f398 daTrs_c__chase
+    r1 height above the player, r2 turn step, r3 speed factor.
+ov063:0210f590 daTrs_c__setSpeed
+    r1 lowest speed, r2 factor. At least as fast as the player.
+ov063:0210f608 daTrs_c__chooseClimb
+    r1 own height, r2 the other, r3 tolerance, stack: the speed. Up, down
+    or 0.
+ov063:0210f63c daTrs_c__checkHits
+    1 it was hit, -1 jumped on or it hurt the player, 0 nothing.
+ov063:0210f930 daTrs_c__flyOff
+    When beaten. 1 at a wall or after 30 frames; counts for the boss.
+ov063:0210fac4 daTrs_c__updateHurt
+    r1 speed. Thrown back turning for 32 frames and 16 more on the spot;
+    then 1.
+ov063:0210fb94 daTrs_c__updateThrownBack
+    r1 speed. 32 frames, then 1.
+ov063:0210fc50 daTrs_c__endThrownBack
+ov063:0210fc78 daTrs_c__spinOut
+ov063:0210fccc daTrs_c__moveThrownBack
+    r1 also turn, r2 speed.
+ov063:0210fd70 daTrs_c__startThrownBack
+    r1 not 0: the way the player looks, else away from him.
+ov063:0210fe04 daTrs_c__updateShyness
+    If they look at each other it fades to 28 (hex) and stops. 1 if it may
+    move.
+ov063:0210fec0 daTrs_c__nop2
+ov063:0210fec4 daTrs_c__updateSize
+    r1 also while it is transparent. The wobble is always 0, because +5b8
+    never changes.
+ov063:0210ff94 daTrs_c__updateAlpha
+    By 14 (hex) per frame. Also sets the size.
+ov063:021100c8 daTrs_c__runKind7
+    Only with 15 stars.
+ov063:02110260 daTrs_c__isPlayerNear
+    Within 742 or 1500 units. Kinds 1 and 13 ask the merry-go-round
+    instead.
+ov063:02110314 daTrs_c__mustGoBack
+    1 for kinds 1 and 13 when the merry-go-round is off.
+ov063:0211035c daTrs_c__stop
+
+# daTrsTrap_c, four things by profile, +140: 0 KAIDAN stairs that rise, 1
+# TERESAPIT floor that tips, 2 BOOKSHELF, 3 MERRYGOROUND. +d4 model, +124 player
+# on it, +128 serial of the first stair, +12c home, +138 tilt speed, +13a turn
+# speed, +144 height risen, +148 sound, +14c frames in this state, +14e counter
+# of the music, +150 state, +151 number of the stair (parameter bits 8-9),
+# +153 on (what the ghosts ask), +155 set by the boss to let the stairs rise,
+# +156 is drawn, +157 bits 0-2 books pushed, bit 3 player is near, +158 area,
+# +15c collision.
+ov063:02114498 TeresaTrapStates
+    Member functions by +140.
+ov063:021137cc StairShake
+    Heights of four frames.
+ov063:021137d0 StairHeights
+ov063:02113f48 TeresaTrapCollisionInfos
+ov063:02113f58 BookPlaces
+    x and y for the three books.
+ov063:02111be4 daTrsTrap_c__updateMatrix
+ov063:02111c58 daTrsTrap_c__updateCollision
+ov063:02111cd0 daTrsTrap_c__shake
+    r1 frame. 1 after the last one.
+ov063:02111d10 daTrsTrap_c__runMerryGoRound
+    Turns by 80 (hex) per frame until +150 is set.
+ov063:02111d8c daTrsTrap_c__updateMerryGoRoundOn
+    On while the player stands on it or its area is shown.
+ov063:02111dfc daTrsTrap_c__runBookshelf
+    Slides aside once the books were pushed in the order 1, 2, 4.
+ov063:02112048 daTrsTrap_c__pushBook
+    r1 bit of the book. Called from ov020.
+ov063:021120b4 daTrsTrap_c__runPit
+    Tips to the side of the player.
+ov063:02112178 daTrsTrap_c__runStairs
+ov063:021127d0 daTrsTrap_c__noteLanding
+    r1 actor.
+ov063:021127ec daTrsTrap_c__onLanding
+    Jumps to the one above.
+
+ov063:02112900 daObjTh_Fall_Block_c__dtor
+ov063:02112950 daObjTh_Fall_Block_c__dtorFree
+
+# daPiano_c: +320 model, +384 +3ac +3d4 shadows, +48c two cylinders, +50c
+# collision with the ground, +6c8 state, +6cc lowest height, +6d0 player, +6d4
+# home, +6e0 frames before it moves.
+ov063:0211451c PianoStates
+    Two member functions for each state: start and every frame.
+ov063:02112b54 daPiano_c__enqueueShadows
+ov063:02112d88 daPiano_c__updateCollision
+ov063:02112dec daPiano_c__updateMatrix
+ov063:02112e2c daPiano_c__stateAttack
+    Hops after the player, 3 damage, until he is 939 units away.
+ov063:02113104 daPiano_c__enterAttack
+ov063:02113118 daPiano_c__stateRest
+    Until a player within 500 units makes noise.
+ov063:021132d8 daPiano_c__enterRest
+ov063:021132e4 daPiano_c__isPlayerLoud
+    r1 player: moves or rises faster than 20 units per frame.
+ov063:0211330c daPiano_c__setState
+    r1 number.
+ov063:02113354 daPiano_c__runState
+
+ov063:021137fc ConstructTeresaFiles
+    Static objects: files and tables of member functions. So are the three
+    below.
+ov063:0211392c ConstructTeresaTrapFiles
+ov063:02113af0 ConstructFallBlockFiles
+ov063:02113b5c ConstructPianoFiles
+
+# The files, named after what they are called on the card.
+ov063:02114324 TeresaModel
+ov063:0211432c BossTeresaFireStAnimation
+ov063:02114334 BossTeresaFireAnimation
+ov063:0211433c TeresaWaitAnimation
+ov063:02114344 BossTeresaWaitAnimation
+ov063:0211434c TBasketModel
+ov063:02114354 BossTeresaModel
+ov063:021143f8 ThMeryGoModel
+ov063:02114400 ThKaidanCollision
+ov063:02114408 ThTrapModel
+ov063:02114410 ThKaidanModel
+ov063:02114418 ThHondanaModel
+ov063:02114420 ThHondanaCollision
+ov063:02114428 ThMeryGoCollision
+ov063:02114430 ThTrapCollision
+ov063:021144b8 ThDownBCollision
+ov063:021144c0 ThDownBModel
+ov063:021144e0 PianoModel
+ov063:021144e8 PianoCollision
+ov063:021144f0 PianoAttackAnimation

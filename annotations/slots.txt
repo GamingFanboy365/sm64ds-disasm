@@ -162,5 +162,9 @@ dActor_c 6c onMegaTouch
 dActor_c 70 onHitFromBelow
 dBgActor_c 7c breakApart
 dPathLiftActor_c 80 onStoodOn
-daOts_c 7c chase
+daOts_c 7c charge
 daOts_c 80 sink
+daOts_c 84 playStepSound
+daOts_c 88 playPushSound
+daOts_c 8c playBumpSound
+daOts_c 90 playLavaSound

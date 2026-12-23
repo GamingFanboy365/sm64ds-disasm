@@ -1,0 +1,145 @@
+# The snowman: his body, his head and both together; and the penguin child.
+# In all of them a state is two member functions, for the start and for every
+# frame.
+
+# daBgSnmBdy_c, the body that rolls down: +d4 model, +124 shadow, +14c
+# cylinder, +180 collision, +33c home with the angles +348, +380 path
+# (parameter bits 0-7) with the point +388, +38c state, +390 player, +394
+# number of the state, +398 radius, +39c sound, +3a0 counter, +3a2 step, +3a3
+# the player has passed SnowmanHalfWay.
+ov072:021180c4 SnowmanBodyStates
+    0 waits, 1 talks, 2 rolls, 3 rolls to the head, 4 rolls away, 5 is
+    gone.
+ov072:021180a0 SnowmanHalfWay
+    A place the player has to pass on his way down.
+ov072:021180b8 SnowmanPlace
+    Where the head waits.
+ov072:02114604 daBgSnmBdy_c__isPlayerAhead
+    1 if he is nearer to the head and in the same direction, or within 768
+    units of it.
+ov072:021146b8 daBgSnmBdy_c__updateRoll
+    Turn about x by the speed and the size.
+ov072:0211473c daBgSnmBdy_c__followPath
+    1 at the last point.
+ov072:021147e0 daBgSnmBdy_c__checkHits
+    Costs 2 while it moves. 1 if a player touches it.
+ov072:02114890 daBgSnmBdy_c__followSlope
+    r1 collision.
+ov072:02114944 daBgSnmBdy_c__updateMatrix
+    Also the shadow.
+ov072:021149ec daBgSnmBdy_c__stateGone
+    Back at the start once that is out of sight.
+ov072:02114ad8 daBgSnmBdy_c__enterGone
+ov072:02114af8 daBgSnmBdy_c__stateRollAway
+ov072:02114b9c daBgSnmBdy_c__enterRollAway
+ov072:02114bbc daBgSnmBdy_c__stateRollToHead
+    Tells the head, jumps, and lies in its place.
+ov072:02114d64 daBgSnmBdy_c__enterRollToHead
+ov072:02114d7c daBgSnmBdy_c__stateRoll
+    Along the path, growing up to one and a half times. The end decides
+    between 3 and 4.
+ov072:02114f24 daBgSnmBdy_c__enterRoll
+ov072:02114f68 daBgSnmBdy_c__stateTalk
+ov072:02115050 daBgSnmBdy_c__enterTalk
+ov072:02115074 daBgSnmBdy_c__stateWait
+    Until a player within 270 units can listen.
+ov072:021150dc daBgSnmBdy_c__enterWait
+ov072:0211519c daBgSnmBdy_c__runState
+ov072:021151d8 daBgSnmBdy_c__startState
+ov072:02115210 daBgSnmBdy_c__setState
+    r1 number.
+
+# daBgSnmHed_c, the head: +d4 model, +124 pattern of the face, +138 cylinder,
+# +16c collision, +328 state, +32c player, +330 number of the state, +334
+# step, +335 counter, +336 set by the body when it arrives. Parameter bits 0-3:
+# star number.
+ov072:02118160 SnowmanHeadStates
+    0 waits, 1 talks, 2 jumps on the body, 3 talks and leaves the star.
+ov072:02115538 daBgSnmHed_c__updateMatrix
+ov072:0211557c daBgSnmHed_c__stateHappy
+ov072:021156e0 daBgSnmHed_c__enterHappy
+ov072:02115734 daBgSnmHed_c__stateJump
+ov072:02115868 daBgSnmHed_c__enterJump
+ov072:021158b8 daBgSnmHed_c__stateTalk
+ov072:02115990 daBgSnmHed_c__enterTalk
+ov072:021159b0 daBgSnmHed_c__stateWait
+    Talks at most every 150 frames.
+ov072:02115a74 daBgSnmHed_c__enterWait
+ov072:02115ac0 daBgSnmHed_c__runState
+ov072:02115afc daBgSnmHed_c__startState
+ov072:02115b34 daBgSnmHed_c__setState
+    r1 number.
+
+# daBgSnwmn_c, the whole one, there once star 5 of the course has been found
+# (else it puts the head in its place): +d4 head, +124 body, +174 pattern of
+# the face, +188 shadow, +1b0 cylinder.
+ov072:021181d0 SnowmanCylinderOffset
+ov072:02115e38 daBgSnwmn_c__updateMatrix
+    Also the shadow.
+
+# daPgBby_c, the child: +d4 model, +138 shadow, +160 cylinder, +194 collision,
+# +350 home, +35c state, +360 player who has it, +364 the PENGUIN_MOTHER, +368
+# number of the state, +36c frames until it goes home, +36e step. Parameter not
+# 0: it does not cry while it is carried.
+ov072:021182cc PenguinBabyStates
+    0 near the player, 1 slides, 2 carried, 3 near the mother, 4 in a
+    mouth, 5 spat out.
+ov072:02116264 daPgBby_c__goHome
+    While the start is out of sight; meant for one that is far from it for
+    900 frames, or has fallen deep.
+  +38 Unsigned comparison: every height from 0 up also counts as fallen deep.
+ov072:0211633c daPgBby_c__lookForMother
+    Within 400 units.
+ov072:02116380 daPgBby_c__copySlide
+    Slides when 020d3a50 says the player does.
+ov072:021163b0 daPgBby_c__checkHits
+    Picked up or taken into a mouth. 1 if a player touches it.
+ov072:02116474 daPgBby_c__keepOnFloor
+    Does not go where the ground is more than 1.6 units away in height;
+    then 1.
+ov072:02116534 daPgBby_c__followSlope
+    r1 collision.
+ov072:02116624 daPgBby_c__updateMatrix
+    In the hands of the player too; also the shadow.
+ov072:02116820 daPgBby_c__stateSpatOut
+ov072:021168c8 daPgBby_c__enterSpatOut
+ov072:02116a3c daPgBby_c__stateInMouth
+    Shows a message and makes the player let it go.
+ov072:02116ba0 daPgBby_c__enterInMouth
+ov072:02116bd0 daPgBby_c__stateNearMother
+    Between 200 and 220 units from her.
+ov072:02116cb8 daPgBby_c__enterNearMother
+ov072:02116d0c daPgBby_c__stateCarried
+ov072:02116df0 daPgBby_c__enterCarried
+ov072:02116e3c daPgBby_c__stateSlide
+ov072:02116f88 daPgBby_c__enterSlide
+ov072:02116fe4 daPgBby_c__stateNearPlayer
+    Goes away from him within 350 units, after him beyond 550, stands from
+    900.
+ov072:021171f4 daPgBby_c__enterNearPlayer
+ov072:0211723c daPgBby_c__runState
+ov072:02117278 daPgBby_c__startState
+ov072:021172b0 daPgBby_c__setState
+    r1 number.
+
+ov072:02117578 ConstructSnowmanBodyFiles
+    Static objects: files and tables of member functions. So are the three
+    below.
+ov072:02117754 ConstructSnowmanHeadFiles
+ov072:021178b0 ConstructSnowmanFiles
+ov072:02117974 ConstructPenguinBabyFiles
+
+# The files, named after what they are called on the card.
+ov072:02118080 BigSnowmanBodyModel
+ov072:02118124 BigSnowmanHeadModel
+ov072:0211812c BigSnowmanSmilePattern
+ov072:02118134 BigSnowmanCryPattern
+ov072:021181a0 BigSnowmanBodyModel_ov072
+ov072:021181a8 BigSnowmanHeadModel_ov072
+ov072:021181b0 BigSnowmanSmilePattern_ov072
+ov072:021181f4 PenguinDiveAnimation
+ov072:021181fc PenguinWait1Animation
+ov072:02118204 PenguinStandUpAnimation
+ov072:0211820c PenguinSliderAnimation
+ov072:02118214 PenguinChildModel
+ov072:0211821c PenguinWalkAnimation

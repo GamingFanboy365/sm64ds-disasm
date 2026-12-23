@@ -58,3 +58,23 @@ wherever the shark swims.
 
 `daIbl_c__stateFollowPath` (ov100:021375c0) stores 3 as the state of the
 iron ball at the end of its path and then asks whether the state is 4.
+
+## Letting go of the tail
+
+`daKpaTail_c__stateHeld` (ov060:0210b1f4) has a part that lets go of the tail
+when the player has not turned for 150 frames. It can only be reached if a
+counter (+116) is zero, and then asks for the same counter not to be zero
+(ov060:0210b29c and on). So the player can hold on for as long as they like.
+
+## The way home of the small penguin
+
+`daPgBby_c__goHome` (ov072:02116264) puts a penguin that is out of sight back to
+where it started, if it is far away for 900 frames or has fallen below -6144.
+The comparison of the height is unsigned, so every height from 0 up counts as
+fallen too, and there the distance and the time do not matter.
+
+## Direction of a hit
+
+`daKing_Donketu_c__emitHitEffect` (ov073:021149f4) places the effect of a hit on
+the side of an actor it is given. All four calls give it the object that was
+hit, not the one that hit it.

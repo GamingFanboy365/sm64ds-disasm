@@ -1,0 +1,152 @@
+# The propeller Heyho, the electric ball, the fire spitter and its fire.
+
+# daPropeller_Heyho_c: +110 cylinder, +144 collision, +300 model, +364 shadow,
+# +3bc state (two member functions: start and every frame), +3c0 middle of its
+# flight, +3cc frames before it attacks again, +3d0 +3d4 flames, +3d8 burns or
+# is in the second part of the swoop, +3dc has hit the player, +3e0 low byte
+# of the parameter (not 0: it also spits fire), +3e6 angle to turn to.
+ov070:02118aec HeyhoSpitFire
+ov070:02118afc HeyhoFly
+ov070:02118b0c HeyhoApproach
+ov070:02118b1c HeyhoFlattened
+ov070:02118b2c HeyhoSwoop
+ov070:02118b3c HeyhoSwoopEnd
+ov070:02114560 daPropeller_Heyho_c__dtor
+ov070:021145a8 daPropeller_Heyho_c__dtorFree
+ov070:02114604 daPropeller_Heyho_c__burst
+    Leaves its coins and is gone for good.
+ov070:02114660 daPropeller_Heyho_c__checkHits
+    Each kind of hit chooses the way it dies; a touch costs 2.
+ov070:021148c8 daPropeller_Heyho_c__stateFlattened
+    In flames if it was hit by fire; bursts after a few frames.
+ov070:021149b0 daPropeller_Heyho_c__enterFlattened
+ov070:021149ec daPropeller_Heyho_c__stateSpitFire
+    One ball at frame 13.
+ov070:02114b50 daPropeller_Heyho_c__enterSpitFire
+ov070:02114b8c daPropeller_Heyho_c__stateSwoopEnd
+ov070:02114bf4 daPropeller_Heyho_c__enterSwoopEnd
+ov070:02114c40 daPropeller_Heyho_c__stateSwoop
+    At the head of the player until it is too low, too far, at a wall or he
+    is in the water.
+ov070:02114fe0 daPropeller_Heyho_c__enterSwoop
+ov070:02115044 daPropeller_Heyho_c__stateApproach
+    Then swoops; with +3e0 set it spits fire half of the time.
+ov070:021152c0 daPropeller_Heyho_c__enterApproach
+ov070:021152f8 daPropeller_Heyho_c__stateFly
+    Within 500 units of its middle; sees a player within 1000.
+ov070:02115508 daPropeller_Heyho_c__enterFly
+ov070:02115580 daPropeller_Heyho_c__setState
+    r1 pair of member functions; runs the first one.
+ov070:021155d0 daPropeller_Heyho_c__updateMatrix
+    Also the shadow.
+ov070:0211571c daPropeller_Heyho_c__removeRequested
+ov070:02115720 daPropeller_Heyho_c__draw
+ov070:02115a44 daPropeller_Heyho_c__getHeight
+ov070:02115a4c daPropeller_Heyho_c__removeForGood
+ov070:02115a78 daPropeller_Heyho_c__v48
+
+# daBrq_c, the electric ball (BIRIKYU) that flies in a circle: +d4 model, +138
+# model of the sparks with the pattern +188 and the texture animation +19c,
+# +1b0 shadow, +1d8 cylinder, +218 collision, +404 where it is on the circle,
+# +410 the same from the middle, +41c state, +420 its number, +424 turn per
+# frame, +428 sound, +42c phase of the height, +42e of the size, +430 counter.
+# Parameter bit 0: the other way round, bit 1: radius 180 instead of 360 units.
+ov070:02118bc8 BirikyuStates
+    Two member functions for each: start and every frame. 0 off, 1 on, 2
+    kicked away.
+ov070:02115ba4 daBrq_c__checkHits
+    Shocks the player and is off for a while; flag 0x10 kicks it away. 1 if
+    it was touched.
+ov070:02115c84 daBrq_c__updateMatrix
+    Also the shadow.
+ov070:02115e04 daBrq_c__stateKicked
+ov070:02115e70 daBrq_c__enterKicked
+ov070:02115f44 daBrq_c__stateOn
+ov070:02116158 daBrq_c__enterOn
+ov070:0211620c daBrq_c__stateOff
+    60 frames.
+ov070:02116244 daBrq_c__enterOff
+ov070:02116294 daBrq_c__runState
+ov070:021162d0 daBrq_c__startState
+ov070:02116308 daBrq_c__setState
+    r1 number.
+
+# daKrpa_c, the fire spitter: +d4 model, +138 shadow, +160 cylinder, +1a0
+# collision, +38c size animation, +39c state, +3a0 its number, +3a4 player,
+# +3a8 height of the shadow, +3ac counter.
+ov070:02118c0c KeronpaStates
+    As above: 0 waits, 1 spits, 2 taken into a mouth, 3 kicked away.
+ov070:02116724 daKrpa_c__checkHits
+ov070:021167f8 daKrpa_c__watchPlayer
+    Turns to one within 700 units and keeps him in +3a4.
+ov070:02116870 daKrpa_c__updateMatrix
+    Also the shadow.
+ov070:0211692c daKrpa_c__stateKicked
+ov070:02116998 daKrpa_c__enterKicked
+ov070:02116a58 daKrpa_c__stateTaken
+    Gone as soon as it is let go.
+ov070:02116aa8 daKrpa_c__enterTaken
+ov070:02116acc daKrpa_c__stateSpit
+    A KERONPA_FIRE at frame 30.
+ov070:02116c18 daKrpa_c__enterSpit
+ov070:02116c70 daKrpa_c__stateWait
+    Spits every 115 frames while a player is there, but not under water.
+ov070:02116d0c daKrpa_c__enterWait
+ov070:02116d6c daKrpa_c__runState
+ov070:02116da8 daKrpa_c__startState
+ov070:02116de0 daKrpa_c__setState
+    r1 number.
+ov070:02116fc4 KeronpaSize__next
+    r0 animation: +00 1 it repeats, +04 table of sizes, +08 length, +0c
+    frame. The next size.
+ov070:02117040 KeronpaSize__set
+    r1 table, r2 length, r3 1 to repeat.
+ov070:02117848 KeronpaSpitSizes
+    71 frames.
+ov070:02117964 KeronpaWaitSizes
+    100 frames, repeated.
+
+# daKpFr_c, KERONPA_FIRE: +d4 shadow, +fc cylinder, +130 collision, +31c state,
+# +320 its number, +324 +328 effects, +32c counter.
+ov070:02118c4c KeronpaFireStates
+    As above: 0 rolls on, 1 taken into a mouth.
+ov070:02117144 daKpFr_c__keepOnFloor
+    Stops at an edge more than 50 units deep.
+ov070:021171ec daKpFr_c__burst
+ov070:0211721c daKpFr_c__checkHits
+    Burns the player.
+ov070:021172b0 daKpFr_c__followSlope
+    r1 collision. Bursts at a wall.
+ov070:02117374 daKpFr_c__updateMatrix
+    Also the shadow.
+ov070:02117410 daKpFr_c__stateTaken
+ov070:02117458 daKpFr_c__enterTaken
+ov070:02117478 daKpFr_c__stateRoll
+    105 frames, turning to the player.
+ov070:02117510 daKpFr_c__enterRoll
+ov070:02117530 daKpFr_c__runState
+ov070:0211756c daKpFr_c__startState
+ov070:021175a4 daKpFr_c__setState
+    r1 number.
+
+ov070:0211805c ConstructHeyhoFiles
+    Static objects: files and tables of member functions. So are the three
+    below.
+ov070:021182d8 ConstructBirikyuFiles
+ov070:02118484 ConstructKeronpaFiles
+ov070:02118580 ConstructKeronpaFireStates
+
+# The files, named after what they are called on the card.
+ov070:02118a60 PropellerHeyhoFireAttackAnimation
+ov070:02118a68 PropellerHeyhoAttack04Animation
+ov070:02118a70 PropellerHeyhoAttack02Animation
+ov070:02118a78 PropellerHeyhoAttack01Animation
+ov070:02118a80 PropellerHeyhoWaitAnimation
+ov070:02118a88 PropellerHeyhoAttack03Animation
+ov070:02118a90 PropellerHeyhoModel
+ov070:02118b4c BirikyuElecPattern
+ov070:02118b54 BirikyuElecAnimation
+ov070:02118b5c BirikyuModel
+ov070:02118b64 BirikyuElecModel
+ov070:02118b6c BirikyuElecStopAnimation
+ov070:02118bf8 KeronpaModel

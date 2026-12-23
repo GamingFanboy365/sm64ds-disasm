@@ -128,6 +128,15 @@ on, but nothing ever switches to it. Tested by putting it in place of another
 state (r1 of ov002:020d9878) in front of the castle: it works as
 described, and the ground still stops the way down.
 
+## States of enemies
+
+- **Bowser** (`daKpa_c`) has a table of numbered actions. Number 18
+  (ov060:0210a5d0), which only waits for an animation to end, is never stored
+  as the next action.
+- **`daJango_c`** has a state in which it rises to its old height and goes back
+  to circling (ov062:0211366c, functions 02110d88 and 02110d08). Nothing refers
+  to this state.
+
 ## Files
 
 For all of these the whole program was searched: numbers in calls, tables, file
