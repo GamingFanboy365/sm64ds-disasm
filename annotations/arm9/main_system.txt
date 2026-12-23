@@ -1,0 +1,1729 @@
+# Run-time and system library of the main program: 02050000 to 02075000 and
+# the code in itcm. USA addresses.
+#
+# "fixed" is 20.12 fixed point; angles are 0x10000 for a full turn; vectors
+# are rows, so a product a * b applies a first.
+
+# ---- matrices -------------------------------------------------------------
+main:020505bc Matrix22Rotation
+    r0 matrix, r1 sine, r2 cosine.
+main:020505c8 Matrix33Identity
+main:020505ec Matrix33To44
+    r0 3x3 source, r1 4x4 destination; the rest is as in an identity.
+main:02050628 Matrix33RotationX
+    r0 matrix, r1 sine, r2 cosine; the same for Y and Z.
+main:02050644 Matrix33RotationY
+main:02050660 Matrix33RotationZ
+main:02050678 Matrix33MultiplyVector
+    r2 = r0 * r1 for a vector r0 and a 3x3 matrix r1. r2 may be r0.
+main:020506fc Matrix33Multiply
+    r2 = r0 * r1. Goes through the stack if r2 is r1.
+main:02050898 Matrix43Identity
+main:020508c0 Matrix43Scale
+    r0 matrix, r1-r3 factors. Everything else becomes 0.
+main:020508d8 Matrix43RotationX
+    r0 matrix, r1 sine, r2 cosine; the same for Y and Z.
+main:020508f8 Matrix43RotationY
+main:02050914 Matrix43RotationZ
+main:02050930 Matrix43TransformPoint
+    r2 = r0 * r1 for a point r0 and a 4x3 matrix r1, translation included.
+    r2 may be r0.
+main:020509ec Matrix43Multiply
+    r2 = r0 * r1. Goes through the stack if r2 is r1.
+main:02050c0c Matrix43Invert
+    r0 source, r1 destination, which may be the same. Returns 0, or -1 with
+    nothing written if the determinant is 0.
+main:02050fa0 Matrix44Identity
+
+# ---- divider and square root ----------------------------------------------
+main:02050fcc Remainder
+    r0 modulo r1, signed 32 bit, with the hardware divider.
+main:02051024 Divide
+    r0 / r1, signed 32 bit, with the hardware divider.
+main:0205107c StartFixedDivide
+    Starts (r0 << 32) / r1 without waiting.
+main:020510b4 FinishFixedSqrt
+    Waits for the square root of StartFixedSqrt and rounds it to fixed.
+main:020510e0 StartFixedSqrt
+    Starts the square root of r0 << 32, or of 0 if r0 is negative. Interrupts
+    are off while the registers are set.
+main:02051168 StartFixedReciprocal
+    Starts (1.0 << 32) / r0 without waiting.
+main:020511a4 FinishFixedDivide
+    Waits for the divider and rounds its result from 32 to 12 fraction bits.
+main:020511e0 FinishFixedDivide64
+    Waits for the divider and returns the result as it is in r0-r1.
+main:02051208 FixedInverseSqrt
+    1 / sqrt(r0) as (1 / r0) * sqrt(r0); 0 if r0 is not positive.
+main:0205127c FixedSqrt
+    0 if r0 is not positive.
+main:020512d8 FixedReciprocal
+main:020512f4 FixedDivide64
+    r0 / r1 with 32 fraction bits, in r0-r1.
+main:02051330 FixedDivide
+    r0 / r1, rounded. No check for r1 = 0.
+
+# ---- vectors --------------------------------------------------------------
+main:0205134c VectorDistance
+main:020513f8 VectorScaleAdd
+    r3 = r1 * r0 + r2, r0 being the factor.
+main:02051458 VectorNormalizeShort
+    VectorNormalize for three signed halfwords.
+main:020515c4 VectorNormalize
+    r0 source, r1 destination. Runs the divider and the square root unit side
+    by side; a zero vector is not caught.
+main:0205171c VectorLengthShort
+main:020517bc VectorLength
+main:02051848 VectorCross
+    r2 = r0 x r1, rounded.
+main:020518e4 VectorDot
+main:02051928 VectorSubtract
+    r2 = r0 - r1.
+main:0205195c VectorAdd
+    r2 = r0 + r1.
+main:02051990 ArcTangent2
+    Angle of the direction (x = r1, y = r0). Divides the smaller by the larger
+    of the two and looks the angle up in 129 steps per eighth of a turn.
+    0 for a zero vector.
+
+# ---- display control ------------------------------------------------------
+# Bank sets are bit masks, bit 0 = bank A up to bit 8 = bank I.
+main:02051b68 SetMasterBrightness
+    r0 register, r1 level: above 0 fades to white, below 0 to black.
+main:02051b94 SetBgModeB
+main:02051bb0 SetDisplayModeA
+    r0 display mode, r1 background mode, r2 whether BG0 shows the 3D picture.
+    Keeps the mode for ShowDisplayA; while the display is hidden the register
+    gets display mode 0.
+main:02051c24 ShowDisplayA
+    Puts back the display mode that was kept, or mode 1 if that is 0.
+main:02051c70 HideDisplayA
+    Keeps the current display mode and sets mode 0.
+main:02051cb8 EnableVBlankInterrupt
+    r0 on or off. Returns the old bit of DISPSTAT.
+main:02051ce8 EnableHBlankInterrupt
+    r0 on or off. Returns the old bit of DISPSTAT.
+main:02051d18 InitDisplay
+    Switches the display hardware on, clears the registers of both 2D engines
+    and gives every affine background an identity matrix.
+main:02051e74 InitVramBanks
+    Forgets all bank sets and disables all banks.
+main:02051ef4 GetTexturePaletteVramSize
+main:02051f0c GetTextureVramSize
+main:02051f24 GetVramBanksSize
+    Size in bytes of the bank set r0.
+main:02051f78 GetObjBanksB
+main:02051f88 GetBgBanksB
+main:02051f98 GetTexturePaletteBanks
+main:02051fa8 GetTextureBanks
+
+main:02051fb8 DisableObjExtPaletteBanksB
+    The Disable functions switch the banks of one use off and return the set.
+main:02051fe0 DisableBgExtPaletteBanksB
+main:02052008 DisableObjBanksB
+main:0205201c DisableBgBanksB
+main:02052030 DisableLcdcBanks
+main:0205206c DisableTexturePaletteBanks
+main:02052080 DisableTextureBanks
+main:02052094 DisableObjExtPaletteBanksA
+main:020520b8 DisableBgExtPaletteBanksA
+main:020520dc DisableObjBanksA
+main:020520f0 DisableBgBanksA
+main:02052104 DisableVramBankSet
+    r0 points to a set: empties it, writes 0 to VRAMCNT of each bank in it and
+    returns what it was.
+
+main:020521c8 FreeObjExtPaletteBanksB
+    The Free functions hand the banks of one use to the processor, that is, to
+    the LCDC set, and return the set.
+main:020521f0 FreeBgExtPaletteBanksB
+main:02052218 FreeObjBanksB
+main:0205222c FreeBgBanksB
+main:02052240 FreeTexturePaletteBanks
+main:02052254 FreeTextureBanks
+main:02052268 FreeObjBanksA
+main:0205227c FreeBgBanksA
+main:02052290 FreeVramBankSet
+    r0 points to a set: moves it to the LCDC set and maps the banks there.
+
+main:020522c8 SetObjExtPaletteBanksB
+    r0 is the new set. As in all the Set functions here, the old banks go back
+    to the LCDC set, and only certain combinations are known.
+main:02052354 SetBgExtPaletteBanksB
+main:020523e0 SetObjBanksB
+main:0205245c SetBgBanksB
+main:02052508 AddLcdcBanks
+    Adds the set r0 to the banks the processor can reach.
+main:02052528 SetTexturePaletteBanks
+main:0205261c SetTextureBanks
+    Also turns texture mapping on, or off for an empty set.
+main:02052820 SetBgExtPaletteBanksA
+main:02052934 SetObjBanksA
+main:02052aa0 SetBgBanksA
+main:02052d58 MapBanksToLcdc
+    Writes 0x80 to VRAMCNT of every bank in the set r0.
+
+main:02052e10 GetBg3CharactersB
+    Address of the character data of a background, from its control register
+    (and the base in DISPCNT for engine A). 0 for bitmap modes.
+main:02052e60 GetBg3CharactersA
+main:02052ec0 GetBg2CharactersB
+main:02052f08 GetBg2CharactersA
+main:02052f60 GetBg1CharactersB
+main:02052f80 GetBg1CharactersA
+main:02052fb4 GetBg0CharactersB
+main:02052fd4 GetBg0CharactersA
+main:02053008 GetBg3ScreenB
+    Address of the screen data of a background, or of its picture in a bitmap
+    mode. 0 if the background mode has no such background.
+main:02053088 GetBg3ScreenA
+main:02053114 GetBg2ScreenB
+main:02053194 GetBg2ScreenA
+    Differs from the others in background mode 6, where it returns the start
+    of the memory of engine A instead of 0.
+main:02053220 GetBg1ScreenB
+main:02053240 GetBg1ScreenA
+main:02053274 GetBg0ScreenB
+main:02053294 GetBg0ScreenA
+
+main:020532c8 SetBlendLevel
+    r0 blend control register, r1 level. Only turns "brighter" into "darker"
+    or back to fit the sign, then writes the size to BLDY.
+main:02053310 SetBlendBrightness
+    r0 blend control register, r1 first targets, r2 level: from 0 up brighter,
+    below 0 darker.
+main:02053334 SetBlendAlpha
+    r0 blend control register, r1 first and r2 second targets, r3 and stack
+    the two weights.
+main:02053350 SetAffineBackground
+    r0 register PA of the background, r1 2x2 fixed matrix, r2-r3 centre,
+    stack scroll x and y. Sets the matrix and the start point.
+
+# ---- geometry engine ------------------------------------------------------
+main:02053404 MultiplyMatrix33Offset
+    Sends the 3x3 matrix r0 and the offset r1 as one MTX_MULT_4x3 command.
+main:02053444 MultiplyMatrix33
+    Sends the matrix r0 to the geometry engine as MTX_MULT_3x3.
+main:02053460 MultiplyMatrix43
+    The matrix r0 as MTX_MULT_4x3.
+main:0205347c LoadMatrix43
+    The matrix r0 as MTX_LOAD_4x3.
+main:02053498 SendGeometryNops
+    Writes 128 zero words to the address r0.
+main:0205352c SetPictureOffset3D
+    BG0 scrolls the 3D picture.
+main:0205353c GetProjectionStackLevel
+    Stores the level at r0 and returns 0, or returns -1 while a matrix command
+    is still running.
+main:02053568 GetPositionStackLevel
+    As GetProjectionStackLevel.
+main:02053594 ClearRenderTables
+    Edge colours, fog table and shininess table.
+main:0205364c SetClearColor
+    r0 colour, r1 alpha, r2 depth, r3 polygon number, stack whether fog
+    applies to the background.
+main:0205367c SetToonTable
+    Copies the 32 colours at r0.
+main:02053694 SetFogTable
+    Copies the 32 densities at r0.
+main:020536a8 SetFog
+    r0 on or off, r1 whether only alpha is changed, r2 shift of the step,
+    r3 offset.
+main:020536fc ResetMatrixStacks
+    Pops both matrix stacks and loads identities for position and texture; the
+    projection matrix keeps the value popped last.
+main:020537a8 ResetMatrices
+    ResetMatrixStacks and an identity for the projection as well.
+main:02053858 FlushGeometry
+    Fills up any unfinished command with zeros and waits for the engine.
+main:0205388c ResetGeometry
+    Waits, clears the error flags and resets matrices, polygon attributes and
+    texture parameters.
+main:02053914 InitGeometry
+    Brings all registers of the 3D part to a known state.
+main:02053a70 LoadTextureMatrix44
+    Loads the 4x4 matrix r0 into the texture matrix. The first three rows are
+    multiplied by 16.
+main:02053b3c LookAt
+    r0 eye, r1 up, r2 target, r3 whether to load the result as position
+    matrix, stack a 4x3 matrix that receives it, or 0.
+main:02053cd4 PerspectiveProjection
+    r0 sine and r1 cosine of half the angle of view, r2 aspect, r3 near; stack:
+    far, scale, whether to load it, 4x4 matrix that receives it or 0.
+main:02054cf4 Send12Words
+    From the array r0 to the single address r1.
+
+# ---- copies to video memory -----------------------------------------------
+# r0 source, r1 offset in the destination, r2 size. All go through the DMA
+# channel in 020928e0, or through the processor if that is -1.
+main:020928e0 videoDmaChannel
+main:02053f84 BeginObjExtPaletteUploadB
+    Begin takes the banks away from the display, Load copies while the
+    processor can reach them, End waits for the DMA and gives them back.
+main:02053f10 LoadObjExtPaletteB
+main:02053ec4 EndObjExtPaletteUploadB
+main:02054068 BeginBgExtPaletteUploadB
+main:02053ff4 LoadBgExtPaletteB
+main:02053fa8 EndBgExtPaletteUploadB
+main:02054a70 BeginTexturePaletteUpload
+main:020549fc LoadTexturePalette
+main:020549a4 EndTexturePaletteUpload
+main:02054c74 BeginTextureUpload
+    Texture memory can be two separate pieces; notes the start of both and the
+    size of the first.
+main:02054b28 LoadTexture
+    Splits the copy where the first piece of texture memory ends.
+main:02054ab8 EndTextureUpload
+main:0205408c LoadBg3CharactersB
+main:020540ec LoadBg3CharactersA
+main:0205414c LoadBg2CharactersB
+main:020541ac LoadBg2CharactersA
+main:0205420c LoadBg1CharactersB
+main:0205426c LoadBg1CharactersA
+main:020542cc LoadBg0CharactersB
+main:0205432c LoadBg0CharactersA
+main:0205438c LoadBg3ScreenB
+main:020543ec LoadBg3ScreenA
+main:0205444c LoadBg2ScreenB
+main:020544ac LoadBg2ScreenA
+main:0205450c LoadBg1ScreenB
+main:0205456c LoadBg1ScreenA
+main:020545cc LoadBg0ScreenB
+main:0205462c LoadBg0ScreenA
+main:0205468c LoadObjCharactersB
+main:020546ec LoadObjCharactersA
+main:0205474c LoadOamB
+main:020547b4 LoadOamA
+main:02054810 LoadObjPaletteB
+main:02054878 LoadObjPaletteA
+main:020548e0 LoadBgPaletteB
+main:02054948 LoadBgPaletteA
+
+# ---- interrupts -----------------------------------------------------------
+main:020928f4 interruptHandlers
+    One function for each bit of IE, 22 of them.
+main:02054d18 Timer3Interrupt
+main:02054d28 Timer2Interrupt
+main:02054d38 Timer1Interrupt
+main:02054d48 Timer0Interrupt
+main:02054d58 Dma3Interrupt
+main:02054d68 Dma2Interrupt
+main:02054d78 Dma1Interrupt
+main:02054d88 Dma0Interrupt
+main:02054d98 RunDmaOrTimerHandler
+    r0 is 0-3 for a DMA channel, 4-7 for a timer. Takes the handler out of its
+    entry (handler, stays enabled, argument) before calling it, then turns the
+    interrupt off unless the entry says it stays enabled.
+main:02054e38 IgnoreInterrupt
+main:02054e3c AcknowledgeInterrupts
+    Writes r0 to IF and returns what IF was.
+main:02054e70 DisableInterrupts
+    Clears the bits r0 in IE and returns what IE was.
+main:02054eb8 EnableInterrupts
+    Sets the bits r0 in IE and returns what IE was.
+main:02054ef0 SetEnabledInterrupts
+    Writes r0 to IE and returns what IE was.
+main:02054f24 SetTimerHandler
+    r0 timer, r1 handler, r2 argument. Enables the interrupt for good.
+main:02054f70 SetDmaHandler
+    r0 channel, r1 handler, r2 argument. The interrupt goes back to its old
+    state once the handler has run.
+main:02054fbc GetInterruptHandler
+    For the lowest bit set in r0; 0 if there is none.
+main:02055048 SetInterruptHandler
+    Sets r1 as the handler of every interrupt whose bit is set in r0.
+
+# ---- locks shared by the processors ---------------------------------------
+# A lock is a word taken with SWP and, at +4, a halfword with the owner.
+main:020550f8 AllocateLockId
+    Takes a number from 0x40 on from a bitmap in shared memory; -3 if none is
+    left.
+main:02055150 FreeLockId
+main:02055180 WaitShortly
+    Spins for 0x1000 cycles.
+main:02055190 GetLockOwner
+main:02055198 GiveCardToArm7
+main:020551b0 TakeCardFromArm7
+main:020551c8 UnlockCard
+    r0 owner number.
+main:020551e4 LockCard
+    r0 owner number. Waits until the card is free.
+main:02055200 GiveCartridgeToArm7
+main:02055218 TakeCartridgeFromArm7
+main:02055230 TryLockCartridge
+    r0 owner number. Returns 0 on success, otherwise the owner.
+main:02055250 UnlockCartridge
+main:02055270 TryLock
+    r0 owner number, r1 lock, r2 function to call on success, r3 whether fast
+    interrupts are kept out too. Returns 0 on success, otherwise what was in
+    the lock.
+main:020552f0 Unlock
+    r0 owner number, r1 lock, r2 function to call. -2 if somebody else holds
+    it.
+main:02055300 UnlockWithMode
+    Unlock with the r3 of TryLock.
+main:02055390 Lock
+    Repeats TryLock until it succeeds.
+main:020553a0 LockWithMode
+    Lock with the r3 of TryLock.
+main:020553f8 InitLocks
+
+# ---- formatted text -------------------------------------------------------
+main:020554e8 FormatTextLimitedV
+    r0 buffer, r1 its size, r2 format, r3 arguments. Knows the flags space + -
+    0, width and precision (also *), h hh l ll, and d i o u x X p c s n %; no
+    floating point. Returns the length without the limit.
+main:02055dc0 FormatTextV
+    r0 buffer, r1 format, r2 arguments; no limit.
+main:02055dd8 FormatText
+    r0 buffer, r1 format, then the arguments themselves.
+main:02055e08 AppendText
+    r0 points to (space left, position), r1 text, r2 length. The position goes
+    on even when there is no space left.
+main:02055e6c AppendRepeated
+    The character r1, r2 times.
+main:02055ed8 AppendCharacter
+
+# ---- threads --------------------------------------------------------------
+# A thread: +00 saved registers, +64 state (0 asleep, 1 ready, 2 finished),
+# +68 next in the list ordered by priority, +6c number, +70 priority, 0 being
+# the first to run, +78 mutex it waits for, +7c and +80 mutexes it holds,
+# +84 and +88 ends of its stack, +90 threads waiting for its end.
+# A set of waiting threads is a halfword with one bit per thread number.
+main:02055f0c IdleThread
+main:02055f20 SetThreadSwitchCallback
+    r0 is called with the old and the new thread. Returns the previous one.
+main:02055f54 GetThreadPriority
+main:02055f5c SetThreadPriority
+    r0 thread, r1 priority. Returns 0 if the thread is not in the list or is
+    the idle thread.
+main:02056010 SetStackWarning
+    r0 thread, r1 distance from the lower end of its stack at which a marker
+    word is put.
+main:0205602c Reschedule
+    Switches to the first thread that is ready. In an interrupt, or while
+    switching is held off, only notes that it is due.
+main:020560f4 FindReadyThread
+main:02056120 WakeThread
+main:02056154 WakeWaitingThreads
+    r0 points to a set of waiting threads, which is emptied.
+main:020561c8 SleepThread
+    The running thread, in the set r0 points to, or in none if r0 is 0.
+main:02056230 IsThreadFinished
+main:02056244 WaitForThreadEnd
+main:02056280 ExitThread
+    Lets go of the mutexes, frees the number and wakes who waits for the end.
+main:020562d8 CreateThread
+    r0 thread, r1 function, r2 argument, r3 upper end of the stack; stack:
+    size and priority. The thread starts asleep. Clears the stack and puts a
+    marker word at both ends. Does nothing if 16 threads exist.
+main:020563e0 InitThreads
+    Makes the running program a thread of priority 16 and creates the idle
+    thread.
+main:02056560 RemoveFromThreadList
+main:020565a8 InsertIntoThreadList
+main:02056610 FindFreeThreadNumber
+    -1 if all 16 are taken.
+main:02056640 InitSavedRegisters
+    r0 thread, r1 function, r2 stack pointer.
+main:020566a4 SaveRegisters
+    Returns 0 when it saves; the thread comes back from here with 1 when it is
+    resumed.
+main:020566f0 RestoreRegisters
+    Does not return: goes on with the thread r0.
+main:02056768 DetectDebugCartridge
+    Looks for a signature at the start of the cartridge slot, once it has the
+    lock for it. Returns 0x01000000 if it is there, else 0x02000000.
+main:0205683c GetConsoleType
+    Worked out on the first call and kept.
+
+# ---- message queues and mutexes -------------------------------------------
+# A queue: +00 waiting senders, +02 waiting receivers, +04 array, +08 its
+# length, +0c first entry, +10 number of entries.
+main:020568bc ReceiveMessage
+    r0 queue, r1 where to store the word, or 0, r2 bit 0 = wait for one.
+    Returns 1, or 0 if there was none.
+main:0205696c SendMessage
+    r0 queue, r1 word, r2 bit 0 = wait for room. Returns 1, or 0 if full.
+main:02056a18 InitMessageQueue
+    r0 queue, r1 array, r2 length.
+# A mutex: +00 waiting threads, +04 owner, +08 times locked, +0c and +10
+# neighbours in the list of its owner.
+main:02056a38 PopHeldMutex
+main:02056a60 RemoveHeldMutex
+main:02056a84 AddHeldMutex
+main:02056aac TryLockMutex
+    Returns 1 if the running thread has it now. It may lock it repeatedly.
+main:02056b1c ReleaseHeldMutexes
+main:02056b6c UnlockMutex
+main:02056be0 LockMutex
+main:02056c74 InitMutex
+
+# ---- caches and memory regions --------------------------------------------
+main:02056c88 CleanDataCache
+    The whole data cache.
+main:02056cb4 CleanInvalidateDataCache
+main:02056ce0 InvalidateDataCacheRange
+    r0 address, r1 size, as for the next ones.
+main:02056cfc CleanDataCacheRange
+main:02056d18 CleanInvalidateDataCacheRange
+main:02056d34 DrainWriteBuffer
+main:02056d40 InvalidateInstructionCacheRange
+main:02056d5c InitSystem
+    Calls the set-up functions of this library: memory regions, messages to
+    the ARM7, locks, exceptions, interrupts, threads, DMA, card, power.
+main:02056da8 AllocateFromRegion
+    r0 region, r1 size, r2 alignment, a power of two. Moves the lower end of
+    the region up; 0 if it would pass the upper end.
+# Regions: 0 main memory, 3 itcm, 4 dtcm, 5 shared memory, 6 memory shared
+# with the ARM7. The free part of each is kept at 027ffda0 and 027ffdc4.
+main:02056e30 SetRegionStart
+main:02056e44 SetRegionEnd
+main:02056e58 GetInitialRegionStart
+main:02056ecc GetInitialRegionEnd
+main:02056f78 GetRegionStart
+main:02056f8c GetRegionEnd
+main:02056fa4 InitRegions
+main:020570bc InitRegionHeaps
+    r0 region, r1 start, r2 end, r3 number of heaps. Puts the table of heaps
+    at the start and returns where the usable memory begins.
+main:02057178 FreeToRegionHeap
+    r0 region, r1 heap or -1 for the current one, r2 block.
+main:020571ec AllocateFromRegionHeap
+    r0 region, r1 heap or -1 for the current one, r2 size. First fit; blocks
+    have a header of 0x20 bytes and sizes are multiples of 0x20.
+main:02057318 InsertFreeBlock
+    r0 list, r1 block. Keeps the list ordered by address and joins neighbours.
+main:020573e0 UnlinkBlock
+main:02057408 PushBlock
+main:02057424 EnableDataTcm
+main:02057434 GetDataTcmAddress
+main:02057448 EnableProtectionUnit
+main:02057458 DisableProtectionUnit
+
+# ---- exceptions -----------------------------------------------------------
+main:02057468 ExceptionEntry
+    Goes to the handler of a debugger if there was one, else stops here for
+    good after ReportException.
+main:020574dc ReportException
+main:020574f0 SaveExceptionContext
+main:02057580 CallExceptionCallback
+main:020575ec SetExceptionCallback
+    r0 function, r1 its last argument.
+main:02057608 InitExceptions
+
+# ---- time -----------------------------------------------------------------
+# A tick is 64 cycles of the bus clock. Timer 0 counts them, timer 1 runs the
+# alarms.
+main:02057698 MarkTimerUsed
+main:020576b4 GetTicksLow
+main:020576c4 GetTicks
+    64 bit, in r0-r1. Takes care of an overflow that is still pending.
+main:02057774 TickOverflowInterrupt
+main:020577fc InitTicks
+# An alarm: +00 function, +04 argument, +0c time, +14 previous, +18 next,
+# +1c period, +24 start of the period.
+main:02057898 AlarmInterrupt
+main:020578a8 RunFirstAlarm
+    Takes the first alarm out of the list and calls it, or waits on if it is
+    not due. An alarm with a period is put back.
+main:020579c4 CancelAlarm
+main:02057a5c SetAlarm
+    r0 alarm, r1-r2 ticks from now, r3 function, stack its argument.
+main:02057ad4 InsertAlarm
+    r0 alarm, r1-r2 time. The list is ordered by time.
+main:02057c14 InitAlarm
+main:02057c24 AreAlarmsReady
+main:02057c34 InitAlarms
+main:02057c8c StartAlarmTimer
+    Lets timer 1 run until the alarm r0, or for its longest time.
+
+# ---- processor state ------------------------------------------------------
+main:02057d7c EnableIrq
+    Returns the old state for RestoreIrq, as DisableIrq does.
+main:02057d90 DisableIrq
+main:02057da4 RestoreIrq
+main:02057dbc DisableIrqAndFiq
+main:02057dd0 RestoreIrqAndFiq
+main:02057de8 GetProcessorMode
+main:02057df4 WaitForInterrupt
+main:02057e00 SpinCycles
+    About r0 cycles, 4 at a time.
+main:02057e0c ClearMemoryBlocks
+    r0 address, r1 size, rounded down to 32 bytes. Destroys r4-r10.
+main:02057e48 SendResetMessage
+    Sends r0 to the ARM7 as a message on channel 12.
+main:02057e78 ResetMessageReceived
+main:02057ebc InitResetMessages
+main:02057f24 GetUserSettings
+    Fills the structure r0 from the console settings: +00 language, +01
+    favourite colour, +02 month and +03 day of birth, +04 name, +18 its
+    length, +1a message, +4e its length.
+main:02057fa0 GetMacAddress
+    Copies the 6 bytes to r0.
+main:02057fbc SetSharedRamControl
+
+# ---- DMA ------------------------------------------------------------------
+main:02057fcc StopDma
+main:0205801c WaitForDma
+main:02058044 StartDmaCopy32
+    r0 channel, r1 source, r2 destination, r3 size, stack: function to call at
+    the end or 0, and its argument.
+main:020580d8 StartDmaFill32
+    r0 channel, r1 destination, r2 value, r3 size, stack as before.
+main:02058180 DmaCopy16
+    r0 channel, r1 source, r2 destination, r3 size. Waits before and after.
+main:020581d4 DmaCopy32
+main:02058228 DmaFill32
+    r0 channel, r1 destination, r2 value, r3 size. Waits before and after.
+main:020583cc StartCommandListDma
+    r0 channel, r1 geometry commands, r2 size, r3 function to call at the end,
+    stack its argument. Sends a piece each time the geometry FIFO runs low.
+main:02058304 SendCommandListPiece
+    Up to 0x1d8 bytes.
+main:02058290 CommandListFinished
+    Puts back the FIFO interrupt condition and handler, then calls the
+    function given to StartCommandListDma.
+
+# ---- memory ---------------------------------------------------------------
+main:020584bc FillHalfwords
+    r0 value, r1 destination, r2 size in bytes.
+main:020584d4 CopyHalfwords
+    r0 source, r1 destination, r2 size in bytes; the same for the other copies.
+main:020584f0 FillWords
+    r0 value, r1 destination, r2 size in bytes.
+main:02058504 CopyWords
+main:0205851c FillWordsFast
+    FillWords in steps of 32 bytes.
+main:02058568 CopyWordsFast
+    CopyWords in steps of 32 bytes.
+main:020585a0 Copy8Words
+main:020585bc Copy9Words
+main:020585d8 Copy12Words
+main:020585fc FillBytes
+    r0 destination, r1 value, r2 size. Never writes single bytes, so it works
+    on video memory.
+main:02058690 CopyBytes
+    r0 source, r1 destination, r2 size. Never writes single bytes.
+main:020587c0 SwapWord
+    Stores r0 at r1 in one bus access and returns what was there.
+main:020587c8 DecompressLz
+    r0 data with a header word (size in the upper 24 bits), r1 destination.
+    Back references are 12 bit offset, 4 bit length. Writes halfwords only.
+
+# ---- sound commands -------------------------------------------------------
+# Commands for the ARM7 are entries of 6 words: next, number, 4 parameters.
+# There are 256; they are collected in a list and handed over together. A
+# list is known by a running number, its tag.
+main:020588a0 InitSound
+main:020588e0 AddSoundCommand
+    r0 number, r1-r3 and stack parameters.
+main:02058e6c TakeFreeSoundCommand
+main:02058ea4 RequestSoundProcessing
+    Asks the ARM7 to look at the lists now.
+main:02058ed8 WaitForSoundProcessor
+main:02058f44 SoundMessageReceived
+main:02058f74 CountSentSoundCommands
+main:02058f94 CountCollectedSoundCommands
+main:02058fc0 CountFreeSoundCommands
+main:02058fec IsSoundTagFinished
+    Compares r0 with the last finished tag, wrap-around included.
+main:02059028 GetSoundTag
+    Tag of the commands collected so far, or of the last finished list if
+    there are none.
+main:02059054 WaitForSoundTag
+main:020590e4 FlushSoundCommands
+    Hands the collected list to the ARM7. r0 bit 0: wait if 8 lists are on
+    their way. Returns 0 if it could not be sent.
+main:02059218 AppendSoundCommand
+main:0205924c AllocateSoundCommand
+    r0 whether to wait for a free entry. 0 if there is none.
+main:020592e8 ReclaimSoundCommands
+    Puts the oldest list back among the free entries once the ARM7 is done
+    with it. r0 whether to wait for that. Returns 0 if nothing was finished.
+main:020593cc InitSoundCommands
+main:020594e4 RunSoundAlarm
+    r0 message: alarm number and the count it was started with. Calls the
+    handler unless the alarm was set again since.
+main:02059544 SetSoundAlarmHandler
+    r0 alarm, r1 function, r2 argument. Returns the new count for the ARM7.
+main:02059578 ForgetSoundAlarm
+main:02059598 InitSoundAlarms
+main:020595c8 InitSharedSoundState
+main:02059648 GetFinishedSoundTag
+    From the memory the ARM7 writes.
+main:0205967c GetSoundPlayerStatus
+main:020596b0 DecibelToVolume
+    r0 in tenths of a decibel, -723 to 0. Returns the volume in the low byte
+    and the shift for the channel register in the high byte.
+main:02059724 DetachBanks
+    Empties the list of sound banks that use the wave archive r0.
+main:02059768 DetachWaveArchives
+    Takes the sound bank r0 out of the lists of its four wave archives.
+main:02059800 AttachWaveArchive
+    r0 sound bank, r1 slot 0-3, r2 wave archive.
+
+# ---- messages between the processors --------------------------------------
+# A message is a word: channel in bits 0-4, a flag in bit 5, 26 bits of data.
+main:020598cc InitProcessorMessages
+main:020598d8 MessageInterrupt
+    Calls the handler of the channel with (channel, data, flag). A message for
+    a channel without handler is sent back with the flag set.
+main:020599fc SendProcessorMessage
+    r0 channel, r1 data, r2 flag. Returns 0, -1 after an error or -2 if the
+    queue is full.
+main:02059ab0 HasMessageHandler
+    r0 channel, r1 processor (0 ARM9, 1 ARM7).
+main:02059ad8 SetMessageHandler
+    r0 channel, r1 function or 0.
+main:02059b4c SetUpProcessorMessages
+    Empties the queue, enables the interrupt and synchronises with the ARM7
+    over IPCSYNC.
+
+# ---- file system ----------------------------------------------------------
+# A file: +00 and +04 neighbours in the queue of its archive, +08 archive,
+# +0c flags, +10 command, +14 result, +18 waiting threads, +1c number,
+# +20 start, +24 end, +28 position, +2c arguments of the command. An open
+# directory uses the same structure with other fields from +1c on.
+# An archive: +00 packed name, +04 next, +08 previous, +10 flags, +18 first
+# waiting file, +1c base, +20/+24 and +28/+2c offset and size of the file table
+# and the name table, +3c read, +40 write, +44 read function for the tables,
+# +48 callback and +4c the set of commands it wants to see.
+# Results: 0 done, 1 failed, 6 still running, 7 not handled by the callback.
+main:02084424 fileCommands
+    Functions for the commands 0-8, called with a file; they return a result.
+main:0205a4bc FileCommandRead
+main:0205a484 FileCommandWrite
+main:0205a3ec FileCommandOpenDirectory
+main:0205a2d8 FileCommandReadDirectory
+main:0205a0bc FileCommandFindPath
+    Follows the text at +38 from the directory at +2c. "." and ".." work, both
+    slashes separate, upper and lower case are the same.
+main:02059cfc FileCommandGetPath
+main:02059c80 FileCommandOpenByNumber
+    Reads start and end from the file table, then opens that range.
+main:02059c58 FileCommandOpenRange
+main:02059c50 FileCommandClose
+    Nothing to do.
+main:0205a4f4 CompareTextNoCase
+    r0 and r1 text, r2 length. 0 if equal.
+main:0205a558 OpenDirectory
+    r0 file, r1 number of the directory in the archive of the file.
+main:0205a59c ReadArchiveTable
+    r0 points to (archive, position), r1 destination, r2 size. Waits, and
+    moves the position on.
+main:0205a658 RunFileCommand
+    r0 file, r1 command. Asks the callback of the archive first, then uses
+    fileCommands; waits for the end if the file is marked as synchronous.
+main:0205a7fc FinishFileCommand
+    r0 file, r1 result. Takes it out of the queue and wakes the waiting
+    threads.
+main:0205a838 SetArchiveCallback
+    r0 archive, r1 function, r2 set of commands.
+main:0205a858 ResumeArchive
+    Returns 1 if it was running already.
+main:0205a8d8 SuspendArchive
+    Waits for the command that runs. Returns 1 if it was running.
+main:0205a990 UnloadArchiveTables
+    Returns the buffer that held the tables.
+main:0205aa2c LoadArchiveTables
+    r0 archive, r1 buffer, r2 its size. Returns the size needed; loads the
+    tables only if the buffer is big enough.
+main:0205ab1c UnmountArchive
+    Ends all waiting commands with result 3.
+main:0205abdc MountArchive
+    r0 archive, r1 base, r2-r3 offset and size of the file table; stack: the
+    same for the name table, then read and write function, 0 for plain memory.
+main:0205ac58 RemoveArchive
+main:0205acf4 AddArchive
+    r0 archive, r1 name, r2 its length. Returns 0 if the name is taken.
+main:0205ada8 InitArchive
+main:0205add0 ArchiveCommandDone
+    r0 archive, r1 result: for read functions that return before the end.
+main:0205ae68 StartFileCommand
+    r0 file, r1 command. Queues the file; a synchronous one waits for its turn
+    and runs. Returns 1 on success.
+main:0205afd0 RunSynchronousCommand
+main:0205b018 RunFileQueue
+    Runs commands from the file r0 on until one is left running.
+main:0205b0b8 NextFileCommand
+    Picks the next file of the archive r0, after dropping cancelled ones.
+main:0205b2b0 FindArchive
+    r0 name, r1 length. 0 if there is none.
+main:0205b300 ReadLoadedTable
+main:0205b324 WriteArchiveMemory
+main:0205b350 ReadArchiveMemory
+    r0 archive, r1 destination, r2 offset, r3 size.
+main:0205b378 PackArchiveName
+    Up to three characters, in lower case, as one word.
+main:0205b3dc SeekFile
+    r0 file, r1 offset, r2 origin: 0 start, 1 position, 2 end. The position is
+    kept inside the file. Returns 0 for another origin.
+main:0205b448 ReadFile
+    r0 file, r1 destination, r2 size. Returns the number of bytes, or -1.
+main:0205b458 ReadFileAsync
+main:0205b468 WaitForFile
+    Returns 1 if the command was successful.
+main:0205b514 GetFilePath
+    r0 file, r1 buffer, r2 size.
+main:0205b540 CloseFile
+main:0205b58c OpenFile
+    r0 file, r1 path. Returns 1 on success.
+main:0205b5dc OpenFileByNumber
+    r0 file, r1 archive, r2 number.
+main:0205b65c OpenFileRange
+    r0 file, r1 archive, r2 start, r3 end, stack the number it shall have.
+main:0205b6b8 FindFileNumber
+    r0 receives (archive, number), r1 path. Returns 1 if the file exists.
+main:0205b6fc ReadFileWithMode
+    ReadFile, or ReadFileAsync if r3 is not 0.
+main:0205b788 FindPath
+    r0 file, r1 path, r2 receives the file, or r3 the directory. The path may
+    begin with an archive name of up to three characters and a colon.
+main:0205b8e8 InitFile
+main:0205b910 InitFileSystem
+    r0 DMA channel for reading from the card.
+main:0205b94c AppendToFileQueue
+main:0205b994 UnlinkFile
+main:0205b9c0 LoadRomTables
+    r0 buffer, r1 size. Returns the size needed.
+main:0205b9e0 InitRomArchive
+main:0205bb08 RomArchiveCallback
+    Locks the card at the start of a queue and unlocks it at the end; writing
+    is refused with result 4.
+main:0205bb98 RomArchiveWrite
+    Returns 1, a failure.
+main:0205bba0 RomArchiveRead
+    Starts a card read and returns 6, still running.
+main:0205bbec RomArchiveReadDone
+
+# ---- overlays -------------------------------------------------------------
+# r0 of most functions is the processor, 0 for ARM9. The description of an
+# overlay: +00 number, +04 address, +08 size, +0c cleared size, +10 and +14 ends
+# of the list of static constructors, +18 file number, +1c packed size,
+# +1f flags (1 packed, 2 signed), +20 processor.
+main:0205bbfc SetOverlayTable
+    r1 table, r2 size: used by GetOverlayInfo in place of the one in the ROM.
+main:0205bc34 UnloadOverlay
+    r0 processor, r1 number.
+main:0205bc88 EndOverlay
+main:0205bdc4 StartOverlay
+    Checks the digest if the overlay is signed and the program was started
+    from another console, unpacks it and runs the static constructors. A
+    wrong digest clears the memory instead.
+main:0205bf40 GetOverlayInfo
+    r0 receives the description, r1 processor, r2 number.
+main:0205bffc ReadOverlayInfo
+    From the tables in the ROM; stack: address and size of both tables.
+main:0205c088 GetOverlayFile
+    r0 receives (archive, number), r1 description.
+main:0205c0b0 PrepareOverlayMemory
+    Drops the caches for the overlay and clears its cleared part.
+main:0205c0f4 ComputeHmacSha1
+    r0 receives 20 bytes, r1 data, r2 size, r3 key, stack its length.
+main:0205c280 Sha1Pad
+main:0205c3d4 Sha1Block
+main:0205c694 Sha1Update
+    r0 state, r1 data, r2 size.
+main:0205c790 Sha1Finish
+    r0 state, r1 receives 20 bytes.
+main:0205c84c Sha1Init
+main:0205c8b4 RestoreDivider
+    Divider and square root registers from the structure r0.
+main:0205c920 SaveDivider
+
+# ---- touch screen ---------------------------------------------------------
+# A sample: x, y, touched, validity, all halfwords.
+main:0205c994 GetTouchErrors
+    The bits of r0 for which the last request failed.
+main:0205c9a8 WaitForTouchRequests
+    r0 set of requests: 1 single sample, 2 start of sampling.
+main:0205c9c0 CalibrateTouchSample
+    r0 receives r1 in screen dots, kept inside the screen.
+main:0205caf0 ComputeTouchCalibration
+    r0 receives it; then raw x, raw y, screen x, screen y of two points.
+    Returns 0, or 1 if the values make no sense.
+main:0205cd60 GetTouchSampleIndex
+main:0205cd70 -
+    Sends request 3 with the byte r0 and the halfword r1.
+main:0205ce44 StartTouchSampling
+    r0 and r1 go to the ARM7, r2 ring buffer of samples, r3 their number.
+main:0205cf58 WaitForTouchSample
+    Waits for RequestTouchSample, then GetTouchSample.
+main:0205cf78 GetTouchSample
+    r0 receives the last sample, calibrated. Returns 1 if the request failed.
+main:0205cfd8 RequestTouchSample
+main:0205d078 SetTouchCalibration
+    r0 calibration, or 0 to get raw values.
+main:0205d17c GetStoredTouchCalibration
+    From the console settings. Returns 0 if there is none.
+main:0205d208 InitTouch
+main:0205d298 TouchMessageReceived
+
+# ---- power ----------------------------------------------------------------
+main:0205d558 IsDisplayPowered
+main:0205d574 SetDisplayPower
+    r0 on or off.
+main:0205d594 SetDisplayPowerAndLed
+    r0 display on or off, r1 LED state or 0 to keep it, r2 whether to skip the
+    test that refuses to switch on within 7 frames of switching off, r3
+    whether to wait. Returns 0 if refused.
+main:0205d684 SleepUntil
+    r0 set of events that end it (8 card, 0x10 cartridge), r1 and r2 buttons.
+    Powers off if the card was pulled in the meantime.
+main:0205d7b8 SendPowerMessage
+main:0205d7e8 GetBacklights
+    r0 and r1 receive the state of the two lights, bits 3 and 2 of register 0
+    of the power chip. Either may be 0.
+main:0205d860 PowerOff
+main:0205d89c PowerOffAsync
+main:0205d8b4 SetBacklight
+    r0 screen, or 2 for both, r1 on or off.
+main:0205d8f0 SetBacklightAsync
+main:0205d980 SetPowerLed
+    r0 state 1-3.
+main:0205d9bc SetPowerLedAsync
+main:0205da24 ReadPowerRegister
+    r0 register, r1 receives a halfword.
+main:0205da60 ReadPowerRegisterAsync
+main:0205dad8 SendPowerCommand
+    r0 command, r1 function to call with the result, r2 its argument. Returns
+    1 if a request is running.
+main:0205db4c SendSleepRequest
+main:0205dc04 PowerMessageReceived
+main:0205dcf0 InitPower
+main:0205ddb4 FinishPowerRequest
+main:0205de08 StoreResult
+    r0 value, r1 address: callback of the functions that wait.
+main:0205de10 WaitForPowerRequest
+main:0205de28 BeginPowerRequest
+    Returns 0 if one is running already.
+
+# ---- card -----------------------------------------------------------------
+main:0205de78 UnlockBackup
+    r0 owner number, as for the next three.
+main:0205de88 LockBackup
+main:0205de98 UnlockRom
+main:0205deb8 LockRom
+main:0205ded8 WaitForCard
+    Returns 1 if the last request was successful.
+main:0205df34 InitCardThread
+main:0205dfe8 UnlockCardFor
+    r0 owner number, r1 use: 1 ROM, 2 backup memory.
+main:0205e090 LockCardFor
+    One owner may lock it repeatedly, for the same use.
+main:0205e130 StartCardJob
+    Lets the card thread run the function r0.
+main:0205e1c4 CardThread
+main:0205e218 CardMessageReceived
+main:0205e26c SelectBackupType
+main:0205e2a0 FindBackupType
+    Searches the table at 02084488 for the type r0; 0 if unknown.
+main:0205e2d0 IdentifyBackup
+    r0 type of the backup memory.
+main:0205e364 GetBackupSize
+main:0205e378 GetBackupType
+main:0205e38c WriteBackup
+    r0 address in the backup memory, r1 source, r2 size, r3 function to call at
+    the end; stack: its argument, whether to return at once.
+main:0205e460 ReadBackup
+    As WriteBackup, r1 being the destination.
+main:0205e534 WriteBackupJob
+    Pieces of 0x100 bytes, each checked afterwards.
+main:0205e624 ReadBackupJob
+main:0205e6f0 IdentifyBackupJob
+main:0205e724 FinishBackupRequest
+main:0205e798 InitCard
+main:0205e814 WaitForRom
+main:0205e820 ReadRom
+    r0 DMA channel or a number above 3, r1 address in the ROM, r2 destination,
+    r3 size; stack: function to call at the end, its argument, whether to
+    return at once.
+main:0205e938 ReadRomJob
+main:0205e96c ReadRomPages
+    Without DMA. Pages that do not fit as they are go through a buffer.
+main:0205ea6c TryRomDma
+    Starts the read with DMA if channel, addresses and size allow it (whole
+    pages, not in itcm or dtcm). Returns 1 if it did.
+main:0205ebb4 RomDmaInterrupt
+main:0205ec24 StartRomPageDma
+main:0205eca0 SendCardCommand
+    The 8 bytes in r0-r1, highest byte first.
+main:0205ed40 FinishRomRead
+main:0205edc4 CopyFromPageBuffer
+    Returns 1 if there is more to read.
+main:0205ee68 SendBackupCommand
+    r0 card state, r1 command, r2 number of tries. Returns 1 on success.
+main:0205efb4 CardPulledInterrupt
+main:0205f004 HaltForPulledCard
+    Tells the ARM7 and never returns.
+main:0205f030 SetCardPulledCallback
+    HaltForPulledCard follows if it returns something other than 0.
+main:0205f040 InitCardPulled
+
+# ---- values that change over a number of steps ---
+# structure: +0 start, +4 end, +8 steps done, +0xc number of steps
+
+main:020504f8 IsRampFinished
+main:02050510 StepRamp
+main:02050530 GetRampValue
+    Linear between start and end.
+main:0205056c SetRampTarget
+    r0 ramp, r1 end value, r2 number of steps. Starts from the present value.
+main:0205059c ClearRamp
+
+# ---- wireless: requests to the ARM7 (message channel 10) ---
+# Results: 0 done, 2 sent and the callback follows, 3 not possible in this
+# state, 4 the ARM7 does not listen, 6 bad argument, 7 no station, 8 failed.
+# A callback gets the ARM7's answer: +0 command, +2 result.
+
+main:0205f074 ClearWirelessBufferFlag
+main:0205f090 WirelessMessageReceived
+    Calls the function set for the command, the port or indications.
+main:0205f330 RequireWirelessState
+    r0 number of states, then the states. Returns 0 if the present state is one
+    of them, else 3.
+main:0205f3d8 RequireWirelessEnabled
+    Returns 3 in the states 0 and 1.
+main:0205f434 RequireWirelessReady
+    Returns 3 before SetUpWireless.
+main:0205f450 GetWirelessWork
+main:0205f460 SendWirelessCommand
+    r0 command, r1 number of arguments, then the arguments.
+main:0205f564 SetWirelessCallback
+    r0 command, r1 function.
+main:0205f57c ShutDownWireless
+    Only in state 0.
+main:0205f5f0 SetUpWireless
+    r0 buffer of 0x1300 bytes, aligned to 32; r1 DMA channel 0-3.
+main:0205f8b4 FindStationData
+    r0 received data of all stations, r1 station (1-15). Returns 0 if there is
+    nothing from it.
+main:0205f9b8 GetReceiveBufferSize
+main:0205faa4 GetSendBufferSize
+main:0205fb28 CopyWirelessStatus
+    0x930 bytes to r0.
+main:0205fb90 SetPortCallback
+    r0 port, r1 function, r2 argument for it.
+main:0205fbec SetIndicationCallback
+main:0205fc38 -
+    Sends wireless command 0xd. r0 callback, r1 station.
+main:0205fd40 -
+    Sends wireless command 0xc (state 2 only).
+main:0205fdec -
+    Sends wireless command 0xa (states 2, 3 and 5). r1 parameters, with a
+    channel from 1 to 14.
+main:0205fee4 -
+    Sends wireless command 8 (state 2 only).
+main:0205ff2c CheckParentParameters
+    Returns 1 if channel, sizes and the time they take are within the limits.
+main:0205ffb8 SetParentParameters
+    r0 callback, r1 parameters: +0 and +4 extra data and its size, +0x32 send
+    size, +0x34 receive size. Wireless command 7.
+    The result of CheckParentParameters is not used.
+main:020600c0 -
+    Sends wireless command 2 (state 2 only).
+main:02060108 -
+    Sends wireless command 1 (any state from 2 on).
+main:02060148 -
+    r0 buffer, r1 callback, r2 DMA channel. SetUpWireless, then wireless
+    command 0.
+main:020601b0 -
+    Sends wireless command 6 (state 2 only).
+main:020601f8 -
+    Sends wireless command 5 (state 1 only).
+main:02060240 -
+    Sends wireless command 4 (state 1 only).
+main:02060288 -
+    Sends wireless command 3 (state 0 only).
+main:020602f4 SendPortData
+    r0 callback, r1 data, r2 size, r3 set of stations; stack: port, priority.
+main:02060330 SendPortDataWithArgument
+    As SendPortData, with an argument for the callback in r1.
+main:020604a4 -
+    Sends wireless command 0x23 (state 9 only).
+main:02060504 StartStationExchange
+    r0 callback, r1 receive buffer, r2 its size (multiple of 64), r3 send
+    buffer; stack: its size (multiple of 32), then options. Only in the states
+    7 and 8.
+main:0206063c StartStationExchangeSimple
+    The last five options are 0.
+main:02061444 -
+    Sends wireless command 0x1e (state 2 only).
+main:020614bc -
+    Sends wireless command 0x1d with three arguments.
+main:02061520 -
+    Sends wireless command 0x19. r0 callback, r1 0 or 1.
+main:02061590 -
+    Sends wireless command 0x18 with a copy of the data.
+
+# ---- wireless: the same data for all stations ---
+# structure: 4 buffers of 0x100 bytes, +0x408 buffer being filled, +0x40a sent,
+# +0x40c read, +0x40e set of stations, +0x410 size for each, +0x414 size of all,
+# +0x416 port, +0x418 two buffers at a time, +0x41c state (1 good)
+
+main:0206067c GetSharedDataAddress
+main:020606c0 GetSharedData
+    r0 structure, r1 received data, r2 station. Returns 0 if it has none.
+main:02060730 SendSharedData
+main:020608d8 StoreSharedData
+    r0 structure, r1 station, r2 data or 0 for zeros.
+main:020609ec SharedDataReceived
+main:02060b24 SharedDataPortEvent
+    Of the parent: data came in, or a station came or went.
+main:02060c58 SharedDataSent
+main:02060d38 ShareData
+    r0 structure, r1 own data, r2 receives the data of all stations. Returns 0,
+    or 5 if there is nothing new.
+main:02061124 StartDataSharing
+    r0 structure (0x420 bytes), r1 port, r2 set of stations, r3 size for each;
+    stack: two buffers at a time. All together at most 0xfc bytes.
+
+# ---- wireless: transfer of large blocks, piece by piece ---
+# Each packet starts with its type and a session number.
+
+main:02061660 StartPendingRequest
+main:020618c8 WriteRequestMessage
+main:02061a2c AnswerMessage6
+main:02061b0c AnswerMessage4
+main:02061c84 AnswerMessage10
+main:02061ce8 AnswerMessage8
+main:02061d50 AnswerMessage2
+main:02061df0 ParseBlockMessages
+    r0 state, r1 station, r2 data, r3 size.
+main:020623b8 FinishRequestForStation
+main:0206249c NotifyTransferCallback
+main:020625bc StoreReceivedBlock
+main:02062654 FindMissingBlock
+    -1 if none is missing.
+main:020626ec MarkBlockReceived
+main:02062720 IsBlockReceived
+main:02062744 InitReceiveMap
+main:020627d0 GetBlockAddress
+main:02062864 ChooseBlockToSend
+main:02062970 WriteMessage11
+main:020629dc WriteMessage10
+main:02062a74 WriteMessage9
+main:02062af4 WriteMessage8
+main:02062b74 WriteMessage7
+main:02062c20 WriteMessage6
+main:02062cb4 WriteMessage5
+main:02062d60 WriteMessage4
+main:02062df4 WriteMessage3
+main:02062e9c WriteMessage2
+main:02062f30 WriteMessage1
+main:02062f98 ReceivePacketFromParent
+    r0 data, r1 size.
+main:02062fe8 MakePacketForParent
+    r0 buffer, r1 size.
+main:02063020 ReceivePacketFromStation
+    r0 data, r1 size, r2 station.
+main:02063080 MakePacketForStations
+    r0 buffer, r1 size. Returns the set of stations it is for.
+main:020630b8 EndBlockTransfer
+main:0206317c InitBlockTransfer
+    r0 callback.
+main:02063244 InitBlockTransferWithSizes
+    r0, r1 packet sizes with the 0xe bytes in front, r2 callback.
+main:02063314 BuildPacketForParent
+main:02063418 ParsePacketFromParent
+main:02063448 ParsePacketFromStation
+main:02063480 BuildPacketForStations
+    Answers first, then the pending request, then blocks for one station after
+    the other.
+main:0206361c RequestMessage
+    r0 stations, r1 text, r2 its size (at most 9), r3 a word. Returns 0 if the
+    request cannot be made; the same for the next three.
+main:02063678 RequestType4
+main:020636d0 RequestType6
+main:02063718 RequestType2
+main:02063744 UnregisterBlock
+    r0 number. Returns the entry, 0 if there is none.
+main:02063808 RegisterBlock
+    r0 entry, r1 number, r2 description (0x20 bytes), r3 data; stack: size and a
+    halfword. Entry: +0 number, +4 size, +8 description, +0x28 next, +0x2c data.
+main:020638b8 CountRegisteredBlocks
+main:020638e8 SetPacketSizes
+    Returns 0 during a request of type 4 or 6.
+main:02063940 GetReceiveMapSize
+    r0 bytes to receive. One bit for each block, in whole words.
+main:02063994 GetLowestStation
+    r0 set of stations. -1 if it is empty.
+main:020639bc GetOwnStation
+main:020639cc SetOwnStation
+main:020639dc FindRegisteredBlock
+main:02063a18 SetRegisteredBlocks
+main:02063a28 GetRegisteredBlocks
+main:02063a38 QueueRequest
+    r0 request of 0x9c bytes. Returns 0 if one is waiting already.
+main:02063ad0 GetPendingRequest
+main:02063adc GetTransferState
+main:02063ae8 SetParentPacketSize
+main:02063af8 SetChildPacketSize
+main:02063b08 GetParentPacketSize
+main:02063b18 GetChildPacketSize
+main:02063b28 ResetSessionNumber
+main:02063b3c AdvanceSessionNumber
+    0 is left out.
+main:02063b64 GetSessionNumber
+
+# ---- wireless: sending a program to other consoles ---
+# State of station n in word n-1 at +0x14e8 of the work area.
+
+main:02063b74 ParseChildMessage
+main:02063ca4 WriteDownloadHeader
+main:02063d2c StoreChildInfoPiece
+    Returns 1 when all pieces are there.
+main:02063e00 ReportDownloadEvent
+main:02063e24 IsStationNumber
+    1-15.
+main:02063e40 MaxHalfword
+main:02063e50 AdvanceDownloadBlock
+main:02063ec0 SendNextDownloadMessage
+main:02064054 SendNextDownloadBlock
+main:02064208 SendProgramInfo
+main:020643b8 SendDownloadHeader
+main:020643fc HandleStationData
+main:020644a4 HandleChildMessage
+main:020649dc DownloadEvent
+main:02064ef8 CallDownloadCallback
+main:02064f34 SetStationState
+    r0 station, r1 state, r2 argument for the callback, which is told.
+main:02064f7c AnswerStation
+    r0 station, r1 answer 0-3. Each answer fits one state only; returns 0 if the
+    station is in another one.
+main:02065078 -
+    1 if station r0 is in state 7.
+main:02065100 GetChildInfo
+    r0 station. Copies 0x16 bytes and returns their address, 0 if there are none.
+main:0206519c GetStationState
+main:020651fc SetDownloadCallback
+main:020652c4 IsSegmentAddressAllowed
+    r0 part of the program (0 header, 1 ARM9, 2 ARM7), r1 address, r2 size.
+main:020653d8 IsSegmentInMainMemory
+main:02065488 LocateDownloadBlock
+    r2 block number, r3 program. Writes to r0: +0 address, +4 size, +8 offset,
+    +0xc part of the program. Returns 0 past the end.
+main:0206555c NumberDownloadBlocks
+    r0 offset and first block of each part, r1 program. Returns 0 if a part goes
+    to an address that is not allowed.
+main:02065638 FillSegmentInfo
+main:020657fc FillProgramInfo
+    r0 result, r1 header of the program, r2 the 0x88 bytes after the ARM7 part.
+main:02065880 AddDownloadProgram
+    r0 description, r1 image from ReadProgramForDownload. At most 16. Returns 0
+    if it cannot be added.
+main:02065ac0 PatchProgramImage
+    r1, r2 range of offsets in the ROM, of which only 0x4000 to 0x8000 counts.
+    r3 not 0: clears it in the image; 0: copies it from the running program.
+main:02065b54 ReadProgramForDownload
+    r0 open file or 0 for the game itself, r1 buffer, r2 its size. Reads header,
+    ARM9 part, ARM7 part and 0x88 bytes. Returns 1 on success.
+main:02065dc8 GetProgramImageSize
+    r0 open file or 0 for the game itself. Buffer needed for the function above.
+main:02065e3c FoldedChecksum16
+    r0 halfwords, r1 size in bytes. Sum with the carries added in, inverted.
+main:02065e84 SendDownloadData
+    r0 size, r1 stations, r2 data.
+
+# ---- wireless: announcing the programs ---
+
+main:02065ec0 AnnounceMembers
+    Four stations in each packet.
+main:020660e0 StartAnnouncingMembers
+main:02066110 AnnounceProgramPiece
+    0x62 bytes of the description in each packet.
+main:020662a4 StartAnnouncingProgram
+    Leaves out the picture if it has none.
+main:020662f0 SelectNextAnnouncedProgram
+    The first again after the last. Returns 0 if there is none.
+main:02066368 SendNextAnnouncement
+main:020663dc ResetAnnouncementCounters
+main:02066400 InitAnnouncements
+main:02066428 AddAnnouncedProgram
+    Appends to a list linked at +0x4b4.
+main:0206646c GetWideStringLength
+main:02066494 SetAnnouncedMembers
+    r0 announcement, r1 information about 15 stations, r2 set of stations.
+main:02066524 ReadProgramIcon
+    r0 path, r1 destination, r2 picture (0x200 bytes) or 0 for the palette
+    (0x20). Returns 0 if the file is missing or has another size.
+main:020665d8 FillAnnouncement
+    r0 result (0x4b8 bytes), r1 description: +4 and +8 texts, +0xc picture file,
+    +0x10 palette file. r2 own user information or 0.
+
+# ---- wireless: connection used for the program download ---
+
+main:020666f4 ReportWirelessResult
+    r0 command, r1 result. Tells the callback, unless the result is 0 or 2.
+main:02066750 IsDownloadWirelessOn
+main:02066774 GetDownloadSendSize
+main:02066854 SendDownloadPacket
+    r0 data, r1 size, r2 stations. Returns 0 if sent.
+main:02066980 SendOnDownloadPort
+    SendPortData with port 1 and priority 3.
+main:020669ac StopDownloadWireless
+main:020669cc RequestWirelessStop
+main:02066a40 StartDownload
+main:02066c60 StartDownloadWireless
+    Tries again while the ARM7 does not answer. Returns 0 or 8.
+main:02066d20 SetDownloadSizes
+    r0 send size, r1 receive size. Returns 0 if the connection is on already.
+main:02066d9c -
+    Always 1.
+main:02066da4 SetUpDownload
+    r0 work area, r1 own user information. Returns 2 if already set up.
+main:02066f90 -
+    Number below 20 made from the MAC address and a counter of the system.
+main:02067008 ChildWirelessEvent
+main:02067870 ChildPortEvent
+main:020678ec ParentWirelessEvent
+main:02068188 CanSendDownloadPacket
+main:020681f4 AdvanceScanChannel
+    r0 scan parameters, channel at +4. Next channel that is allowed; returns 0
+    if none is.
+
+# ---- cartridge in the Game Boy Advance slot (message channel 13) ---
+
+main:02068270 SendCartridgeMessage
+    Waits until it is accepted.
+main:020682d4 UnlockCartridgeSlot
+main:020682fc LockCartridgeSlot
+    r0 lock number, r1 receives what UnlockCartridgeSlot needs.
+main:0206837c SetCartridgeTiming
+main:020683b0 SlowCartridgeTiming
+    r0 receives the present timing.
+main:020683f8 IsSameCartridge
+    Compares the cartridge with what was found at the start. Returns 0 if there
+    was none or it has changed, and then for good.
+main:02068518 AllocateCartridgeLock
+main:02068558 HaltForPulledCartridge
+    Tells the ARM7 and stops.
+main:0206858c CartridgeMessageReceived
+main:020685ec CartridgeReadyReceived
+main:02068628 IdentifyCartridge
+    Reads the cartridge's header and keeps parts of it at 027ffc30.
+main:020687e4 InitCartridgeSlot
+
+# ---- text output of the debugging hardware's library ---
+# Numbers of type double are handled byte by byte here, without the functions
+# of the C library.
+
+main:02068880 FormatDebugText
+    r0 output (+0x10 function: r0 output, r1 text, r2 size), r1 format, r2
+    address of the argument pointer.
+main:02069be4 GetUnitsDigit
+    r0-r1 positive double. Digit in front of the decimal point.
+main:02069d0c DivideDoubleByTen
+main:0206a19c MultiplyDoubleByTen
+main:0206a474 AddPositiveDoubles
+main:0206a80c GetDoubleExponent
+main:0206a864 GetDoubleSign
+    0x80 if negative, else 0.
+main:0206a894 DivideByNumberBase
+    r0 value, r1 2, 8, 10 or 16. 0 for any other.
+main:0206a94c WriteDebugSpaces
+    r0 output, r1 number.
+main:0206a99c GetDebugStringLength
+main:0206a9d4 PutDebugByteInMemory
+    Ring buffer; the byte is lost if it is full.
+main:0206aa64 PutDebugByteInCartridge
+main:0206ab18 WriteDebugText
+    Does nothing without the debugging hardware.
+main:0206ac30 PrintDebugText
+    r0 format, then the arguments.
+main:0206ac9c ReportFailedCheck
+    r0 file name, r1 line, r2 text of the condition, r3 not 0: stops for good.
+main:0206acf4 EndDebugWrite
+main:0206ad78 BeginDebugWrite
+main:0206ade8 UnlockDebugOutput
+main:0206ae18 LockDebugOutput
+main:0206ae38 TryLockDebugOutput
+main:0206aed4 HasDebugFeature
+    r0 bits to test in the word at 027fff74.
+
+# list for the debugger of which overlay is where; r0 is 0 or 1.
+# +0 number of entries, +4 lock, +8 flags, +0x10 entries: address, load address,
+# size, 0
+
+main:0206aef0 RemoveOverlayFromDebugger
+    r1 address, r2 size. Cuts the range out of all entries. Returns 0 if there
+    is no list.
+main:0206b284 AddOverlayToDebugger
+    r1 address, r2 load address, r3 size.
+main:0206b7c0 UnlockDebugList
+main:0206b7e8 LockDebugList
+main:0206b81c DeleteDebugListEntry
+main:0206b898 InsertDebugListEntry
+main:0206b924 DisableFiqForDebug
+main:0206b934 SetFiqForDebug
+    r0 0 disables. Returns 1 if it was enabled; the same for the IRQ.
+main:0206b970 DisableIrqForDebug
+main:0206b980 SetIrqForDebug
+main:0206b9bc EnableProtectionUnitForDebug
+    The second entry point disables it. Returns the former state.
+main:0206b9fc GetProtectionRegion7
+main:0206ba04 SetProtectionRegion7
+main:0206ba0c SwapWordForDebug
+    r0 new value, r1 address. Returns the old value.
+
+# ---- C library: end of the program, signals ---
+
+main:0206ba1c ExitProcess
+main:0206bb50 ExitProgram
+main:0206bba4 AbortProgram
+main:0206e2d4 RaiseSignal
+    r0 signal 1-7. Without a handler the program ends, except for signal 1.
+
+# ---- C library: files, characters, memory ---
+# Text output goes through three file structures of 0x4c bytes.
+
+main:0206bedc AbsoluteInteger
+main:0206be6c FlushAllFiles
+main:0206bee8 WriteFileBuffer
+main:0206bf88 ResetFileBuffer
+main:0206bfc0 -
+    Empty.
+main:0206bfc4 FlushFile
+    r0 file, 0 for all. Returns 0, or -1 on failure.
+main:0206c0dc WideTextToBytes
+    r0 destination, r1 wide text, r2 size. Returns the length.
+main:0206c170 WideCharacterToBytes
+main:0206c198 StoreCharacterAsByte
+main:0206c1ac ReadByteAsCharacter
+main:0206c1e4 CompareBytes
+    r0, r1 memory, r2 size. Returns -1, 0 or 1.
+main:0206c224 FindByte
+    r0 memory, r1 byte, r2 size. Returns 0 if it is not there.
+main:0206c250 SetBytes
+    r0 destination, r1 byte, r2 size. Returns r0.
+main:0206c268 CopySingleBytes
+    r0 destination, r1 source, r2 size: the other way round than CopyBytes.
+main:0206c288 SetBytesFast
+    Eight words at a time.
+
+# ---- C library: formatted text ---
+# A conversion works backwards from the end of a buffer and returns its first
+# character, or 0 if the text would be too long. The description is 16 bytes:
+# +0 alignment, +1 sign, +2 precision given, +3 alternative form, +4 size of the
+# argument, +5 letter, +8 width, +0xc precision.
+
+main:0206c334 FormatStringLimitedV
+    r0 destination, r1 size, r2 format, r3 arguments. Always ends with a 0 if the
+    size is not 0.
+main:0206c3a8 AppendToLimitedString
+main:0206c3fc FormatWithOutput
+    r0 output function (argument, text, size; 0 stops), r1 its argument, r2
+    format, r3 arguments. Returns the length, or -1.
+main:0206cc38 FormatDouble
+    For e, f and g.
+main:0206d290 RoundDecimalText
+    r0 decimal number with digits as characters, r1 digits to keep.
+main:0206d3c4 FormatDoubleAsHex
+main:0206d778 FormatInteger64
+main:0206da60 FormatInteger32
+main:0206dcc4 ParseFormatDescription
+    r0 at the percent sign, r1 address of the argument pointer, r2 result.
+    Returns the place after it. An invalid one gets the letter 0xff.
+
+# ---- C library: random numbers and strings ---
+
+main:0206e2a0 RandomInteger
+    0 to 0x7fff. The state is not the one of NextRandom.
+main:0206e424 FindCharacter
+    r0 string, r1 character (0 finds the end). Returns 0 if it is not there.
+main:0206e460 CompareStrings
+main:0206e594 CopyStringPadded
+    r0 destination, r1 source, r2 size; the rest is filled with zeros.
+main:0206e608 CopyString
+    r0 destination, r1 source. Whole words if both are aligned alike.
+main:0206e6e0 GetStringLength
+
+# ---- C library: double precision numbers in r0-r1 ---
+
+main:0206e6fc CopySign
+    r0-r1 with the sign of r2-r3.
+main:0206e724 AbsoluteDouble
+main:0206e74c SplitDouble
+    r2 receives the exponent of two. Returns the fraction, from 0.5 to below 1.
+main:0206e80c ScaleDouble
+    Times two to the power of r2.
+main:0206eaf0 DoubleToDecimalText
+    r0 number of digits at +2, r1-r2 value, r3 result: +0 sign, +2 exponent of
+    ten, +4 number of digits, +5 digits (at most 32), here as characters.
+main:0206ebc0 DoubleToDecimal
+    r0 result, r1-r2 value. The digits are 0 to 9; the letters I and N stand for
+    infinite and not a number.
+main:0206ee18 PowerOfTwoToDecimal
+    r0 result, r1 exponent. From a table or by squaring.
+main:0206f1f8 TextToDecimal
+    r0 result, r1 digits, r2 exponent of ten.
+main:0206f2bc MultiplyDecimals
+    r0 result, r1, r2 factors.
+main:0206f468 Unsigned64ToDecimal
+main:0206f538 RoundDecimal
+    r1 digits to keep.
+main:0206f59c IncrementDecimal
+    r1 digits to look at.
+main:0206f5f0 CompareRestToHalf
+    1 if the digits from r1 on round up, else -1. Exactly half goes to the even
+    digit.
+main:0206f660 CountTrailingZeros
+    32 for 0.
+
+# ---- C library: floating point exceptions ---
+# Status word: 1 invalid, 4 overflow, 8 underflow, 0x10 inexact; the same bits
+# shifted left by 8 switch their handlers on.
+
+main:0206bbd4 FloatFaultTwoDoublesToWord
+main:0206bc2c FloatFaultTwoDoubles
+main:0206bc88 FloatFaultTwoWords
+main:0206bcd4 FloatFaultDouble
+    r0-r1 value, r2 description of the fault. Returns what the handler gives.
+main:0206bd24 FloatFaultWord
+    r0 value, r1 description of the fault.
+main:0206bd6c CallFloatFaultHandler
+    Signal 2 if there is no handler.
+main:02071184 GetFloatStatusAddress
+main:02071190 GetFloatHandlers
+itcm:01ffafd4 InitFloatStatus
+itcm:01ffb008 SetFloatStatus
+    r0 bits to clear, r1 bits to flip after that. Returns the old status.
+itcm:01ffb030 -
+    SetFloatStatus with the bits in another order.
+
+# ---- C library: input and output through a debugger ---
+
+main:0206f6dc ExitThroughDebugger
+main:0206f8cc WriteByteToDebugger
+    r0 address of the byte.
+main:0206f8e0 ReadByteFromDebugger
+main:0206f8f4 StopInDebugger
+main:0206f904 -
+    Returns 0.
+main:0206f90c WriteConsoleFile
+    r1 data, r2 address of the size. Returns 0.
+main:0206f944 ReadConsoleFile
+    Up to the end of a line.
+
+# ---- C++ runtime: exceptions ---
+# The register record has r4-r11 at +0x2c; the function information is 6 words:
+# +0 function, +4 data, +8 next action.
+
+main:0206f6e8 ContinueInFunction
+    r0 register record, r1 function information, r2 address to go on at.
+main:0206f718 RethrowException
+main:0206f764 SkipFrameDescription
+main:0206f79c GetExceptionTables
+    Start and end to +0xc and +0x10 of r0.
+main:0206f7bc EnterFrame
+main:0206f868 LeaveFrame
+    Loads the saved registers of the function into the record and returns the
+    address it was called from.
+main:0206f9a8 ReadPackedUnsigned
+    r0 bytes, r1 receives the value. One to four bytes, by the lowest bits of the
+    first. Returns the address after it.
+main:0206fa50 ReadPackedSigned
+    As ReadPackedUnsigned, but sign-extended.
+main:0206faf8 DestroyCaughtException
+    r0: +0 object, +8 destructor. Does nothing if either is 0.
+main:0206fb40 HandleException
+    r0 register record. Finds the catching function, destroys what lies between
+    and continues there.
+main:0206fc24 FillCatchInformation
+main:0206fc94 FindCatchAction
+main:0206fe74 EnterUnexpectedHandler
+main:0206fee0 IsExceptionAllowed
+main:0206ff6c FindCurrentException
+main:020700c0 RunCleanupActions
+    r0 register record, r1 function information, r2 action to stop at.
+main:0207094c SkipAction
+main:02070ce8 GetActionKind
+    Low 5 bits of the action's first byte, 0 without one.
+main:02070d04 FindFunctionInformation
+    r0 address in the code, r1 result.
+main:02070e28 SearchFunctionTable
+    r0 table of 12-byte entries, r1 their number, r2 address. Returns 0 if no
+    function contains it.
+main:02070f24 DoesTypeMatch
+    r0 name of the thrown type, r1 name of the type to catch (0 catches all), r2
+    receives the offset of the base class.
+main:02071154 Terminate
+main:02071178 DefaultTerminate
+
+# ---- C++ runtime: start, arrays ---
+
+main:02070eec RunStaticConstructors
+main:0207119c DeleteArray
+    r0 array or 0, r1 element size, r2 size of the part in front, r3 destructor.
+    The number of elements is in the word before the array.
+main:020711e4 DestroyArray
+    r0 array, r1 number, r2 element size, r3 destructor. Last element first.
+main:02071258 DestroyArrayElements
+    As DestroyArray; if a destructor throws, the rest is still destroyed.
+main:02071300 ConstructArray
+    r0 array, r1 number, r2 element size, r3 constructor; stack: destructor or 0,
+    for the elements already built if a constructor throws.
+main:020713c8 NewArray
+    r0 number, r1 element size, r2 size of the part in front, r3 constructor;
+    stack: destructor. Returns 0 if there is no memory.
+main:0207148c DestroyRangeBackwards
+    r0 start, r1 end, r2 element size, r3 destructor.
+
+# ==== itcm ===
+
+# ---- floating point arithmetic ---
+# Double precision in r0-r1 and r2-r3, single precision in r0 and r1. All of it
+# in software; faults go to the status word above.
+
+itcm:01ff8000 AddDoubles
+itcm:01ff8010 AddDoubleMagnitudes
+    Goes on from AddDoubles or SubtractDoubles, whose registers are on the
+    stack.
+itcm:01ff859c DoubleToUnsigned64
+    -1 if it does not fit.
+itcm:01ff8708 MultiplyDoubles
+itcm:01ff8df8 SubtractDoublesReversed
+    r2-r3 minus r0-r1. Exchanges them and runs on into SubtractDoubles.
+itcm:01ff8e10 SubtractDoubles
+itcm:01ff8e20 SubtractDoubleMagnitudes
+itcm:01ff9378 AddFloats
+itcm:01ff938c AddFloatMagnitudes
+itcm:01ff98f4 IsFloatLess
+    1 if r0 is less than r1. Two more comparisons follow, with their own entry
+    points.
+itcm:01ff99a4 IsFloatGreater
+    Followed by others as IsFloatLess is.
+itcm:01ff9d40 AreDoublesEqual
+itcm:01ff9e2c IsDoubleLess
+itcm:01ffa344 FloatToInteger
+    Cuts off the fraction. The largest or smallest number if it does not fit.
+itcm:01ffa440 UnsignedToFloat
+itcm:01ffa4bc IntegerToFloat
+itcm:01ffa588 SubtractFloatsReversed
+    r1 minus r0. Exchanges them and runs on into SubtractFloats.
+itcm:01ffa594 SubtractFloats
+itcm:01ffa5a8 SubtractFloatMagnitudes
+
+# ---- division in software ---
+# None of them faults on a division by 0; r0 (and r1 with 64 bits) stays as it
+# was.
+
+itcm:01ffa9dc DivideUnsigned64
+    r0-r1 by r2-r3.
+itcm:01ffa9e8 RemainderUnsigned64
+itcm:01ffaa34 DivideSigned64
+itcm:01ffabe4 DivideSigned32
+    r0 by r1. Returns the quotient in r0 and the remainder, with the sign of the
+    dividend, in r1.
+itcm:01ffadf0 DivideUnsigned32
+    Quotient in r0, remainder in r1.
+itcm:01ffadf8 DivideUnsigned32NonZero
+
+# ---- collision with a .kcl file ---
+# See docs/formats-collision.md. Positions are 20.12, in the space of the file.
+
+itcm:01ffb0c8 GetCollisionFile
+itcm:01ffb0d0 GetCollisionTop
+    Highest y of the search tree's box.
+itcm:01ffb0ec GetCollisionBottom
+itcm:01ffb0fc dBgW_Kc__checkLine
+    r1 line: +0x38 start, +0x54 end. On a hit sets +0x50, the distance at +0x60
+    and the point, and returns 1.
+itcm:01ffb830 dBgW_Kc__checkSphere
+    r1 sphere: +0x3c centre, +0x48 radius. Collects over all triangles touched
+    how far to push out on each axis. Returns 0 if there is none.
+itcm:01ffd35c dBgW_Kc__checkGround
+    r1: +0x38 point. Highest triangle below it that faces up; writes its height
+    to +0x44, sets +0x48 and returns 1.
+itcm:01ffd7f4 dBgW_Kc__getTriangleCorner
+    r1 triangle, r2 receives the vector.
+itcm:01ffd83c dBgW_Kc__getTriangleNormal
+    r1 triangle, r2 receives the vector.
+itcm:01ffd884 dBgW_Kc__getSurface
+    r1 triangle, r2 receives the record of the surface table and the normal.
+
+# ---- interrupts ---
+
+itcm:01ffd8e0 HandleInterrupt
+    Clears the lowest waiting interrupt that is enabled and runs its handler,
+    which returns to FinishInterrupt.
+itcm:01ffd938 FinishInterrupt
+    Wakes the threads whose bits are set at the start of dtcm. If another thread
+    is now the first that can run, returns to that one instead.
+
+# ---- starting the game again ---
+
+itcm:01ffdcfc RestartGame
+    r0 word for the new run, kept at 027ffc20. Fails a check if the game came
+    from another console, because there is no card to load from.
+itcm:01ffdc6c LoadGameFromCard
+    ARM9 and ARM7 part, by the header at 027ffe00. The first 0x8000 bytes of the
+    ROM are left out.
+itcm:01ffdb3c ReadRomByPolling
+    r0 address in the ROM, r1 destination, r2 size. Without DMA or interrupts.
+itcm:01ffda8c StartLoadedGame
+    Waits for the ARM7, clears two blocks of the shared memory, loads r0-r10
+    from the start of dtcm and jumps to the entry point in the header.
+
+# ---- DMA registers ---
+
+itcm:01ffdd64 WriteDmaChannelAndWait
+    As WriteDmaChannel; reads a register twice afterwards to pass some time.
+itcm:01ffddb4 WriteDmaChannel
+    r0 channel, r1 source, r2 destination, r3 control word. With interrupts off.
+itcm:01ffddfc SendCommandListInPieces
+    r0 DMA channel, r1 geometry commands, r2 size. Sends 0x1d8 bytes at a time
+    and returns when the last DMA has ended.
+
+# ---- sound commands whose meaning only the ARM7 side shows ---
+
+main:02058938 -
+    Sends sound command 0x13.
+main:02058964 -
+    Sends sound command 4.
+main:02058998 -
+    Sends sound command 3.
+main:020589cc -
+    Sends sound command 0x15.
+main:02058a00 -
+    Sends sound command 0x1d.
+main:02058a2c -
+    Sends sound command 0x1c.
+main:02058a58 -
+    Sends sound command 0x1b.
+main:02058a84 -
+    Sends sound command 0xb.
+main:02058adc -
+    Sends sound command 0x11.
+main:02058b10 -
+    Sends sound command 0x17.
+main:02058b3c -
+    Sends sound command 0x16.
+main:02058b68 -
+    Sends sound command 5.
+main:02058b9c -
+    Sends sound command 0xf.
+main:02058be0 -
+    Sends sound command 0xe.
+main:02058c2c -
+    Sends sound command 0xa.
+main:02058c9c -
+    Sends sound command 9.
+main:02058de0 -
+    Sends sound command 2.
+main:02058e0c -
+    Sends sound command 1.
+main:02058e38 -
+    Sends sound command 0.
+
+# ---- a few more ---
+
+main:020550d8 ClearThreadsToWake
+    The set that FinishInterrupt looks at, at the start of dtcm.
+main:020550ec -
+    Jumps to UnlockCartridge.
+main:0206b93c -
+    SetFiqForDebug jumps here.
+main:0206b988 -
+    SetIrqForDebug jumps here.
