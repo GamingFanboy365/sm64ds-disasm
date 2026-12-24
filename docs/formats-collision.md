@@ -136,6 +136,6 @@ fields:
 | 32-39 | `path` | 0x20363ec | number of a path of the level, 255 = none |
 | 40-63 | `unknown_40` | none found | 0 in every level |
 
-The meaning of each single `sound`, `slope_class`, `camera_mode` and
-`behavior` value has not been worked out. The unknown bits are printed so that a use
+What the single values of `sound`, `slope_class`, `camera_mode` and `behavior`
+do is in `wiki/technical/Collision.wiki`. The unknown bits are printed so that a use
 would show.

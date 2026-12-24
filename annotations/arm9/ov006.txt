@@ -439,7 +439,7 @@ ov006:020c8f34 AddRing
 # Four of 0x32c bytes: +0 update function, +8 centre, +14 up, +20 along, +50
 # and +54 the two ends, +58 half of the length, +5c 4 by 4 points, +11c the
 # points at rest, +1dc normals, +29c depth at each point, +31c frames left,
-# +31e number of jumps (3 stays for ever), +328 in use, +329 alpha.
+# +31e its place among the four, +324 jumps left, +328 in use, +329 alpha.
 ov006:02138f50 Trampolines
 ov006:021398d4 FixedTrampoline
     The last of the four.
@@ -1642,7 +1642,7 @@ ov006:02104e40 dScMgSlot3_c__updateIntro
 # +4660 bet button (dThIcon_c; +1c coins bet, +20 coins to pay back, four
 # frames each), +4684 and +4690 frames that flash, +469c background that
 # flashes, +46a4 places of the reels, +46b4 state, +46c0 three reels of 21
-# pictures (5 the star that fits all), +46ff their positions, +4702 which
+# pictures (5 fits all others), +46ff their positions, +4702 which
 # still turn, +4708 speed (up to 2, one more after a win), +4709 picture of
 # the last win, +470b stars in the line.
 ov006:02105da4 SlotFlash__start
@@ -1660,7 +1660,7 @@ ov006:02105ef8 dScMgSlot1_c__betIcon_c__addCoin
 ov006:02105f78 dScMgSlot1_c__betIcon_c__reset
 ov006:02106094 dScMgSlot1_c__betIcon_c__place
 ov006:0210611c dScMgSlot1_c__checkLine
-    1 if the three pictures are the same or stars.
+    1 if the three pictures are the same, or 5.
 ov006:02106254 dScMgSlot1_c__startGame
 
 # ==== dScMgSmartball_c: Bingo Ball (+8 is 0) and Slots Shot (1) ============

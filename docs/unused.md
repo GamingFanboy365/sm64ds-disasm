@@ -158,6 +158,13 @@ and no code uses that value (the same in all releases):
   go by the character a rabbit belongs to and 5 is for the shining ones. Nothing
   picks number 4, a pale green.
 
+## Two caps that never appear
+
+Level 27 places an `OBJ_MARIO_CAP` at (200, -20, -1700) and one at (-1100, 1039,
+-700) with the parameters 0xf00 and 0xf01. Bits 8 to 11 are the character, and
+`daObjMarioCap_c__create` (ov002) gives up when they are 3 or more. So neither
+cap is ever created. The other two caps of this level are for character 2, Wario.
+
 ## Free flight of the player
 
 One state of the player (ov002:0210587c, functions ov002:020c1388 and

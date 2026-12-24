@@ -634,10 +634,11 @@ main:020136f4 HasCourseFlagOfLevel
 main:02013710 SetCourseFlag
 main:0201372c HasCourseFlag
 main:02013744 SetRabbitCaught
-    r0 character, r1 number 0-6.
+    r0 number 0-6, r1 character. The bit is r1 | r0 << 2.
 main:0201376c IsRabbitCaught
+    r0 and r1 as above; r1 negative: all four with this number.
 main:020137b8 CountRabbits
-    r0 character, negative for all.
+    Always all 28.
 main:020137ec UnlockCharacter
 main:02013808 IsCharacterUnlocked
 main:020139f4 IsCapLost

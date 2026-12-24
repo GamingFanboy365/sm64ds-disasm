@@ -6,11 +6,11 @@ ov013:021068c8 daObjClockHuriko_c__execute
     Speed and angle pull against each other in steps of 8; a tick at a speed
     of 16 either way. Stands still once NextLevel is set.
 
-# daObjClock_c: A hand of the clock: +90 its angle, +124 0 the hour hand
-# (CLOCK_SHORT), 1 the minute hand.
+# daObjClock_c: A hand of the clock: +90 its angle, +124 0 the long hand
+# (CLOCK_LONG), 1 the short one.
 ov013:02106a50 daObjClock_c__updateModel
 ov013:02106aec daObjClock_c__execute
-    Turns by a step from a table until NextLevel is set. From then on the hour
+    Turns by a step from a table until NextLevel is set. From then on the long
     hand writes one of four numbers to 02097314, by the quarter it points to
     (3 at the top, 0, 2, 1 going round), as long as its area is shown.
 ov013:02106ccc ClockHandSpeeds

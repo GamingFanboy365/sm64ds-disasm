@@ -94,7 +94,7 @@ ov063:0210df54 daTrs_c__runBoss
 ov063:0210e08c daTrs_c__bossComeOut
     Straight ahead for 100 frames.
 ov063:0210e0f8 daTrs_c__bossBeaten
-    Leaves the star; kind 12 makes the stairs (KAIDAN) rise.
+    Leaves the star; kind 14 makes the stairs (KAIDAN) rise.
 ov063:0210e238 daTrs_c__bossHurt
     Three hits. Smaller by 255 with each.
 ov063:0210e33c daTrs_c__spawnKey

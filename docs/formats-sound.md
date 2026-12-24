@@ -140,7 +140,7 @@ of a byte comes first. The start of a loop counts that word, so loops begin at
 
 | address | what |
 |---|---|
-| 0x2013298 | opens the archive and loads group 0 |
+| 0x2013298 | opens the archive and loads group 1 |
 | 0x20133b4 | loads a group |
 | 0x2011ed8 | changes to a group and an effect bank |
 | 0x20130e8 | starts the music with a given sequence number |

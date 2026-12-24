@@ -38,8 +38,8 @@ ov079:0211a434 daBtn_c__checkBackKing
     A stamp costs one of three hits; it shakes for ten frames.
 ov079:0211a5b8 daBtn_c__onLanded
     r1 actor on the platform. A player that stamps is noted at +3ac; others
-    get a coin, up to three for BATAN; for BATANKING only from 700 units
-    above it.
+    get a coin, up to five for BATAN; up to three for BATANKING, and only
+    from 700 units above it.
 ov079:0211a78c OnLandedOnBtn
     The function at +1c of the platform.
 ov079:0211aa64 daBtn_c__playSteps

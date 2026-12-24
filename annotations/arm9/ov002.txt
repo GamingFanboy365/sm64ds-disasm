@@ -1675,7 +1675,7 @@ ov002:020f1db4 MapToWorld
     r0 pixels, r1 middle, r2 scale, r3 angle, on the stack where to.
 ov002:020f1e0c WorldToMap
 
-# dMeter_c, what is shown over the game: +60 seconds left in versus mode,
+# dMeter_c, what is shown over the game: +60 the clock of the versus mode (one step in 180 ticks),
 # +66 their height, +68 height of the power meter, +6a and +6c its times,
 # +6e column of the lives, +70 of the stars, +73 step of the meter, +74 three
 # digits (-1 empty).

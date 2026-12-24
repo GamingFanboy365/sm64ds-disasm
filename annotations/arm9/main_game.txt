@@ -676,7 +676,7 @@ main:0202a008 SetExits
     Address 02097420 and number 02097354. Neither is read.
 main:02029e30 HasLevelFlag15
     Bit 0 of +15 of the level data.
-main:02029e50 GetIntroCutscene
+main:02029e50 GetStarCutscene
     r0 star: four bits of the word that the level gives.
 main:020972fc MissionNumber
     The star chosen for the course; part of the message number of its heading.

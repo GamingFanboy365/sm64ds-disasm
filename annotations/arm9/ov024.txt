@@ -14,9 +14,9 @@ ov024:02106aa0 daObjDlPyramid_c__updateCollision
 ov024:02106ae4 daObjDlPyramid_c__updateModel
 ov024:02106b5c daObjDlPyramid_c__draw
 ov024:02106b88 daObjDlPyramid_c__execute
-    Starts when all four corners have been touched.
+    Starts when all four pillars have been touched.
 
-# daObjDlPyramidDummy_c: One corner of the top of the pyramid. +d4 cylinder,
+# daObjDlPyramidDummy_c: One of the four pillars around the pyramid. +d4 cylinder,
 # +108 serial number of the top.
 ov024:02106c88 daObjDlPyramidDummy_c__execute
     Counts itself at the top when a player touches it, once.

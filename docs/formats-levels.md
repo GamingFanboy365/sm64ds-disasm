@@ -34,8 +34,8 @@ Angles are s16, 65536 to a full turn.
 | 0x208e450 | profile of each actor |
 | 0x208ea6c | name of each actor, up to `END_OF` |
 
-The loader of actor overlays (0x202cbf0) adds overlays 98 and 102 to every
-level and overlay 60 to levels 36, 38 and 40.
+The loader of actor overlays (0x202cbf0) adds overlay 60 to levels 36, 38 and 40,
+and overlays 98 and 102 to all others. In versus mode it adds nothing.
 
 A **file id** is what the program calls a file. It is not the number in the
 cartridge's file table. Below 0x8000 it is an index into the path table; from
@@ -177,7 +177,7 @@ uses this kind.
 ### Kind 14: scripts, 4 bytes
 
 A word with four bits per star number (0x2029e50). They pick the camera script
-that introduces the level, from a table at 0x20853c4.
+for the dance after a star, from a table at 0x20853c4.
 
 ## Texture animation
 
