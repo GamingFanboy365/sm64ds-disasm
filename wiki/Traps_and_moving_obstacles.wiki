@@ -1,0 +1,65 @@
+'''Traps and moving obstacles''' are things that hurt but do not think. Most of them cannot be beaten.
+
+{| class="wikitable"
+! Thing !! Costs !! Where
+|-
+| Electric ball || 1 || [[Shifting Sand Land]] (pyramid), [[Snowman's Land]], [[Wet-Dry World]], [[Tick Tock Clock]], [[Rainbow Ride]], [[Secret levels]], [[Bowser levels]]
+|-
+| Iron ball || 2 || [[Bob-omb Battlefield]], [[Tall, Tall Mountain]], [[Tiny-Huge Island]]
+|-
+| Rolling rock || 3 || [[Hazy Maze Cave]]
+|-
+| Water bomb || 1 || [[Bob-omb Battlefield]], first star
+|-
+| Flame thrower || fire || [[Big Boo's Haunt]], [[Hazy Maze Cave]], [[Lethal Lava Land]], [[Rainbow Ride]], [[Bowser levels]]
+|-
+| Lava bubble || fire || [[Lethal Lava Land]]
+|-
+| Balls of the volcano || fire || [[Lethal Lava Land]]
+|-
+| Falling pillar || 3 || [[Jolly Roger Bay]]
+|-
+| Sliding box || 1 || [[Jolly Roger Bay]], on the ship
+|-
+| Being crushed || 3 || under [[Whomps and Thwomps]], Tox Boxes and moving walls
+|-
+| Whirlpool || a life || [[Dire, Dire Docks]]
+|-
+| Mines || 2 || the arenas of [[Bowser]]
+|}
+
+== Electric ball ==
+
+{{picture|models/data/enemy/birikyu/birikyu/preview.png|The electric ball}}
+
+A grinning black ball in a cloud of sparks. It flies round in a circle, a small or a large one. A touch gives a shock of 1 damage. After that its sparks are off for 60 frames, and it can be passed. Only a giant kicks it away.
+
+== Iron balls ==
+
+{{picture|models/ARCHIVE/ar1.narc/data/enemy/iron_ball/iron_ball/preview.png|An iron ball}}
+
+They roll down hills one after the other, a new one every 127 frames, or every 63 in [[Tall, Tall Mountain]]. Being hit costs 2 damage. [[Wario]] breaks one with a punch or a kick. A giant knocks them away.
+
+== Rolling rocks ==
+
+In [[Hazy Maze Cave]] big rocks roll down a slope. A new one starts every 112 frames, but none while the player is close to where they start. Being hit costs 3 damage. A giant breaks them, and [[Wario]] can punch them to pieces. For {{star|6|6}} that is what is needed: every sixth rock has the star in it.
+
+== Water bombs ==
+
+In {{star|1|1}} water bombs come from cannons and from above. They bounce, burst, and cost 1 damage. Those from above fall every 150 frames on a player below.
+
+== Fire ==
+
+* '''Flame throwers''' blow a flame for 60 frames, stop for as long, and blow again.
+* '''Lava bubbles''' hop out of the lava. A new one comes every 180 frames. Yoshi can eat them and gets a puff of fire.
+* '''The volcano''' in [[Lethal Lava Land]] throws balls of fire when somebody steps on the turning ring.
+
+Fire costs up to 3 segments. Jump into water to put it out.
+
+== Whirlpool ==
+
+A whirlpool in [[Dire, Dire Docks]] pulls at everybody who comes nearer than 1100 units. Nearer than 300 units it swallows the player.
+
+The [[Desert enemies|whirlwind]] of the desert only carries the player.
+
+[[Category:Enemies]]

@@ -1,0 +1,53 @@
+'''Unused content''' is what the cartridge holds but the game never shows: a hidden menu, two test levels, objects, pictures, messages and a piece of music. Most of it is the same in every release.
+
+== Hidden stage select ==
+
+There is a menu that starts any level. It lists all 52 levels by their working titles, followed by the versus mode and the minigames, and shows the date the game was built. Nothing in the game opens it, but it still works when the program is changed to go there.
+
+On a new save file most levels chosen from it crash. The game first wants to play its opening, and the opening only works in front of the castle.
+
+== Test levels ==
+
+Two levels have no way in. Both can be played when they are started from the stage select.
+
+* '''First test level:''' a wide floor with almost 200 objects: blocks of many kinds, coins, Goombas, stars, silver stars, switches, signs, caps and teleporters. It even has a map of its own for the lower screen. Three kinds of blocks that hold the caps of Mario, Wario and Luigi are found here and nowhere else.
+* '''Second test level:''' ten of the rolling boxes from [[Shifting Sand Land]], each going around on its own path. In the desert the boxes follow fixed steps instead.
+
+== Closed room in the castle ==
+
+Next to the hall on the first floor of the [[Castle]] is a small room without a door. It has the picture of the princess that leads to the slide, and a sign. There is no solid floor in it. The slide is really entered from the playroom, which lies behind the door in front of this room.
+
+== Objects ==
+
+* '''Peach:''' an object that can walk, run and jump. The princess in the opening and in the ending is a different one.
+* '''Parts of a clockwork:''' four kinds of moving parts made like those in [[Tick Tock Clock]].
+* '''Red Koopa:''' Koopas and their shells have a red version. All Koopas in the game are green.
+* '''Another power flower:''' one setting of the [[Power Flower]] would give Mario wings instead of blowing him up like a balloon.
+* '''Flying around:''' the player can be put into a state in which the character floats freely through a level. It was probably made for looking around while the game was built.
+* '''Pale green rabbit:''' the [[Rabbits]] have six sets of colours, and this one belongs to nobody.
+
+== Pictures and models ==
+
+* A painting for the battle fort, one of the levels of the [[Versus mode]].
+* A red "?" switch and a model named after a power-up item.
+* A door with a mark for five stars.
+* An older, flatter set of the four faces in the minigame where Luigi has to be found, and small running figures of Mario and Luigi in a memory game.
+* A label for a trial version. It is in most releases, but only the kiosk demo shows it.
+
+== Messages ==
+
+About 60 messages with a text are never shown. Among them are:
+
+* a second version of the ending speech, for Yoshi alone
+* notices that a part of the castle has opened
+* messages for finding a green and a yellow cap
+* ghost voices, one of which calls Luigi
+* instructions for minigames that were replaced by others
+
+The French and Spanish translations leave many of these empty, so the translators seem to have known.
+
+== Music ==
+
+One of the 83 pieces of music is never played.
+
+[[Category:Game]]

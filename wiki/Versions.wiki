@@ -1,0 +1,69 @@
+'''Versions''' of the game differ in language, in small corrections and, for a few of them, in what can be played. Eight are known here.
+
+{| class="wikitable"
+! Version !! Built !! What is special
+|-
+| USA || October 15, 2004 || The first one, with bugs that all others have fixed
+|-
+| Japan || October 25, 2004 || Japanese text, the first round of corrections
+|-
+| USA and Australia, revision 1 || November 5, 2004 || More corrections
+|-
+| Japan, revision 1 || November 9, 2004 || The same corrections for Japan
+|-
+| USA kiosk demo || November 11, 2004 || For shops: does not save, and ends by itself
+|-
+| Europe || January 13, 2005 || English, French, German, Italian and Spanish
+|-
+| China || May 16, 2007 || Chinese, only starts on the console sold there
+|-
+| Korea || May 18, 2007 || Korean, without the minigames
+|}
+
+The dates are the ones stored in the game itself.
+
+== First USA version ==
+
+This version was finished before all others, and some of its [[Bugs]] are found nowhere else. The levels changed a little afterwards too:
+
+* The way into the first Bowser level is larger in the later versions.
+* [[Tick Tock Clock]], [[Tiny-Huge Island]] and a few moving objects got repaired floors and walls.
+
+== Revision 1 ==
+
+* A "?" block with a star is not lost any more when the star came out but was not taken. The block is there again when the player returns.
+* Eggs break on large enemies. Before, they lost what was in them and flew on.
+* The time of a [[Power Flower]] stands still while it hangs on Yoshi's tongue.
+* A silver star that was lost comes back the way it was.
+
+== Kiosk demo ==
+
+The demo has the whole game in it, but it never saves. Every file is the same: all stars of the first six courses and two of the seventh. The buttons for the versus mode and the options do nothing. The title screen carries a label for a trial version.
+
+The demo returns to the title after two minutes without input, or after ten minutes in total.
+
+== Europe ==
+
+* The language follows the console. If it is set to a language the game does not have, the text is English.
+* Saving right after taking a 100-coin star keeps the new coin record. Before, the record was lost.
+* The attack button always throws what the player is holding.
+* Monkeys cannot be picked up by a player who is metal, invisible or winged.
+* A few objects in the levels were moved a little.
+
+== China ==
+
+The game checks whether the console is an iQue DS, the one sold in China. If not, it only shows a notice. The levels are those of the European version. The language is always Chinese.
+
+== Korea ==
+
+* There are no [[Minigames]], and the character Toad and the closet that led to them are gone from the playroom.
+* The only [[Rabbits]] left are the shining ones and the one with a key of the castle.
+* A new block in front of the castle gives an extra life every time it is hit, without end.
+* If the game cannot read its save memory, it says so and stops.
+* The screen lights cannot be switched off in the options.
+
+== Logo ==
+
+The logo that appears first is red in most versions, blue in the Japanese ones and black in the Korean one.
+
+[[Category:Game]]

@@ -1,0 +1,130 @@
+The '''title screen''' is the scene <code>DSMT</code> in overlay 7. The scene class <code>dScDSMT_c</code> only passes touch and keys on to {{func|UpdateTitleScreen}}. Everything else, with the file menu, belongs to a part of the program with its own library for models, layers, buttons and springs. It runs 60 frames a second.
+
+== State ==
+
+{{func|TitleState}} points to 384 bytes. The most important fields:
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+04</code> || machine of the screens
+|-
+| <code>+08</code> || machine of the steps of the title
+|-
+| <code>+10</code> || what the scene returns
+|-
+| <code>+20</code> || how the picture was chosen: 0 the B button, to draw, 1 a touch, to stretch
+|-
+| <code>+e4</code>, <code>+e8</code> || title that is shown, and the next one
+|-
+| <code>+ec</code> || model of the face
+|-
+| <code>+10c</code> || 24 buttons
+|}
+
+=== Screens ===
+
+{| class="wikitable"
+! Number !! Screen !! Functions
+|-
+| 0 || title || {{func|EnterTitle}}, {{func|RunTitle}}
+|-
+| 1 || way from the title to a picture || {{func|RunLeaveTitle}}
+|-
+| 2 || stretching || {{func|EnterStretching}}, {{func|RunStretching}}
+|-
+| 3 || drawing || {{func|EnterDrawing}}, {{func|RunDrawing}}
+|-
+| 4 || leaving the picture || {{func|RunLeaveDrawing}}
+|-
+| 5 || files || {{func|EnterFileMenu}}, {{func|RunFileMenu}}
+|-
+| 6 || to the other title || {{func|RunReturnToTitle}}
+|}
+
+=== Steps of the title ===
+
+{| class="wikitable"
+! Number !! Step
+|-
+| 0 || {{func|TitleStepWait}}: waits for input
+|-
+| 1 || {{func|TitleStepAppear}}: the title grows into view, 30 frames
+|-
+| 2, 3 || nothing, and shrinking; nothing was found that chooses them
+|-
+| 4 || {{func|TitleStepToPicture}}: the camera moves to the face, {{func|AimAtTitleFace}}
+|-
+| 5 || {{func|TitleStepComeBack}}: back from a menu
+|-
+| 6, 7 || {{func|TitleStepLeave}}: fade, then the end of the scene
+|-
+| 8 || {{func|TitleStepOptions}}
+|-
+| 9 || {{func|TitleStepSaveMessage}}: message about damaged save data
+|-
+| 10, 11 || {{func|TitleStepBeforeOpening}}, {{func|TitleStepOpening}}
+|}
+
+== Faces ==
+
+There are two titles. Title 0 uses the model <code>data/DSMT/face_demo_mario.bmd</code>, title 1 <code>face_demo_yoshi.bmd</code>. {{func|CreateTitleModel}} loads the model with its animations and texture patterns. Models of stars fly past, one for Mario and two sizes for Yoshi. When the animation is over, the step calls {{func|FinishTitleScreen}} with 8, and the scene begins again with the other title.
+
+== Results ==
+
+{{func|FinishTitleScreen}} gets one of these numbers:
+
+{| class="wikitable"
+! Number !! Goes to
+|-
+| 3 to 5 || a file
+|-
+| 6 || scene <code>ENTRY</code>, after loading archives 1 and 6 and overlays 0x64 and 0x66
+|-
+| 7 || {{func|OpenMinigames}}
+|-
+| 8 || the other title
+|-
+| 9 || the file menu
+|}
+
+== Buttons ==
+
+The buttons have numbers from 0 to 0x17. {{func|GetNextButtonState}} decides which are there.
+
+{| class="wikitable"
+! Numbers !! Buttons
+|-
+| 0, 1, 2, 7 || files, versus mode, minigames, options; always all four
+|-
+| 3, 4 || stretching (while drawing), drawing (while stretching)
+|-
+| 5 || a label that cannot be pressed
+|-
+| 6 || leaves the picture
+|-
+| 8 to <code>0xd</code> || options: back, sound mode, two arrows, backlight on and off
+|-
+| <code>0xe</code> to <code>0x17</code> || file menu: files, records, copy, erase, back, options, yes, no
+|}
+
+{{func|AnimateButtonPress}} shrinks and grows a button, and does its work at the end. {{func|ButtonCursor}} is the marker for playing without the stylus. {{func|TouchMarkedButton}} turns a key into a touch, so there is one way for both. {{func|ChangeSoundMode}} goes round the three sound modes.
+
+== The rubber picture ==
+
+{{func|DrawingScreen}} holds a drawing made by {{func|CreateRubberDrawing}}: lines of points with springs between them and to the middle of the picture.
+
+* '''Stylus:''' {{func|StretchDrawing}} takes the nearest point and pulls it. When it is let go, {{func|UpdateRubberDrawing}} lets it swing out and keeps all points on the screen.
+* '''Keys:''' {{func|StretchWithKeys}}. Up, down, X and B go to {{func|ScaleDrawing}}, left, right, Y and A to {{func|RotateDrawing}}, L and R to {{func|PushPicture}}.
+* '''Nobody there:''' {{func|IsDrawingLeftAlone}} says so after 240 frames. {{func|ChooseDemoMovement}} then picks a movement.
+* '''Entrance:''' there are five, one after the other, with their number at <code>+20</code>.
+
+== Drawing ==
+
+{{func|DrawWithStylus}} adds the touched place to the line. The first touch on a finished picture clears it. {{func|HandleDrawingKeys}} changes the width between three values, takes lines back or brings them again, and fades the paper.
+
+== Differences between releases ==
+
+In the kiosk demo the buttons for the versus mode and the options do nothing, and a picture that was left alone goes back to the title. See [[Versions/Technical]].
+
+[[Category:Technical]]

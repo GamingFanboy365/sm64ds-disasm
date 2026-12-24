@@ -1,0 +1,40 @@
+'''Mario''' is one of the four [[Characters]]. He runs faster than the others and gains the most height from a run. He is the only one who can jump off walls and fly with wings.
+
+{{picture|models/ARCHIVE/arc0.narc/data/player/mario_model/with_mario_head_cap.png|Mario}}
+
+He becomes available with a key that Goomboss leaves behind. See [[Boss battle levels]].
+
+== Compared with the others ==
+
+* '''Speed:''' he runs 36 units per frame, about 1080 units in a second. The others reach 83% to 89% of that.
+* '''Jumps:''' his running triple jump rises almost 900 units, six times his own height.
+* '''Swimming:''' slower than [[Luigi]], faster than [[Yoshi]] and [[Wario]].
+* '''Carrying:''' something in his hands cuts his speed to less than half.
+* '''Hits:''' they throw him back as far as Luigi, further than Wario.
+
+The table on [[Characters]] has all of them side by side.
+
+== Wall jump ==
+
+If Mario meets a wall during a jump, he stops at it for a moment. Pressing the jump button then sends him off in the other direction, up to 560 units higher. Everyone else bounces off and falls.
+
+== Wings ==
+
+A feather gives Mario wings for 60 seconds. Nobody else can use it in the main game, and it disappears if he is not Mario any more. In the [[Versus mode]] all players can fly.
+
+* A triple jump takes off.
+* Crouching ends the flight with a ground pound.
+* With wings, holding the jump button also makes him fall half as fast.
+* If his cap is lost, hits normally cost half as much again. With wings they do not.
+
+Feathers come only out of "?" blocks. See [[Items]] and [[Blocks and switches]].
+
+== Power Flower ==
+
+Mario becomes a balloon for 20 seconds. He sinks slowly, and every press of the jump button puffs him up a little higher. Crouching ends it with a ground pound. See [[Power Flower]].
+
+== In other versions ==
+
+In the first USA version, Mario bounces off walls while flying. Later ones do not have that. See [[Versions]].
+
+[[Category:Characters and items]]

@@ -1,0 +1,95 @@
+A '''Power Star''' is an object of class <code>daStar_c</code> in overlay 2. What was collected is one byte per course in the [[Save files/Technical|save data]].
+
+== Save bits ==
+
+* {{func|SetStar}} sets bit <code>star</code> of the byte <code>SaveData+0x14+course</code>. There are 30 courses. Bit 0 is the star for 100 coins, bits 1 to 7 are the others.
+* {{func|CountStars}} counts all bits of all 30 bytes. The levels hold 150 stars that can set one.
+* {{func|CountStarsOfCourse}} counts one course, but all from 15 on together.
+* {{func|HasStar}}, {{func|HasStarOfLevel}} and {{func|SetStarOfLevel}} are the other functions.
+
+{| class="wikitable"
+! Courses !! Levels
+|-
+| 0 to 14 || the 15 courses
+|-
+| 15, 16, 17 || 35 to 40, the Bowser levels
+|-
+| 18, 19, 20 || 44 to 49, the boss battle levels
+|-
+| 21 to 26 || 29 to 34
+|-
+| 27, 28 || 43, 42
+|-
+| 29 || the castle
+|}
+
+== Object types ==
+
+* '''<code>STAR</code>''' has the number in bits 0 to 3 of its parameter and the kind in bits 4 to 7.
+* '''<code>SILVER_STAR</code>''' has the same class.
+* '''<code>STARBASE</code>''', class <code>daStarBase_c</code>, is a marker: the place where a star will be.
+* '''<code>STAR_CAMERA</code>''' is a place for the camera when a star appears. See {{func|daStar_c__useStarCamera}}.
+
+{| class="wikitable"
+! Kind !! Star
+|-
+| 0 || there from the start
+|-
+| 1 || rolls away, see {{func|daStar_c__rollAround}}
+|-
+| 2, 4 || appears and flies to its marker, see {{func|daStar_c__startAppearing}} and {{func|daStar_c__flyToMarker}}
+|-
+| 3 || waits in a marker
+|-
+| 6 || hidden until a star switch or five silver stars show it
+|-
+| 8, 9 || only for show, above a head or for a star door
+|}
+
+{{func|StarStates}} is the table of states.
+
+== How stars appear ==
+
+* '''Red coins:''' a red coin that is taken calls {{func|daStarBase_c__checkRedCoins}} for the marker. With eight it makes the star, once.
+* '''100 coins:''' {{func|MakeHundredCoinStar}}, only in courses 0 to 14. It creates a <code>STAR</code> with parameter 0x20 and sets a level switch, so it comes once per visit.
+* '''Star switch:''' {{func|daObjSwitch_c__findStar}} looks for the star with its number, which is of kind 6, and {{func|daStar_c__showForSwitch}} lets it grow or shrink. The time is in [[Blocks and switches/Technical]].
+* '''Silver stars:''' the count of each player is in <code>VersusStars</code>, see {{func|AddVersusStars}} and {{func|CountVersusStars}}. With five, the star of kind 6 grows. {{func|daPly_c__dropStar}} takes one away from a player who is hurt, and {{func|daStar_c__chooseMarker}} finds a free marker at random for it. {{func|StarSlots}} has 12 places for the map.
+* '''Actors:''' bosses and characters create a <code>STAR</code> themselves, often with {{func|dActor_c__spawnStar}}.
+
+== When one is taken ==
+
+{{func|daStar_c__take}} gives it to the player, and {{func|daStar_c__getDance}} chooses what follows:
+
+{| class="wikitable"
+! Result !! When !! What follows
+|-
+| 0 || normal star || dance, then the level ends with {{func|UpdateCourseClear}}
+|-
+| 1 || star 0, or course 15 to 20 or 29 || message 0x186 or 0x187, which asks whether to save. The player stays
+|-
+| 2 || silver star, or versus mode || nothing is saved
+|-
+| 3 || star number 8 || see the annotations
+|}
+
+{{func|daPly_c__showStarCountMessage}} has messages for a total of 1, 3, 8, 12, 30, 50 and 80. {{func|UpdateCourseClear}} counts the coins, gives a life per 50, calls {{func|RecordCoins}} and shows the menu that can save.
+
+== Where totals are compared ==
+
+{| class="wikitable"
+! Stars !! Function
+|-
+| 1 to 80 || {{func|daDoor_c__stateWait}}, {{func|daStarGate_c__stateWait}}
+|-
+| 3, 15 || <code>daTrs_c</code> when it is created, kinds 4, 5, 7, 10 and 11: the Boos of the castle and its courtyard
+|-
+| 14 || {{func|daObjC1Hikari_c__create}}, {{func|daPly_c__checkSunlight}}
+|-
+| 20, 40, 60 || <code>daKinopio_c</code> when it is created
+|-
+| 80 || {{func|daPly_c__loopEndlessStairs}}
+|-
+| 150 || {{func|daKpa_c__finalTalkOfLast}}, chooses between messages 0xd1 and 0xd2
+|}
+
+[[Category:Technical]]

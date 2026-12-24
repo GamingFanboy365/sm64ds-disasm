@@ -1,0 +1,116 @@
+The '''enemies''' of the game range from the common Goomba to things that nothing can beat. This page gives an overview. The pages it links to have the details, and [[Bosses]] lists the big fights.
+
+{{picture|models/data/enemy/kuribo/kuribo_model/preview.png|The Goomba, the most common enemy}}
+
+Some enemies are never named in the game's own text. They are described here instead of named.
+
+== How damage works ==
+
+* The power meter has eight segments. "2 damage" on these pages means two segments. See [[Health and lives]].
+* A character who has lost the cap takes one half more. A pair of wings makes up for the missing cap. See [[Caps]].
+* '''Fire''' sets the player alight. That costs one segment at a time, up to three in all. Water puts it out.
+* '''Being crushed''' under something heavy costs 3 segments.
+* Metal [[Wario]] is not hurt, and most enemies are beaten when he touches them. So are most enemies that meet a player riding a shell.
+* Invisible [[Luigi]] passes most enemies unharmed. See [[Power Flower]].
+* A giant player is not hurt either. Most enemies fly away at his touch. The pages name the exceptions.
+
+Distances are in the units the game counts in. For comparison: Mario's triple jump rises 897 units.
+
+== What Yoshi's tongue does ==
+
+[[Yoshi]] can catch many enemies, but what happens next differs:
+
+* '''Makes an egg:''' the enemy stays in the mouth. Yoshi can spit it out at something, or swallow it and get an egg. Examples are the Goomba, the Koopa, the spider and Lakitu.
+* '''Swallowed without an egg:''' the Bob-omb and the walking coin block.
+* '''Eaten at once:''' the enemy is gone and its coins go to the player. Examples are the bat, the cactus and the water strider.
+* '''Gives a puff of fire:''' lava bubbles, the Fly Guy, and the black fire spitter with its fire balls. Yoshi can breathe fire for a moment.
+* '''Hurts:''' the flying books cost Yoshi 1 segment.
+* '''Cannot be caught:''' everything big or heavy, among them all bosses, Bullies, Chain Chomps, Piranha Plants, snowmen and sharks.
+
+An enemy that is spat out rolls on and beats what it hits.
+
+== Table ==
+
+"Any hit" means a jump on the head, a punch, a kick, a dive, a ground pound, an egg and so on. Damage is what a touch costs.
+
+{| class="wikitable"
+! Enemy !! Damage !! What beats it !! Leaves !! Found in
+|-
+| [[Goombas|Goomba]] || 1 || any hit || 1 coin || most courses
+|-
+| [[Goombas|Huge Goomba]] || 2 || jump, ground pound, fire || 1 coin, or a blue coin after a ground pound || [[Tiny-Huge Island]]
+|-
+| [[Bob-ombs|Bob-omb]] || 2 (explosion) || throwing it, fire, eggs || 1 coin || [[Bob-omb Battlefield]] and six more places
+|-
+| [[Koopas and shells|Koopa]] || none, it pushes || two hits || blue coin || [[Bob-omb Battlefield]], [[Tiny-Huge Island]]
+|-
+| [[Piranha Plants|Piranha Plant]] || 3 || any hit while it does not bite || blue coin || [[Whomp's Fortress]]
+|-
+| [[Piranha Plants|Fire-spitting plant]] || 2, fire || any hit, but no jump on the huge ones || 1 or 2 coins || [[Tiny-Huge Island]], [[Bowser levels|Bowser in the Sky]]
+|-
+| [[Boos and ghosts|Boo]] || 2 || hits from behind, not a jump || often a blue coin || [[Big Boo's Haunt]], the [[Castle]]
+|-
+| [[House and cave creatures|Spider]] || 1 || any hit || 3 coins || [[Big Boo's Haunt]], [[Hazy Maze Cave]]
+|-
+| [[House and cave creatures|Bat]] || 1 || any hit || 1 coin || [[Hazy Maze Cave]]
+|-
+| [[House and cave creatures|Masked ghost]] || 2, shots 1 || any hit || 2 coins || [[Hazy Maze Cave]]
+|-
+| [[House and cave creatures|Big eye]] || 2, beam 1 || running round it, eggs, fire || blue coin || [[Big Boo's Haunt]], [[Hazy Maze Cave]], [[Lethal Lava Land]]
+|-
+| [[Bullies|Bully]] || none, it pushes || pushing it into lava || 1 coin || [[Lethal Lava Land]], [[Bowser levels|Bowser in the Fire Sea]]
+|-
+| [[Whomps and Thwomps|Whomp]] || 3 (crushed) || ground pound on its back || 5 coins || [[Whomp's Fortress]], [[Bowser levels|Bowser in the Sky]]
+|-
+| [[Whomps and Thwomps|Thwomp]] || 3 (crushed) || only a giant || nothing || [[Whomp's Fortress]], [[Tick Tock Clock]]
+|-
+| [[Chain Chomps|Chain Chomp]] || 3 || nothing. Its post can be driven in || nothing || [[Bob-omb Battlefield]]
+|-
+| [[Flying enemies|Fly Guy]] || 2, fire 1 || any hit || 2 coins || five courses
+|-
+| [[Flying enemies|Lakitu]] || 2 || any hit || 5 coins || [[Tiny-Huge Island]], [[Rainbow Ride]]
+|-
+| [[Flying enemies|Spiny ball]] || 2 || a thrown object or an egg || 1 coin || thrown by Lakitu
+|-
+| [[Flying enemies|Klepto]] || takes the cap || any hit, but it comes back || what it carries || [[Shifting Sand Land]], [[Tiny-Huge Island]]
+|-
+| [[Flying enemies|Blowing cloud]] || takes the cap || fire, thrown objects || nothing || [[Tall, Tall Mountain]]
+|-
+| [[Flying enemies|Bullet]] || 3 || punches, kicks || nothing || [[Whomp's Fortress]], [[Dire, Dire Docks]]
+|-
+| [[Sea creatures|Shark]] || 3 || nothing || nothing || [[Dire, Dire Docks]]
+|-
+| [[Sea creatures|Eel]] || 3 || nothing || a star || [[Jolly Roger Bay]]
+|-
+| [[Sea creatures|Winged fish]] || 1 || nothing || nothing || [[Dire, Dire Docks]]
+|-
+| [[Sea creatures|Swallowing fish]] || 2, swallows || only a giant || nothing || [[Tiny-Huge Island]]
+|-
+| [[Desert enemies|Stacked cactus]] || 2 || any hit, one part at a time || coins || [[Shifting Sand Land]]
+|-
+| [[Snow and ice enemies|Flower]] || 2 || any hit || 3 coins || [[Cool, Cool Mountain]], [[Snowman's Land]]
+|-
+| [[Snow and ice enemies|Snowman]] || 2, snowball 1 || fire, eggs, running round it || coins || [[Cool, Cool Mountain]], [[Snowman's Land]]
+|-
+| [[Snow and ice enemies|Coin frog]] || 2 || any hit || 5 coins || [[Snowman's Land]]
+|-
+| [[Other enemies|Thrower]] || none, it throws || picking it up from behind || 5 coins || four courses, [[Bowser levels|Bowser in the Sky]]
+|-
+| [[Other enemies|Wind-up lifter]] || none, it throws || nothing || nothing || [[Wet-Dry World]], [[Tick Tock Clock]]
+|-
+| [[Other enemies|Mole]] || 2, rock 1 || any hit || 1-up mushroom at the eighth || [[Hazy Maze Cave]], [[Tall, Tall Mountain]]
+|-
+| [[Other enemies|Water strider]] || 2 || any hit || coins || [[Dire, Dire Docks]], [[Wet-Dry World]]
+|-
+| [[Other enemies|Fire spitter]] || fire || Yoshi's tongue, a giant || nothing || six courses, [[Bowser levels]]
+|-
+| [[Traps and moving obstacles|Electric ball]] || 1 || only a giant || nothing || five courses, [[Bowser levels]]
+|}
+
+The characters who mean no harm are on [[Friendly characters]].
+
+== Coming back ==
+
+Some enemies stay away until the course is entered again, others return while the player is somewhere else. A Bob-omb comes back once the player is 2000 units away. A Piranha Plant grows again when he has been more than 1200 units away. Goombas and Boos that wear a cap come back at home, so that the cap can always be found again.
+
+[[Category:Enemies]]

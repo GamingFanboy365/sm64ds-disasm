@@ -1,0 +1,135 @@
+The '''program''' of Super Mario 64 DS consists of a part for each of the two processors of the console and 103 overlays, which are pieces of the main program that are loaded when they are needed. All addresses are those of the USA release.
+
+== Two processors ==
+
+* '''ARM9:''' runs the game itself. Its main program is packed on the cartridge, is loaded to <code>0x2004000</code> and starts at {{func|Start}}.
+* '''ARM7:''' runs no game code. It looks after sound, touch screen, buttons X and Y, clock, power, cartridge saves and wireless.
+
+They talk through 32 bit messages. A message holds a channel number (5 bits), a flag and 26 bits of data. {{func|SendProcessorMessage}} sends one, and the handler that was set for the channel with {{func|SetMessageHandler}} gets it on the other side. The channels are 4 save memory, 5 clock, 6 touch screen, 7 sound, 8 power, 9 microphone, 10 wireless, 11 card, 12 reset and 13 cartridge.
+
+== Main program of the ARM9 ==
+
+It stays in memory all the time.
+
+{| class="wikitable"
+! Place !! Content
+|-
+| <code>0x1ff8000</code>, instruction memory || what has to be fast: numbers with a point, division, collision with level models, interrupts, DMA
+|-
+| from <code>0x2004000</code> || engine and the common part of the game: main loop, heaps, scenes, objects, models, sprites, text, camera, cutscenes, collision, sound, saves
+|-
+| from about <code>0x2050000</code> || library: matrices, display, interrupts, threads, files, overlays, touch, card, wireless, C and C++ run time
+|-
+| up to <code>0x20a24e0</code> || data and variables
+|}
+
+The game is written in C++. Type information was left in, so most classes have their real names, for example <code>daPly_c</code> for the player. Names of functions and variables were not left in. Those used here come from this project. A name such as <code>daPly_c__execute</code> means the function <code>execute</code> of the class <code>daPly_c</code>.
+
+== Parts of the ARM7 program ==
+
+* '''main7''' starts at <code>0x2380000</code> and moves the other two to their places
+* '''wram7''' at <code>0x37f8000</code>: kernel, sound driver, touch screen, power, save memory
+* '''ram7''' at <code>0x27c0000</code>: wireless
+
+== Overlays ==
+
+An overlay has a fixed address. Overlays with the same address cannot be in memory together. {{func|LoadOverlay}} stops the program if two would overlap. {{func|UnloadOverlayAndErase}} fills the memory of an overlay with an instruction that does not exist, so that a call into it is noticed at once.
+
+=== General ones ===
+
+{| class="wikitable"
+! Overlay !! Address !! Content
+|-
+| 0 || <code>0x20a24e0</code> || paths of all files. Loaded once at the start, turned into numbers by {{func|FillRomFileNumbers}}, and thrown away
+|-
+| 1 || <code>0x20a24e0</code> || cap icons of the map, buttons of menus, shapes of shadows. Stays in memory after that
+|-
+| 2 || <code>0x20a4440</code> || the player, items and all other objects every level needs, status display, creation of a level. 58 object types
+|-
+| 3 || <code>0x20a4440</code> || star selection, game over, and the scene <code>TITLE</code>
+|-
+| 4 || <code>0x20a4440</code> || base of all minigames
+|-
+| 5 || <code>0x20b9ec0</code> || menu of the minigames
+|-
+| 6 || <code>0x20b9ec0</code> || the 30 minigame scenes. The largest overlay, 530304 bytes
+|-
+| 7 || <code>0x20a4440</code> || title screen and file menu
+|-
+| 8 to 59 || <code>0x21067c0</code> || levels 0 to 51, one overlay each: its data and the objects only it has
+|-
+| 60 || <code>0x2106f20</code> || Bowser and what belongs to his fights, for levels 36, 38 and 40
+|-
+| 75 || <code>0x2109500</code> || menus of the versus mode
+|}
+
+=== Objects used in several levels ===
+
+There are seven places for them. A level chooses at most one overlay for each place.
+
+{| class="wikitable"
+! Place !! Overlay !! Content
+|-
+| <code>0x210b440</code> || 62 || <code>NOKONOKO</code>, <code>RACE_NOKO</code>, <code>HOLHEI</code>, <code>JANGO</code>
+|-
+| same || 63 || <code>TERESA</code>, <code>BOSS_TERESA</code>, <code>PIANO</code>, <code>MERRYGOROUND</code> and other parts of the haunted house
+|-
+| same || 64 || <code>DONKETU</code>, <code>BOSS_DONKETU</code>, <code>BUBBLE</code>, <code>TREASURE_BOX</code>, <code>WATER_RING</code>, parts of the lava course
+|-
+| same || 65 || the wheels and hands of the clock, <code>DOSSY</code>, <code>YUREI_MUCHO</code>, <code>BASABASA</code>
+|-
+| same || 66 || <code>IWANTE</code>
+|-
+| <code>0x2114560</code> || 70 || <code>PROPELLER_HEYHO</code>, <code>BIRIKYU</code>, <code>KERONPA</code>
+|-
+| same || 71 || <code>SPIDER</code>, <code>EYEKUN</code>, <code>EYEKUN_BOSS</code>, <code>CASKET</code>
+|-
+| same || 72 || <code>PENGUIN_BABY</code>, <code>BIG_SNOWMAN</code>
+|-
+| same || 73 || <code>KING_DONKETU</code> and the ice around it
+|-
+| same || 74 || <code>KURIKING</code>
+|-
+| <code>0x2118ca0</code> || 77 || <code>POPOI</code>, <code>TOGEZO</code>, <code>JUGEM</code>
+|-
+| same || 78 || <code>BOMBKING</code>
+|-
+| same || 79 || <code>BATAN</code>, <code>BATANKING</code>, <code>KILLER</code>
+|-
+| same || 80 || <code>BATTA_BLOCK</code>, <code>PICTURE_GATE</code>, <code>CHOROPU</code>
+|-
+| same || 81 || <code>SNOWMAN</code>, <code>HUWAHUWA</code>, <code>GAMAGUCHI</code>
+|-
+| <code>0x211e580</code> || 84 || <code>KURIBO</code>, <code>RED_BOMBHEI</code>, <code>PAKUN</code>, <code>FIREPAKUN</code> with their variants
+|-
+| same || 85 || <code>KANBAN</code>, <code>KINOPIO</code>, <code>PEACH_PRINCESS</code>, <code>MIP</code>, <code>C_JUGEM</code>
+|-
+| <code>0x2126460</code> || 89 || <code>OBJ_KEY</code>, <code>LAST_STAR</code>
+|-
+| same || 90 || <code>SHARK</code>, <code>MANTA</code>, <code>PUKUPUKU</code>, <code>MENBO</code>
+|-
+| same || 91 || lifts, <code>PILE</code>, <code>DOSUN</code>, <code>HYUHYU</code>
+|-
+| same || 92 || <code>ONIMASU</code>
+|-
+| <code>0x212ac00</code> || 94 || <code>OWL</code>
+|-
+| same || 95 || seesaws, <code>UDLIFT</code>, <code>OBJ_FLAMETHROWER</code>
+|-
+| same || 96 || <code>SANBO</code>, <code>TORNADO</code>
+|-
+| <code>0x2135e80</code> || 100 || <code>PATH_LIFT</code>, <code>IRONBALL</code>, <code>WANWAN2</code>, <code>BUTTERFLY</code>, <code>FISH</code>, <code>DOOR</code>, <code>STAR_GATE</code>
+|}
+
+Two more belong to levels in general: 98 at <code>0x212d0e0</code> with <code>CANNON</code>, <code>WATERBOMB</code>, <code>BLOCK_S</code> and arrows, and 102 at <code>0x213dba0</code> with <code>HATENA_BLOCK</code>, <code>ITEM_BLOCK</code>, <code>BOMBHEI</code>, <code>SHELL</code>, <code>DOKAN</code> and simple objects.
+
+Overlays 61, 67, 68, 69, 76, 82, 83, 86, 87, 88, 93, 97, 99 and 101 have no content. They stand at the borders between the places.
+
+=== Which are loaded ===
+
+* '''Scenes:''' {{func|OverlayOfProfile}} gives the overlay of a scene. {{func|ProfileCreated}} loads it before the scene is created. After the scene is removed its overlay stays until another one is needed.
+* '''Levels:''' {{func|LoadLevel}} loads the overlay of the level and calls {{func|LoadOverlay}} through {{func|ForEachLevelOverlay}} for those of its objects. The table {{func|LevelObjectOverlays}} has seven bytes per level, 0 for none. Overlays 98 and 102 are always added, and 60 for the levels with Bowser. In a versus game the function does nothing. Overlays 100 and 102 are then in memory already, because <code>dScDSMT_c__execute</code> loads them before the menus of the versus mode.
+
+See [[Level files]] for the tables and [[Object types/Technical]] for finding the overlay of an object.
+
+[[Category:Technical]]

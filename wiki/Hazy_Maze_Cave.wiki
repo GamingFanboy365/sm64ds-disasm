@@ -1,0 +1,57 @@
+'''Hazy Maze Cave''' is the sixth of the 15 [[Courses]]: a large system of caves with a lake at the bottom.
+
+{{picture|collision/stage/cave/cave.png|The caves from above. The square in the north-east is the maze, the large room in the south-east has the moving lift}}
+
+== Way in ==
+
+A pool in the basement of the [[Castle]]. The door to its room is open without stars, but the basement itself needs its key. See [[Doors and keys]].
+
+== The place ==
+
+The course is a single level. You arrive high up in the south-west corner. Signs give names to its parts:
+
+* '''Work Elevator:''' the large room in the south-east. A lift here has four arrows on it. Step on one and the lift goes that way.
+* '''Hazy Maze:''' in the north-east. A toxic cloud fills it. A sign warns of it and tells you to climb out of it in time.
+* '''Black Hole:''' the room and the long slope in the west, where rocks roll down.
+* '''Underground Lake:''' at the bottom, about 6,800 units below the start. Lifts in the north lead down to it. A big blue animal swims here.
+* '''Metal Cave:''' a side cave of the lake, closed by two shutters.
+
+== Stars ==
+
+* '''{{star|6|1}}:''' the star is inside the rock on the island in the lake. A blow of [[Wario]] or a giant breaks the rock. The blue animal can carry you across.
+* '''{{star|6|2}}:''' the eight red coins, all in the room of the Work Elevator. The marker is in the middle of that room.
+* '''{{star|6|3}}:''' at the end of the Metal Cave. The "!" switch that opens the two shutters lies under water in the lake, so it only reacts to metal Wario or to a giant. The shutters stay open for 13 seconds.
+* '''{{star|6|4}}:''' in the north, between the two lifts down to the lake. Bars divide the platform there, and the star is on the east side of them.
+* '''{{star|6|5}}:''' on the high ledge above the Black Hole.
+* '''{{star|6|6}}:''' rocks roll down the slope in the north-west. Every sixth rock holds the star. A blow of Wario or a giant breaks it. Other players get hurt by the rocks.
+* '''{{star|6|7}}:''' a star switch in the south-east corner of the Work Elevator room, inside a black block. The star appears for 15 seconds on a ledge at the west side of the same room.
+
+== Red coins ==
+
+Five float in the open in the room of the Work Elevator, along the way of the lift. The other three are inside brick blocks in the same room.
+
+== Characters and enemies ==
+
+* '''The swimming beast:''' it swims round the lake. In act 1 it wears a cap. Pound its back and it lowers its head. See [[Sea creatures]].
+* '''Moles:''' in the maze. See [[Other enemies]].
+* '''[[House and cave creatures]]:''' seven bats, six spiders, four masked ghosts in the maze, and a big eye.
+* '''[[Goombas]]:''' some wear caps. One has [[Mario]]'s cap, one [[Luigi]]'s, and in most acts one or two have Wario's.
+* '''Pink Bob-ombs:''' in act 1 one near the lifts talks about Wario's cap. In act 2 one sits in the room of the Work Elevator.
+
+== Items ==
+
+* '''Caps:''' Mario's and Luigi's lie side by side at the south wall of the Work Elevator room.
+* '''"?" blocks:''' five, all with a [[Power Flower]]. One is at the start, three are in the maze and one is where the lifts to the lake arrive.
+* '''Blue coins:''' the switch in the maze makes six of them appear.
+* '''Spinning hearts:''' one in the maze and one on the slope of the rocks.
+* '''Extra lives:''' in two blocks, in two breakable blocks, and one that appears after passing a place on the slope.
+
+== The secret level ==
+
+A door at the lake leads to a pool in the south. It is the way into a level of its own, Behind the Waterfall. See [[Secret levels]].
+
+== Differences between acts ==
+
+Little changes. The animal in the lake has its cap only in act 1.
+
+[[Category:Courses]]

@@ -1,0 +1,94 @@
+'''Blocks and switches''' stand in most levels. Blocks can be broken, pushed, carried or hit for what is inside. Switches make something happen for a while.
+
+== Which block breaks how ==
+
+{| class="wikitable"
+! Block !! Who !! With what !! What comes out
+|-
+| Brick block || Mario, Luigi, Wario || punch, kick, ground pound || 3 coins, or what is hidden in it
+|-
+| Brick block || anyone || an exploding bob-omb, a thrown crate || the same
+|-
+| Black block || only [[Wario]] || punch, kick, ground pound || 3 coins, or a star
+|-
+| Ice block || [[Yoshi]] || breath of fire, melts it in 1 second || some hold a star
+|-
+| Wooden crate || anyone || kick, ground pound, throwing it || 3 coins
+|-
+| Hopping crate || anyone || grab it, and the player bounces three times || 5 coins
+|}
+
+A giant breaks all of them by touching them. See [[Items]] for the mega mushroom.
+
+{{picture|models/data/normal_obj/obj_block/broken_block_l/preview.png|A brick block}}
+{{picture|models/data/normal_obj/obj_block/broken_block_ll/preview.png|A black block}}
+
+* '''Brick blocks''' may hide an extra life, a mega mushroom, a shell, a silver star or a red coin. Yoshi cannot break them by himself. He can spit a crate at them.
+* '''Black blocks''' are not harmed by bob-ombs.
+* '''Bricks that come and go:''' some rows of bricks only exist while a switch is pressed. They hold no coins.
+* '''Wooden crates''' can be carried and thrown. Yoshi can swallow them and gets a square egg. Fire burns them in 2 seconds, and water breaks them. A lost crate is back when the player returns from far away. Only the first break gives coins.
+* '''Heavy blocks to push''' move only on level ground and stop at edges. Wario pushes twice as fast. They are found in [[Wet-Dry World]] and in the last of the [[Bowser levels]].
+
+== "?" and "!" blocks ==
+
+{{picture|models/data/normal_obj/obj_hatena_box/hatena_box/preview.png|A red "?" block}}
+
+'''Red "?" blocks''' are only outlines at first. They become solid for good once the red "?" switch has been pressed. It stands in a level of its own, see [[Secret levels]].
+
+'''Yellow "!" blocks''' are solid from the start.
+
+Both open when hit from below, with a ground pound, a kick or a thrown thing. They do not work under water. An empty block fills up again after 10 seconds, when the player has gone a few steps away. Coins, extra lives and stars come only once.
+
+What is in a "?" block depends on who hits it:
+
+{| class="wikitable"
+! Kind !! Mario !! Luigi, Wario, Yoshi
+|-
+| First || feather || [[Power Flower]]
+|-
+| Second || Power Flower || Power Flower
+|-
+| Third || bob-omb || Power Flower
+|}
+
+* The first kind is in [[Bob-omb Battlefield]], [[Lethal Lava Land]], [[Shifting Sand Land]], [[Snowman's Land]], [[Tall, Tall Mountain]], on the castle grounds and in two secret levels.
+* The third kind is in [[Whomp's Fortress]], [[Jolly Roger Bay]] and Snowman's Land, one each.
+* All others are of the second kind.
+* A character who has lost his own cap always gets a bob-omb. See [[Caps]].
+
+"!" blocks hold coins, a star, an extra life or a green shell.
+
+== Switches ==
+
+{| class="wikitable"
+! Switch !! How !! What it does !! How long
+|-
+| Red "!" switch || step on it || makes bricks appear, opens a way and the like || often 8 to 20 seconds, some for good
+|-
+| Star switch || step on it || makes a star appear || 7 to 40 seconds
+|-
+| Blue coin switch || ground pound || makes blue coins appear || 8 seconds, in three courses 10 to 15
+|-
+| Red "?" switch || step on it || makes all "?" blocks solid || for good
+|}
+
+{{picture|models/data/normal_obj/obj_star_switch/obj_star_switch/preview.png|A star switch}}
+
+* The clock ticks faster when the time is nearly over.
+* Under water, only a metal or giant player is heavy enough for a "!" or star switch.
+* A blue coin switch works once. It is gone afterwards.
+* The longest star switch is the one in The Secret under the Moat, the shortest are in [[Dire, Dire Docks]] and [[Jolly Roger Bay]].
+
+== Posts and signs ==
+
+* '''Posts''' go into the ground after three ground pounds, or one from Wario or a giant. They then give 5 coins. Running around a post three times gives 5 coins, too.
+* '''Signs''' are read from the front. Wario can pull one out from behind and throw it. A ground pound drives it into the ground. Fire burns it. It is back when the player returns from far away.
+
+== In other versions ==
+
+* In the first USA and the first Japanese version, a "?" block with a star stayed empty if the star came out but was not taken.
+* The Korean version has a block in front of the castle that gives an extra life with every hit.
+
+See [[Versions]].
+
+[[Category:Characters and items]]

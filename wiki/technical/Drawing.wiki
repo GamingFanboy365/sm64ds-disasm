@@ -1,0 +1,85 @@
+'''Drawing''' covers how the picture of a frame is made: models, shadows, particles, sprites and fades. The files are described in [[3D model files]], [[2D graphics files]] and [[Particle files]].
+
+== A frame ==
+
+{{func|DrawFrame}} empties the list of sprites, starts a new 3D picture if the scene uses 3D, and draws the faders. After it {{func|RunObjects}} lets every object draw itself, in order of the drawing priority. The finished picture is shown at the next vertical blank. {{func|UpdateScreens}} then copies the sprites, the choice of visible layers and the positions of the backgrounds, because the display must not be reading them at that moment.
+
+Only one of the two screens can show 3D. In a level it is the upper one.
+
+== A level ==
+
+<code>dScStage_c__draw</code> draws in this order:
+
+# texture animations and particles go on, unless the game is paused
+# fog, {{func|ApplyFog}}
+# the sky. It is placed at an eighth of the position of the camera
+# the solid parts of the level, {{func|DrawLevelOpaque}}
+# the shadows, {{func|DrawShadows}}
+# the parts one can see through, {{func|DrawLevelTranslucent}}
+
+The model of a level is divided into areas. Only those that are switched on are drawn. Doors switch them.
+
+== Models ==
+
+A model file is loaded once and shared. {{func|AcquireModelOnly}} and its relatives count the users. The file goes away when the last one has left. After the textures have been sent to video memory their copy in main memory is thrown away.
+
+An object holds one of these classes:
+
+{| class="wikitable"
+! Class !! Use
+|-
+| <code>dExtSimpleModel_c</code> || model without movement of its own
+|-
+| <code>dExtAnmModel_c</code> || with a skeletal animation
+|-
+| <code>dExtBlendAnmModel_c</code> || the same, but a new animation is blended in over some frames
+|-
+| <code>dExtAnm2Model_c</code> || two animations at the same time, the second from a certain bone on
+|-
+| <code>dExtCommonModel_c</code> || model that many objects share
+|-
+| <code>dExtShadowModel_c</code> || shadow
+|}
+
+=== Animation ===
+
+<code>dExtFrameCtrl_c</code> counts the frames: length, speed, and whether to begin again or to stop at the end. {{func|dExtFrameCtrl_c__advance}} moves it. Besides the skeleton three things can be animated, each with a class: colours of materials (<code>dExtAnmMaterial_c</code>), position of textures (<code>dExtAnmTexSRT_c</code>) and the choice of texture (<code>dExtAnmTexPat_c</code>).
+
+== Shadows ==
+
+The shadow under an object is a body that reaches through the ground. {{func|dExtShadowModel_c__enqueue}} puts it into a queue with its place, size and darkness. {{func|DrawShadows}} draws each twice, first the back and then the front faces. The hardware darkens only what lies between the two. The bodies are raised by 2 units. The queue closes after that, so an object that asks later in the frame gets no shadow.
+
+There are two simple shapes in overlay 1, {{func|dExtShadowModel_c__useModelA}} and {{func|dExtShadowModel_c__useModelB}}. Large objects bring their own.
+
+== Particles ==
+
+All effects of a level are in one file with 321 effects. There are two ways to start one:
+
+* {{func|SpawnEffect}}: once. It ends by itself.
+* {{func|KeepEmitter}}: must be asked for in every frame. When nobody asks any more, it ends. Up to 64 of this kind are kept.
+
+Variants of the second watch each particle: {{func|KeepEmitterAroundCamera}} for snow and similar things, {{func|KeepEmitterUnderWater}} ends bubbles at the surface, {{func|KeepEmitterAboveWater}} turns drops into ripples. Lengths are an eighth of those in the level.
+
+== Sprites ==
+
+{{func|DrawSprites}} takes a list of pieces with place, palette, priority, size and angle, and adds them to the list of a screen. Each screen has room for 128. Sprites that are turned or scaled need a matrix. There are 32 per screen, and equal ones are shared, {{func|FindSpriteMatrix}}. <code>SpriteAnimation</code> plays a row of lists.
+
+== Fades ==
+
+A fader has a level from 0, clear, to 0x1000, covered. {{func|CurrentFader}} points to the one in use, and {{func|UpdateFader}} moves it.
+
+{| class="wikitable"
+! Class !! What it does
+|-
+| <code>dFdBrightness_c</code> || darkens both screens with the hardware
+|-
+| <code>dFdColor_c</code> || covers the picture with a colour, black or white
+|-
+| <code>dFdWipe_c</code> || covers it with a model. A level loads seven of them
+|-
+| <code>dFdDummy_c</code> || nothing
+|-
+| <code>dWipe_c</code> || a circle or a star that closes. It is made of window borders of the display that {{func|WipeHBlankInterrupt}} changes in every line
+|}
+
+[[Category:Technical]]

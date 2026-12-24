@@ -1,0 +1,56 @@
+'''Rabbits''' are objects of the type <code>MIP</code>, class <code>daMip_c</code> in overlay 85. The keys they leave are <code>OBJ_MIP_KEY</code>, class <code>daObj_Mip_Key_c</code>.
+
+== Parameter ==
+
+{| class="wikitable"
+! Bits !! Meaning
+|-
+| 0 to 7 || path in the level
+|-
+| 8 to 11 || number, 0 to 6; 7 is the one with the key of the castle
+|-
+| 12 to 15 || character it belongs to: 0 Mario, 1 Luigi, 2 Wario, 3 Yoshi
+|}
+
+The colour is a palette: 0 to 3 by character, 5 for a shining one. Number 4 is unused, see [[Unused content/Technical]].
+
+== When one exists ==
+
+* '''Number 7''' appears once Lakitu has explained it, and until key 5 is owned.
+* '''The others''' need bit 30 of <code>SaveData+4</code>, which the Toad in level 50 sets, and the saved character of the parameter.
+* '''A caught one''' is still made, and can be caught and talked to again without a key. It may turn out to be a shining one.
+* '''Three''' need bit 19 of <code>SaveData+8</code>, the empty moat: number 5 of character 0, number 1 of character 1 and number 6 of character 3.
+* '''In level 50''' the object compares the character in every frame, because the player can change there.
+
+== Shining ones ==
+
+The lot is drawn when an object is created whose rabbit was caught by the current character ({{func|IsRabbitCaught}} with the character the player is at that moment). No lot is drawn once the number of caught ones and those shown in this level add up to eight.
+
+{| class="wikitable"
+! {{func|CountStars}} !! Characters 0 to 2 !! Character 3
+|-
+| below 40 || never || never
+|-
+| 40 to 80 || 1/16 || 1/32
+|-
+| from 81 || 1/8 || 1/16
+|}
+
+Bits 20 to 27 of <code>SaveData+8</code> count them. {{func|AddMipStar}} sets the next bit, and with the eighth also bit 7 of <code>SaveData+4</code>, which is key 6. After the others {{func|daMip_c__stateOfferSave}} shows message 0x148 with the question whether to save.
+
+== Behaviour ==
+
+* {{func|daMip_c__stateIdle}} waits until a player is within 1000 units, 750 for number 7.
+* {{func|daMip_c__stateRun}} follows the path away from the player, and stops at a distance of more than 1200.
+* {{func|daMip_c__checkCaught}} is the grab. {{func|daMip_c__stateHeld}} tells the message, then the key is made.
+* {{func|daMip_c__stateSit}} is the rabbit after that.
+
+== What is stored ==
+
+{{func|SetRabbitCaught}} takes the number in r0 and the character in r1. It sets bit <code>character + 4 * number</code> of <code>SaveData+0xc</code>, and the same bit of the shared word at <code>+0x48</code>. {{func|IsRabbitCaught}} has the same arguments; with a negative r1 it asks for all four characters. {{func|CountRabbits}} counts all 28 bits.
+
+The bit is also the number of the minigame, less 8: the first eight rows of {{func|MinigameTable}} are always open, and row <code>8 + bit</code> needs its rabbit.
+
+{{func|LoadSaveFile}} keeps only those bits of a file that are also set in the shared word.
+
+[[Category:Technical]]

@@ -1,0 +1,87 @@
+An '''object type''' is a number that stands for a kind of object: a scene, an enemy, a coin, a door. There are 391 of them, 0 to 390, and 360 in the Korean release. Other names for the same number are profile number and actor number.
+
+== Finding a type ==
+
+The table is not repeated here. Run the extractor for levels and look into <code>actors.json</code>. It is made by <code>tools/levels.py</code> from your own ROM, and has for each type its name, class with base classes, overlay, create function, order for executing and order for drawing. <code>overview.json</code>, from the same tool, says where a type is placed or created. See [[Level files]].
+
+== Names ==
+
+The program contains a list with a name for every type, such as <code>PLAYER</code>, <code>STAR</code> or <code>BOMBKING</code>. The pages about technical things use these names. The names of the classes, such as <code>daBombking_c</code>, come from type information of the compiler. 315 different classes serve the 391 types.
+
+Some classes serve several types:
+
+{| class="wikitable"
+! Class !! Types
+|-
+| <code>daObjSeesaw_c</code> || 7
+|-
+| <code>daObjSimpleLift_c</code> || 7
+|-
+| <code>daObjHatenaBlock_c</code> || 6
+|-
+| <code>daObjSimpleBg_c</code> || 6
+|-
+| <code>daObjBlockL_c</code> || 5
+|}
+
+== Groups ==
+
+{| class="wikitable"
+! Numbers !! What
+|-
+| 0 to 8 || scenes: <code>BOOT</code>, <code>DSMT</code> (title screen), <code>TITLE</code>, <code>STAGE</code> (a level), <code>STAR_SELECT</code>, <code>MINIGAME</code> (their menu), <code>ENTRY</code> and <code>RESULT</code> (versus menus), <code>GAME_OVER</code>
+|-
+| 9 to 359 || everything else, nearly all of it for levels. 191 is the player
+|-
+| 334, 335 || health meter and map, created with every level
+|-
+| 352 || actor of a cutscene, see [[Cutscenes/Technical]]
+|-
+| 360 || <code>MULTIBOOT</code>, first scene of a console without cartridge
+|-
+| 361 to 390 || the 30 minigame scenes
+|-
+| 391 || means "no type"
+|}
+
+What they derive from:
+
+{| class="wikitable"
+! Direct base class !! Types
+|-
+| <code>dBgActor_c</code>, can be stood on || 133
+|-
+| <code>dActor_c</code> || 110
+|-
+| <code>dEnemyBase_c</code> || 63
+|-
+| <code>dScMgSingle3DBase_c</code>, minigames || 13
+|-
+| <code>dScene_c</code> || 10
+|-
+| <code>dCapEnemy_c</code>, enemies with caps || 5
+|}
+
+The rest derives from classes of their own.
+
+== Order ==
+
+The number is also the place in the order in which objects are executed. The order for drawing is a number of its own in the profile. See [[Scenes and objects/Technical]].
+
+== Object ids ==
+
+The data of a level does not use these numbers for most things. It uses object ids, of which there are 326. A table in overlay 2 turns an id into a type. For example, object id 0 is type 191, the player, and object id 9 is type 31, a lift on a path.
+
+Doors, teleporters and exits have records of their own in the data of a level and use the type directly. So does everything that is created by the program.
+
+The other 65 types have no object id. They are scenes, or are only created by others.
+
+== Overlays ==
+
+A profile alone does not tell which overlay it is in, because several overlays share an address. Only one overlay fits at that place. Of all types only <code>BOOT</code>, <code>STAGE</code>, <code>CAMERA</code> and <code>MULTIBOOT</code> are in the main program. See [[Program structure/Technical]].
+
+== Unused types ==
+
+See [[Unused content/Technical]].
+
+[[Category:Technical]]

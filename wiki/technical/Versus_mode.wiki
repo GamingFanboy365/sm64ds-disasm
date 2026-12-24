@@ -1,0 +1,70 @@
+The '''Versus mode''' consists of the scene <code>ENTRY</code> for everything before a round, the ordinary stage scene for the round, and the scene <code>RESULT</code> after it. Every console runs the whole game, and only the input is shared. How that works is on [[Wireless play/Technical]].
+
+== Scenes ==
+
+<code>dScEntry_c</code> in overlay 75 serves both <code>ENTRY</code> (6) and <code>RESULT</code> (7). It is a machine of states with an enter, an update and a draw function each. {{func|dScEntry_c__setState}} changes them.
+
+{| class="wikitable"
+! State !! What happens
+|-
+| {{func|EntryStateLobby}} || shows who has joined; with nobody else it asks for practice
+|-
+| {{func|EntryStateGatherPlayers}} || waits until everybody is back after the download, for 900 or 2700 frames
+|-
+| {{func|EntryStateOwnPlayer}} || shows which Yoshi is one's own
+|-
+| {{func|EntryStateCourses}} || the host chooses; Select leads to the controls, Start to the options
+|-
+| {{func|EntryStateLoadCourse}} || starts the level when the archives are ready
+|-
+| {{func|EntryStateResult}}, {{func|EntryStateContinue}} || stars, coins and wins, then the question to go on
+|}
+
+{{func|VersusCourse}} is the course from 0 to 3, {{func|VersusLevels}} its level: 51, 43, 29 and 42. The mission is always 2, so the objects of layer 2 appear together with those of layer 0.
+
+== Time ==
+
+{{func|dMeter_c__updateTimeLeft}} takes {{func|FrameLength}} from {{func|SecondTime}} in every frame. The counter begins at 180 vertical blanks, and when it is used up, the clock <code>+60</code> goes down by one. It starts at 30. So one step is three seconds and a round 90 seconds. At 0 {{func|VersusTimeUp}} is set, and 60 vertical blanks later the result follows. Alone, {{func|OpenContinueQuestion}} comes instead.
+
+{{func|CanPause}} allows the pause menu only to somebody who plays alone.
+
+== Stars ==
+
+* The next marker appears 42 frames after a star was taken. The order comes from one of six rows of a table at <code>main:020733ec</code>. The row is the frame number of the exchange, modulo 6. Star 0 is first and star 4 last in all six.
+* On the slide all five are there from the start.
+* A star on the castle grounds belongs to <code>daWanwan2_c</code>, the Chain Chomp. It also drops a coin every 200 frames.
+* {{func|ShowStarSign}} shows the sign for a new star for 180 vertical blanks.
+* {{func|AddVersusStars}} and {{func|AddVersusCoins}} count by player.
+* A star that falls out of the course goes back: {{func|daStar_c__goBack}} calls {{func|daStar_c__chooseMarker}}, which takes a random one that is free.
+
+{{func|dScEntry_c__countWins}} compares stars first and coins second. Players who are equal all win. If all have nothing, nobody does.
+
+== Players ==
+
+* {{func|daPly_c__takeDamage}} returns at once in this mode.
+* {{func|daPly_c__dropStar}} drops one star when the player is knocked down. {{func|daPly_c__loseCap}} throws the borrowed cap away. It lies 120 frames instead of 210.
+* The strength of a hit is a table of 16 halfwords at <code>ov002:020f5098</code>, by attacker times 4 plus victim, with the characters in the order Mario, Luigi, Wario, Yoshi.
+
+{| class="wikitable"
+! Attacker !! Mario !! Luigi !! Wario !! Yoshi
+|-
+| Mario || 0 || <code>0x1800</code> || <code>0xccc</code> || <code>0x2000</code>
+|-
+| Luigi || <code>0x1800</code> || 0 || <code>0xccc</code> || <code>0x2000</code>
+|-
+| Wario || <code>0x4000</code> || <code>0x4000</code> || 0 || <code>0x4000</code>
+|-
+| Yoshi || <code>0xccc</code> || <code>0xccc</code> || <code>0xccc</code> || 0
+|}
+
+* {{func|UpdateCapIconsVersus}} and {{func|WantsCapIconVersus}} keep a cap on the course only while no player is that character.
+
+== Items ==
+
+<code>VS_ITEM_BLOCK</code> takes its content from {{func|vsBlockContents}}. All entries lead to {{func|daObjHatenaBlock_c__dropFeather}}. The block fills up again after 300 frames if the player is more than 100 units away. The wings last 1800 frames.
+
+== Going to another level ==
+
+A warp waits until all consoles are at the same step, see {{func|SetOwnWarpStep}} and {{func|GetWarpStep}}. <code>daChScene_c</code>, the object that changes the level, has nothing special for this mode. Its parameter holds the level in bits 24 to 31, the entrance in bits 16 to 23 and the mission in bits 8 to 15.
+
+[[Category:Technical]]

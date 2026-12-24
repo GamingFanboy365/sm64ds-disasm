@@ -1,0 +1,75 @@
+The '''moves''' are what the player can do with the four [[Characters]]. Most of them work for everybody. For the buttons see [[Controls and camera]].
+
+== On the ground ==
+
+* '''Run:''' speed depends on the character, from 30 to 36 units per frame.
+* '''Turn around:''' pulling back at a fast run makes the player skid. A jump out of that is a side jump.
+* '''Crouch''' and '''crawl:''' some low passages can only be entered crawling.
+* '''Pick up:''' the punch grabs a thing that can be carried. [[Yoshi]] uses his tongue instead.
+
+== Jumps ==
+
+Heights are in units, for [[Mario]] with the jump button held. A character is about 150 units tall. The other characters are on [[Characters]].
+
+{| class="wikitable"
+! Jump !! How !! Height
+|-
+| Jump || jump button || 250, more from a run
+|-
+| Double jump || jump again right after landing || 542 at full speed
+|-
+| Triple jump || a third time, while moving fast || 897 at full speed
+|-
+| Backflip || crouch, stand still, jump || 560, for [[Luigi]] 851
+|-
+| Side jump || jump while skidding around || 560
+|-
+| Long jump || crouch while running, jump || 210, but far
+|-
+| Wall jump || jump again at a wall, only Mario || 560
+|}
+
+* The longer the button is held, the higher the jump. A mere tap reaches about a third of the height.
+* A normal, double or triple jump gets higher the faster the player runs.
+* The long jump makes the player half as fast again, up to 60 units per frame.
+
+== In the air ==
+
+* '''Ground pound:''' crouch in the air. The player stops, then drops straight down. It breaks or presses many [[Blocks and switches]].
+* '''Flutter:''' Yoshi rises again a little if the button is held while falling. Once in each jump.
+* '''Slow fall:''' Luigi sinks gently while the button is held.
+* '''Flying:''' Mario with wings takes off with a triple jump.
+* '''Kick:''' the attack button in the air. Yoshi uses his tongue.
+
+== Attacks ==
+
+* '''Punch, second punch, kick:''' press the attack button up to three times.
+* '''Dive:''' attack at a fast run. The player leaps forward and slides on the belly.
+* '''Crouch kick:''' attack while crouching.
+* '''Slide kick:''' attack while crouching and still moving.
+* '''Tongue and eggs:''' only Yoshi, who has no punch and no dive.
+
+How hard a hit is depends on the character. Enemies hit by [[Wario]] fly away much faster.
+
+== Holding on ==
+
+* '''Ledges:''' the player catches the edge and can climb up or drop.
+* '''Poles and trees:''' climb, do a handstand at the top, and jump off.
+* '''Ceilings:''' some nets and grates overhead can be held while moving along. They are found for example in [[Hazy Maze Cave]], [[Tall, Tall Mountain]] and [[Tiny-Huge Island]].
+
+== In water ==
+
+* The jump button gives a stroke. Luigi is the fastest swimmer, Wario the slowest.
+* Without a stroke the player drifts up to the surface, except when far below it. From 500 units down he sinks.
+* A shell held in the hands pulls the player through the water for 8 seconds, about twice as fast as a stroke.
+* Being under water costs [[Health and lives|health]].
+
+== Standing still ==
+
+Left alone, the characters fall asleep.
+
+== In other versions ==
+
+In the first USA version the player can jump out of the water even with something right above. Later that is no longer possible. From the European version on, the attack button always throws what the player is holding. See [[Versions]].
+
+[[Category:Characters and items]]

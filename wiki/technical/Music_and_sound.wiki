@@ -1,0 +1,113 @@
+'''Music and sound''' are played by the ARM7. The game on the ARM9 only says what to play and how loud. The archive with all sounds is described in [[Sound files]]. Names of sequences are not repeated here, only numbers.
+
+== Loading ==
+
+{{func|StartSoundSystem}} opens the archive with a heap of 1 MB and loads group 1. {{func|LoadCommonData}} adds group 0. After that each level has a group of its own, with its music and its effects: {{func|LoadLevelSoundGroup}} throws away the last one and loads the new one. The table for this has three bytes per level: group, bank for the effects, and sequence.
+
+== Kinds of music ==
+
+There are two music players that can sound at the same time.
+
+{| class="wikitable"
+! Player !! Handle !! What
+|-
+| 0 || {{func|MusicHandle}} || music of the level and what replaces it
+|-
+| 1 || {{func|SecondMusicHandle}} || short pieces and other music over it
+|}
+
+Four functions compete for the first. A higher one in this list wins, and when it ends the next one comes back:
+
+# {{func|StartPriorityMusic}}: bosses, and a key
+# {{func|StartPlayerMusic}}: caps, power flowers, shell, owl. Only the console of that player plays it
+# {{func|StartEventMusic}}: the race with the Koopa
+# {{func|SetLevelMusic}}: the level
+
+{{func|SetLevelMusic}} does not start a piece again that is already playing.
+
+{{func|FadeSecondMusic}} starts a piece on the second player and turns the first one down at the same time.
+
+{| class="wikitable"
+! Sequence !! Started by
+|-
+| <code>0x1f</code> || end of a race, <code>daRNk_c</code>, <code>daPgRcer_c</code>, <code>daRFlag_c</code>
+|-
+| <code>0x20</code> || something was solved, {{func|PlaySecondMusic20}}
+|-
+| <code>0x21</code> || a star appears, {{func|PlaySecondMusic21}}
+|-
+| <code>0x23</code> || course clear, {{func|UpdateCourseClear}}
+|-
+| <code>0x2e</code> || endless stairs, <code>daMugenBGM_c</code>
+|-
+| <code>0x35</code> || merry-go-round, {{func|daPly_c__blendMusicBySurface}}
+|-
+| <code>0x36</code> || sleeping Piranha Plant, <code>daPkn_c</code>
+|}
+
+=== Two versions in one piece ===
+
+The sequences <code>0x3b</code>, <code>0x3d</code> and <code>0x3e</code> have two groups of tracks that run together, and only one is heard. {{func|ChooseMusicLayer}} decides, {{func|FadeToMusicLayer}} fades over:
+
+{| class="wikitable"
+! Level !! What decides
+|-
+| 8, 9 || whether the player is in water
+|-
+| 18 || the room, and whether the player is in water
+|-
+| 12 || the room
+|-
+| 13 || room 2, or lower than height 0
+|-
+| 21 || below or above height 0
+|}
+
+=== Volume ===
+
+* {{func|PauseMusic}} stops both players during a pause. In the rooms of the castle, levels 2, 4, 5 and 50, the music only gets softer.
+* {{func|TurnMusicDown}} and {{func|TurnMusicUp}} belong to messages. See [[Text/Technical]].
+* {{func|StopMusic}} fades out over a number of frames.
+
+== Effects ==
+
+An effect has a set and a number:
+
+{| class="wikitable"
+! Set !! Content !! Numbers
+|-
+| 0 || player, steps, items || 274
+|-
+| 1 || voices || 276
+|-
+| 2 || menus || 514
+|-
+| 3 || enemies and objects || 399
+|-
+| 4 || logo at the start || 1
+|}
+
+* {{func|PlaySound}}: plain. {{func|PlaySet2Sound2}} is the usual one for menus.
+* {{func|PlaySoundAt}}: at a place. The place is relative to the camera, field <code>+74</code> of an actor.
+* {{func|KeepSoundAt}}: goes on as long as it is asked for in every frame. There is room for 64.
+* {{func|PlayCharacterSoundAt}}: a voice. It adds 0, 64, 128 or 192 for Mario, Luigi, Wario and Yoshi, so all four have their voices in the same order.
+
+{{func|PlaceSound}} makes a sound softer with the distance and moves it to the left or right. {{func|SetHearingRange}} chooses one of eight pairs of distances: full volume up to the first, silence from the second. Normal are 90 and 550 units. The large bosses use others.
+
+== Sound modes ==
+
+{{func|SetSoundMode}} takes the choice from the options and sets a filter that runs over the finished sound, {{func|OutputFilter}}. {{func|WideningFilter}} and {{func|HeadphoneFilter}} belong to two of them. The third has no filter.
+
+== Driver on the ARM7 ==
+
+{{func|wram7:037fb960}} is a thread that wakes 192 times a second, or when the ARM9 has sent commands.
+
+* '''Channels:''' the 16 of the hardware. Each plays a sample, a square wave or noise, with attack, decay, sustain and release.
+* '''Players:''' a sequence runs on one of 16 and has up to 16 tracks.
+* '''Tracks:''' {{func|wram7:037fcb70}} reads their commands: notes, waits, jumps, loops, volume, pitch, and a few with variables and comparisons.
+
+If all channels are busy, a new note takes one with a lower priority. Volumes are added up as tenths of a decibel and pitches as 64ths of a semitone, and only at the end turned into values for the hardware.
+
+The ARM9 learns through shared memory which players and channels are still running.
+
+[[Category:Technical]]

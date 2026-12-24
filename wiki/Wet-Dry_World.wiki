@@ -1,0 +1,59 @@
+'''Wet-Dry World''' is the eleventh of the 15 [[Courses]]: a walled city of bricks and wood where the player sets the height of the water.
+
+{{picture|models/data/stage/water_city/water_city_all/preview.png|The upper city, with the town below}}
+
+== Way in ==
+
+The painting is on the second floor of the [[Castle]], behind a plain door. It needs no stars, but the floor itself needs the second key of Bowser. See [[Doors and keys]].
+
+'''The painting decides how high the water stands.''' Enter it near its lower edge and the city is nearly dry. Enter a little higher, and the water is about 1,000 units deep. Enter in the upper half, and it is 2,750 units deep.
+
+== The place ==
+
+The course is a single level with two parts.
+
+* '''The upper city:''' you arrive in the east, high above the ground. Everything is built in steps up to the high places in the west and north.
+* '''The town below:''' a second, closed place under the first one. A pit in the north-east corner of the upper city leads there, through a tunnel under the northern edge. A tall fence of bars stands around the pit.
+
+{{picture|models/data/special_obj/wc_obj03/wc_obj03/preview.png|One of the crystals}}
+
+'''The crystals:''' touch one, and the water rises or falls to the height of that crystal. There are five in the upper city, between the ground and 2,500 units, and two in the town. Each part has its own water.
+
+== Stars ==
+
+* '''{{star|11|1}}:''' in the "!" block in the south-west, next to the cannon.
+* '''{{star|11|2}}:''' on the topmost platform in the middle, 4,000 units high.
+* '''{{star|11|3}}:''' find five secret places. Three are at the "!" blocks that hold coins, in the south-west, the west and the north. The other two are where two of the heavy blocks stand that can be pushed. The star appears in the south-east, on the ledge with the "!" switch. The switch makes wooden steps appear for 12 seconds.
+* '''{{star|11|4}}:''' in a cage of bars high up in the north. The lift in the cage sinks under a player, 2,600 units deep, and comes up again.
+* '''{{star|11|5}}:''' the eight red coins in the town. The marker is inside the building in the south.
+* '''{{star|11|6}}:''' in the south-east corner of the town. Bars close off this corner. Only an invisible [[Luigi]] can walk through them.
+* '''{{star|11|7}}:''' only in act 7. Collect five silver stars in the upper city. The star waits in a glass ball on a high ledge in the south.
+
+== Silver stars ==
+
+One is inside a brick block at the foot of the east wall. The others are on a roof in the south, on the ramp in the north-east, on a wooden platform in the south-west, and in the air over the platform in the middle.
+
+== Characters and enemies ==
+
+* '''Electric balls:''' four.
+* '''Water striders:''' two in each part. See [[Other enemies]].
+* '''Fire spitters:''' seven in the upper city.
+* '''[[Other enemies|Wind-up lifters]]:''' three.
+* '''[[Other enemies|Thrower]]:''' one in the north-west.
+* '''[[Goombas|Goomba]]:''' one with [[Wario]]'s cap in the north.
+* '''Pink Bob-ombs:''' one in the north opens the cannon. In act 5 a second one is in the town.
+
+== Items ==
+
+* '''Caps:''' [[Mario]]'s and Wario's cap lie in the upper city, Luigi's in the town.
+* '''"?" blocks:''' one in the upper city in the north, two in the town. All have a [[Power Flower]].
+* '''"!" switches:''' besides the one at the third star, one near the middle makes six blocks appear for 13 seconds as a stair in the north. One in the town makes five blocks appear for 15 seconds.
+* '''Cannon:''' in the south-west.
+* '''Blue coins:''' the switch near the middle makes six appear.
+* '''Extra lives:''' in two blocks in the town, two in the open near the top. Another one comes in the town after walking around the four corners of the square.
+
+== Teleporter ==
+
+One pair joins the high ledge with the cannon in the south-west with the ground in the south.
+
+[[Category:Courses]]

@@ -1,0 +1,69 @@
+There are three kinds of '''controls'''. They can be chosen in the pause menu, which Select opens at the right page, and each of the [[Save files]] keeps its own choice. What the actions do is on [[Moves]].
+
+== Buttons ==
+
+{| class="wikitable"
+! Action !! Standard !! Touch !! Dual-Hand
+|-
+| Move || pad or stylus || stylus || stylus
+|-
+| Run || hold Y || pull the stylus farther || pull the stylus farther
+|-
+| Jump || B || B || Up or X
+|-
+| Attack, talk, pick up || A || A || Right or A
+|-
+| Crouch, ground pound || R || R || Down or B
+|-
+| Camera behind the player || L || L, or X and Y together || Left or Y
+|-
+| Turn the camera || arrows on the touch screen || X and Y || arrows on the touch screen
+|-
+| Next view || X || button on the touch screen || button on the touch screen
+|-
+| Pause || Start || Start || Start
+|-
+| Kinds of controls || Select || Select || Select
+|}
+
+Dual-Hand has every action on both sides, for the left and the right hand. L and R do nothing there.
+
+== Moving with the stylus ==
+
+Touch the screen anywhere and pull. The first point is the middle of a stick that cannot be seen.
+
+* The direction in which you pull is the direction in which the character runs.
+* With Touch and Dual-Hand the distance sets the speed: a little for walking, more for running.
+* With Standard only the direction counts. The run button works here too.
+* If you pull too far, the middle comes along. To turn round, only pull back a little.
+
+This works with all three kinds of controls, even with Standard.
+
+== Views ==
+
+The view button goes through three views:
+
+# '''Normal'''
+# '''Farther away:''' half as far again
+# '''Out of the eyes of the character:''' look around with the pad or the stylus. The action buttons end it. The character has to stand or walk, and must not be a giant. This view does not exist in the [[Versus mode]].
+
+Some places do not allow the second view. The button then goes on to the third.
+
+{{picture|models/data/enemy/c_jugem/c_jugem/preview.png|The cameraman}}
+
+== What the camera does by itself ==
+
+The camera follows from behind, and comes closer when a wall is in the way. Many places have rules of their own:
+
+* On most slides it stays behind the player.
+* In [[Lethal Lava Land]], [[Rainbow Ride]] and the [[Bowser levels]] there are places where it turns only in steps of 45 degrees.
+* In many fights with [[Bosses]] it looks at the middle between the player and the boss.
+* In a few places it follows a fixed path.
+* It has other distances for swimming, flying, climbing a pole and for the cannon.
+
+== Button combinations ==
+
+* '''L, R, Start and Select''' together go back to the title. The game does not save before that.
+* '''A, B, X, Y, L and R''' held together while the logo is shown at the start: the game asks twice whether to erase everything that was saved, for all files and the minigames.
+
+[[Category:Game]]

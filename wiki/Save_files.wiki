@@ -1,0 +1,46 @@
+'''Save files''' keep the progress of the adventure. The cartridge has room for three, and for one more part that all three share.
+
+== What a file keeps ==
+
+* the [[Power Stars]] of every course and level
+* the most coins ever brought home from each of the 15 [[Courses]]
+* the character the player is, and who has been set free
+* the [[Doors and keys|keys]] found and the doors opened
+* the [[Rabbits]] caught, and how many shining ones
+* cannons that a Bob-omb Buddy has opened
+* caps that were lost, and which one a Toad keeps
+* lasting changes: the moat is empty, the "?" switch is pressed, the picture of [[Dire, Dire Docks]] has moved
+* which explanations were already shown
+* the controls chosen
+
+Lives are not kept, and neither is the health.
+
+== What all files share ==
+
+The [[Minigames]] that were opened, those already played, and all their records. A key found in one file opens the game for all three. Erasing a file does not take the games away.
+
+== When the game saves ==
+
+The game saves in these cases:
+
+* '''After a star''' that ends the visit, the menu offers to save.
+* '''After a star that does not end it''', for example the one for 100 coins, the game asks.
+* '''After a rabbit''', ordinary or shining, it asks.
+* '''From the pause menu.'''
+* '''In the minigames''' it saves records by itself. This is the shared part.
+
+Saving writes the file and the shared part. A copy of the game that was downloaded for the [[Versus mode]] cannot save.
+
+== Second copy ==
+
+Everything is stored twice, each time with a number to check it. When the first copy is damaged, the game reads the second one. When both are damaged, the file starts from the beginning, and a message says so. The Korean release does more here, see [[Versions]].
+
+== Copying and erasing ==
+
+Both are in the file menu of the [[Title screen]].
+
+* '''Copy:''' choose a file, then the place. If something is there already, the game asks first.
+* '''Erase:''' choose a file and confirm.
+* '''Erase everything:''' hold A, B, X, Y, L and R while the game starts. It asks twice. This erases the three files and the shared part, with all minigames and records.
+
+[[Category:Game]]

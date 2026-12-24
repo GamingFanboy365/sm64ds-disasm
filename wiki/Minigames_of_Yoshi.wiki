@@ -1,0 +1,110 @@
+The '''minigames of Yoshi''' are about looking, listening and remembering. Two are open from the start, seven need a key. [[Minigames]] tells which rabbit has it. They are missing in the Korean release.
+
+{{picture|2d/screens/MG/d_2d_mg_bg_luigi1_nsc.png|Wanted!: the upper screen shows who is hidden in the crowd}}
+
+== Wanted! ==
+
+The upper screen shows a face. Find it in the crowd on the lower screen and touch it.
+
+* '''Time:''' the clock starts at 10 seconds. A right face adds 5 seconds, up to 50 in all. A wrong one takes 10 seconds away.
+* '''Score:''' one star for each face found. The game ends when the time is up.
+* '''Harder:''' the first 20 rounds have fixed arrangements, always in the same order. After that one of the last ten is drawn, never the same twice in a row. There are up to 120 faces, and in many rounds they move.
+* Whose face is wanted is drawn at random. The chances of the four characters change when less than 20 seconds and less than 10 seconds are left.
+
+== Loves Me...? ==
+
+Pull the petals off a flower one after the other. The last one gives the answer. There is no score and no record.
+
+A flower usually has 8 to 15 petals. One in ten has 20 or 21. Now and then there is a flower with only one or two petals. After that comes one that loses all its petals by itself.
+
+== Hide and Boo Seek ==
+
+A big Boo turns off the light. Rub the lower screen to clear the darkness and find all the Boos.
+
+* '''Time:''' 3 seconds in each round, and 2 seconds from the 16th round on.
+* '''Finding a Boo:''' it counts as found when two of five points on it are uncovered.
+* '''Score:''' one star for each round.
+* '''Harder:''' the number of Boos goes up and down between one and six in the first rounds. Later the game takes one of four harder arrangements, never the same twice in a row.
+
+== Puzzle Panel ==
+
+Make the picture on the lower screen look like the one on the upper screen. Touching a panel turns it over together with all panels around it.
+
+{| class="wikitable"
+! Rounds !! Board !! Touches needed
+|-
+| 1 to 3 || 4 × 4 || 1
+|-
+| 4 and 5 || 4 × 4 || 2
+|-
+| 6 to 8 || 5 × 5 || 1
+|-
+| 9 and 10 || 5 × 5 || 2
+|-
+| 11 to 15 || 4 × 4 || 3
+|-
+| 16 to 20 || 5 × 5 || 3
+|-
+| 21 and 22 || 4 × 4 || 4
+|-
+| 23 to 25 || 5 × 5 || 4
+|}
+
+* After 25 rounds the list begins again.
+* The number of touches is limited to what is needed. Using them up without the right picture costs one of three hearts. Each round has three new hearts.
+* '''A way to see the solution:''' while the board is shown again after a mistake, touch the upper right corner of the lower screen. The game then shows which panels to press.
+
+== Boom Box ==
+
+Each chest plays a sound when it is touched. Find the chests with the same sound.
+
+* A wrong pair costs one of three hearts. The hearts come back each round.
+* '''Score:''' one star for each round.
+* The first five rounds have 6, 6, 8, 6 and 8 chests. After that one of these five is drawn, never the same twice in a row.
+
+== Tox Box Shuffle ==
+
+Yoshi is caught in one of three Tox Boxes, and the boxes change places. Touch the one he is in.
+
+* '''Two mistakes''' end the game.
+* '''Score:''' one star for each right answer.
+* After three right answers there are two Yoshis, and the game asks for one of them.
+* '''Harder:''' the boxes change places 8 to 16 times, and faster and faster. In later rounds a move can also turn back halfway.
+
+== Which Wiggler? ==
+
+The upper screen shows one Wiggler. Touch the same one on the lower screen.
+
+* '''Time:''' 20 seconds at the start. A right one adds 5 seconds, up to 50. A wrong one takes 10 seconds away.
+* '''Score:''' one star for each one found.
+
+{| class="wikitable"
+! Rounds !! What the Wigglers do !! How many
+|-
+| 1 to 3 || sleep || 3, 4, 5
+|-
+| 4 and 5 || walk across the screen || 4, 6
+|-
+| 6 to 8 || wander about || 3, 4, 5
+|-
+| 9 and 10 || walk in three rows || 15
+|-
+| later || one of these four, each equally likely || 3 to 5, or 15 in rows
+|}
+
+A sleeping Wiggler that is touched wakes up. It falls asleep again twice. The third time it gets angry, and then it cannot be touched any more.
+
+== Mix-a-Mug ==
+
+A face is cut into three strips that slide past. Touch each strip to stop it, so that they show the face on the upper screen.
+
+* The game begins with 12 coins. They belong to this game only and are not saved.
+* All three parts right: 6 coins. The middle one and one next to it right: 3 coins. Anything else costs 3 coins.
+* '''Score:''' one star for each complete face. The game ends when the coins are gone.
+* '''Harder:''' three faces at first, then four, then five. A strip may also run the other way.
+
+== Puzzle Panic ==
+
+The same as Puzzle Panel on a board of 6 × 6 panels. The first 15 rounds need 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4 and 4 touches. After that one of these is drawn, never the same twice in a row. The solution cannot be shown here.
+
+[[Category:Minigames and versus mode]]

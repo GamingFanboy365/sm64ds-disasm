@@ -1,0 +1,125 @@
+The '''camera''' is an object of the class <code>dCamera_c</code>, type 332. Each level has one, and {{func|Camera}} points to it. For what the player can do with it see [[Controls and camera]].
+
+== States ==
+
+A state is a pair of functions, one to start it and one that runs every frame. The player object chooses it with one of the ''use'' functions. They do nothing if the player belongs to another console.
+
+{| class="wikitable"
+! Function !! When
+|-
+| {{func|dCamera_c__useNormalView}} || walking and most else
+|-
+| {{func|dCamera_c__useView0}}, {{func|dCamera_c__useView1}} || swimming
+|-
+| {{func|dCamera_c__useView2}} || hanging on a bird, tornado
+|-
+| {{func|dCamera_c__useView3}} || twirling
+|-
+| {{func|dCamera_c__useView4}} || balloon, updraft
+|-
+| {{func|dCamera_c__useView6}} || flying, shot from a cannon
+|-
+| {{func|dCamera_c__useView7}} || climbing a pole, with other distances for the handstand
+|-
+| {{func|dCamera_c__useView10}} || slides
+|-
+| {{func|dCamera_c__useView17}} || getting into a cannon
+|-
+| {{func|dCamera_c__useView13}} || dance after a star
+|-
+| {{func|dCamera_c__useTurnedView}} || swinging Bowser
+|-
+| {{func|dCamera_c__useSteeredView}} || steered from behind the player
+|-
+| {{func|dCamera_c__useFirstPersonView}} || looking out of a cannon
+|-
+| {{func|dCamera_c__useShoulderView}}, {{func|dCamera_c__usePointView}} || talking
+|-
+| {{func|dCamera_c__useCloseView}} || doors
+|-
+| {{func|dCamera_c__useViewWithTarget}} || getting a cap
+|-
+| {{func|dCamera_c__useSceneView}} || circles an actor
+|}
+
+Most states share {{func|dCamera_c__stateNormal}} and differ only in their settings.
+
+== Settings ==
+
+There are 34 sets of settings of 40 bytes each. The number of a view is the number of its set.
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+00</code> || how willingly it turns behind the player
+|-
+| <code>+1c</code>, <code>+20</code> || shortest and longest distance
+|-
+| <code>+24</code> || vertical angle
+|-
+| <code>+26</code> || flags: 1 no zooming out, 2 closer near a star in a versus game, 0x10 keep the saved settings, 0x20 the floor changes nothing
+|}
+
+The normal set, number 0xa, keeps between 224 and 306 units.
+
+Flags at <code>+154</code> of the camera change the result. Flag 2 is the zoom: all distances times 1.5. Flag 0x80 does it once more. Flag 0x1000 is set in the normal state and makes the arrows on the touch screen work.
+
+== What the level decides ==
+
+The floor under the player can change the settings. {{func|dCamera_c__findSettings}} reads two fields of the surface (see [[Collision files]]): the camera kind and the number of a camera point of the level. It works only while the normal settings are in use.
+
+{| class="wikitable"
+! Kind !! Effect
+|-
+| 2 || farther away, set 0x15
+|-
+| 6 || does not turn behind the player by itself, set 0xb
+|-
+| 7 || looks at the middle between the player and a point, set 0x11
+|-
+| 8 || normal, set 0xa
+|-
+| 9 || turns only in steps of 45 degrees, set 0x16
+|-
+| 10, 11 || always behind the player, sets 0xe and 0xf
+|}
+
+The camera point has a mode of its own:
+
+{| class="wikitable"
+! Mode !! Function !! What the camera does
+|-
+| 0, 1 || {{func|dCamera_c__turnToPoint}} || turns until the point is beside or behind the player
+|-
+| 2 || in {{func|dCamera_c__stateNormal}} || stays at a fixed place or direction
+|-
+| 3 || {{func|dCamera_c__chooseSettings}} || the point for floor kind 7
+|-
+| 4 || {{func|dCamera_c__watchFromPoint}} || watches an arena from its middle
+|-
+| 5 || {{func|dCamera_c__lookAcrossPoint}} || stays on the other side of the point
+|-
+| 6 || {{func|dCamera_c__followPath}} || moves along a path of the level with the player
+|-
+| 7 || {{func|dCamera_c__computeFarView}} || a far point, used by cutscenes after a star
+|}
+
+== Following ==
+
+In every frame {{func|dCamera_c__stateNormal}}
+
+# moves the point it looks at to a place a little before the player, {{func|dCamera_c__moveTarget}}
+# turns by the keys, or by itself
+# brings distance and angles nearer to what the settings want, {{func|dCamera_c__approachDistance}} and {{func|dCamera_c__approachAngles}}
+# comes forward if a wall is between it and the player, {{func|dCamera_c__avoidWalls}}
+
+The camera has its own rules for walls. Surfaces with bit 24 do not stop it, and only the camera notices those with bit 26.
+
+== Other effects ==
+
+* '''Shaking:''' {{func|dCamera_c__startShake}} takes a strength. A weaker shake does not replace a stronger one. {{func|dCamera_c__shakeFrom}} depends on the distance.
+* '''Zoom:''' {{func|dCamera_c__zoomOut}} and {{func|dCamera_c__zoomIn}}.
+* '''Jump behind the player:''' {{func|dCamera_c__jumpBehindPlayer}} is used after a teleporter.
+* '''Cutscenes:''' the states stand still. A script moves the camera, see [[Cutscenes/Technical]].
+
+[[Category:Technical]]

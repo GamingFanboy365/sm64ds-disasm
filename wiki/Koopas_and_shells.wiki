@@ -1,0 +1,38 @@
+'''Koopas''' are turtles that walk on two legs. They do no harm. They are here because of their shells and their blue coins.
+
+{{picture|models/data/enemy/nokonoko/nokonoko/preview.png|A Koopa}}
+
+== Koopa ==
+
+A Koopa notices a player nearer than 300 units in front of it and runs away. Touching it only pushes the player.
+
+# The first hit knocks it out of its shell. The shell stays there.
+# Without its shell it runs to the nearest shell and dives into it. A second hit beats it, and it leaves a blue coin.
+
+An explosion beats it at once. A giant player knocks it away. Yoshi can catch it: a Koopa with a green shell makes a green egg.
+
+The Koopa on the tiny island is about a third as large. It has no shell to lose: touching it is enough, and it gives its blue coin.
+
+There is one Koopa in [[Bob-omb Battlefield]] from the fourth star on, and one on each side of [[Tiny-Huge Island]].
+
+The program also knows a Koopa with a red shell, which runs at the player instead of away. No course has one. See [[Unused content]].
+
+== Shells ==
+
+{{picture|models/data/enemy/nokonoko/shell_green/preview.png|A green shell}}
+
+* Jump on a green shell to ride it. A player on a shell is fast, crosses water, quicksand and lava, and beats most enemies by touching them. See [[Items]].
+* A shell that is kicked or thrown slides on until it hits a wall. On its way it beats enemies. In a game with several players it costs the others 1 damage.
+* Yoshi can take a shell in his mouth and turn it into an egg.
+
+Green shells come out of some "!" blocks. One shell each in [[Jolly Roger Bay]] and [[Dire, Dire Docks]] lies under water. These are held in the hands and pull the player along.
+
+== Koopa the Quick ==
+
+Koopa the Quick is a big Koopa who races for a star. He waits in {{star|1|2}} and in {{star|13|3}}. He only races against [[Mario]]. With anybody else he asks where Mario is.
+
+* He jumps over the iron balls on his way.
+* He is faster on Tiny-Huge Island.
+* The player has won if he is at the flag first. Then the turtle gives him the star.
+
+[[Category:Enemies]]

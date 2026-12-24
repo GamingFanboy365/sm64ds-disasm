@@ -1,0 +1,258 @@
+This page covers what the enemies share, and lists their classes. The big opponents are on [[Bosses/Technical]], the hits from the side of the player on [[Player/Technical]], and more about object types on [[Object types/Technical]].
+
+== The base class ==
+
+Most enemies derive from <code>dEnemyBase_c</code>, which derives from <code>dActor_c</code>. The Goombas and the Boos also use <code>dCapEnemy_c</code>, which adds a cap on the head. Others, such as <code>SPIDER</code>, <code>JUGEM</code>, <code>EYEKUN</code> or <code>PIANO</code>, derive from <code>dActor_c</code> or <code>dBgActor_c</code> and do everything themselves.
+
+{| class="wikitable"
+! Field !! Meaning
+|-
+| <code>+d4</code>, <code>+e0</code> || normal of the floor and of the wall
+|-
+| <code>+ec</code> || turning while knocked away
+|-
+| <code>+100</code>, <code>+102</code>, <code>+104</code> || general time, time of the defeat, time since it was spat out
+|-
+| <code>+107</code> || it was spat out by Yoshi and hits what it touches
+|-
+| <code>+108</code> || what it drops: 0 nothing, 1 a coin, 2 a red coin, 3 a blue coin
+|-
+| <code>+10a</code> || how many more of these
+|-
+| <code>+10c</code> || kind of defeat, 0 as long as it is not beaten
+|}
+
+=== Being hit ===
+
+Each enemy has one or more cylinders. The collision between cylinders leaves two values in them: bits for the kind of hit at <code>+20</code> and the serial number of the other actor at <code>+24</code>. The <code>checkHits</code> function of the enemy reads them.
+
+{| class="wikitable"
+! Bit !! Hit
+|-
+| <code>0x10</code> || touch of a giant player
+|-
+| <code>0x20</code> || ground pound
+|-
+| <code>0x40</code> || punch
+|-
+| <code>0x80</code>, <code>0x100</code>, <code>0x200</code> || kick, kick while crouching, slide kick
+|-
+| <code>0x400</code> || dive
+|-
+| <code>0x1000</code> || set with attacks that may pick something up
+|-
+| <code>0x2000</code> || egg, sliding shell or other thrown object
+|-
+| <code>0x4000</code> || explosion
+|-
+| <code>0x8000</code> || tongue
+|-
+| <code>0x20000</code> || an actor that was spat out, or a Goomba that flies away beaten
+|-
+| <code>0x40000</code> || Yoshi's fire
+|}
+
+A jump on the head is not a bit. {{func|dActor_c__isJumpedOn}} finds it. The enemy hurts the player with {{func|daPly_c__hurt}}, whose third argument is the damage in segments, or with {{func|daPly_c__setOnFire}} or {{func|daPly_c__shock}}.
+
+=== Defeat ===
+
+The enemy writes the kind to <code>+10c</code> and calls {{func|dEnemyBase_c__startDefeat}}. From then on {{func|dEnemyBase_c__updateDefeat}} runs in place of its own states. Both use a table by kind, <code>DefeatStarts</code> and <code>DefeatUpdates</code>. At the end {{func|dEnemyBase_c__dropThings}} makes the coins and the enemy is removed.
+
+{| class="wikitable"
+! Kind !! Used for !! Start !! Ends
+|-
+| 1 || jump, ground pound || {{func|dEnemyBase_c__startFlattened}} || after 15 frames
+|-
+| 2 || punch || {{func|dEnemyBase_c__startThrownLowAlong}} || on the ground
+|-
+| 3 || kick || {{func|dEnemyBase_c__startThrownAlongWithSound}} || on the ground
+|-
+| 4 || fire || {{func|dEnemyBase_c__startThrownAlong}} || on the ground, burning until then
+|-
+| 5 || dive, thrown object || {{func|dEnemyBase_c__startThrownLowFrom}} || on the ground
+|-
+| 6 || explosion || {{func|dEnemyBase_c__startThrownFrom}} || on the ground
+|-
+| 7 || something that was spat out || {{func|dEnemyBase_c__startKickedAway}} || after 8 frames, on the ground or at a wall
+|-
+| 8 || nothing happens || {{func|dEnemyBase_c__startNothing}} || never
+|}
+
+"Along" means the way the attacker looks, "from" means away from him. The uses are those of the Goomba. Other enemies choose a little differently. {{func|dEnemyBase_c__setThrowSpeed}} makes the speed follow the strength of the character: 80% for Yoshi, 150% for Mario and Luigi, 400% for Wario.
+
+A giant player uses another way: {{func|dEnemyBase_c__startKnockedAway}} with three turning speeds, then {{func|dEnemyBase_c__updateKnockedAway}} or {{func|dEnemyBase_c__updateKnockedAwayBouncing}}. {{func|daPly_c__countMegaHit}} counts the hit for the player.
+
+=== In Yoshi's mouth ===
+
+The tongue asks a virtual function of what it touches, <code>getTongueKind</code> at offset 48 of the table.
+
+{| class="wikitable"
+! Kind !! What happens !! Examples
+|-
+| 0 || it cannot be caught || bosses, <code>DONKETU</code>, <code>SNOWMAN</code>
+|-
+| 1 || kept, swallowed without an egg || <code>BOMBHEI</code>, <code>BATTA_BLOCK</code>
+|-
+| 2 || costs Yoshi 1 segment and is let go || <code>KILLER_BOOK</code>
+|-
+| 3 || spat out at once || none of the enemies here
+|-
+| 4 || eaten at once, coins to the player || <code>KURIBO_S</code>, <code>MENBO</code>, <code>BASABASA</code>, <code>YUREI_MUCHO</code>, <code>SANBO</code>, <code>FIREPAKUN_S</code>
+|-
+| 5 || eaten at once, gives a puff of fire || <code>PROPELLER_HEYHO</code>, <code>KERONPA</code>, <code>BUBBLE</code>, red shells
+|-
+| 6 || kept, swallowing makes an egg || <code>KURIBO</code>, <code>NOKONOKO</code>, <code>SPIDER</code>, <code>JUGEM</code>, <code>TOGEZO</code>, <code>HUWAHUWA</code>, <code>GAMAGUCHI</code>
+|-
+| 7 || kept, but the actor decides || small <code>TERESA</code>, <code>PENGUIN_BABY</code>, the monkeys, rabbits
+|}
+
+After 90 frames in the mouth kinds 1 and 6 are swallowed without a button. {{func|dEnemyBase_c__updateInMouth}} is the side of the enemy. It returns 0 if it is free, 1 on the tongue, 2 in the mouth, 3 after being spat out and still rolling. {{func|dEnemyBase_c__checkHitWhileSpat}} lets it hit others. What an egg holds is set by {{func|daPly_c__setEggContent}}.
+
+=== Walking ===
+
+{{func|dEnemyBase_c__updateCollision}} moves the enemy against the level. Its second argument chooses between a fast and a full check, with or without other objects. {{func|dEnemyBase_c__isAtEdge}} looks for a drop or a steep slope, and {{func|dEnemyBase_c__turnAtObstacle}} turns the direction round there.
+
+=== Caps ===
+
+{{func|dCapEnemy_c__initCap}} puts a cap on. {{func|dCapEnemy_c__mayExist}} returns 0 while the nearest player is the owner of that cap, and the enemy is not made. {{func|dCapEnemy_c__dropCap}} makes the cap an object of its own. {{func|dCapEnemy_c__respawn}} makes a new enemy that stays hidden, and {{func|dCapEnemy_c__tryAppear}} shows it later.
+
+== Classes ==
+
+Numbers are the object types of the program. The overlay is the part of the program the class is in, see [[Memory map/Technical]].
+
+{| class="wikitable"
+! Object type !! Class !! Overlay !! Note
+|-
+| <code>KURIBO</code> (200), <code>KURIBO_S</code> (201), <code>KURIBO_L</code> (202) || <code>daKrb_c</code> || 84 || Goombas. Size number at <code>+460</code>: 0 small, 1 normal, 2 large, 3 made by <code>KURIKING</code>. Parameter: bits 0-3 cap, 4-7 what it holds (1 a silver star), 12-15 star number
+|-
+| <code>BOMBHEI</code> (206) || <code>daBmb_c</code> || 102 || Bob-omb. Kind in parameter bits 0-2, fuse at <code>+3ea</code> (150 frames, 80 in a mouth, 4 when hit by fire)
+|-
+| <code>RED_BOMBHEI</code> (181) || <code>daRedBombhei_c</code> || 84 || Bob-omb Buddy, opens a <code>CANNON_SHUTTER</code>
+|-
+| <code>PAKUN</code> (250) || <code>daPkn_c</code> || 84 || Sleeping Piranha Plant
+|-
+| <code>PAKUN2</code> (253), <code>FIREPAKUN</code> (251), <code>FIREPAKUN_S</code> (252) || <code>daFPkn_c</code> || 84 || Hidden plant and the fire-spitting ones
+|-
+| <code>NOKONOKO</code> (203), <code>NOKONOKO_S</code> (204) || <code>daNknk_c</code> || 62 || Koopas. Parameter bit 0: red
+|-
+| <code>RACE_NOKO</code> (188) || <code>daRNk_c</code> || 62 || Koopa the Quick. The parameter holds his path and the two points at which he jumps
+|-
+| <code>SHELL</code> (285) || <code>daShl_c</code> || 102 || Bit 0: red, bit 4: carried, not ridden
+|-
+| <code>HOLHEI</code> (190) || <code>daHolhei_c</code> || 62 || The thrower
+|-
+| <code>JANGO</code> (239) || <code>daJango_c</code> || 62 || Klepto. Parameter bits 8-11 what it carries, 12-15 star number
+|-
+| <code>TERESA</code> (209), <code>BOSS_TERESA</code> (210) || <code>daTrs_c</code> || 63 || Boos. 16 kinds at <code>+5cf</code>, 12 to 15 for <code>BOSS_TERESA</code>
+|-
+| <code>DONKETU</code> (215) || <code>daDonketu_c</code> || 64 || Bully. Base class <code>daOts_c</code>
+|-
+| <code>BOSS_DONKETU</code> (216) || <code>daBDonketu_c</code> || 64 || Big Bully. Base class <code>daOts_c</code>
+|-
+| <code>ICE_DONKETU</code> (217) || <code>daIDonketu_c</code> || 27 || Ice bully. Base class <code>daOts_c</code>
+|-
+| <code>WANWAN</code> (219) || <code>daWanwan_c</code> || 14 || Chain Chomp with seven links. Its states have names in the program
+|-
+| <code>WANWAN2</code> (337) || <code>daWanwan2_c</code> || 100 || Chain Chomp that drags a star
+|-
+| <code>IRONBALL</code> (220) || <code>daIbl_c</code> || 100 || State in bits 0-3: 0 makes balls, others follow a path or roll freely
+|-
+| <code>GORO_ROCK</code> (221) || <code>daGrock_c</code> || 21 || Kinds 0 and 1 make rocks, 2 and 3 roll, 4 lies there
+|-
+| <code>BATAN</code> (164), <code>BATANKING</code> (165) || <code>daBtn_c</code> || 79 || Whomps. <code>+414</code> is 1 for the big one
+|-
+| <code>DOSUN</code> (161) || <code>daDsn_c</code> || 91 || Thwomp. Base class <code>daDsnBase_c</code>
+|-
+| <code>DONKAKU</code> (162) || <code>daDkk_c</code> || 25 || Stone cube. Base class <code>daDsnBase_c</code>
+|-
+| <code>DONGURU</code> (163) || <code>daDgr_c</code> || 25 || Stone log
+|-
+| <code>ONIMASU</code> (309) || <code>daOnms_c</code> || 92 || Tox Box. Moves by a list or along a path
+|-
+| <code>BK_KILLER_DAI</code> (43) || <code>daObjBkKillerdai_c</code> || 79 || The stand
+|-
+| <code>KILLER</code> (222) || <code>daKlr_c</code> || 79 || The bullet
+|-
+| <code>SPIDER</code> (255) || <code>daSpd_c</code> || 71 || Nine states
+|-
+| <code>EYEKUN</code> (262), <code>EYEKUN_BOSS</code> (263) || <code>daEykn_c</code> || 71 || Big eye. States: turns, watches, dies
+|-
+| <code>CASKET</code> (64) || <code>daObjCasket_c</code> || 71 || Coffin. With 1 in the low byte it never moves
+|-
+| <code>PIANO</code> (249) || <code>daPiano_c</code> || 63 || Rests or attacks
+|-
+| <code>CHAIR</code> (326) || <code>daChair_c</code> || 20 || Starts, waits, flies, falls over
+|-
+| <code>KILLER_BOOK</code> (327), <code>SHOOT_BOOK</code> (325), <code>BOOK_SWITCH</code> (213) || <code>daBook_c</code> || 20 || One class for the flying books and the ones in the shelf
+|-
+| <code>JUGEM</code> (265) || <code>daJgm_c</code> || 77 || Lakitu
+|-
+| <code>TOGEZO</code> (260) || <code>daTgz_c</code> || 77 || Spiny ball and the creature in it
+|-
+| <code>POPOI</code> (238) || <code>daPopoi_c</code> || 77 || Wind-up lifter with a second cylinder in front
+|-
+| <code>CHOROPU</code> (310) || <code>daChoropu_c</code> || 80 || Mole. Kind and group in the parameter
+|-
+| <code>CHORO_ROCK</code> (311) || <code>daChoro_Rock_c</code> || 80 || Its rock
+|-
+| <code>PROPELLER_HEYHO</code> (232) || <code>daPropeller_Heyho_c</code> || 70 || Fly Guy. Low byte not 0: it also spits fire
+|-
+| <code>KERONPA</code> (270) || <code>daKrpa_c</code> || 70 || Fire spitter
+|-
+| <code>BIRIKYU</code> (266) || <code>daBrq_c</code> || 70 || Electric ball. Bit 0: other way round, bit 1: small circle
+|-
+| <code>YUREI_MUCHO</code> (236) || <code>daYurei_Mucho_c</code> || 65 || Masked ghost
+|-
+| <code>BASABASA</code> (237) || <code>daBasabasa_c</code> || 65 || Bat
+|-
+| <code>MENBO</code> (230) || <code>daMenbo_c</code> || 90 || Water strider
+|-
+| <code>MANTA</code> (226) || <code>daManta_c</code> || 90 || Leaves a <code>WATER_RING</code> every 39 frames
+|-
+| <code>PUKUPUKU</code> (227) || <code>daPukupuku_c</code> || 90 || Winged fish
+|-
+| <code>SHARK</code> (225) || <code>daShark_c</code> || 90 || Follows a path
+|-
+| <code>MORAY</code> (242) || <code>daMoray_c</code> || 16 || Eel. Kind in bits 8-11: 0 swims about, 1 has the star, 2 looks out of the ship
+|-
+| <code>BAKUBAKU</code> (228) || <code>daBakubaku_c</code> || 32 || Swallowing fish, with one cylinder for the mouth and one for the body
+|-
+| <code>OBJ_SHELL</code> (315) || <code>daObjShell_c</code> || 64 || Clam
+|-
+| <code>HUWAHUWA</code> (312) || <code>daHuwa_c</code> || 81 || Flower
+|-
+| <code>SNOWMAN</code> (223) || <code>daSnowman_c</code> || 81 || Kind in the second byte: 0 hops, 1 hides, 2 wears a cap, 3 waits until the player has lost his
+|-
+| <code>SNOWBALL</code> (224) || <code>daSnowball_c</code> || 81 || Its snowball
+|-
+| <code>GAMAGUCHI</code> (261) || <code>daGmch_c</code> || 81 || Coin frog. Nine states
+|-
+| <code>SANBO</code> (240), <code>SANBO_BODY</code> (241) || <code>daSanbo_c</code> || 96 || Cactus. The parts are linked by <code>+390</code> (above) and <code>+394</code> (below)
+|-
+| <code>TORNADO</code> (308) || <code>daTor_c</code> || 96 || Whirlwind
+|-
+| <code>HYUHYU</code> (231) || <code>daHyuhyu_c</code> || 91 || Blowing cloud. With parameter 1 it is one of its gusts
+|-
+| <code>BATTA_BLOCK</code> (193) || <code>daBttBk_c</code> || 80 || Walking coin block
+|-
+| <code>BUBBLE</code> (214) || <code>daBbl_c</code> || 64 || The place that makes lava bubbles, and the bubble
+|-
+| <code>WATERBOMB</code> (208) || <code>daWbm_c</code> || 98 || Kind in bits 0-3: 0 drops bombs, 1 a bomb, 2 a small drop, 3 shot by a cannon
+|}
+
+The other bosses, <code>KURIKING</code>, <code>KING_DONKETU</code>, <code>BOMBKING</code>, <code>IWANTE</code>, <code>HANACHAN</code> and <code>KOOPA</code>, are on [[Bosses/Technical]].
+
+== Notes ==
+
+* '''Goombas:''' {{func|daKrb_c__updateDefeat}} sets the bit <code>0x20000</code> of their own cylinder for the kinds 2 to 6. That is why a Goomba that was only punched hurts <code>KURIKING</code>.
+* '''Boos:''' {{func|daTrs_c__checkHits}} accepts the bits <code>0x207e0</code>. A hit by character 3 sets a flag at <code>+5d4</code>, and the Boo is only thrown back.
+* '''Big eye:''' {{func|daEykn_c__isDizzy}} adds up the angle it has turned after the player. {{func|daEykn_c__checkHits}} counts the bit <code>0x2000</code> only from object type 9, Yoshi's egg.
+* '''Plants:''' the huge <code>FIREPAKUN</code> has two cylinders. The first one hurts nobody, the second one, at the head, costs 2.
+* '''Bat and masked ghost:''' both are in overlay 65. The ghost shoots the same balls as the Fly Guy.
+* '''Shark:''' {{func|daShark_c__checkHits}} checks a third of the body in each frame, but does not turn the places with the body. See [[Bugs]].
+* '''Blowing cloud:''' {{func|daHyuhyu_c__stateWait}} compares the angle to the player itself, not its difference to the direction the cloud looks in.
+* '''Small penguin:''' {{func|daPgBby_c__goHome}} compares heights without a sign, so every height above zero counts as too deep.
+* '''Eel:''' {{func|daMoray_c__create}} decides by the stars collected which of the three kinds is there.
+* '''Koopa the Quick:''' {{func|daRNk_c__dodgeIronBall}} makes him jump over the iron balls or brake.
+
+[[Category:Technical]]

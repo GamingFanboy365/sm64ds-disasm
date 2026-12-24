@@ -1,0 +1,62 @@
+'''Tick Tock Clock''' is the fourteenth of the 15 [[Courses]]: the inside of a tall clock, full of moving parts.
+
+{{picture|models/data/stage/clock_tower/clock_tower_all/preview.png|The clock from outside}}
+
+== Way in ==
+
+The big clock on the upper part of the second floor of the [[Castle]]. It is behind a gate that opens with 50 [[Power Stars]].
+
+'''The long hand decides how the parts move.''' The moment you jump in counts:
+
+* The hand points up: everything stands still.
+* The hand points down: the parts change their speed at random.
+* The hand points to one side or the other: they all move slowly, or they all move fast.
+
+== The place ==
+
+The course is a single level, a shaft with eight sides. You arrive on the floor at the bottom. The highest ledge is 11,600 units above it. The way leads up over turning blocks, pendulums, conveyor belts, blocks that slide out of the wall, turntables, lifts and the hands of clocks.
+
+{{picture|collision/stage/clock_tower/clock_tower.png|The shaft from above}}
+
+== Stars ==
+
+* '''{{star|14|1}}:''' in a cage of bars on a ledge in the north-west, 3,500 units above the floor. The cage is closed on all sides. Only an invisible [[Luigi]] can walk through the bars. A "?" block with a [[Power Flower]] is further up on the same side.
+* '''{{star|14|2}}:''' a star switch on the south side. The star appears for 10 seconds on a ledge in the west.
+* '''{{star|14|3}}:''' in a niche in the north-west wall, 2,500 units above the floor.
+* '''{{star|14|4}}:''' on the highest ledge, in the south-east corner. A Thwomp guards it.
+* '''{{star|14|5}}:''' in the north-west, a little above the middle of the shaft. Bars stand around it on three sides, and a black block fills the gap that is left. So either [[Wario]] breaks the block or an invisible Luigi walks through the bars.
+* '''{{star|14|6}}:''' the eight red coins. The marker is on the floor at the very bottom.
+* '''{{star|14|7}}:''' only in act 7. Collect five silver stars. The star waits in a glass ball on a ledge in the south, halfway up.
+
+== Silver stars ==
+
+All five float in the upper half of the shaft. The lowest is at the height of the middle, the highest above the last ledge.
+
+== Red coins ==
+
+All eight are in the lowest 2,000 units of the shaft. Six hang along the south wall and two in the south-east corner.
+
+== Characters and enemies ==
+
+* '''[[Goombas]]:''' five in the middle of the shaft. One has [[Mario]]'s cap and one Luigi's.
+* '''Others:''' a [[Whomps and Thwomps|Thwomp]] at the top, two electric balls, a [[Other enemies|fire spitter]], a wind-up lifter and a [[Bob-ombs|Bob-omb]].
+* '''Pink Bob-omb:''' in act 6 on the floor.
+
+== Items ==
+
+* '''Caps:''' Wario's cap lies on a ledge in the south-west.
+* '''"?" blocks:''' two, both with a Power Flower. One is in the middle of the shaft and one near the top.
+* '''Blue coins:''' the switch in the middle makes seven appear.
+* '''Spinning heart:''' on the floor.
+* '''Extra life:''' in a block in the upper half.
+
+There are no cannons and no teleporters.
+
+== Differences between releases ==
+
+* The first USA release has a slightly different model and collision map, and two other camera positions.
+* In Europe, China and Korea the Thwomp stands 15 units further in the corner.
+
+See [[Versions]].
+
+[[Category:Courses]]

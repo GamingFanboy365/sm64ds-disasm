@@ -1,0 +1,33 @@
+'''Piranha Plants''' are plants with a big toothed head on a stem. Some sleep, some spit fire.
+
+{{picture|models/data/enemy/pakkun/pakkun_model/preview.png|A Piranha Plant}}
+
+== The sleeping one ==
+
+Near a sleeping plant the music turns into a lullaby. It wakes up when a player nearer than 400 units is loud: when he jumps, or moves faster than 10 units per frame. If he sneaks he can come as near as 300 units. Touching it always wakes it.
+
+* Its bite costs 3 damage, more than any other small enemy.
+* While it sleeps or stands, any hit beats it.
+* While it bites, only fire, an egg, a giant or metal [[Wario]] can.
+* It cannot be caught with the tongue.
+* It leaves a blue coin the first time.
+
+A beaten plant grows back when the player has been more than 1200 units away.
+
+[[Whomp's Fortress]] has four of them. Six more stand on the way to the [[Goomboss]] battle.
+
+== The hidden one ==
+
+Three more plants in [[Whomp's Fortress]] are under the ground at first. When a player is between 100 and 800 units away they shoot up and bite for 2 damage. After that they behave like the others. Such a plant leaves one yellow coin.
+
+== The fire-spitting ones ==
+
+On the huge side of [[Tiny-Huge Island]] five huge plants come out of the ground when the player is between 100 and 800 units away. At most two are up at the same time. Each spits three balls of fire. Touching the head costs 2 damage, the stem does nothing.
+
+Every hit beats them, except a jump on the head. The first time each one leaves 2 coins. The fifth one gives {{star|13|1}}.
+
+Small ones grow on the tiny island (one) and in [[Bowser levels|Bowser in the Sky]] (two). A jump beats these too, Yoshi can eat them, and they leave one coin.
+
+A fire ball that burns out leaves a coin in four of ten cases.
+
+[[Category:Enemies]]

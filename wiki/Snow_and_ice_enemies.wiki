@@ -1,0 +1,50 @@
+'''Snow and ice enemies''' live in [[Cool, Cool Mountain]], [[Snowman's Land]] and on the way to the [[Chief Chilly]] battle.
+
+== Snowman ==
+
+{{picture|models/data/enemy/snowman/snowman_model/preview.png|A snowman}}
+
+A small snowman comes up out of the ground when a player is nearer than 600 units, and hides again when he is more than 800 away. It rolls a snowball, aims for a while and throws it. The ball costs 1 damage, touching the snowman 2.
+
+Ways to beat it:
+
+* '''Run round it''' while it aims. It turns after the player, gets dizzy and falls over.
+* '''Fire''' melts it.
+* '''Eggs, thrown objects''', metal [[Wario]] and a giant beat it.
+* '''[[Wario]]''' can punch it to pieces. The punches of the others do nothing.
+
+Yoshi's tongue has no effect.
+
+One snowman in each course can wear a lost cap: when the player has lost his cap there, it may turn up on a snowman's head. Beat him to get it back. See [[Caps]]. One snowman in [[Cool, Cool Mountain]] does not hide but hops along a path.
+
+There are three in [[Cool, Cool Mountain]], four in [[Snowman's Land]] and five on the way to [[Chief Chilly]].
+
+== Flower ==
+
+{{picture|models/data/enemy/huwahuwa/huwahuwa_model/preview.png|The flower}}
+
+A living flower with pink petals that floats about over the snow. A touch costs 2 damage. Any hit beats it, and it leaves 3 coins. Jump on it to be thrown up in a spin and glide down. Yoshi can make an egg of it. A giant knocks it away.
+
+Five are in [[Cool, Cool Mountain]], and [[Snowman's Land]] has 11 outside and 10 in the igloo.
+
+== Coin frog ==
+
+{{picture|models/data/enemy/gamaguchi/gamaguchi/preview.png|The coin frog}}
+
+It looks like a coin that spins on the ground. When a player comes nearer than 500 units it shows itself: a green purse with yellow eyes and feet. It then hops at him. A touch costs 2 damage. Any hit beats it, and it leaves 5 coins. Yoshi can make an egg of it.
+
+Two are in [[Snowman's Land]].
+
+== Ice bully ==
+
+It stands on a round platform in [[Snowman's Land]] and gives {{star|10|2}}. See [[Bullies]].
+
+== The breath of the mountain ==
+
+The big snow mountain in [[Snowman's Land]] talks to those who climb it and then blows. The wind costs no health, but it throws the player down and takes the cap of another character away. A large penguin walks to and fro on the way up. Stay behind it, and the wind does not reach you.
+
+== The big snowman ==
+
+In {{star|4|5}} the head of a snowman has lost its body. See [[Friendly characters]]. The rolling body costs 2 damage when it hits somebody.
+
+[[Category:Enemies]]

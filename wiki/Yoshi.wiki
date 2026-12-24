@@ -1,0 +1,57 @@
+'''Yoshi''' is the character the game begins with. He catches enemies with his tongue, swallows them and throws them as eggs.
+
+{{picture|models/ARCHIVE/arc0.narc/data/player/yoshi_model/with_yoshi_head_fill.png|Yoshi with something in his mouth}}
+
+== Compared with the others ==
+
+* He runs at 89% of [[Mario]]'s speed.
+* His standing jump is as high as Mario's. His triple jump is lower, 704 units against 897.
+* He swims at 90% of Mario's speed, and turns faster in water.
+* A hit throws him back further than anybody else.
+* He has no cap that could be lost. Only while he is somebody else, a hit takes the borrowed cap away. See [[Caps]].
+
+The table on [[Characters]] has all of them side by side.
+
+== Flutter jump ==
+
+Hold the jump button while falling. Yoshi kicks his legs, rises a little and glides on for almost a second. This works once in each jump, and not after a triple jump.
+
+== Tongue ==
+
+The attack button shoots out the tongue. It looks for the nearest target within 350 units, about twice his height, and up to 50 degrees to either side. It cannot reach through walls.
+
+What happens next depends on what was caught:
+
+* '''Turned into an egg:''' most small enemies, green shells, spiders and wooden crates. Swallowing lays the egg.
+* '''Swallowed at once, and gives one breath of fire:''' for example red shells, flames and a few others. The breath lasts one second.
+* '''Swallowed without an egg:''' bob-ombs and hopping crates.
+* '''Simply taken:''' coins, mushrooms, stars, caps and keys.
+* '''Only held in the mouth:''' rabbits, monkeys and the baby penguin. They can be put down again.
+* '''Bites back:''' the flying books hurt him.
+
+Something in his mouth can be spat out at others. If he waits, he swallows it by himself after 3 seconds. With his mouth full he cannot take a cap.
+
+== Eggs ==
+
+Up to five eggs follow him. The attack button throws the first of them.
+
+* A thrown egg flies at a target within 2000 units. After a hit it goes on to the next one, up to five in a row, and never hits the same target twice.
+* A swallowed crate makes a square egg. It rolls along the ground and looks for targets within 4000 units.
+* Coins that an enemy would have dropped are inside the egg and come out when it breaks.
+
+If Yoshi begins to breathe fire, all his eggs break.
+
+== What he cannot do ==
+
+Yoshi has no punch and no dive. With his tongue, eggs, kicks or a ground pound he does not break brick blocks. He can do it by spitting out a wooden crate or a bob-omb, or as a giant after taking a mega mushroom. See [[Blocks and switches]].
+
+== Power Flower ==
+
+For 20 seconds Yoshi breathes fire instead of using his tongue. Fire burns enemies, wooden crates and signs, and melts ice blocks. See [[Power Flower]].
+
+== In other versions ==
+
+* In the first USA version, a thieving bird could take a cap from Yoshi, although he wears none.
+* From revision 1 on, eggs break on some large enemies. Before, they lost what was inside and flew on. See [[Versions]].
+
+[[Category:Characters and items]]

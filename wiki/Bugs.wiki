@@ -1,0 +1,25 @@
+'''Bugs''' on this page are places where the game does something it was evidently not meant to do. They were found by reading the program. None of them was tested by changing it.
+
+== In every release ==
+
+* '''Shark''' of [[Dire, Dire Docks]]: it checks for hits in front, in the middle and behind. The points in front and behind do not turn with it, so they always lie in the same direction, whichever way it swims.
+* '''Blowing cloud''' of [[Tall, Tall Mountain]]: whether it blows depends on the side the player stands on, not on where it looks. On some sides the player is safe.
+* '''Small penguin''' of [[Cool, Cool Mountain]]: it should go back to its place when it is far away for a long time or has fallen. A slip makes every height above zero count as fallen, so once out of sight it often returns at once.
+* '''A sinking lift''' in two of the [[Bowser levels]] should sink a little under the player, but the height is set back at once, so nothing is seen.
+* '''[[Wiggler]]:''' with all its lives left it takes the time until it turns from the wrong place, and gets about two seconds.
+* '''Eel''' of [[Jolly Roger Bay]]: the one that swims about freely should look towards the first point of its path when it appears. It looks somewhere by chance.
+* '''Iron ball:''' a check at the end of its path can never be true.
+* '''Hit effects:''' the flash of a hit on [[Chief Chilly]] is placed as if the hit had come from the one who was hit.
+* '''Clouds:''' in the level of the red "?" switch they are sorted by a distance that is measured between two unrelated points.
+
+== Only in the first USA release ==
+
+* '''Bowser's tail:''' the player can hold on for as long as they like. In later releases the tail slips away when the player stops turning.
+* '''Coins from enemies:''' coins that go straight to the player heal next to nothing.
+* '''Cap thief:''' the bird of [[Shifting Sand Land]] and [[Tiny-Huge Island]] can take a cap from Yoshi, who wears none.
+* '''Falling plank:''' it keeps counting as hit while a giant player touches it, which can give extra lives.
+* '''Flattened player:''' a character who was squashed and healed at the wrong moment stays flat.
+
+[[Versions]] has more about what later releases corrected.
+
+[[Category:Game]]

@@ -1,0 +1,79 @@
+The '''items''' are small objects, most of them in overlay 2. What they do in play is on [[Items]].
+
+{| class="wikitable"
+! Object type !! Class !! Thing
+|-
+| <code>COIN</code>, <code>RED_COIN</code>, <code>BLUE_COIN</code> || <code>daCoin_c</code> || coins
+|-
+| <code>SECRET_COIN</code> || <code>daSCoin_c</code> || invisible points
+|-
+| <code>ONEUPKINOKO</code>, <code>SCALEUP_KINOKO</code> || <code>da1up_c</code> || mushrooms and their markers
+|-
+| <code>FEATHER</code> || <code>daFeather_c</code> || feather
+|-
+| <code>SHELL</code> || <code>daShl_c</code>, overlay 102 || shell to ride or to hold
+|-
+| no type found in the levels || <code>daYegg_c</code> || Yoshi's egg
+|}
+
+== Coins ==
+
+<code>+3a0</code> is the colour, <code>+3a4</code> the state. {{func|CoinUpdates}} has a function for each state.
+
+* {{func|daCoin_c__collectYellow}}, {{func|daCoin_c__collectRed}} and {{func|daCoin_c__collectBlue}} add 1, 2 or 5 coins and as many segments of health.
+* {{func|daCoin_c__bounceAndRoll}} lets a dropped coin bounce three times. It is gone after 210 frames.
+* {{func|daCoin_c__runFromPlayer}} starts when the player is within 1200 units and lasts 450 frames. In level 11 the distance is 600 and the coin twice as fast. {{func|daCoin_c__hopFromPlayer}} lasts 300 frames.
+* {{func|daCoin_c__hideInBlock}} keeps a red coin hidden as long as a brick block is within 150 units.
+* {{func|daCoin_c__waitForSwitch}} shows a blue coin while its level switch is set.
+* {{func|MakeHundredCoinStar}} makes the star at 100 coins. Level switch 0x1f remembers that it was made.
+* {{func|dActor_c__giveCoins}} is the direct way for some beaten or swallowed enemies. In the first USA release it adds the plain number to a health that counts in units of 0x100. See [[Bugs/Technical]].
+
+== Mushrooms ==
+
+Bits 0 to 3 of the parameter are the kind, bits 4 to 7 the number of markers. {{func|MushroomUpdates}} has the functions.
+
+{| class="wikitable"
+! Kind !! Function !! What it does
+|-
+| 0 || {{func|da1up_c__leapOut}} || leaps for 37 frames, then walks
+|-
+| 1 || {{func|da1up_c__leapAndFlee}} || the same, and flees
+|-
+| 2 || {{func|da1up_c__slideAway}} || slides away from a player within 1000 units
+|-
+| 3 || {{func|da1up_c__waitThere}} || waits
+|-
+| 4 || {{func|da1up_c__fleeWhenNear}} || flees from a player within 1000 units
+|-
+| 5 || {{func|da1up_c__appearAndFlee}} || appears after all markers of kind 6 or 11
+|-
+| 7 || {{func|da1up_c__appearAndFollow}} || appears after all markers of kind 8 or 12 and follows
+|-
+| 9 || {{func|da1up_c__makeThree}} || makes three. Only in level 24
+|-
+| 10 || {{func|da1up_c__rise}} || rises
+|-
+| 13 || {{func|da1up_c__dropDown}} || drops. Used by {{func|daObjKinokoTag_c__makeMushroom}}
+|}
+
+* Markers of kind 6 and 8 cannot be seen. The kinds 11 and 12 look and count like a coin. {{func|da1up_c__collectMarker}} takes one away from the number of the mushroom that waits.
+* {{func|da1up_c__blinkAway}} ends a mushroom that has walked long enough.
+
+== Feather, heart and bubble ==
+
+* <code>daFeather_c</code> removes itself if the player is not Mario, except in a versus game. On the ground it stays 180 frames.
+* <code>daObjHeart_c</code> is the heart. It adds 0x100 below a speed of 8. From there on it adds 0x100 times one more than a quarter of the speed above 8. It waits 90 frames before it works again.
+* <code>daObjAbuku_c</code> is the bubble. It adds 0x300 and calls {{func|daObjAbuku_c__pop}}. A water ring adds 0x100, see {{func|daWater_Ring_c__checkPlayer}}.
+
+== Shells ==
+
+Bit 0 of the parameter makes a shell red, bit 4 one that is held and not ridden. The levels only have the second sort, in levels 8 and 18, without bit 0. All others come from blocks. No level holds a red one, see [[Unused content/Technical]].
+
+* {{func|daShl_c__checkHits}} lets the player ride if the touch was no attack. A red shell slides when it is punched or kicked, and hurts for 1 while it slides.
+* {{func|daPly_c__startRidingShell}} is the player's side. {{func|daShl_c__checkWater}} removes a shell that is not ridden from water.
+
+== Secret points ==
+
+Five <code>SECRET_COIN</code> objects belong together. {{func|daSCoin_c__collect}} counts them, {{func|daSCoin_c__makeStar}} makes the star. {{func|daSCoin_c__findBlock}} looks for a block the point is hidden in.
+
+[[Category:Technical]]

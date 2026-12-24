@@ -1,0 +1,101 @@
+'''Rabbits''' run about in and around the [[Castle]]. Each carries a key. There is one with the key of the castle, 28 with a key for one of the [[Minigames]], and shining ones that bring the key of the white room together.
+
+{{picture|models/data/enemy/mip/mip/preview.png|A rabbit}}
+
+== The first one ==
+
+At the beginning the front doors are locked. After trying them the player learns about a rabbit. It runs on the grounds, to the left of the castle. Catch it for the key.
+
+== How to catch them ==
+
+A rabbit runs when the player is nearer than 1000 units, and rests when he is more than 1200 away. The first one lets the player come up to 750. It follows a fixed path. [[Yoshi]] uses his tongue, then lets the rabbit talk. The others grab it.
+
+== The 28 ordinary ones ==
+
+They come out after the player has talked to the Toad in the playroom for the first time. Each character has seven, and sees only his own. What counts is the character chosen in the castle. A rabbit that was caught stays in its place. It can be caught again, but has no more keys.
+
+{| class="wikitable"
+! Character !! Where !! Minigame
+|-
+| [[Yoshi]] || outside, in front of the entrance || Hide and Boo Seek
+|-
+| Yoshi || the same place, a little to the left || Puzzle Panel
+|-
+| Yoshi || the same place, a little to the right || Boom Box
+|-
+| Yoshi || grounds, far right || Tox Box Shuffle
+|-
+| Yoshi || grounds, high up on the far left || Which Wiggler?
+|-
+| Yoshi || basement, near [[Shifting Sand Land]] || Mix-a-Mug
+|-
+| Yoshi || empty moat, near the side door || Puzzle Panic
+|-
+| [[Mario]] || grounds, left of the castle || Sort or 'Splode
+|-
+| Mario || room of [[Jolly Roger Bay]] || Trampoline Time
+|-
+| Mario || mirror room, near [[Snowman's Land]] || Shuffle Shell
+|-
+| Mario || basement, near [[Lethal Lava Land]] || Bounce and Trounce
+|-
+| Mario || basement, near Lethal Lava Land || Connect the Characters
+|-
+| Mario || empty moat, in front of the castle || Shell Smash
+|-
+| Mario || hall of the second floor, near [[Wet-Dry World]] || Trampoline Terror
+|-
+| [[Luigi]] || courtyard || Picture Poker
+|-
+| Luigi || water room in the basement, when it is empty || Mushroom Roulette
+|-
+| Luigi || playroom, in the room of the Goomboss Battle || Mario Slot
+|-
+| Luigi || room of [[Bob-omb Battlefield]] || Lucky Stars
+|-
+| Luigi || grounds, front left || Pair-a-Gone And On
+|-
+| Luigi || hall of the second floor || Memory Master
+|-
+| Luigi || roof of the castle || Super Mario Slot
+|-
+| [[Wario]] || grounds, back right || Bingo Ball
+|-
+| Wario || room of [[Whomp's Fortress]] || Coincentration
+|-
+| Wario || basement, near Shifting Sand Land || Psyche Out!
+|-
+| Wario || courtyard, at the back || Slots Shot
+|-
+| Wario || room of [[Tiny-Huge Island]] || Lakitu Launch
+|-
+| Wario || clock room, at the star door || Intense Coincentration
+|-
+| Wario || clock room, near the hole to Over the Rainbows || Giant Snowball Slalom
+|}
+
+Left and right are as seen when facing the castle. The moat and the water room are emptied by the two pillars in the basement.
+
+A minigame stays open even if the file is erased, because all files share the games. See [[Save files]].
+
+== Shining rabbits ==
+
+A rabbit that the character has already caught can turn up shining. The game draws lots each time it puts the rabbit in its place.
+
+{| class="wikitable"
+! Stars !! Mario, Luigi, Wario !! Yoshi
+|-
+| fewer than 40 || never || never
+|-
+| 40 to 80 || 1 in 16 || 1 in 32
+|-
+| 81 and more || 1 in 8 || 1 in 16
+|}
+
+The chance is for each place on its own, so a character who has caught all of his seven sees the most of them.
+
+Catch eight. The game counts them down and offers to save each time. The eighth gives the key to the white room in the playroom, and behind its door is a [[Power Stars|Power Star]]. Afterwards no more appear.
+
+The Korean release has no minigames. There only the shining rabbits exist, with twice the chance. See [[Versions]].
+
+[[Category:Castle and stars]]

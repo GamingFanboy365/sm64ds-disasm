@@ -1,0 +1,67 @@
+'''Whomp's Fortress''' is the second of the 15 [[Courses]]: a stone fortress on a small green island in the sky. A path climbs around it to the flat top, where the King of the Whomps lies in wait.
+
+{{picture|models/data/stage/battan_king_map/battan_king_map_all/preview.png|Whomp's Fortress, without the tower and the other objects}}
+
+== Way in ==
+
+The painting is on the first floor of the [[Castle]]. The door to its room opens with one [[Power Stars|Power Star]].
+
+== The place ==
+
+The course is a single level. You arrive on the grass at the south-east corner. The ground is about 250 units high, the walls of the fortress carry ledges at 1,050 and 2,500 units, and the top is at 3,500 units.
+
+Once the first star has been found, a tower stands on the top, with lifts around it that lead up 900 units more. It is never there in act 1.
+
+== Stars ==
+
+* '''{{star|2|1}}:''' the big Whomp on the top. Let it fall and pound its back three times. It is only there in act 1, or as long as this star is missing. See [[Bosses]].
+* '''{{star|2|2}}:''' the star stands on top of the tower.
+* '''{{star|2|3}}:''' the star floats in the open west of the fortress, below the lookout and about 1,000 units above the ledge with the blue switch. It is right beside the pole there.
+* '''{{star|2|4}}:''' the eight red coins. The marker is on the grass near the start.
+* '''{{star|2|5}}:''' the star is in a cage on the small floating island above the start.
+* '''{{star|2|6}}:''' the star is inside the south wall of the upper ledge. Only a player shot from a cannon breaks this piece of wall. A second loose piece of wall near it hides nothing.
+* '''{{star|2|7}}:''' a star switch behind a block in the wall east of the fortress. The star appears for 30 seconds on the low ledge in the north-west.
+
+All stars but the first and the second can be taken in every act.
+
+== Red coins ==
+
+Two lie on the ledges on the east side, by the pushing slabs and the falling stone. Three are on the upper ledge, one of them above the board that turns, and two on the floating platforms in the north-east. The last one is on the low ledge in the north-west, among the biting plants.
+
+== Characters and enemies ==
+
+* '''Whomps:''' two on the upper ledge. One pound on the back gives five coins.
+* '''Thwomps:''' two on the way up on the east side.
+* '''Piranha Plants:''' four that sleep, so walk past them quietly, and three on the low ledge in the north-west that start small and grow to full size when a player comes near.
+* '''Bullet Bills:''' a cannon for them stands in the north, and another one on the top beside the tower.
+* '''Goombas:''' some wear caps. One has Mario's cap, two have Luigi's, and one more with Luigi's cap comes from act 3 on. One has Wario's cap.
+* '''Owl:''' from act 3 on it sleeps in the tree near the start. It comes out when a player climbs the tree. Hold on to it and it carries you into the air.
+* '''Pink Bob-omb:''' from act 3 on one stands by the cannon in the south-west and opens it.
+
+== Items ==
+
+* '''Caps:''' Luigi's cap lies on the ledge in the north-east, Wario's cap on the slope on the east side. In acts 1 and 2 Mario's cap lies on the upper ledge in the south.
+* '''Mega mushrooms:''' in acts 1 and 2 two of the breakable blocks in the north-east hold one each. From act 3 on the same blocks hold extra lives.
+* '''"?" block:''' one, on the ledge in the north-east. It holds a bomb for Mario and a [[Power Flower]] for everybody else.
+* '''Blue coins:''' the blue switch on the west side makes four of them appear.
+* '''Spinning heart:''' beside the lookout in the west.
+* '''Extra lives:''' one on top of the flagpole at the lookout, one that runs away on the board that turns, and one under a lid on the top of the fortress.
+
+== Teleporter ==
+
+One pair joins the ledge in the north-east with the lookout in the west.
+
+== Differences between acts ==
+
+* '''Act 1:''' no tower, no lifts and no cannon on the top.
+* '''Acts 1 and 2:''' no owl, and nobody opens the cannon. A pink Bob-omb near the start talks about Mario's red cap.
+* '''Act 4:''' a second pink Bob-omb near the start.
+
+== Differences between releases ==
+
+* Only in the first USA release, the plank that can be knocked over keeps counting hits from a giant player. See [[Bugs]].
+* In Europe, China and Korea one block is tilted by one degree.
+
+See also [[Versions]].
+
+[[Category:Courses]]

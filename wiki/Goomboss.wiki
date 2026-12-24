@@ -1,0 +1,38 @@
+'''Goomboss''' calls himself the great Goomba. He holds the key to the room of [[Mario]], and waits in the [[Boss battle levels|Goomboss Battle]].
+
+{{picture|models/data/enemy/kuriking/kuriking_model/preview.png|Goomboss}}
+
+== The fight ==
+
+He walks round in a wide circle and calls [[Goombas]] who march with him. Only they can hurt him: send a Goomba flying into him.
+
+* '''[[Yoshi]]''' takes one with his tongue and spits it at him.
+* The others punch or kick a Goomba so that it flies into him.
+
+It takes three hits. After each one he gets bigger, redder and faster, and calls more Goombas.
+
+{| class="wikitable"
+! Hits left !! Size !! Goombas he calls
+|-
+| 3 || normal || 3
+|-
+| 2 || one and two thirds || 6
+|-
+| 1 || two and a third || 9, or 10 if the player is not Yoshi
+|}
+
+When all of them are gone he calls new ones.
+
+== What hurts ==
+
+* Touching him costs 1 damage.
+* Being under his foot while he walks costs 2 and flattens the player.
+* The Goombas cost 1.
+
+A giant player only pushes him along his circle. [[Mario]] can get a mega mushroom here: kick Goomboss in the body. It works once.
+
+== The end ==
+
+He swells and bursts into sixteen small ones, which fly apart and go up in smoke. The key to [[Mario]] stays behind. What he says depends on the character who beat him.
+
+[[Category:Enemies]]

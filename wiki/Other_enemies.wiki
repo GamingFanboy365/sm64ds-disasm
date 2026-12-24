@@ -1,0 +1,57 @@
+'''Other enemies''' are those who fit in no group: things that throw the player, moles and more. The overview is on [[Enemies]].
+
+== Thrower ==
+
+{{picture|models/data/enemy/horuhei/horuhei/preview.png|The thrower}}
+
+A round purple figure like a [[Bob-ombs|Bob-omb]], with big red gloves. It charges at a player who is within 1000 units of its home and runs 200 units past him. If it catches him it lifts him, spins with him and throws him far away. That costs no health by itself, but the landing may.
+
+Go round it and touch it from behind to pick it up. Then throw it: it breaks on the ground and leaves five coins. [[Wario]] throws it further. A giant kicks it away for good. Yoshi's tongue has no effect.
+
+One each is in [[Wet-Dry World]], [[Tall, Tall Mountain]], on the huge side of [[Tiny-Huge Island]], in [[Rainbow Ride]] and in [[Bowser levels|Bowser in the Sky]].
+
+== Wind-up lifter ==
+
+{{picture|models/data/enemy/popoi/popoi/preview.png|The wind-up lifter}}
+
+A small machine with a key on its back and a plate in front. It drives after a player within 1000 units of its home. If he gets on the plate, it tosses him high into the air over its head. That can also be used to get up somewhere.
+
+Nothing beats it. Metal [[Wario]] and a giant cannot be thrown.
+
+Three are in [[Wet-Dry World]], one in [[Tick Tock Clock]].
+
+== Mole ==
+
+{{picture|models/data/enemy/choropu/choropu/preview.png|A mole}}
+
+Moles live in groups and look out of holes in the ground when a player is between 250 and 1500 units away. They throw rocks, 1 damage each. A big rock breaks into two small ones. Touching a mole costs 2.
+
+Any hit sends a mole back into its hole, and another one looks out. The eighth hit on the same group brings a 1-up mushroom.
+
+Three are in [[Hazy Maze Cave]], five in [[Tall, Tall Mountain]].
+
+== Water strider ==
+
+{{picture|models/data/enemy/menbo/menbo/preview.png|A water strider}}
+
+A blue insect with four long legs that skates on the water and also walks on land. It follows a player who is in front of it, up to 940 units away. A touch costs 2 damage. Any hit beats it. Yoshi eats it at once.
+
+Five are in [[Dire, Dire Docks]], four in [[Wet-Dry World]].
+
+== Fire spitter ==
+
+{{picture|models/data/enemy/keronpa/keronpa/preview.png|The fire spitter}}
+
+A black ball with red teeth that sits in one place. When a player is nearer than 700 units it spits a ball of fire every 115 frames. The ball rolls after him for a while and sets him alight.
+
+Hits do nothing to it. Yoshi can eat it, and its fire as well, and then breathe a puff of fire. A giant kicks it away.
+
+Seven are in [[Wet-Dry World]], two each in [[Shifting Sand Land]] and [[Rainbow Ride]], one each in [[Dire, Dire Docks]], [[Tick Tock Clock]] and on the tiny side and in the cave of [[Tiny-Huge Island]]. Eight are in the secret under the moat (see [[Secret levels]]), one in Bowser in the Fire Sea and five in Bowser in the Sky.
+
+== Walking coin block ==
+
+{{picture|models/data/enemy/batta_block/batta_block/preview.png|The walking block}}
+
+A yellow block with swirling eyes that hops about on its own. It does no damage. Pick it up. As soon as the player lets it go again it breaks and leaves five coins. A giant breaks it at once. Yoshi can swallow it.
+
+[[Category:Enemies]]

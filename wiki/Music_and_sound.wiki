@@ -1,0 +1,78 @@
+The game has 83 pieces of '''music''', counting the short ones, and more than a thousand '''sounds''' and voices. The names in the tables are the ones inside the sound file. They are only working titles.
+
+== Music by place ==
+
+{| class="wikitable"
+! Place !! Working title
+|-
+| Title || TITLE
+|-
+| Menus || SELECT
+|-
+| Choosing a star || START
+|-
+| Rooms of the [[Castle]] || SHIRO
+|-
+| [[Bob-omb Battlefield]], [[Whomp's Fortress]], [[Tall, Tall Mountain]], [[Tiny-Huge Island]] || CHIJOU
+|-
+| [[Jolly Roger Bay]], [[Dire, Dire Docks]], the aquarium || WATER
+|-
+| [[Cool, Cool Mountain]], [[Snowman's Land]], way to [[Chief Chilly]] || SNOW2
+|-
+| [[Big Boo's Haunt]], way to the [[Big Boo]] battle || OBAKE
+|-
+| [[Hazy Maze Cave]], [[Wet-Dry World]], inside the pyramid and the igloo, inside Tiny-Huge Island, behind the waterfall, way to the [[Goomboss]] || DUNGEON
+|-
+| [[Lethal Lava Land]], [[Shifting Sand Land]] || MOTOS
+|-
+| Slides, [[Tick Tock Clock]], [[Rainbow Ride]], the other [[Secret levels]] || ATHRETIC
+|-
+| [[Bowser levels]] || EXTRA
+|-
+| Fights with [[Bowser]] || KUPPA, the last one KUPPA3
+|-
+| Sunshine Isles || DOLPIC
+|}
+
+The castle grounds and the courtyard have no music.
+
+== Music that changes ==
+
+Some pieces have two versions that run at the same time, and the game fades from one to the other:
+
+* In the levels with water it depends on whether the player is in the water.
+* In Hazy Maze Cave and Wet-Dry World it depends on the depth.
+* In Big Boo's Haunt it changes with the room. In the cellar the music of the merry-go-round comes on top.
+
+== Music for something special ==
+
+* '''Caps, [[Power Flower]], shell and owl:''' each has its own piece while it lasts. In the [[Versus mode]] only the player who has it hears it.
+* '''[[Bosses]]:''' one piece before the fight and one during it.
+* '''Race with the Koopa'''
+* '''Endless stairs'''
+* '''Sleeping Piranha Plant:''' a lullaby. See [[Piranha Plants]].
+* '''[[Rabbits]]:''' one for the chase and one for the catch.
+* '''[[Minigames]]:''' 15 pieces for 36 games. All of Luigi's card and casino games share one.
+
+Short pieces mark a star that appears, a star that is taken, the end of a course, a key, a solved task and the end of a race.
+
+== When it stops or gets softer ==
+
+* While a message is open the music is turned down.
+* The pause menu stops the music. In the castle it only gets softer.
+* If something with its own music ends, the music of the level comes back.
+
+== Voices ==
+
+[[Mario]], [[Luigi]], [[Wario]] and [[Yoshi]] have the same list of voices, for jumping, landing, being hurt, falling and so on. Several moves have two or three to choose from. Yoshi's sounds for tongue and eggs are extra, and Peach has her voice for the opening and the ending.
+
+== Sounds ==
+
+* Footsteps depend on the ground: earth, grass, shallow water, rock, wood, snow, ice, sand, flowers and wire mesh. So do landing and skidding.
+* A sound is softer the farther away it is, and comes from the left or the right. During some fights sounds can be heard from farther away.
+
+== Options ==
+
+Surround, headphones or stereo can be chosen on the [[Title screen]]. The first two change the finished sound with a filter.
+
+[[Category:Game]]

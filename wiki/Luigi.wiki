@@ -1,0 +1,36 @@
+'''Luigi''' is one of the four [[Characters]]. He has the highest backflip, falls slowly, swims fastest and can run over water.
+
+{{picture|models/ARCHIVE/arc0.narc/data/player/luigi_model/with_luigi_head_cap.png|Luigi}}
+
+He becomes available with a key that Big Boo leaves behind. See [[Boss battle levels]].
+
+== Compared with the others ==
+
+* '''Speed:''' he runs at 89% of [[Mario]]'s speed, just as fast as [[Yoshi]].
+* '''Jumps:''' from a run almost as high as Mario. In the air he can change his speed twice as quickly.
+* '''Swimming:''' 150% of Mario's speed.
+* '''Carrying:''' he is the slowest, with 12 units per frame against 17 for Mario and 30 for [[Wario]].
+
+The table on [[Characters]] has all of them side by side.
+
+== Backflip ==
+
+Crouch, stand still and jump. Luigi rises about 850 units. The others reach 560. On the way down he twirls and sinks slowly, and even more slowly with the jump button held.
+
+== Scuttle ==
+
+In an ordinary jump, holding the jump button on the way down lets Luigi fall much more gently than anybody else.
+
+== Running over water ==
+
+If Luigi reaches water at a run, he stays on top of it. It lasts for 2 seconds at a fast run and 1 second otherwise. At full speed he also crosses quicksand for 1 second. As a giant he can do neither.
+
+== Power Flower ==
+
+Luigi becomes invisible for 20 seconds. Enemies cannot hurt him, he walks through many of them, and some fences and grates let him pass. See [[Power Flower]] for the places.
+
+== Castle ==
+
+Four flowers on the second floor of the [[Castle]] are only there for Luigi, and only while he wears his cap. They do not run out.
+
+[[Category:Characters and items]]

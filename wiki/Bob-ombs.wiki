@@ -1,0 +1,44 @@
+'''Bob-ombs''' are living bombs with feet and a wind-up key. The black ones attack, the red and friendly ones help.
+
+{{picture|models/data/enemy/bombhei/bombhei/preview.png|A Bob-omb}}
+
+== The black ones ==
+
+A Bob-omb walks round its home. It notices a player who is nearer than 400 units and in front of it. Then it lights its fuse and runs after him, faster and faster. After 150 frames it explodes. The explosion costs 2 damage. A Bob-omb that goes off in the player's hands does the same.
+
+Ways to deal with it:
+
+* '''Pick it up and throw it.''' A punch close to it picks it up. The explosion hurts others, too: it stuns the [[Chain Chomps|Chain Chomp]] and costs [[Big Bob-omb]] a hit.
+* '''Kick it.''' It flies away.
+* '''Fire, an egg or a spat-out enemy''' makes it explode almost at once.
+* '''Yoshi's tongue:''' he keeps it in his mouth. There the fuse is shorter, 80 frames. He can spit it out or swallow it. Swallowing gives its coin but no egg.
+
+It leaves one coin. When the player is more than 2000 units away, it comes back.
+
+== Bob-omb Buddies ==
+
+{{picture|models/data/enemy/bombhei/red_bombhei/preview.png|A Bob-omb Buddy}}
+
+The red Bob-omb Buddies do not fight. They talk, and some of them open a cannon. They stand in nearly every course, in the switch levels and in the [[Bowser levels]]. See [[Friendly characters]].
+
+== Where to find them ==
+
+{| class="wikitable"
+! Place !! Black Bob-ombs
+|-
+| [[Bob-omb Battlefield]] || 10, one more in the first star
+|-
+| [[Tall, Tall Mountain]] || 5
+|-
+| [[Bowser levels]] || 4 in the Sky, 1 in the Fire Sea
+|-
+| [[Rainbow Ride]] || 3
+|-
+| [[Shifting Sand Land]] || 2
+|-
+| [[Tick Tock Clock]] || 1
+|}
+
+[[Big Bob-omb]] throws more of them in his first fight.
+
+[[Category:Enemies]]

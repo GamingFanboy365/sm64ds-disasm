@@ -1,0 +1,139 @@
+The '''save data''' in memory is {{func|SaveData}}, 0x32c bytes. The first 0x44 bytes are the file being played. The rest up to 0x328 is one part that all files share, here called the settings. The last word is not stored.
+
+== The file ==
+
+{| class="wikitable"
+! Offset !! Size !! Meaning
+|-
+| 0x00 || 4 || version, <code>8000</code> as characters
+|-
+| 0x04 || 4 || flags, see below
+|-
+| 0x08 || 4 || more flags
+|-
+| 0x0c || 4 || rabbits caught, bit <code>character + 4 * number</code>
+|-
+| 0x10 || 4 || one bit per course, set when its cannon has been opened. {{func|SetCourseFlag}}
+|-
+| 0x14 || 30 || stars, a byte per course. See [[Power Stars/Technical]]
+|-
+| 0x32 || 15 || most coins, courses 0 to 14. {{func|RecordCoins}}
+|-
+| 0x41 || 1 || character: 0 Mario, 1 Luigi, 2 Wario, 3 Yoshi
+|-
+| 0x42 || 1 || controls
+|}
+
+{{func|InitSaveFile}} clears it, writes the version, character 3 and bit 3 of the second flags.
+
+=== Flags at 0x04 ===
+
+{| class="wikitable"
+! Bit !! Meaning
+|-
+| 0 || the file is in use. {{func|WriteSaveFile}} sets it
+|-
+| 1 to 7 || keys 0 to 6 owned
+|-
+| 8 to 14 || doors of these keys opened
+|-
+| 15 to 19 || doors for 1, 1, 3, 3 and 8 stars opened
+|-
+| 20 to 23 || gates for 12, 30, 50 and 80 stars. The last one is never set
+|-
+| 24 to 26 || cap of character 0 to 2 lost. {{func|SetCapLost}}
+|-
+| 27 to 29 || that cap is with a Toad. {{func|IsCapWithKinopio}}
+|-
+| 30 || first talk with the Toad of the playroom is over
+|-
+| 31 || switch of level 31 pressed
+|}
+
+=== Flags at 0x08 ===
+
+{| class="wikitable"
+! Bit !! Meaning
+|-
+| 0 to 3 || character unlocked. {{func|UnlockCharacter}}
+|-
+| 7 || opening seen
+|-
+| 9 || message at the first visit to the first floor shown. {{func|daPly_c__startLevelIntro}}
+|-
+| 10 to 14 || explained: wings, balloon, vanishing, metal, fire. {{func|daPly_c__startExplanation}}
+|-
+| 15 || first talk with a red Bob-omb
+|-
+| 16, 17 || front doors tried; Lakitu has explained the rabbit
+|-
+| 18 || picture of level 18 moved
+|-
+| 19 || moat emptied
+|-
+| 20 to 27 || shining rabbits caught
+|-
+| 28 || change of the character explained
+|}
+
+== The settings ==
+
+{| class="wikitable"
+! Offset !! Size !! Meaning
+|-
+| 0x44 || 4 || version, <code>5000</code> as characters
+|-
+| 0x48 || 4 || minigames opened, same bits as at 0x0c; bit 31: records are filled in
+|-
+| 0x4c || 5 || minigames already played, 36 bits. {{func|SetMinigameFlag}}
+|-
+| 0x54 || 720 || records, 36 times 5 words. {{func|GetMinigameRecord}}
+|-
+| 0x324 || 4 || not known
+|-
+| 0x328 || 1 || number of the file being played, not stored
+|}
+
+{{func|InitSettings}} fills them in.
+
+== In the backup memory ==
+
+{{func|WriteBackupBlock}} and {{func|ReadBackupBlock}} take a block, its size and a slot. A slot starts at 0x80 times its number. Slots 0 to 2 are the files, slot 3 the settings.
+
+{| class="wikitable"
+! Offset !! Size !! Content
+|-
+| 0 || 2 || checksum
+|-
+| 2 || 8 || signature
+|-
+| 10 || || data
+|}
+
+* '''Checksum:''' a halfword that starts with the sum of the signature bytes. For each byte of data it is rotated left by one bit and combined with the byte by exclusive or.
+* '''Second copy:''' the same block, half the size of the memory further on. {{func|ReadBackupBlock}} takes the second one if signature or checksum of the first are wrong. It returns 0 if the data are good, 1 if they are damaged, and 2 if there is no signature.
+* In connection mode 2, a copy that was downloaded, nothing is written.
+
+== Functions ==
+
+{| class="wikitable"
+! Function !! What it does
+|-
+| {{func|SaveGame}} || writes file and settings. Called by {{func|UpdateMessage}}, {{func|UpdateCourseClear}} and {{func|UpdatePauseMenu}}
+|-
+| {{func|WriteSaveFile}} || writes one file
+|-
+| {{func|SaveSettings}}, {{func|LoadSettings}} || only the shared part. The menu of the minigames uses the first in {{func|dScMiniGm_c__saveIfNeeded}}
+|-
+| {{func|LoadSaveFile}} || reads one file. A damaged or missing one becomes a new one; only the damaged one counts as an error. Drops rabbits whose minigame is not open
+|-
+| {{func|CopySaveFile}} || copies in memory, and also writes if a slot is given
+|-
+| {{func|EraseSaveFile}} || new file into one slot
+|-
+| {{func|EraseAllSaves}} || files and settings. Only the boot scene calls it, after A, B, X, Y, L and R were held and two questions answered
+|}
+
+On the title screen {{func|HandleTitleRequest}} does the work: requests 8 to a erase a file, b to 10 copy one, 14 loads all three into a buffer, 15 loads the settings, 16 clears files that are not in use, 17 saves the settings (numbers in hexadecimal). {{func|FileStepCopy}} and {{func|FileStepErase}} are the menus, and {{func|SummarizeSaveFile}} collects the numbers shown for a file.
+
+[[Category:Technical]]

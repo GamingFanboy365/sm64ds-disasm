@@ -1,0 +1,157 @@
+'''Collision''' here means the ground, walls and ceilings: how an object finds out what is around it. Hits between objects use cylinders, see [[Scenes and objects/Technical]]. The files are described in [[Collision files]].
+
+== Asking and answering ==
+
+An object that wants to know makes a ''question'' of one of these classes:
+
+{| class="wikitable"
+! Class !! Question
+|-
+| <code>dBgCh_Actr</code> || everything a walking object needs in a frame. It uses the others
+|-
+| <code>dBgCh_Gnd</code> || which floor is below this point
+|-
+| <code>dBgCh_Lin</code> || what is hit on the way from one point to another
+|-
+| <code>dBgCh_SphCrr</code> || how far this sphere has to be pushed to be free of floors, walls and ceilings
+|}
+
+The answers come from objects of the class <code>dBgW</code>. {{func|Platforms}} has 24 places for them. Place 0 is the level itself, the others are things one can stand on. Every question goes through all of them. If all places are taken, a new platform is simply not solid.
+
+{| class="wikitable"
+! Class !! Answers for
+|-
+| <code>dBgW_Kc</code> || something that never moves
+|-
+| <code>dBgW_KcMbg</code> || something that moves and turns
+|-
+| <code>dBgW_KcMbgSclY</code> || the same with a changing height
+|}
+
+The result is a <code>dBgPi</code>. It holds the polygon, its normal, its attributes and the platform.
+
+A surface counts as floor if the vertical part of its normal is above 0.375, as ceiling at -0.8 or below, and as wall in between.
+
+== Moving platforms ==
+
+An object that stands on a platform is carried by a function that the platform has at <code>+18</code>. {{func|CarryByMovement}} adds the movement of the platform. {{func|CarryAndTurn}} also turns the object. A second function at <code>+1c</code> is called when something lands. {{func|dBgPi__touchPlatform}} does that. This is how a board knows that somebody stepped on it.
+
+== What the attributes do ==
+
+{{func|GetSurfaceAttributes}} gives 8 bytes for a polygon. The names in the first column are those of [[Collision files]].
+
+=== sound ===
+
+What the ground is made of. The number is added to the numbers of the sounds: footsteps from <code>0x20</code>, landing from <code>0x40</code>, slow steps from <code>0x70</code>, skidding from <code>0xe2</code>.
+
+{| class="wikitable"
+! Value !! Ground
+|-
+| 1 || earth
+|-
+| 2 || grass
+|-
+| 3 || shallow water
+|-
+| 4 || rock
+|-
+| 5 || wood
+|-
+| 6 || snow
+|-
+| 7 || ice
+|-
+| 8 || sand
+|-
+| 9 || flowers
+|-
+| 10, 11 || [[Big Boo's Haunt]] only: the second music there gets quieter or louder
+|-
+| 12 || wire mesh
+|}
+
+Snow, sand and flowers also give small particles at each step.
+
+=== slope_class ===
+
+How slippery it is. There are two limits for the slope. Above the first, {{func|IsSteepEnoughToSlide}}, the slope changes the speed of somebody who walks and drives anything that slides. Above the second, {{func|daPly_c__checkSteepSlope}}, the player loses the footing.
+
+{| class="wikitable"
+! Value !! Slope has an effect from !! Player slides from !! Speed gained per frame
+|-
+| 0 || 15 degrees || 38 degrees || 7
+|-
+| 1, 2 || 20 degrees || never || 5
+|-
+| 3 || 10 degrees || 20 degrees || 8
+|-
+| 4 || 5 degrees || 10 degrees || 10
+|-
+| 5 || 1 degree || 1 degree || 10
+|}
+
+The speed is multiplied by the steepness, {{func|GetSlideAcceleration}}. Who looks uphill and does not move backwards keeps standing, except on kind 5, which slides are made of ({{func|daPly_c__shouldSlide}}). Crawling makes kind 0 count as 2 where the slope is below 60 degrees ({{func|daPly_c__getSlipperiness}}). On a shell kind 4 counts as 0.
+
+=== behavior ===
+
+{| class="wikitable"
+! Value !! Effect
+|-
+| 1 || lava, {{func|daPly_c__burnByLava}}
+|-
+| 3 || a ceiling one can hang from
+|-
+| 4, 5 || deadly fall: within 256 units above it the player is lost, {{func|daPly_c__fallToDeath}}
+|-
+| 6 || quicksand, 10 units deep
+|-
+| 7 || quicksand, 60 units deep
+|-
+| 8 || quicksand that kills at a depth of 160 units
+|-
+| 9 || quicksand that kills at once
+|-
+| 11 || wind along a path of the level, {{func|daPly_c__moveByWind}}
+|-
+| 13 || looking up from here with 14 stars leads to the level of the red "?" switch
+|-
+| 14 || the player never gets stuck in the ground after a high fall
+|-
+| 15, 16 || start and end of the stop watch. The star appears for 20 seconds or less, counted in whole seconds
+|-
+| 17 || invisible Luigi can pass
+|-
+| 18 || endless stairs: move the player back if there are fewer than 80 stars, or if it is not Mario, {{func|daPly_c__loopEndlessStairs}}
+|-
+| 19 || updraft over a deadly fall, {{func|daPly_c__checkUpdraft}}
+|-
+| 20 || can be ignored on request
+|}
+
+The numbers 2, 10 and 12 are in no level. In {{func|daPly_c__sinkInQuicksand}} the player sinks a quarter unit per frame while moving and half a unit while standing. Metal Wario sinks into lava as into kind 8.
+
+=== flags ===
+
+{{func|IsPolygonIgnored}} compares them with the question.
+
+{| class="wikitable"
+! Bit !! Meaning
+|-
+| 5 || surface of water. Only noticed by those who look for water
+|-
+| 24 || the camera does not notice it
+|-
+| 25 || surface of poison gas. Only noticed by those who look for it
+|-
+| 26 || only the camera notices it
+|}
+
+=== path ===
+
+The number of a path of the level: a current in water, or the wind of kind 11. The first byte of the path sets the speed of a current, 4, 8, 12 or 28 units per frame. {{func|daPly_c__moveByCurrent}} moves the player.
+
+=== view and camera_mode ===
+
+See [[Camera/Technical]].
+
+[[Category:Technical]]

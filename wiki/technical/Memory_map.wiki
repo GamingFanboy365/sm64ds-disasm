@@ -1,0 +1,129 @@
+The '''memory map''' shows what lies where in the memory of the ARM9 while the game runs. The addresses are those of the USA release.
+
+== Regions ==
+
+{| class="wikitable"
+! Address !! Content
+|-
+| <code>0x1ff8000</code> || instruction memory: fast functions of the main program, free from <code>0x1ffdea0</code> to <code>0x2000000</code>
+|-
+| <code>0x2004000</code> || main program with its data and variables, up to <code>0x20a24e0</code>
+|-
+| <code>0x20a24e0</code> || overlays, up to <code>0x2143ba0</code>. See [[Program structure/Technical]]
+|-
+| <code>0x2143ba0</code> || the large heap, up to <code>0x23c0000</code> at most
+|-
+| <code>0x23c0000</code> || data memory of the processor: the stacks of the main thread and of the interrupts
+|-
+| <code>0x27c0000</code> || wireless program of the ARM7
+|-
+| <code>0x27ff000</code> || shared by both processors: header of the cartridge, console settings, messages
+|}
+
+{{func|GetInitialRegionStart}} and {{func|GetInitialRegionEnd}} give the free part of each region.
+
+== Heaps ==
+
+All memory that is asked for while the game runs comes from heaps. There are three classes: <code>mHeap::Heap_t</code> is the base, <code>mHeap::ExpHeap_t</code> can free single blocks, <code>mHeap::SolidHeap_t</code> only grows and is thrown away as a whole.
+
+{| class="wikitable"
+! Heap !! Size !! Used for
+|-
+| {{func|RootHeap}} || all of the large region that is left || everything else, and the other heaps. Made by {{func|CreateRootHeap}}
+|-
+| main heap || 0x38000 bytes || made by {{func|CreateMainHeap}}. Objects are created in it
+|-
+| {{func|SoundHeap}} || 1 MB || sound data, see [[Music and sound/Technical]]
+|-
+| heap of an object || as much as it needs || models and animations of one object
+|}
+
+The heap of an object is made by <code>fBase_c__makeHeap</code>. It tries the size the object asks for. If that is too small it takes all that is free, lets the object fill it, and then shrinks it to what was used.
+
+{{func|DefaultHeap}} is the heap for a request that names none.
+
+== Video memory in a level ==
+
+{{func|AssignLevelBanks}} divides the nine banks:
+
+{| class="wikitable"
+! Banks !! Use
+|-
+| A, B || textures
+|-
+| C || backgrounds of the lower screen
+|-
+| D || backgrounds of the upper screen
+|-
+| E, F || palettes of textures
+|-
+| G || sprites of the upper screen
+|-
+| H || extended palettes for backgrounds of the lower screen
+|-
+| I || sprites of the lower screen
+|}
+
+== Important variables ==
+
+=== Game ===
+
+{| class="wikitable"
+! Variable !! Meaning
+|-
+| {{func|SaveData}} || the save file in use, see [[Save files/Technical]]
+|-
+| {{func|GameMode}} || 0 adventure, 1 versus, 2 ending
+|-
+| {{func|CurrentLevel}}, {{func|NextLevel}} || level that runs, and the one to go to (negative if none)
+|-
+| {{func|MissionNumber}} || star that was chosen for the course
+|-
+| {{func|CurrentArea}} || part of the level the player is in
+|-
+| {{func|LevelSwitches}}, {{func|GoneActors}} || switches that are on, objects that do not come back. Kept while the course stays the same
+|-
+| {{func|WaterHeight}} || height of the water
+|-
+| {{func|FrameCounter}}, {{func|FrameLength}} || frames since the start, and blanks of the display per frame
+|-
+| {{func|HaltReasons}} || why objects stand still: <code>0x80000000</code> a message, <code>0x40000000</code> a menu, <code>0x20000000</code> a cutscene
+|}
+
+=== Players ===
+
+{| class="wikitable"
+! Variable !! Meaning
+|-
+| {{func|Players}} || the up to four player objects
+|-
+| {{func|PlayerCount}}, {{func|OwnPlayer}} || how many play, and which one belongs to this console
+|-
+| {{func|PlayerInputs}}, {{func|PlayerKeys}}, {{func|TouchState}} || input, see [[Controls and camera/Technical]]
+|-
+| {{func|PlayerHealth}} || <code>0x880</code> is full, <code>0x100</code> one segment
+|-
+| {{func|PlayerCoins}}, {{func|Lives}} || coins and lives
+|-
+| {{func|Camera}} || the camera object
+|}
+
+=== Objects ===
+
+{| class="wikitable"
+! Variable !! Meaning
+|-
+| {{func|CurrentScene}}, {{func|NextScene}} || type of the scene, and of the one to go to (<code>0x187</code> for none)
+|-
+| {{func|ExecuteList}}, {{func|DrawList}} || lists of objects in order of priority
+|-
+| {{func|CreateList}}, {{func|RemoveList}} || objects that wait for it
+|-
+| {{func|ObjectTree}} || all objects, below the one that created them
+|-
+| {{func|ActorList}} || all actors
+|-
+| {{func|Platforms}} || objects one can stand on, see [[Collision/Technical]]
+|}
+
+[[Category:Technical]]

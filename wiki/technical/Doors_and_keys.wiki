@@ -1,0 +1,66 @@
+'''Doors''' come from the door list of a level (see [[Level files]]). The types <code>DOOR</code> and <code>STAR_GATE</code> are in overlay 100, <code>CH_ROOM</code> in overlay 2.
+
+== DOOR ==
+
+<code>daDoor_c</code> reads bits 10 to 15 of its parameter as a row of the table ov100:0213d324. A row has 16 bytes: two models, stars needed (+8), key (+9), number of the bit in <code>SaveData+4</code> (+a) and message (+c).
+
+{| class="wikitable"
+! Row !! Kind in the level !! Needs !! Bit !! Door
+|-
+| 0, 1 || 1, 2 || nothing || none || plain
+|-
+| 2, 3 || 3, 13 || 1 star || 15, 16 || level 7; playroom
+|-
+| 4, 5 || 4, 14 || 3 stars || 17, 18 || levels 10 and 8
+|-
+| 6 || 5 || 8 stars || 19 || level 44
+|-
+| 7 || 6 || key 0 || 8 || basement
+|-
+| 8 || 7 || key 1 || 9 || second floor
+|-
+| 9, 10, 11 || 19, 20, 21 || keys 2, 3, 4 || 10, 11, 12 || rooms of characters 0, 1, 2
+|-
+| 12 || 22 || key 5 || 13 || front doors
+|-
+| 13 || 23 || key 6 || 14 || white room
+|-
+| 14 to 18 || 8, 15 to 18 || nothing || none || other models
+|}
+
+Level kinds 9 to 12 are the four rows of <code>STAR_GATE</code>, and kind 0 is <code>CH_ROOM</code>.
+
+* {{func|daDoor_c__stateWait}} decides what happens at the door. If the bit is set, it opens. If not, stars or key are checked, then {{func|daDoor_c__stateShowStars}} or {{func|daDoor_c__stateUseKey}} runs and the bit is set.
+* '''Messages:''' a player without any key gets 0x17, except at the rooms of the characters, which always use the message of their row. The white room uses 0x23, or 0x28 once a shining rabbit has been caught.
+* '''Row 12''' also sets bit 16 of <code>SaveData+8</code> when it refuses. {{func|daC_Jugem_c__stateWait}} waits for that bit.
+* '''Rooms:''' {{func|daDoor_c__stateUnlockCharacter}} runs at the first opening and calls {{func|UnlockCharacter}}. {{func|daDoor_c__stateChangeCharacter}} calls {{func|daPly_c__changeCharacterForGood}}, which writes <code>SaveData+0x41</code> and fills the health.
+
+== STAR_GATE ==
+
+<code>daStarGate_c</code> has a table at ov100:0213d4b0, 6 bytes per row: stars, bit, message for character 0, message for the others.
+
+{| class="wikitable"
+! Stars !! Bit !! Leads to
+|-
+| 12 || 20 || level 35
+|-
+| 30 || 21 || levels 18 and 37
+|-
+| 50 || 22 || area 4 of level 5
+|-
+| 80 || 23 || area 5 of level 5
+|}
+
+{{func|daStarGate_c__stateWait}} opens for anyone when the bit is set. Without it the saved character (<code>SaveData+0x41</code>) has to be 0, and the stars enough. The last row never sets its bit, and opens from the inside for everybody.
+
+== Keys ==
+
+Owned keys are bits 1 to 7 of <code>SaveData+4</code>, doors opened with them bits 8 to 14.
+
+* '''<code>OBJ_KEY</code>''', class <code>daObjKey_c</code> in overlay 89. Bits 0 to 2 of the parameter are the kind: 0 and 1 from Bowser, 2 to 4 for characters 0 to 2, 7 the last star. {{func|daObjKey_c__collect}} sets bit 1 + kind. {{func|daObjKey_c__collectLastStar}} calls {{func|daPly_c__startEndingFlight}} instead.
+* '''Who makes it:''' {{func|daKpa_c__spawnReward}} for Bowser, {{func|daKuriKing_c__stateBurst}}, {{func|daTrs_c__bigLeaveKey}} and {{func|daKing_Donketu_c__stateShrink}}.
+* '''Keys 5 and 6''' come from [[Rabbits/Technical|rabbits]].
+
+The word 0x204, key 1 owned or its door opened, is also what the level of Dire, Dire Docks looks at to remove its submarine.
+
+[[Category:Technical]]

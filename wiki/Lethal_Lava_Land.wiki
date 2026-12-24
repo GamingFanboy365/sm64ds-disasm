@@ -1,0 +1,65 @@
+'''Lethal Lava Land''' is the seventh of the 15 [[Courses]]: islands and platforms in a square sea of lava, with a volcano in the middle.
+
+{{picture|models/data/stage/fire_land/fire_land_all/preview.png|Lethal Lava Land, without the moving parts}}
+
+== Way in ==
+
+The painting hangs in the basement of the [[Castle]], at the north end. No stars are needed, but the basement needs its key. See [[Doors and keys]].
+
+== The place ==
+
+The course has two levels.
+
+* '''The sea of lava:''' you arrive on a small island in the south-west. The lava covers everything between the platforms. Falling in costs health and throws you up into the air.
+* '''Inside the volcano:''' jump into the crater in the middle. You land at the bottom of a round cave and climb up over ledges, poles and two moving lifts.
+
+{{picture|models/data/stage/fire_mt/fire_mt_all/preview.png|The inside of the volcano}}
+
+The ring around the crater turns. When somebody steps on it, it slows down and the volcano erupts for five seconds. The balls of fire set you alight.
+
+== Stars ==
+
+* '''{{star|7|1}}:''' push the [[Big Bully]] on the square platform north of the volcano into the lava. The star lands on the small platform behind it.
+* '''{{star|7|2}}:''' on the big platform in the north-east three small [[Bullies]] wait. Push them all into the lava, and the second Big Bully comes down. Push that one in too.
+* '''{{star|7|3}}:''' the eight red coins. The marker is at the corner of the picture puzzle in the west.
+* '''{{star|7|4}}:''' at the southern edge, in the area in the south-east with the rolling log. A long wall of bars stands on its west and north sides, right next to the star.
+* '''{{star|7|5}}:''' inside the volcano, on a high ledge on the east side.
+* '''{{star|7|6}}:''' inside the volcano, near the top, 650 units above the star before.
+* '''{{star|7|7}}:''' only in act 7. Collect five silver stars. The star waits in a glass ball on the island where you start.
+
+== Silver stars ==
+
+One lies on each of the three bent bridges, in the north-west, south-west and north-west of the volcano. The other two are on the high hexagon in the east and on the arch in the north-east corner.
+
+== Red coins ==
+
+All eight lie on the pieces of the picture puzzle. The pieces slide around all the time, over the lava.
+
+== Characters and enemies ==
+
+* '''Bullies:''' five on the platforms outside, three more with the second Big Bully, and two inside the volcano. See [[Bullies]].
+* '''Big eyes:''' two, see [[House and cave creatures]].
+* '''Hopping crate:''' one in the north-east.
+* '''Pink Bob-omb:''' in act 3 one sits south of the start.
+
+See [[Traps and moving obstacles]] for the flame throwers, the bridge that opens and closes, the falling wall inside the volcano and the other machines.
+
+== Items ==
+
+* '''Caps:''' [[Mario]]'s, [[Luigi]]'s and [[Wario]]'s cap each lie in both levels.
+* '''"?" blocks:''' one near the start with wings for Mario and a [[Power Flower]] for the others. Two more with a Power Flower for everybody, in the west by the puzzle and in the east.
+* '''Koopa shell:''' in acts 5 to 7 a "!" block in the south holds a shell to ride over the lava.
+* '''Blue coins:''' the switch is inside a black block in the south. Only Wario or a giant breaks it. Ten coins appear.
+* '''Spinning heart:''' inside the volcano, on the west side.
+* '''Extra lives:''' six lie around outside and one inside the volcano. One more comes at the turning wheel in the north-west, and another one runs away when you pass the top of a pole in the volcano.
+
+== Teleporter ==
+
+One pair joins the island where you start with the big platform in the west where one of the eyes floats.
+
+== Differences between acts ==
+
+* '''Acts 5 to 7:''' the block with the shell is there.
+* '''Act 7:''' the silver stars are there.
+
+[[Category:Courses]]

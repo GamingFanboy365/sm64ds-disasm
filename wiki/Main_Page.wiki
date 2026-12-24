@@ -1,0 +1,46 @@
+Everything here about '''Super Mario 64 DS''' was found by reading the game's program and data, and a few things by trying them in an emulator. What could not be confirmed is left out, or marked.
+
+Many topics have two pages. '''Overview''' is for playing: what something is, what it does and where it is. '''Technical''' is about the program behind it.
+
+== The game ==
+
+* [[Super Mario 64 DS]]: what there is to play, and in what order it opens
+* [[Characters]]: [[Yoshi]], [[Mario]], [[Luigi]] and [[Wario]]
+* [[Moves]], [[Health and lives]], [[Controls and camera]]
+* [[Caps]], [[Power Flower]], [[Items]], [[Blocks and switches]]
+* [[Save files]], [[Title screen]], [[Music and sound]], [[Credits]]
+
+== Places ==
+
+* [[Castle]], [[Doors and keys]], [[Rabbits]]
+* [[Power Stars]]
+* [[Courses]]: the 15 behind the paintings
+* [[Secret levels]], [[Bowser levels]], [[Boss battle levels]]
+
+== Who lives there ==
+
+* [[Enemies]]
+* [[Bosses]]
+
+== Other ways to play ==
+
+* [[Minigames]]
+* [[Versus mode]]
+
+== Behind the scenes ==
+
+* [[Versions]]: eight releases compared
+* [[Unused content]]
+* [[Bugs]]
+
+== The program ==
+
+* [[Program structure/Technical|Program structure]], [[Memory map/Technical|Memory map]], [[Starting up/Technical|Starting up]]
+* [[Scenes and objects/Technical|Scenes and objects]], [[Object types/Technical|Object types]]
+* [[Player/Technical|Player]], [[Camera/Technical|Camera]], [[Cutscenes/Technical|Cutscenes]], [[Collision/Technical|Collision]]
+* [[Drawing/Technical|Drawing]], [[Text/Technical|Text]], [[Wireless play/Technical|Wireless play]]
+
+== File formats ==
+
+* [[Level files]], [[Collision files]], [[Message files]]
+* [[3D model files]], [[2D graphics files]], [[Particle files]], [[Sound files]]

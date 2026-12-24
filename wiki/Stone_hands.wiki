@@ -1,0 +1,29 @@
+Two '''stone hands''' made of bricks guard the room below the pyramid in [[Shifting Sand Land]]. Each has an eye in its palm. Beating both gives {{star|8|4}}.
+
+{{picture|models/data/enemy/iwante/iwante_lhand/preview.png|One of the hands}}
+
+== The fight ==
+
+At first the hands are part of the wall. They wake up when a player stands on the wall or close to it. They speak, and the fight begins.
+
+The hands take turns with these attacks:
+
+* one jumps up and down where it is
+* one goes beside the player and sweeps across the floor
+* one drops on the player, and then sweeps if he is near
+* both stand side by side and hop to the other side of the room
+
+While one hand attacks, the other opens its eye and stares. That is the moment: hit the open eye from the front. Each hand takes three hits. The punches of [[Wario]] count twice.
+
+* Punches, kicks, dives, ground pounds, eggs, and [[Yoshi]]'s fire count.
+* The touch of a giant counts as a hit.
+* A closed eye cannot be hurt.
+* Being crushed costs 3 damage.
+
+When only one hand is left it changes its way of fighting. It rushes at the player with its eye open.
+
+== The end ==
+
+They crumble, speak once more and leave the star.
+
+[[Category:Enemies]]

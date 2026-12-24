@@ -1,0 +1,81 @@
+'''Starting up''' is everything that happens between the header of the cartridge and the title screen. The addresses are those of the USA release.
+
+== Header ==
+
+The header names the game code <code>ASME</code> and says where the two programs belong. The console copies both to memory before anything of the game runs.
+
+{| class="wikitable"
+! Processor !! Loaded to !! Starts at
+|-
+| ARM9 || <code>0x2004000</code> || <code>0x2004800</code>
+|-
+| ARM7 || <code>0x2380000</code> || <code>0x2380000</code>
+|}
+
+== ARM9 ==
+
+{{func|Start}}:
+
+# switches interrupts off and sets up the protection of memory with {{func|InitProtectionUnit}}
+# puts three stacks into the data memory: for the supervisor, for interrupts and for the main thread
+# unpacks the program behind itself with {{func|DecompressBackwards}}
+# copies the fast functions to the instruction memory with {{func|CopyStartSections}}
+# clears data memory, palettes and sprites
+# calls {{func|InitProgram}}, which sets up the library, the watch over the cartridge and the large heap
+# runs the constructors of all static objects with {{func|RunStaticConstructors}}
+# goes to {{func|Main}}
+
+{{func|Main}} starts the clock and the alarms, sets {{func|ReportFatalError}} as the function for crashes, and calls {{func|InitGame}} and {{func|MainLoop}}. The second never returns.
+
+{{func|InitGame}} sets up display, messages between the processors, touch screen, save memory, files, language, heaps, graphics, sound and the scenes, in this order. The halfword at <code>0x27ffc40</code> tells whether the console got the program over wireless. Then there is no cartridge, and a few steps differ.
+
+== ARM7 ==
+
+{{func|main7:02380000}} clears the memory of the ARM7, sets up its stacks and moves the parts of the program to their places. {{func|main7:02380114}} finds out how much memory the console has. The main function {{func|wram7:037f8300}} then starts all services. After that it sleeps, and only looks for two things whenever something wakes it: a request to restart, and a cartridge that was pulled out.
+
+The settings of the console, such as language and name, are copied to <code>0x27ffc80</code> by {{func|wram7:037f816c}}.
+
+== Main loop ==
+
+{{func|MainLoop}} does this for every frame:
+
+# {{func|HandleLid}}: sleep while the lid is closed
+# {{func|DrawFrame}}
+# {{func|UpdateCommunication}}, {{func|UpdateTouchState}}, {{func|UpdateKeys}}, {{func|CheckSoftReset}}
+# {{func|CreateNextScene}}, if there is none
+# {{func|RunObjects}}, see [[Scenes and objects/Technical]]
+# {{func|WaitForFrame}}
+# {{func|UpdateSound}} and {{func|UpdateConnection}}
+
+{{func|VBlankInterrupt}} counts the blanks of the display, of which there are 60 a second, and wakes the loop after {{func|FrameLength}} of them. The value is 1 for the start and the title. <code>dScStage_c__create</code> sets it to 2, so a level runs 30 frames a second.
+
+== First scene ==
+
+{{func|InitScenes}} begins with the scene <code>BOOT</code>, or with <code>MULTIBOOT</code> on a console without cartridge.
+
+<code>dScBoot_c__create</code> shows the logo with its sound and starts a thread with {{func|LoadCommonData}}. The thread loads overlay 0 for the numbers of all files, then overlay 1, sound group 0 and the font.
+
+<code>dScBoot_c__execute</code> waits until the thread is done, loads the messages, and goes to the title after a short time. In a versus game it goes to <code>ENTRY</code> instead. If exactly A, B, X, Y, L and R are held, it asks twice whether all save data shall be erased.
+
+== Title and first level ==
+
+<code>dScDSMT_c__create</code> loads sound group 2 and begins the [[Title screen]]. When a file is chosen, {{func|StartGame}} notes the level and the entrance, and the scene <code>STAGE</code> follows.
+
+<code>dScStage_c__create</code> builds the level:
+
+# forgets switches and collected objects, unless the course stays the same
+# loads the archives it needs, and the overlays with {{func|LoadLevel}}
+# loads the sound group of the level
+# loads the pictures of the status display and the models everything uses
+# loads the level with {{func|LoadLevelModel}} and its objects with {{func|PopulateLevel}}
+# starts the music with {{func|SetLevelMusic}}
+# sets up fog, sky and particles
+# sets the random numbers, see [[Randomness/Technical]]
+
+If the opening has not been seen in this file, {{func|PopulateLevel}} starts it. See [[Cutscenes/Technical]].
+
+== Back to the title ==
+
+L, R, Start and Select together end any scene that allows it. The picture fades out and the title begins again.
+
+[[Category:Technical]]

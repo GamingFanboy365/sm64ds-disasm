@@ -1,0 +1,152 @@
+'''Minigames''' are 36 short games for the touch screen, played apart from the adventure. Four characters own nine of them each. The Korean release has none.
+
+{{picture|2d/screens/MG/d_2d_mg_bg_menu_1_nsc.png|The playroom, with a drawer for every game}}
+
+== How to get there ==
+
+* From the [[Title screen]], with the button for the minigames.
+* From the closet in the playroom of the [[Castle]]. The game saves first, and comes back to the playroom afterwards.
+* Directly after catching a rabbit that brings a key.
+
+The menu has a tab for each character. A tab shows six games, and the other three on a second page. The arrow to that page appears once one of the three is open. A game carries a mark until it has been played for the first time.
+
+== Opening the games ==
+
+Two games of each character are open from the start. Each of the other 28 needs a key, and every key belongs to one of the [[Rabbits]]. The character who can catch the rabbit is also the owner of the game.
+
+Keys, marks and records are shared by all three files. A key that was found in one file opens the game for the others as well.
+
+== All games ==
+
+The place says where the rabbit with the key lives.
+
+=== Yoshi ===
+
+{| class="wikitable"
+! Game !! Opened by !! Record
+|-
+| Wanted! || open from the start || stars
+|-
+| Loves Me...? || open from the start || none
+|-
+| Hide and Boo Seek || rabbit on the castle grounds || stars
+|-
+| Puzzle Panel || rabbit on the castle grounds || stars
+|-
+| Boom Box || rabbit on the castle grounds || stars
+|-
+| Tox Box Shuffle || rabbit on the castle grounds || stars
+|-
+| Which Wiggler? || rabbit on the castle grounds || stars
+|-
+| Mix-a-Mug || rabbit in the basement || stars
+|-
+| Puzzle Panic || rabbit on the castle grounds || stars
+|}
+
+See [[Minigames of Yoshi]].
+
+=== Mario ===
+
+{| class="wikitable"
+! Game !! Opened by !! Record
+|-
+| Mario's Slides || open from the start || stars
+|-
+| Bounce and Pounce || open from the start || stars
+|-
+| Sort or 'Splode || rabbit on the castle grounds || points
+|-
+| Trampoline Time || rabbit on the first floor || points
+|-
+| Shuffle Shell || rabbit on the upper floors || points
+|-
+| Bounce and Trounce || rabbit in the basement || points
+|-
+| Connect the Characters || rabbit in the basement || stars
+|-
+| Shell Smash || rabbit on the castle grounds || points
+|-
+| Trampoline Terror || rabbit on the upper floors || points
+|}
+
+See [[Minigames of Mario]].
+
+=== Luigi ===
+
+{| class="wikitable"
+! Game !! Opened by !! Record
+|-
+| Memory Match || open from the start || coins, begins with 12
+|-
+| Pair-a-Gone || open from the start || coins, begins with 10
+|-
+| Picture Poker || rabbit in the courtyard || coins, begins with 10
+|-
+| Mushroom Roulette || rabbit in the basement || coins, begins with 10
+|-
+| Mario Slot || rabbit in the playroom || coins, begins with 10
+|-
+| Lucky Stars || rabbit on the first floor || coins, begins with 10
+|-
+| Pair-a-Gone And On || rabbit on the castle grounds || points
+|-
+| Memory Master || rabbit on the upper floors || coins, begins with 15
+|-
+| Super Mario Slot || rabbit on the castle grounds || coins, begins with 10
+|}
+
+See [[Minigames of Luigi]].
+
+=== Wario ===
+
+{| class="wikitable"
+! Game !! Opened by !! Record
+|-
+| Bob-omb Squad || open from the start || points
+|-
+| Snowball Slalom || open from the start || time
+|-
+| Bingo Ball || rabbit on the castle grounds || points
+|-
+| Coincentration || rabbit on the first floor || points
+|-
+| Psyche Out! || rabbit in the basement || stars
+|-
+| Slots Shot || rabbit in the courtyard || points
+|-
+| Lakitu Launch || rabbit on the upper floors || points
+|-
+| Intense Coincentration || rabbit on the upper floors || points
+|-
+| Giant Snowball Slalom || rabbit on the upper floors || time
+|}
+
+See [[Minigames of Wario]].
+
+== Controls ==
+
+All games are played with the stylus. None of them uses the microphone. Start opens the pause menu.
+
+== Records ==
+
+* '''Stars, points and times:''' the five best results of each game are kept. Of two times, the shorter one is better.
+* '''Coins:''' these games have no list. The game keeps the coins the player has and the wins in a row.
+* '''Limits:''' most records stop at 9999. Bob-omb Squad, Bingo Ball, Slots Shot, Shell Smash and Trampoline Terror go up to 999999.
+* '''Loves Me...?''' keeps nothing.
+
+== Coins and bets ==
+
+Eight of Luigi's games are played for coins. Every one of them has a purse of its own, and none has to do with the coins of the adventure.
+
+* Where there is a stake, it is taken and saved as soon as it is fixed. Leaving in the middle of such a round loses it.
+* A win adds one to the wins in a row. A loss takes away only one, not all of them. Many games get harder with that number.
+* With no coins left the game is over and goes back to the menu. The next time it begins with the first number of coins again.
+* A purse holds at most 9999 coins.
+
+== See also ==
+
+* [[Unused content]] has instructions for games that were replaced.
+* [[Versions]]
+
+[[Category:Minigames and versus mode]]

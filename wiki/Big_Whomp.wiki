@@ -1,0 +1,19 @@
+The '''big Whomp''' wears a crown and stands on the top of [[Whomp's Fortress]]. Beating it gives {{star|2|1}}.
+
+{{picture|models/data/enemy/battan_king/battan_king/preview.png|The big Whomp}}
+
+== The fight ==
+
+It speaks to a player nearer than 400 units, and complains that everybody walks over the stones. Then it behaves like the common [[Whomps and Thwomps|Whomp]]: it walks up to the player and falls on him when he stands in front of it, nearer than 400 units.
+
+* It lies on its face for 120 frames. Climb on its back and do a ground pound.
+* It takes three of them. Only one counts each time it lies down.
+* Being under it when it falls costs 3 damage.
+* A giant player cannot break it, unlike the small ones.
+* Landing on its back from a great height shakes out a coin.
+
+== The end ==
+
+It leaves the star. After that it is gone from the other stars of the course. It is only there again when {{star|2|1}} is chosen, or as long as that star is missing. A tower stands in its place in the later stars.
+
+[[Category:Enemies]]

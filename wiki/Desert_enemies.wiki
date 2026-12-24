@@ -1,0 +1,33 @@
+'''Desert enemies''' live in [[Shifting Sand Land]], outside in the sand and inside the pyramid.
+
+== Stacked cactus ==
+
+{{picture|models/data/enemy/sanbo/sanbo_head/preview.png|The head of the cactus}}
+
+A tower of round prickly balls with a smiling face on top. It follows a player who is within 1000 units of its home and walks round him. Touching it costs 2 damage.
+
+* Every hit knocks out one ball, and the ones above fall down.
+* The lowest ball grows a new one below itself every 90 frames, until there are four above it. So be quick.
+* The tower is beaten when the head is hit. An egg, a thrown object or an explosion that hits the head brings a blue coin.
+* Yoshi can eat it ball by ball.
+* A giant player knocks it away.
+
+Four are in [[Shifting Sand Land]].
+
+== Whirlwind ==
+
+A whirlwind rises from the sand when a player comes nearer than 1500 units. It takes a second or two to grow, and then follows him for up to 900 frames. It does no damage. It carries the player up and round, and he can use that to get to high places. When it has gone, it waits until he is more than 2500 units away.
+
+There are three.
+
+== Others in the desert ==
+
+* '''[[Flying enemies|Klepto]]''' dives for the player's cap.
+* '''[[Flying enemies|Fly Guys]]''', three of them.
+* '''[[Whomps and Thwomps|Tox Boxes]]''' roll round in a maze.
+* '''[[Bob-ombs]]''', two, and '''[[Goombas]]''', three outside and nine in the pyramid.
+* '''[[Other enemies|Fire spitters]]''', two.
+* '''[[Traps and moving obstacles|Electric balls]]''', the grinning stone cubes and the rolling log are inside the pyramid.
+* '''[[Stone hands|Two stone hands]]''' guard the bottom of the pyramid.
+
+[[Category:Enemies]]

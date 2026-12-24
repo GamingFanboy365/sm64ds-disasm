@@ -1,0 +1,84 @@
+This page is about how the game reads buttons and touch. For the meaning of the controls see [[Controls and camera]], for the camera object [[Camera/Technical]].
+
+== From the console to the player ==
+
+# {{func|ExchangeInput}} reads the buttons and the touch screen into {{func|OwnPacket}}. It gives the packet to the other consoles, or to itself when nobody is connected. X and Y come from the ARM7.
+# {{func|UpdateKeys}} fills {{func|PlayerKeys}} for four players: buttons held, and buttons just pressed. Left with right and up with down cancel each other.
+# {{func|UpdateTouchState}} fills {{func|TouchState}}.
+# {{func|UpdatePlayerInputs}} turns this into {{func|PlayerInputs}}: actions and a stick. The player object reads only that.
+# {{func|UpdateCameraButtons}} adds touches on the camera arrows.
+
+Everything stays 0 during cutscenes and as long as the opening of a new file has not been seen. Cutscenes can press buttons for a player.
+
+== PlayerInputs ==
+
+<code>0x18</code> bytes for each player:
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+00</code>, <code>+02</code> || distance of the touch from the middle of the stick
+|-
+| <code>+04</code>, <code>+06</code> || actions held, actions just pressed
+|-
+| <code>+08</code> || how far the stick is pushed, <code>0x1000</code> is all the way
+|-
+| <code>+0a</code>, <code>+0c</code> || sideways and forwards part
+|-
+| <code>+0e</code> || angle
+|-
+| <code>+10</code>, <code>+11</code> || middle of the stick on the screen
+|-
+| <code>+14</code> || the touch is used as a stick
+|-
+| <code>+16</code> || controls: 0 Standard, 1 Touch, 2 Dual-Hand. From the save file
+|}
+
+Actions:
+
+{| class="wikitable"
+! Bit !! Action
+|-
+| <code>0x1</code> || attack, pick up, talk
+|-
+| <code>0x2</code> || jump
+|-
+| <code>0x4</code>, <code>0x8</code> || Select, Start
+|-
+| <code>0x100</code>, <code>0x200</code> || turn the camera
+|-
+| <code>0x400</code> || crouch
+|-
+| <code>0x800</code> || run
+|-
+| <code>0x4000</code> || camera behind the player
+|-
+| <code>0x8000</code> || next view
+|}
+
+Each kind of controls has a table that says which button gives which action.
+
+== The touch stick ==
+
+It works with all three kinds of controls. The first point of a touch becomes the middle. The distance from there gives the direction and the strength.
+
+* All the way is 36 dots, with Dual-Hand 48.
+* Less than 4 dots count as nothing.
+* If the stylus goes farther, the middle is dragged along.
+* {{func|LiftTouch}} ends the touch from the program. The next 5 frames are ignored then.
+
+With Standard the stick and the pad always mean full strength, and the run button makes the difference. With the other two the distance decides between standing, walking slowly and running.
+
+== Camera on the touch screen ==
+
+{{func|UpdateCameraButtons}} compares the place of a touch with fixed areas near the lower edge: arrows with Standard and Dual-Hand, a zoom button with Touch and Dual-Hand. The arrows need flag <code>0x1000</code> of the camera, which only the normal view sets.
+
+{{func|daPly_c__updateCameraMode}} counts the views at <code>+715</code> of the player: 0 normal, 1 farther away, 2 out of the eyes of the character. The last one needs a player who stands, walks or pushes a wall, and is no giant. It does not exist in the versus mode.
+
+== Combinations ==
+
+* '''L, R, Start and Select:''' back to the title, {{func|CheckSoftReset}}. {{func|UpdateKeys}} looks for it, so any of the players can do it.
+* '''A, B, X, Y, L and R''' while the logo is shown: asks whether to erase all save data, <code>dScBoot_c__execute</code>.
+* The crash screen has a sequence of its own, see [[Unused content/Technical]].
+
+[[Category:Technical]]

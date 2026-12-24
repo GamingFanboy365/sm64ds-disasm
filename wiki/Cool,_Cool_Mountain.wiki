@@ -1,0 +1,63 @@
+'''Cool, Cool Mountain''' is the fourth of the 15 [[Courses]]: a snowy mountain with a cabin on its top and another one at its foot. A long slide runs through the inside.
+
+{{picture|models/data/stage/snow_mt/snow_mt_all/preview.png|The mountain}}
+
+== Way in ==
+
+The painting is on the first floor of the [[Castle]], on the west side. The door to its room opens with three [[Power Stars]].
+
+== The place ==
+
+The course has two levels.
+
+* '''The mountain:''' you arrive on the top, next to the upper cabin. The foot is 7,000 units further down.
+* '''The slide:''' jump into the chimney of the upper cabin. The door at the end of the slide leads out of the lower cabin at the foot of the mountain. The way does not go back: the door of the lower cabin cannot be entered from outside.
+
+{{picture|models/data/stage/snow_slider/snow_slider_all/preview.png|The slide}}
+
+== Stars ==
+
+* '''{{star|4|1}}:''' only in act 1. Take the slide to its end. The star appears in front of the lower cabin when you step out of the door.
+* '''{{star|4|2}}:''' a penguin mother at the foot of the mountain has lost her child. The right one stands near the upper cabin. There is a second small penguin on the roof of the lower cabin, but it is not hers. She chases a player who picks the child up again after getting the star.
+* '''{{star|4|3}}:''' from act 2 on a big penguin waits at the start of the slide and wants to race. It gives the star if you are first at the end. It notices short cuts and gives nothing then. The more you are ahead, the faster it goes. With exactly 150 stars it is much fatter.
+* '''{{star|4|4}}:''' the eight red coins. The marker is on the ledge in the east, next to the blue switch.
+* '''{{star|4|5}}:''' in act 5 the big snowman in the west is only a head. His body stands at the top of the mountain. Talk to it, and it rolls down a path behind you. Go down ahead of it and be near the head first, and the two come together and the snowman gives the star. If not, the body rolls away and starts again. Once the star is found, the snowman stands there whole in the other acts.
+* '''{{star|4|6}}:''' the star is on a ledge in the crevasse on the north side.
+* '''{{star|4|7}}:''' a star switch on the platform in the south, next to the pink Bob-omb. The star appears for 13 seconds in the hole beside the lower cabin. The sheet of ice over the hole breaks only under [[Wario]]'s ground pound.
+
+== Red coins ==
+
+Two are frozen inside blocks of ice, one of them near the upper cabin. The others are on ledges in the north-west, the south-west and the south-east, in the tree in the south, and two at the foot in the east.
+
+== Blocks of ice ==
+
+There are four, three of them in a pile. Fire melts them. Two open flames burn close by. See [[Blocks and switches]].
+
+== Characters and enemies ==
+
+* '''Penguins:''' the mother, the two small ones and the racer.
+* '''Snowmen:''' small ones that come up out of the snow and throw snowballs. One hops along a path. One in the south stays hidden until a player has lost his cap, and then comes up with that cap on its head.
+* '''Spindrifts:''' five flowers that float after the player. Jump on one and you twirl up into the air.
+* '''Goombas with caps:''' one with [[Mario]]'s cap, one with [[Luigi]]'s and one with Wario's, all three at the foot in the east.
+* '''Owl:''' in a tree at the foot in the south, in every act.
+* '''Pink Bob-ombs:''' the one in the south opens the cannons in every act. In act 2 another one near the start talks about Mario's cap, and in act 4 one sits in the north-west.
+
+== Items ==
+
+* '''Caps:''' Luigi's cap lies in the west, Wario's cap in the south-west. In act 2 Mario's cap lies at the foot in the east.
+* '''Cannons:''' three, all on the south side.
+* '''Lift:''' a lift on a rope starts at the foot in the south.
+* '''Blue coins:''' two.
+* '''Spinning heart:''' at the foot in the north.
+* '''Koopa shell:''' in a breakable block near the big snowman.
+* '''Extra lives:''' in two blocks on the mountain and one on the slide, two that run down the slide, and one that comes when you climb a tree in the south-west.
+
+== Teleporter ==
+
+One pair joins a ledge near the top in the west with the foot of the mountain in the east.
+
+== Differences between releases ==
+
+The model of the mountain was changed a little after the first USA release. See [[Versions]].
+
+[[Category:Courses]]

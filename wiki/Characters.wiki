@@ -1,0 +1,69 @@
+The '''characters''' are the four heroes the player can be: [[Yoshi]], [[Mario]], [[Luigi]] and [[Wario]]. They share most of their [[Moves]]. They differ in speed, jumps, strength, swimming, and in what a [[Power Flower]] does to them.
+
+{{picture|models/ARCHIVE/arc0.narc/data/player/mario_model/with_mario_head_nocap.png|Mario without his cap. Heads and bodies are separate models.}}
+
+== Getting and changing them ==
+
+The game begins with Yoshi. The other three have to be freed in the castle. Each needs a key, which the boss of a level of its own leaves behind: Goomboss has Mario's, Big Boo has Luigi's and Chief Chilly has Wario's. See [[Boss battle levels]] and [[Doors and keys]].
+
+There are three ways to be somebody else:
+
+* '''Walk through the character's door''' in the castle. The player is that character from then on, with a cap of his own. Going through the same door again turns him back into Yoshi. Either way health is full afterwards.
+* '''Choose a cap when entering a course.''' Only Yoshi can, and only caps of freed characters are offered. The cap counts as borrowed, so a hit takes it off.
+* '''Take a cap inside a course.''' This works before the character is free, too. That cap is borrowed as well. See [[Caps]].
+
+== Comparison ==
+
+{| class="wikitable"
+! !! Mario !! Luigi !! Wario !! Yoshi
+|-
+| Running speed || 100% || 89% || 83% || 89%
+|-
+| Standing jump || 250 || 250 || 166 || 246
+|-
+| Running double jump || 542 || 524 || 342 || 513
+|-
+| Running triple jump || 897 || 874 || 574 || 704
+|-
+| Backflip || 560 || 851 || 560 || 560
+|-
+| Swimming speed || 100% || 150% || 65% || 90%
+|-
+| Turning in water || 100% || 120% || 70% || 120%
+|-
+| Speed while carrying || 17 || 12 || 30 || 17
+|-
+| Speed with something large || 4 || 2 || 24 || 4
+|-
+| Enemies fly away at || 150% || 150% || 400% || 80%
+|-
+| Is thrown back by hits || 150% || 150% || 80% || 200%
+|-
+| Attack || punches, kicks || punches, kicks || punches, kicks || tongue, eggs
+|-
+| Wall jump || yes || no || no || no
+|-
+| Breaks black blocks || no || no || yes || no
+|-
+| Cap to lose || yes || yes || yes || no
+|-
+| [[Power Flower]] || balloon || invisible || metal || fire
+|}
+
+* '''Heights''' are in units, worked out from the numbers in the program with the jump button held all the way. A standing character counts as 150 units tall.
+* '''Carrying speeds''' are the most units per frame. There are 30 frames in a second. Mario runs 36 units per frame, which is more than twice what he manages with something in his hands. Wario loses nothing.
+
+Their [[Health and lives|health]] is the same. So is the damage they take.
+
+== What each is good for ==
+
+* '''Yoshi''' eats enemies and throws eggs. He starts without a cap, so nobody can take one from him.
+* '''Mario''' is the fastest runner, jumps highest from a run, and is the only one who can jump from wall to wall or fly with the feather.
+* '''Luigi''' has the highest backflip, comes down slowly, swims fastest and can run over water for a moment.
+* '''Wario''' is slow and jumps low. He is the only one strong enough for black blocks, and he carries large things almost at a run.
+
+== In the versus mode ==
+
+The strength of the hits between players depends on who hits whom. See [[Versus mode]] and, for the numbers, [[Player/Technical]].
+
+[[Category:Characters and items]]

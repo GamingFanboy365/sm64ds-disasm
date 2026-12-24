@@ -1,0 +1,182 @@
+A '''cutscene''' is a script in the main program: a list of commands with a first and a last frame. There is no other scene for it. The script runs inside a level, and level, player and camera are the usual ones.
+
+== Running ==
+
+{{func|StartCutscene}} takes the address of a script. It refuses if one runs already. It sets bit <code>0x20000000</code> of {{func|HaltReasons}}, so that enemies and other actors stop, except in the ending. {{func|UpdateCutscene}} runs once per frame and executes all commands whose time it is. When no command is left, {{func|EndCutscene}} removes all actors that were made for it.
+
+{{func|NextCutsceneScript}} holds a script that shall begin with the next level.
+
+== Format ==
+
+{| class="wikitable"
+! Offset !! Size !! Meaning
+|-
+| <code>+0</code> || 1 || length of the command. 0 ends the script
+|-
+| <code>+1</code> || 1 || who
+|-
+| <code>+2</code> || 2 || first frame
+|-
+| <code>+4</code> || 2 || last frame, -1 for no end
+|-
+| <code>+6</code> || || for players, camera and actors the number of the command, then arguments; for the rest only arguments
+|}
+
+Places are three signed halfwords in whole units. Numbers are not aligned.
+
+{| class="wikitable"
+! Who !! Meaning
+|-
+| 0 to 3 || Mario, Luigi, Wario, Yoshi
+|-
+| 4 || camera
+|-
+| 5 to 17 || general commands, see below
+|-
+| 18 and more || cutscene actors of the class <code>daDemo_c</code>, created with their first command
+|}
+
+There can be 4 players and 16 actors at a time.
+
+== General commands ==
+
+{| class="wikitable"
+! Number !! Arguments !! What it does
+|-
+| 5 || || any button or touch goes to the title. Used at the end of the credits
+|-
+| 6 || address || goes on with another script, from its frame 0
+|-
+| 7 || sequence || level music
+|-
+| 8 || number || voice, sound set 1
+|-
+| 9 || number || sound of set 2
+|-
+| 10 || message || shows it from the first to the last frame
+|-
+| 11 || level, entrance, star, address || goes to a level and runs the script there
+|-
+| 12 || || fades to white, 14 frames
+|-
+| 13 || || fades back from white, 80 frames
+|-
+| 14 || || fades to black, 30 frames
+|-
+| 15 || || leaves only the sprites on the upper screen and fades back from black, 80 frames
+|-
+| 16 || || black, and the fader for this becomes the current one
+|-
+| 17 || || clears one variable
+|}
+
+Command 10 has an exception: message 13 becomes message 22 if neither Luigi nor Wario has been found.
+
+== Commands for players ==
+
+{{func|RunCutscenePlayerCommand}} creates the player if needed.
+
+{| class="wikitable"
+! Number !! Arguments !! What it does
+|-
+| 0 || place, angle || put there
+|-
+| 1 || place || walk there
+|-
+| 2 || || set flags for the scene
+|-
+| 3 || || sleep
+|-
+| 4 || number || voice
+|-
+| 5, 6 || number || sound of set 0 or 3
+|-
+| 7 || buttons || play as if they were pressed
+|-
+| 8 || || fly
+|-
+| 9 || angle || be knocked back
+|-
+| 10 || number || animation
+|-
+| 11 || angle || turn during the time of the command
+|-
+| 12 || || walk forward
+|-
+| 13 || || go away
+|}
+
+== Commands for the camera ==
+
+{{func|dCamera_c__runCutsceneCommand}} calls one of 39 functions.
+
+{| class="wikitable"
+! Number !! Arguments !! What it does
+|-
+| 0, 1, 2 || one or two places || set target, position or both
+|-
+| 3, 4 || angle, step || set the angle of view, or change it step by step
+|-
+| 5 || left, bottom, right, top || shrink the picture to this part of the screen
+|-
+| 6 || two addresses || move position and target along curves
+|-
+| 7, 8 || || follow the player who falls, keep before him
+|-
+| 9 to 12 || || follow the actor 19 in several ways. 12 is command 6 with the height of the actor
+|-
+| 13, 14 || height, step || height added by command 10
+|-
+| 15, 16 || place, factor for each axis || move target or position nearer in every frame
+|-
+| 17, 25, 26 || || angles after a star
+|-
+| 18, 19 || offset, factor || nearer to a point beside the player. 19 turns the offset with the player
+|-
+| 20 to 22 || distance, factor, angles || circle the player
+|-
+| 23 || angle, divisor || bring the angle of view nearer
+|-
+| 24 || three values || shake
+|-
+| 27 to 38 || none, or two places for 27 || fixed movements round the player
+|}
+
+== Commands for actors ==
+
+The number of the actor chooses its model. 46 is the lower screen of the [[Credits]], 47 the clouds that drift over the lower screen.
+
+{| class="wikitable"
+! Number !! What it does
+|-
+| 0, 1 || follow a path; circle
+|-
+| 2 to 4 || leave the view, slide or fade in before the camera
+|-
+| 5 to 8 || sink; spin and glow; glow; fall with a trail
+|-
+| 9 || clears a flag
+|-
+| 10, 11 || set speed and turns of a flight; fly to a point
+|-
+| 12, 13 || animation; how solid it looks
+|-
+| 14, 15 || place; go towards a place
+|-
+| 16 to 18 || sounds
+|-
+| 19 || go away
+|-
+| 20, 21 || create the lower screen of the credits, with the number of its part; move its stars
+|-
+| 22, 23 || create the clouds; next step
+|}
+
+== Scripts of the game ==
+
+* '''Opening:''' {{func|StartOpeningCutscene}}. Three scripts in a row with 400, 820 and 1250 frames, then level 1 with Yoshi. It runs when a file is new.
+* '''After a star:''' {{func|StartCutsceneByNumber}} chooses from a table of six, two of which are the same. {{func|GetStarCutscene}} gives the number: four bits per star from a word of the level (kind 14 in [[Level files]]). Without such a word it is 4 for all.
+* '''Ending:''' starts when the player takes off after the last fight. A row of 14 scripts, all but the first two in level 1. {{func|GameMode}} is 2.
+* '''Credits:''' 20 scripts of 204 frames, one level each, and a last one. The end sets two bits in the save data, <code>0x204</code> at <code>+4</code>.
+
+[[Category:Technical]]

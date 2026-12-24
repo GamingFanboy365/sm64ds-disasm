@@ -1,0 +1,82 @@
+'''Blocks and switches''' are solid objects with a collision map of their own. Attacks do not reach them through cylinders but through virtual functions, as described on [[Player/Technical]].
+
+== Virtual functions ==
+
+{| class="wikitable"
+! Offset !! Called when
+|-
+| <code>+54</code> || a player lands on it with a ground pound
+|-
+| <code>+58</code> || a thrown object or an explosion hits it
+|-
+| <code>+5c</code>, <code>+60</code> || a player punches or kicks it, see {{func|PunchActorInFront}} and {{func|KickActorInFront}}
+|-
+| <code>+64</code> || a player pushes it
+|-
+| <code>+6c</code> || a giant touches it, see {{func|RunOverTouchedActor}}
+|-
+| <code>+70</code> || a player hits it from below, see {{func|HitCeilingActor}}
+|-
+| <code>+7c</code> || it breaks apart. Most of the others end here
+|}
+
+== Breakable blocks ==
+
+{| class="wikitable"
+! Object type !! Block !! Condition
+|-
+| <code>BLOCK_L</code> || bricks || Punch: not Yoshi, who has none anyway. Kick and ground pound: any character but 3
+|-
+| <code>DP_BLOCK_L</code> || bricks, 1.5 times as large, no coins || the same
+|-
+| <code>SW_BLOCK_L</code> || bricks that exist while a level switch is set, no coins || the same
+|-
+| <code>BLOCK_LL</code> || black || character 2, or a giant. The parameter may name a star
+|-
+| <code>ICE_BLOCK_LL</code> || ice, class <code>daObjIceBlock_c</code> || a hit with bit 0x40000 starts 30 frames of melting. {{func|daObjIceBlock_c__releaseStar}}
+|-
+| <code>BLOCK_S</code> || crate, class <code>daObjBlockS_c</code> || any kick or ground pound, walls when thrown, water
+|-
+| <code>BATTA_BLOCK</code> || hopping crate || a giant. Everyone else bounces on it, see {{func|daPly_c__startBounceOnBlock}}
+|-
+| <code>PUSHBLOCK</code> || heavy block || a giant. Pushed with 4 units per frame, 8 by character 2
+|}
+
+* What is in a brick block is a second object next to it. {{func|daObjBlockL_c__freeContent}} looks for it when the block breaks. The tags <code>BLK_OKINOKO_TAG</code>, <code>BLK_SKINOKO_TAG</code>, <code>BLK_GNSHELL_TAG</code> and <code>BLK_SLVSTAR_TAG</code> pick a function from {{func|BlockItemMakers}}: extra life, mega mushroom, shell, silver star. A tag belongs to the block within 50 units.
+* The crate has its states in <code>daObjBlockS_c</code>: waiting, carried, thrown, spat out, put down, eaten and gone. {{func|daObjBlockS_c__checkHits}} lets it burn for 60 frames. {{func|daObjBlockS_c__reset}} brings it back when the player is more than 2000 units away. {{func|daObjBlockS_c__isCrushed}} breaks it under some moving objects.
+
+== "?" and "!" blocks ==
+
+<code>HATENA_BLOCK</code>, <code>ITEM_BLOCK</code>, <code>VS_ITEM_BLOCK</code> and the three <code>CAP_BLOCK</code> types share the class <code>daObjHatenaBlock_c</code> in overlay 102.
+
+* A <code>HATENA_BLOCK</code> is solid only once bit 31 of <code>SaveData+4</code> is set. The switch of level 31 sets it.
+* The low byte of the parameter is the kind of content: 0 coins, 1 star, 2 extra life, 3 shell, 4 mega mushroom, 5 feather, 6 flower, 7 bob-omb. The next byte is the number of coins or of the star.
+* {{func|blockContents}} has a function for each kind and character. That is how kind 5 becomes a flower for everybody but Mario, and kind 7 a bob-omb only for him.
+* While the player's own cap is lost, a <code>HATENA_BLOCK</code> always calls {{func|daObjHatenaBlock_c__dropBombhei}}, except in level 31.
+* {{func|daObjHatenaBlock_c__stateOpen}} squashes the block for 7 frames and then gives the content. {{func|daObjHatenaBlock_c__stateEmpty}} waits 300 frames, and until the player is more than 100 units away. Coins, stars and extra lives do not come back.
+* {{func|daObjHatenaBlock_c__isUnderWater}} keeps it from being opened.
+
+Outside the test level, <code>ITEM_BLOCK</code> only has kinds 0 to 3 and <code>HATENA_BLOCK</code> only 5 to 7. {{func|vsBlockContents}} is the list for the versus levels.
+
+== Switches ==
+
+A pressed switch sets one of the level switches, which other objects ask with {{func|IsLevelSwitchSet}}.
+
+* '''<code>HANSWITCH</code> and <code>STAR_SWITCH</code>''' are <code>daObjSwitch_c</code>. {{func|daObjSwitch_c__stepOn}} counts 5 frames of a player within 152 units. In water the player has to be metal or a giant. The time is the second byte of the parameter times 10 frames. 0 and 0xff mean 400 frames. {{func|daObjSwitch_c__countDown}} ticks faster in the last 45.
+* In a <code>HANSWITCH</code>, bits 0 and 1 of the parameter are the kind: 0 stays down, 1 is down while somebody stands on it, 2 has a time. Bits 3 to 6 are the level switch. In a <code>STAR_SWITCH</code> the low byte is the star, see {{func|daObjSwitch_c__findStar}}.
+* '''<code>BC_SWITCH</code>''' makes blue coins appear. {{func|daObjBC_Switch_c__stepOn}} asks {{func|daPly_c__isGroundPounding}}. The time is again the second byte times 10, or 250 frames. It ends early if all coins have been taken.
+* '''The "?" switch''' is <code>daObjHatenaSwitch_c</code>. {{func|OnLandedOnHatenaSwitch}} calls {{func|daObjHatenaSwitch_c__stepOn}}. A crate can press it too.
+
+== Posts and signs ==
+
+* '''<code>PILE</code>''' takes three hits, <code>+31e</code>. {{func|daObjPile_c__driveIn}} lowers it by 60 units for each. Character 2 and giants need one. The five coins also come after three turns around it within 400 units.
+* '''<code>TATEFUDA</code>''' has the states standing, talking, held, thrown and dropped. {{func|daObjTatefuda_c__checkReader}} looks for a player in front of it, {{func|daObjTatefuda_c__checkHits}} lets character 2 pull it out. {{func|daObjTatefuda_c__putBack}} brings it back at a distance of more than 2000 units.
+
+== In other releases ==
+
+* Before revision 1, a <code>HATENA_BLOCK</code> with a star was ticked off as soon as the star came out.
+* The Korean release has a kind 8 for <code>ITEM_BLOCK</code>, an extra life for every hit, and one such block in front of the castle.
+
+See [[Versions/Technical]].
+
+[[Category:Technical]]

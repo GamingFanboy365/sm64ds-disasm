@@ -1,0 +1,59 @@
+The '''castle''' consists of seven levels that belong to course 29.
+
+{| class="wikitable"
+! Level !! Part !! Overlay of its objects
+|-
+| 1 || grounds || 9
+|-
+| 2 || first floor || 10
+|-
+| 3 || courtyard || 11
+|-
+| 4 || basement || 12
+|-
+| 5 || second and third floor || 13
+|-
+| 50 || playroom || 58
+|-
+| 51 || grounds for the versus mode ||
+|}
+
+{{func|CourseOfLevel}} gives the course. Because it is 29, stars count for the castle itself, a star does not end the visit ({{func|IsInSmallCourse}}), and stars already collected are removed instead of being shown transparent.
+
+== Ways into the levels ==
+
+Most ways are exits from the [[Level files|level data]]. Paintings are <code>PICTURE_GATE</code>, class <code>daPicGate_c</code>, and are only the picture; the exit is a box behind it. Bits 8 to 12 of its parameter are the picture, bits 13 and 14 the type. Three ways are made by the program:
+
+* '''Level 12:''' <code>TERESA</code> of kind 5 lets a basket fall. The basket, <code>T_BASKET</code>, calls {{func|daPly_c__enterBasket}} when a player stands in it, and {{func|daPly_c__shrinkIntoBasket}} goes to the level with {{func|GoToLevelC}}. The way back is entrance 0 of level 3. If the level was entered there, <code>daTrs_c</code> puts the basket on the ground at once and goes away.
+* '''Level 31:''' {{func|daPly_c__checkSunlight}}, called while the player looks around. It wants surface effect 13, 14 stars and a look upwards. The way back is entrance 14 of level 2. {{func|daObjC1Hikari_c__create}} removes the light with fewer stars or when bit 31 of <code>SaveData+4</code> is set. The function for the player does not test that bit.
+* '''Level 35:''' the exit is a normal one, but the floor over it is <code>C1_TRAP</code>. {{func|daObjC1_Trap_c__steppedOn}} opens it.
+
+== Things that change ==
+
+{| class="wikitable"
+! What !! Set by !! Effect
+|-
+| <code>SaveData+8</code> bit 18 || {{func|daPicGate_c__executeMirror}}, star 1 of level 18 || when the level is loaded again, picture 7 is created 2050 units aside
+|-
+| <code>SaveData+8</code> bit 19 || {{func|daObjC0_Switch_c__onGroundPound}}, both pillars down || {{func|daObjC0Water_c__execute}} lowers the water by 5 units per frame; moat 700 lower, two <code>MC_METALNET</code> gone
+|-
+| 150 stars || {{func|CountStars}} || third <code>MC_METALNET</code>, over the cannon, gone
+|}
+
+== Clock ==
+
+<code>CLOCK_LONG</code> and <code>CLOCK_SHORT</code> share the class <code>daObjClock_c</code>. The long one turns by 384 angle units per frame, the short one by 32. When a level has been chosen, {{func|daObjClock_c__execute}} of the long one writes 0 to 3 to {{func|ClockHandPosition}}, by the quarter it points to. The numbers are 3 at the top and then 0, 2, 1 clockwise.
+
+== Mirror ==
+
+The mirror is the plane x = 4230 in area 3 of level 5. The collision there has behaviour 17 (11 in hexadecimal). A vanished player ignores it: {{func|daPly_c__updateCollision}} calls {{func|dBgCh_Actr__ignoreKind11}}. {{func|daPly_c__drawMirrorImage}} and {{func|daMip_c__drawMirrorImage}} draw their models a second time. The reflections of the pictures are separate <code>PICTURE_GATE</code> objects of type 3, or in one case of type 0 with another picture (16 instead of 15). That one is the way to level 48.
+
+== Endless stairs ==
+
+{{func|daPly_c__loopEndlessStairs}} runs on surface effect 18. With fewer than 80 stars, or for any character but 0, it moves the player back down. The gate for 80 stars makes the same check, so nobody reaches the stairs for whom they are endless. <code>MUGEN_BGM</code> plays the endless music under the same condition.
+
+== Objects on the first floor ==
+
+{{objects|2}}
+
+[[Category:Technical]]

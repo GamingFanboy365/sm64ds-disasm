@@ -1,0 +1,173 @@
+The '''player''' is the class <code>daPly_c</code>, object type <code>PLAYER</code>, in overlay 2. All four characters are the same object. Its current character is at <code>+008</code>, the character the player is at home at <code>+6d9</code>: 0 Mario, 1 Luigi, 2 Wario, 3 Yoshi. For what this means in play see [[Characters]] and [[Moves]].
+
+Values: 0x1000 is 1.0 for speeds and places, 0x100 is one segment of health, 0x10000 is a full turn. The game runs 30 frames per second, and timers count once per frame.
+
+== Fields ==
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+2d4</code> || cylinder of the body, radius 40, height 150, less when crouching, three times as large as a giant
+|-
+| <code>+314</code> || cylinder of the attack, only in use while something hits
+|-
+| <code>+354</code>, <code>+358</code> || shell ridden, object carried
+|-
+| <code>+360</code> || object in the mouth
+|-
+| <code>+370</code>, <code>+374</code>, <code>+378</code> || state, previous state, state asked for
+|-
+| <code>+380</code> || collision with the level
+|-
+| <code>+588</code> || eggs
+|-
+| <code>+674</code> || damage of the last hit
+|-
+| <code>+684</code> || highest point of the present fall
+|-
+| <code>+68c</code> || depth in quicksand
+|-
+| <code>+6a0</code> || frames during which nothing hurts
+|-
+| <code>+6ae</code>, <code>+6be</code>, <code>+6c0</code>, <code>+6c2</code> || frames left of metal, invisible or wings; of fire; of the balloon; as a giant
+|-
+| <code>+6c6</code> || frames something has been in the mouth
+|-
+| <code>+6de</code>, <code>+6e3</code> || in the air, step of the state
+|-
+| <code>+6f8</code>, <code>+6f9</code>, <code>+6fb</code>, <code>+6fd</code>, <code>+6ff</code>, <code>+703</code> || fire, metal, invisible, balloon, wings, giant
+|-
+| <code>+708</code>, <code>+709</code> || cannot be touched; the same and not under control
+|}
+
+== States ==
+
+A state is a set of three member functions: enter, run and leave. {{func|daPly_c__setState}} calls the leaving one of the old state and the entering one of the new. It does nothing if leaving is refused, or during an event unless the new state is walking, swimming or walking under water. Walking with something in the hands becomes the carrying state. {{func|daPly_c__isState}} and {{func|daPly_c__wasState}} compare the present and the previous state.
+
+* '''Ground:''' {{func|PlayerStateIdle}}, {{func|PlayerStateWalk}}, {{func|PlayerStateTurnAround}}, {{func|PlayerStateCrouch}}, {{func|PlayerStateCrawl}}, {{func|PlayerStateLand}}, {{func|PlayerStatePushWall}}
+* '''Jumps:''' {{func|PlayerStateJump}}, {{func|PlayerStateSideJump}}, {{func|PlayerStateBackflip}}, {{func|PlayerStateLongJump}}, {{func|PlayerStateWallJump}}, {{func|PlayerStateFall}}, {{func|PlayerStateTwirl}}, {{func|PlayerStateFly}}, {{func|PlayerStateBalloon}}
+* '''Attacks:''' {{func|PlayerStatePunch}}, {{func|PlayerStateDive}}, {{func|PlayerStateGroundPound}}, {{func|PlayerStateCrouchKick}}, {{func|PlayerStateSlideKick}}, {{func|PlayerStateTongue}}
+* '''Water:''' {{func|PlayerStateSwim}}, {{func|PlayerStateJumpOutOfWater}}, {{func|PlayerStateWalkUnderWater}}, {{func|PlayerStateJumpUnderWater}}
+* '''Holding on:''' {{func|PlayerStateHangOnLedge}}, {{func|PlayerStateHangFromCeiling}}, {{func|PlayerStateClimbPole}}, {{func|PlayerStateHangOnBird}}
+* '''Hands:''' {{func|PlayerStateCarry}}, {{func|PlayerStateHoldLarge}}, {{func|PlayerStateThrow}}, {{func|PlayerStateSwingBowser}}, {{func|PlayerStateSwingPlayer}}
+* '''Trouble:''' {{func|PlayerStateKnockedBack}}, {{func|PlayerStateShocked}}, {{func|PlayerStateOnFire}}, {{func|PlayerStateBurntByLava}}, {{func|PlayerStateSquashed}}, {{func|PlayerStateBlownAway}}, {{func|PlayerStateDying}}
+* '''Everything scripted:''' {{func|PlayerStateEvent}}
+
+{{func|PlayerStateFreeMove}} lets the player fly around freely with the buttons. Nothing sets it. See [[Unused content/Technical]].
+
+== What depends on the character ==
+
+Small tables in overlay 2 have one entry per character. These are their readers. The order is Mario, Luigi, Wario, Yoshi.
+
+{| class="wikitable"
+! Reader !! Values !! Used for
+|-
+| {{func|daPly_c__scaleSpeed}} || 0.9, 0.8, 0.75, 0.8 || every speed on the ground. Full speed is 40 times this, and most limits, such as those for the dive or a skid, are scaled too
+|-
+| {{func|daPly_c__setJumpSpeed}} || 1.0, 1.0, 0.82, 0.9 || upward speed of the three normal jumps
+|-
+| {{func|daPly_c__scaleSwimSpeed}} || 1.0, 1.5, 0.65, 0.9 || strokes (16), kicking (12), a shell in the hands (30)
+|-
+| {{func|daPly_c__steerSwimTurn}} || 1.0, 1.2, 0.7, 1.2 || turning in water
+|-
+| {{func|daPly_c__getFloatSpeed}} || 1.0, 0.8, 1.5, 0.7 || drifting up or down in water
+|-
+| {{func|daPly_c__carry}} || 17, 12, 30, 17 || speed with something in the hands
+|-
+| {{func|daPly_c__holdLarge}} || 4, 2, 24, 4 || speed with something large
+|-
+| {{func|daPly_c__hurt}} || 150, 150, 80, 200 || percent of the speed at which a hit throws the player back
+|-
+| {{func|dEnemyBase_c__setThrowSpeed}} || 150, 150, 400, 80 || percent of the speed at which a hit throws an enemy away
+|-
+| {{func|daPly_c__checkHitByPlayer}} || see below || hits between players
+|}
+
+Other differences are plain comparisons in the code:
+
+* {{func|daPly_c__hitWallInAir}} gives only Mario {{func|PlayerStateAgainstWall}}, from which the wall jump starts. All others bounce back at speed 18.
+* {{func|daPly_c__scaleAirControl}}, {{func|daPly_c__flutterAsLuigi}}, {{func|daPly_c__runOverWater}} and {{func|daPly_c__runOverQuicksand}} are for Luigi. The last two set a timer of 60 or 30 frames.
+* {{func|daPly_c__flutterAsYoshi}} is for Yoshi. {{func|PlayerAirControls}} has the function to call for each character.
+* {{func|daPly_c__attack}} sends Yoshi to the tongue, unless he is a giant.
+* {{func|daPly_c__checkSwing}} is for Wario with another player in his hands. He has to turn round and round within a time limit.
+* {{func|daPly_c__shakeOnLanding}} shakes the ground when Wario falls 400 units or more.
+* Attack cylinders are larger for Wario, for example radius 90 and not 60 for the punch.
+
+{{func|daPly_c__enterWallJump}} has a value of its own for Wario, although he never gets there.
+
+== Jumping and falling ==
+
+The upward speed of a normal jump starts at 42, 52 or 69 and gets a quarter of the forward speed on top. The third needs a forward speed of more than 20 times the scale of the character. A giant gets 1.25 times the speed and only the first jump, see {{func|daPly_c__checkMegaJump}}.
+
+{{func|daPly_c__controlJump}} chooses the gravity in each frame. On the way up it is 8, and 3.25 while the jump button is held. On the way down it is 4 up to a speed of 75. Luigi falls with 1 if the button is held, Mario with wings with 2 up to 37.5.
+
+{{func|daPly_c__checkFallDamage}} compares the height with <code>+684</code>. More than 1150 units cost 0x200 of health, more than 3000 cost 0x400. {{func|daPly_c__checkStuckInGround}} comes first. In levels 10, 16, 19 and 34 it lets the player get stuck from 1000 units on, unless the floor is too steep, is part of an object or is of effect 1 or 14.
+
+== Attacks ==
+
+{{func|daPly_c__placeAttack}} puts the attack cylinder in place with a kind of hit. The object that is hit finds the kind in its own cylinder.
+
+{| class="wikitable"
+! Bit !! Kind
+|-
+| 0x10 || touched by a giant. Set in every attack of a giant
+|-
+| 0x20 || ground pound
+|-
+| 0x40, 0x80 || punch, kick
+|-
+| 0x100, 0x200 || crouch kick, slide kick
+|-
+| 0x400 || dive or sliding on the belly
+|-
+| 0x1000 || wants to pick up
+|-
+| 0x8000 || tongue
+|-
+| 0x40000 || fire
+|}
+
+Blocks and other solid objects are not hit by the cylinder. {{func|daPly_c__updateAttack}} calls {{func|PunchActorInFront}} or {{func|KickActorInFront}}, which look for one along a line and call its virtual function for punches or kicks. Ground pounds, thrown objects and hits from below work the same way.
+
+{{func|daPly_c__attack}} chooses between punch and dive. The dive needs a speed of 32 times the scale, or a side jump or triple jump, and the jump button must not be held.
+
+== Hits taken ==
+
+* {{func|daPly_c__canBeHurt}} says no while <code>+6a0</code> runs, as a giant, invisible, while changing the character, and with <code>+708</code> or <code>+709</code> set.
+* {{func|daPly_c__hurt}} takes the place the hit came from, the damage, the speed and three flags, and starts the knock-back. For a metal player the damage becomes 0.
+* {{func|daPly_c__loseCap}} makes a borrowed cap fly off, if the damage was not 0.
+* {{func|daPly_c__takeDamage}} subtracts health. The damage is half as much again while the player's own cap is lost, except with wings. In a versus game nothing is subtracted. It returns 1 when no health is left. All other losses, by falls, gas, lava and lack of air, go through it too.
+* {{func|daPly_c__knockedBack}} sets <code>+6a0</code> to 36 frames once the player is up again.
+* Lava ({{func|daPly_c__burnByLava}}) does not ask {{func|daPly_c__canBeHurt}}. It spares only a metal player, one riding a shell and one bouncing on a hopping crate.
+
+{{func|daPly_c__checkHitByPlayer}} multiplies a speed of 8 by a value for the attacker and the one who is hit. Mario and Luigi hit each other with 1.5, Wario with 0.8 and Yoshi with 2.0. Wario hits all with 4.0, Yoshi all with 0.8. A metal player is only moved with 0.65.
+
+== Air, gas and quicksand ==
+
+* {{func|daPly_c__updateAir}}: under water 0x100 every 240 frames. In levels 19, 20 and 48 every 80 frames, even at the surface. Elsewhere the surface gives back 0x100 every 15 frames.
+* {{func|daPly_c__breatheGas}}: 0x100 at once, then every 64 frames, only while on the ground.
+* {{func|daPly_c__sinkInQuicksand}}: effects 6 to 9 of a surface. 6 goes 10 units deep, 7 goes 60, 8 kills at 160 and 9 at once. The depth grows by 0.25 per frame, or 0.5 when standing. For a metal player effect 1, lava, counts as 8.
+
+== Changing the character ==
+
+{{func|daPly_c__changeCharacter}} notes the old character in <code>+6dc</code> and the new one in <code>+6dd</code>, ends all powers and drops what is held. {{func|daPly_c__updateCharacterChange}} does the rest over some frames. {{func|daPly_c__changeCharacterForGood}} also sets <code>+6d9</code> and the byte <code>+41</code> of the save file, and fills health. The doors of the characters in the castle call it.
+
+{{func|dScStarSel_c__chooseCharacter}} offers caps on the star selection only if that byte says Yoshi. The caps offered are those with their bit in the save file, see {{func|IsCharacterUnlocked}}.
+
+== Tongue and eggs ==
+
+* {{func|daPly_c__aimTongue}} takes the nearest object within 350 units and 0x238e to either side.
+* What is caught says what it is through a virtual function. The answer decides: swallow without an egg (1), let go after biting (2), take in at once (4), swallow and breathe fire (5), make an egg (6), only hold (7).
+* {{func|daPly_c__checkMouth}} acts when <code>+6c6</code> has counted 90 frames.
+* {{func|daPly_c__addEgg}} allows five eggs. {{func|daPly_c__setEggContent}} notes what is inside: bits 2 to 5 are the number of coins, bit 6 a blue coin, bit 7 a silver star.
+* {{func|daYegg_c__findTarget}} looks 2000 units far, 4000 for a rolling egg, and remembers up to five targets.
+
+== Carrying ==
+
+{{func|daPly_c__tryPickUp}} is called by the object when it feels the pick-up attack. The object needs flag 0x80 in its <code>+0b0</code>. The player has to be punching, but not in the kick, or swimming. {{func|daPly_c__pickUp}} puts it into <code>+358</code>. {{func|daPly_c__throwCarried}}, {{func|daPly_c__putDownCarried}} and {{func|daPly_c__letFlyCarried}} let go of it.
+
+== In other releases ==
+
+The European release and those based on it always throw what is held when the attack button is pressed. For this and other changes see [[Versions/Technical]].
+
+[[Category:Technical]]

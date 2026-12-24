@@ -1,0 +1,107 @@
+The '''courses''' are the 15 large levels behind the paintings and other ways in of the [[Castle]]. Each of them has seven stars with names, and one more for 100 coins. That makes 120 of the 150 [[Power Stars]].
+
+== The 15 courses ==
+
+{| class="wikitable"
+! No. !! Course !! Parts !! Way in !! Stars needed
+|-
+| 1 || [[Bob-omb Battlefield]] || 1 || first floor, west side || none
+|-
+| 2 || [[Whomp's Fortress]] || 1 || first floor, straight ahead || 1
+|-
+| 3 || [[Jolly Roger Bay]] || bay, inside of the ship || first floor, east side || 3
+|-
+| 4 || [[Cool, Cool Mountain]] || mountain, slide || first floor, west side || 3
+|-
+| 5 || [[Big Boo's Haunt]] || 1 || a Boo in the courtyard carries it || 15
+|-
+| 6 || [[Hazy Maze Cave]] || 1 || basement, a pool || none
+|-
+| 7 || [[Lethal Lava Land]] || sea of lava, volcano || basement, north end || none
+|-
+| 8 || [[Shifting Sand Land]] || desert, pyramid || basement, behind a plain door || none
+|-
+| 9 || [[Dire, Dire Docks]] || 1 || basement, behind a star gate || 30
+|-
+| 10 || [[Snowman's Land]] || snowfield, igloo || second floor || none
+|-
+| 11 || [[Wet-Dry World]] || 1 || second floor || none
+|-
+| 12 || [[Tall, Tall Mountain]] || mountain, slide || second floor || none
+|-
+| 13 || [[Tiny-Huge Island]] || huge island, tiny island, cave || second floor, two paintings || none
+|-
+| 14 || [[Tick Tock Clock]] || 1 || upper part of the second floor, the clock || 50
+|-
+| 15 || [[Rainbow Ride]] || 1 || upper part of the second floor, a hole || 50
+|}
+
+The basement and the second floor also need a key each. See [[Doors and keys]].
+
+{{picture|models/data/stage/rainbow_cruise/rainbow_cruise_all/preview.png|Rainbow Ride, the last course}}
+
+== Choosing a star ==
+
+Before a course begins, the game asks which star you want to go for. You can choose every star you already have, and the first one that is missing. The others that are missing are locked.
+
+The choice matters. It decides which '''act''' of the course you visit, from 1 to 7. Some things are only there in certain acts, for example a boss, a race, silver stars, an owl or a talking Bob-omb. Everything else is the same in all acts.
+
+You can take any star you find, not only the one you chose. Then the visit ends. Only the star for 100 coins lets you go on.
+
+A few things do not follow the act but what you have collected before. The ship in [[Jolly Roger Bay]] floats when you have its first star and do not play for it again. The submarine in [[Dire, Dire Docks]] leaves when you have Bowser's second key.
+
+== What most courses have ==
+
+* '''Eight red coins:''' in every course. The eighth makes a star appear at a marker. You can see the marker from the start, it is the outline of a star.
+* '''Five silver stars:''' in six courses, always in one act only. The star grows in a glass ball. You find them in {{star|1|3}}, {{star|7|7}}, {{star|8|6}}, {{star|10|5}}, {{star|11|7}} and {{star|14|7}}.
+* '''A star switch:''' in ten courses. The star is only there for a short time, see below.
+* '''A star for 100 coins:''' in every course, once per visit.
+* '''Caps:''' Goombas and other enemies wear caps, and more caps lie around. A Goomba never wears the cap of the character you play. See [[Caps]].
+* '''Cannons:''' in ten courses. A pink Bob-omb opens them.
+
+== Star switches ==
+
+{| class="wikitable"
+! Course !! Star !! Time in seconds
+|-
+| [[Whomp's Fortress]] || {{star|2|7}} || 30
+|-
+| [[Jolly Roger Bay]] || {{star|3|6}} || 7.7
+|-
+| [[Cool, Cool Mountain]] || {{star|4|7}} || 13.3
+|-
+| [[Big Boo's Haunt]] || {{star|5|7}} || 10.7
+|-
+| [[Hazy Maze Cave]] || {{star|6|7}} || 15
+|-
+| [[Shifting Sand Land]] || {{star|8|5}} || 25
+|-
+| [[Dire, Dire Docks]] || {{star|9|5}} || 6.7
+|-
+| [[Tiny-Huge Island]] || {{star|13|7}} || 20
+|-
+| [[Tick Tock Clock]] || {{star|14|2}} || 10
+|-
+| [[Rainbow Ride]] || {{star|15|7}} || 28
+|}
+
+== Stars that need one character ==
+
+Some stars are closed off so that only one character gets to them.
+
+* '''Only an invisible [[Luigi]]''' can pass the bars or secret walls around {{star|3|6}}, {{star|5|6}}, {{star|9|6}}, {{star|10|6}}, {{star|11|6}} and {{star|14|1}}.
+* '''Only [[Wario]]''' or a giant can break the black block or the rock in front of {{star|5|7}}, {{star|6|1}}, {{star|6|7}}, {{star|8|5}}, {{star|9|5}} and {{star|12|7}}. The sheet of ice at {{star|4|7}} breaks only under Wario's ground pound.
+* '''Metal Wario''' or a giant is needed for the switch under water at {{star|6|3}}, and metal Wario for the jet of water at {{star|3|7}}.
+* '''Only [[Mario]]''' is accepted for the races against Koopa the Quick, {{star|1|2}} and {{star|13|3}}.
+
+You can change the character inside a course by putting on another cap. See [[Caps]].
+
+== How to read these pages ==
+
+* Heights and distances are given in the units of the game.
+* On the maps north is at the top. The words north, south, east and west on these pages mean the same.
+* Everything is said about the USA release, unless a page says otherwise. For the others see [[Versions]].
+
+The levels behind these pages are described on [[Courses/Technical]].
+
+[[Category:Courses]]

@@ -1,0 +1,39 @@
+The game has several '''random number''' generators. They are simple: the next number is always computed from the last one, so the same start gives the same row.
+
+== The common one ==
+
+{{func|NextRandom}} works on one word, the seed:
+
+* seed = seed * <code>0x19660d</code> + <code>0x3c6ef35f</code>
+
+The new seed is the random number. There are several seeds, each with its own row. {{func|SetRandomSeed}} sets one.
+
+{| class="wikitable"
+! Seed !! Start !! Used by
+|-
+| <code>02096750</code> || 1 at power on, a new one at the end of loading each level || actors in levels, for example coins and enemies. A part of the minigames too
+|-
+| <code>020955b8</code> || 1234 at power on, never set again || all minigames and their menu
+|-
+| <code>ov002:02103780</code> || 1234 when overlay 2 is loaded || six functions of the player, for example the choice of a jump voice
+|-
+| in <code>dScMgCoin_c</code> and <code>daFish_c</code> || 1 || only this object
+|}
+
+== The seed of a level ==
+
+At the end of <code>dScStage_c__create</code> the seed becomes the value of {{func|GetExchangeFrame}}. This is the number of times {{func|ExchangeInput}} has run, about the number of frames since the exchange began. So a level is different each time.
+
+In a [[Versus mode|versus game]] this number is equal on all consoles. They do not send each other what enemies do. Each computes it, and the same seed gives the same result. See [[Wireless play/Technical]].
+
+== The seed of the minigames ==
+
+{{func|InitSoundModeAndRandom}} sets it to 1234. Nothing in the code sets it to anything that changes, such as the time. After switching on, the row of numbers is therefore always the same. What the player sees still differs, because it depends on how many numbers were used before.
+
+== The library one ==
+
+{{func|RandomInteger}} comes with the C library and gives 0 to <code>0x7fff</code>. Only the title screen uses it, for the movements of the picture that nobody touches. {{func|InitTitleScreen}} sets its start to a fixed value with {{func|SeedRandom}}.
+
+The ARM7 has a further one for sequences, {{func|wram7:037fb700}}.
+
+[[Category:Technical]]

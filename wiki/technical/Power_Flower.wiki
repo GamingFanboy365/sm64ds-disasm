@@ -1,0 +1,57 @@
+The '''Power Flower''' is an object of type <code>POWER_UP_ITEM</code>, class <code>daObjPowerUpItem_c</code> in overlay 2. The powers themselves belong to <code>daPly_c</code>, see [[Player/Technical]].
+
+== The flower ==
+
+* It has three states in {{func|PowerUpItemStates}}: wait, fall and bounce, one after the other for a flower that comes out of a block.
+* The byte <code>+3ca</code> holds the 180 frames it stays. In releases before revision 1 the time goes on while the flower hangs on Yoshi's tongue.
+* It removes itself while the player's own cap is lost.
+* The four placed ones in level 5 have the parameter 0xffff. They exist only for Luigi, and they are not used up.
+
+{{func|daObjPowerUpItem_c__checkTaken}} calls a different function for each character. Yoshi must not have <code>MONKEY_STAR</code>, a monkey, in his mouth. With parameter 1 Mario would get wings, but nothing makes such a flower. See [[Unused content/Technical]].
+
+== The powers ==
+
+{| class="wikitable"
+! Power !! Start !! Field !! Time in frames
+|-
+| Balloon || {{func|daPly_c__startBalloon}} || <code>+6fd</code> || 600 in <code>+6c0</code>
+|-
+| Invisible || {{func|daPly_c__startVanish}} || <code>+6fb</code> || 600 in <code>+6ae</code>
+|-
+| Metal || {{func|daPly_c__startMetal}} || <code>+6f9</code> || 600 in <code>+6ae</code>
+|-
+| Fire || {{func|daPly_c__startFire}} || <code>+6f8</code> || 600 in <code>+6be</code>
+|-
+| Wings || {{func|daPly_c__startWings}} || <code>+6ff</code> || 1800 in <code>+6ae</code>
+|-
+| Giant || {{func|daPly_c__startMega}} || <code>+703</code> || 600 in <code>+6c2</code>
+|}
+
+All but the wings begin with {{func|daPly_c__endAllPowers}}. The wings only end the giant. {{func|daPly_c__startExplanation}} shows the message about a power once in a save file, with a bit for each in <code>SaveData+8</code>.
+
+=== Balloon ===
+
+{{func|daPly_c__balloon}} runs it:
+
+* The player sinks with at most 6 units per frame.
+* A press of the jump button pushes upward, from 6 to 12, or from 12 to 16 if the last press was less than 8 frames ago. The speed is then capped at 10.
+* To the sides it reaches 16. Walls throw the player back.
+* After touching a ceiling, presses do nothing for 30 frames.
+
+=== Invisible ===
+
+* Many enemies call {{func|dActor_c__updateCylinderForPlayer}} or {{func|dActor_c__updateCylinderForPlayer2}} in every frame. Both do the same: they set bit 1 of their cylinder while the nearest player is invisible, so that nothing solid is left.
+* The player's collision ignores surfaces of effect 0x11, see {{func|dBgCh_Actr__ignoreKind11}}. The fences and grates one can walk through are made of it. 18 levels have such triangles, counting the test level.
+* {{func|dActor_c__nearestPlayerWithout6fb}} finds a player for enemies that should not see an invisible one.
+
+=== Metal ===
+
+* {{func|daPly_c__hurt}} sets the damage to 0.
+* {{func|daPly_c__enterWater}} leads to walking under water. {{func|daPly_c__updateAir}} and {{func|daPly_c__breatheGas}} return at once.
+* {{func|daPly_c__burnByLava}} does nothing, but {{func|daPly_c__sinkInQuicksand}} treats lava as the quicksand that kills at a depth of 160.
+
+=== Fire ===
+
+The state is {{func|PlayerStateTongue}} at step 5. The attack cylinder has the bit 0x40000. {{func|daPly_c__breakEggs}} is called at the start. Without the flower, some things Yoshi swallows give a single breath of 30 frames.
+
+[[Category:Technical]]

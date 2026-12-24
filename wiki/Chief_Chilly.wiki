@@ -1,0 +1,34 @@
+'''Chief Chilly''' is a giant bully of ice who is proud of his moustache. He holds the key to the room of [[Wario]], and waits in the [[Boss battle levels|Chief Chilly Challenge]].
+
+{{picture|models/data/enemy/king_ice_donketu/king_ice_donketu_model/preview.png|Chief Chilly}}
+
+== The fight ==
+
+He stands on a sheet of ice. He turns to the player, runs at him, stops, and starts again. Touching him costs no health, but it throws the player far away, and there is nothing to stand on beyond the edge.
+
+He does not lose health either. He has to be pushed over the edge. Every hit makes him slide.
+
+{| class="wikitable"
+! Hit !! How hard it pushes
+|-
+| A giant player || 65
+|-
+| Yoshi's dive || 61
+|-
+| Kicks and Yoshi's fire || 45
+|-
+| Punch, jump, ground pound, egg, explosion || 32
+|}
+
+# The first and second time he falls off. He jumps back onto the outer blocks of ice, hops round over eight of them, and each one sinks. Then he jumps back to the middle. Do not stand there: that costs 1 damage.
+# The third time he only totters on the edge for 90 frames. Hit him again to knock him off for good. If nobody does, he jumps back to the middle and has to be pushed there once more.
+
+== Help ==
+
+One hit in eight knocks one to three coins out of him. When 30 coins have come out, he gives a mega mushroom, if [[Wario]] is already free.
+
+== The end ==
+
+He shrinks away and leaves the key to [[Wario]]. What he says depends on the character who beat him.
+
+[[Category:Enemies]]

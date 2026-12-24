@@ -1,0 +1,55 @@
+The '''Power Flower''' gives each of the four [[Characters]] a different power for 20 seconds.
+
+{{picture|models/data/normal_obj/obj_power_flower/p_flower_open/preview.png|The flower}}
+
+== What it does ==
+
+{| class="wikitable"
+! Who !! Power
+|-
+| [[Mario]] || swells up and floats like a balloon
+|-
+| [[Luigi]] || becomes invisible
+|-
+| [[Wario]] || turns to metal
+|-
+| [[Yoshi]] || breathes fire
+|}
+
+=== Mario: balloon ===
+
+Mario sinks slowly. Each press of the jump button puffs him up a bit, and quick presses push harder. He bounces off walls. After touching a ceiling he cannot puff for a second. Crouching ends the power with a ground pound. Wind does not blow the balloon away.
+
+=== Luigi: invisible ===
+
+Enemies, fire and poison gas cannot hurt Luigi. Lava, deep falls and lack of air still can. He walks through many enemies, for example Goombas, Boos and Piranha Plants. He also passes through some fences, grates and secret walls. There are such places in [[Jolly Roger Bay]], [[Big Boo's Haunt]], [[Hazy Maze Cave]], [[Lethal Lava Land]], [[Shifting Sand Land]], [[Dire, Dire Docks]], [[Wet-Dry World]], [[Tall, Tall Mountain]], [[Tick Tock Clock]], [[Rainbow Ride]], on the second floor of the [[Castle]] and in several smaller levels.
+
+=== Wario: metal ===
+
+Hits cost Wario no health, though they still push him. Fire, gas and wind do nothing. In water he sinks and walks on the ground, and needs no air. He is heavy enough to press switches there.
+
+Lava does not burn him either, but he slowly sinks into it like into quicksand. After about 10 seconds of standing still it is over. Walking doubles that time. Deep falls still cost health.
+
+=== Yoshi: fire ===
+
+The attack button breathes fire. It burns enemies, wooden crates and signs, and melts ice blocks. Eggs that Yoshi carries break when the power begins.
+
+== Where it comes from ==
+
+* '''Out of "?" blocks.''' They work once the "?" switch has been pressed. What comes out can depend on the character. See [[Blocks and switches]].
+* '''Four flowers on the second floor of the castle.''' They only appear for Luigi with his cap on, and grow back.
+
+A flower from a block stays for 6 seconds after it has landed. Taking another one starts the 20 seconds anew. Any new power ends the one before it.
+
+A character who has lost his own cap cannot use flowers. They vanish. See [[Caps]].
+
+The first time each power is used, a message explains it. That happens once in every save file.
+
+== In other versions ==
+
+* In the first USA and the first Japanese version, a flower could run out of time while it hung on Yoshi's tongue. Revision 1 fixed that.
+* From the European version on, a player who carries the thieving monkey cannot take a flower.
+
+See [[Versions]].
+
+[[Category:Characters and items]]

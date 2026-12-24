@@ -1,0 +1,37 @@
+'''Wario''' is one of the four [[Characters]]. He is slow and jumps low, but he is by far the strongest.
+
+{{picture|models/ARCHIVE/arc0.narc/data/player/wario_model/with_wario_head_cap.png|Wario}}
+
+He becomes available with a key that Chief Chilly leaves behind. See [[Boss battle levels]].
+
+== Compared with the others ==
+
+* '''Speed:''' he runs at 83% of [[Mario]]'s speed.
+* '''Jumps:''' the standing jump rises 166 units against Mario's 250, the triple jump 574 against 897. Backflip, side jump and long jump are the same as Mario's.
+* '''Swimming:''' the slowest, at 65% of Mario's speed. When he does nothing he sinks or rises faster than anybody else.
+* '''Hits:''' he is thrown back about half as far as Mario.
+
+The table on [[Characters]] has all of them side by side.
+
+== Strength ==
+
+* His punches, kicks and dives reach further to the sides and to the front than those of the others.
+* Enemies he hits fly away almost three times as fast.
+* He alone breaks '''black blocks''', with a punch, a kick or a ground pound.
+* One ground pound drives a post or a sign all the way into the ground. The others need several.
+* He pushes blocks twice as fast.
+* He can pull a sign out of the ground from behind and throw it.
+* He carries things as fast as he runs. Large things slow him down only a little, while the others can hardly move.
+* The ground shakes when he lands from a height of 400 units or more.
+
+See [[Blocks and switches]] for what breaks what.
+
+== Power Flower ==
+
+Wario turns to metal for 20 seconds. Hits cost him no health. He sinks in water, walks along the bottom and needs no air. He can even cross lava for a while. See [[Power Flower]].
+
+== In the versus mode ==
+
+His hits send the other players flying at least twice as fast as theirs do. Only he can swing a player he has picked up around and throw them. See [[Versus mode]].
+
+[[Category:Characters and items]]

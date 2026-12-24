@@ -1,0 +1,32 @@
+'''Big Bob-omb''' is the king of the [[Bob-ombs]]. He stands on the top of the mountain in [[Bob-omb Battlefield]], in {{star|1|1}} and in {{star|1|4}}.
+
+{{picture|models/data/enemy/bombking/bomb_king/preview.png|Big Bob-omb}}
+
+== The fight ==
+
+He speaks to a player who comes nearer than 300 units. The fight begins when somebody is within 600 units.
+
+He walks slowly after the player. If he catches him from the front, he lifts him, carries him and throws him away.
+
+There are two ways to hurt him, and each costs him one of three hits:
+
+* '''Throw him:''' run round him, grab him from behind and throw him down on the summit. [[Wario]] throws further than the others, so take care.
+* '''Blow him up:''' in {{star|1|1}} he also throws [[Bob-ombs]] at players nearer than 1000 units, one and two by turns. An explosion that hits him counts as a hit.
+
+If he is thrown off the mountain it does not count. He jumps back up and complains.
+
+If the player runs away and does not come back for 200 frames, he has all his three hits again.
+
+A giant player does not hurt him by touch.
+
+== Damage ==
+
+* A bomb costs 2 damage.
+* He flattens a player he lands on after an explosion. That costs 1.
+* Being thrown off the mountain hurts because of the fall.
+
+== The end ==
+
+He says a few words, which are different for each character, explodes and leaves the star.
+
+[[Category:Enemies]]

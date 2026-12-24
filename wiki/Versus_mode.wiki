@@ -1,0 +1,85 @@
+The '''Versus mode''' is a wireless game for up to four players. They collect [[Power Stars|stars]] on one of four courses for a minute and a half. One card is enough for all.
+
+{{picture|models/ARCHIVE/vs1.narc/data/stage/vs_main/vs_main_all/preview.png|The castle grounds, one of the four courses}}
+
+== Starting ==
+
+* One player opens the game, the others join. Those without a card receive the program over the air first.
+* The one who opened it chooses the course.
+* '''Select''' shows the kinds of controls. Everybody has their own.
+* '''Start''' shows options for sound and backlight.
+* It can also be played alone, to practise. Only then can it be paused.
+
+== Courses ==
+
+{| class="wikitable"
+! Course !! What is special
+|-
+| Castle Grounds || One star is tied to the Chain Chomp, the only enemy in the whole mode. No coins lie about, but the Chomp drops one now and then.
+|-
+| Sunshine Isles || Eight red coins, one item block.
+|-
+| The Princess's Secret Slide || All five stars lie there from the start, together with many coins.
+|-
+| The Secret of Battle Fort || Eight red coins, two item blocks.
+|}
+
+{{picture|models/ARCHIVE/vs4.narc/data/stage/vs_cross/vs_cross_all/preview.png|The battle fort}}
+
+== Rules ==
+
+* '''Time:''' the clock shows 30 and counts down. Every step takes three seconds, so a round lasts 90 seconds. It begins after the countdown.
+* '''Stars:''' each course has five.
+* '''Winner:''' whoever has the most stars. If that is equal, the coins decide. Players who are equal in both win together. Nobody wins if nobody has anything.
+* Wins are counted as long as the group stays together, up to 99.
+
+== Stars ==
+
+Except on the slide, the stars come out one after the other. A sign tells when a new one is there. Its place is a marker that a player must touch. Then the star jumps out and leaps away.
+
+The first and the last of the five places are the same in every round of a course. The three between them come in one of six orders.
+
+== Characters and caps ==
+
+Everybody starts as [[Yoshi]]. The caps of [[Mario]], [[Luigi]] and [[Wario]] lie on the course, each in two places. A cap is only there while nobody is that character. So there is never more than one of each.
+
+Changing pays, because the strength of a hit depends on both characters:
+
+{| class="wikitable"
+! Hit by !! Mario flies !! Luigi flies !! Wario flies !! Yoshi flies
+|-
+| Mario || - || 1.5 || 0.8 || 2
+|-
+| Luigi || 1.5 || - || 0.8 || 2
+|-
+| Wario || 4 || 4 || - || 4
+|-
+| Yoshi || 0.8 || 0.8 || 0.8 || 0
+|}
+
+The numbers compare the speeds at which a player is sent off.
+
+== What a hit costs ==
+
+A player who is knocked down loses:
+
+* '''one star'''. It bounces away and anybody can take it. If it gets lost, it goes back into one of the free markers.
+* '''the borrowed cap'''. The player is Yoshi again. The cap flies off and lies there for four seconds.
+
+Nobody loses health. Falling off the course costs no star. The player drops in again at the start.
+
+== Items ==
+
+* '''Item blocks''' always give a feather. Every character can use it here and gets wings for 60 seconds. The block fills up again after ten seconds, once the player has gone away from it.
+* '''Red coins''' count as two coins.
+
+== Leaving ==
+
+After the result all are asked if they want to go on. If somebody stops, the others can play on together. If the connection breaks, the game stops with a message.
+
+== See also ==
+
+* [[Minigames]]
+* [[Versions]]: in later releases a Yoshi who is beaten lets go of a player in his mouth.
+
+[[Category:Minigames and versus mode]]

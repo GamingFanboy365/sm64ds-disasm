@@ -1,0 +1,49 @@
+The '''Bowser levels''' are three obstacle courses in the air, each with an arena at the end where [[Bowser]] waits. Each has two [[Power Stars]].
+
+{| class="wikitable"
+! Level !! Way in !! Reward for the battle
+|-
+| Bowser in the Dark World || 12-star door on the first floor of the [[Castle]] || key to the basement
+|-
+| Bowser in the Fire Sea || 30-star door in the basement, and {{star|9|1}} || key to the second floor
+|-
+| Bowser in the Sky || 80-star door above the clock room || the last star
+|}
+
+Only [[Mario]] can open these doors. See [[Doors and keys]].
+
+== The stars ==
+
+The way is the same in all three:
+
+* '''Star 1''' for eight red coins.
+* '''Star 2''' for a star switch. Step on it and reach the star in time.
+
+Taking them does not end the visit. The game asks whether to save, and the player goes on. The arenas have no star.
+
+== Bowser in the Dark World ==
+
+{{picture|models/data/stage/koopa1_map/koopa1_map_all/preview.png|Bowser in the Dark World}}
+
+Floating stones, seesaws and turning wheels over nothing. There are six [[Goombas]], five electric balls and two flame throwers. The star switch is at the very end, next to the pipe to the arena, and the star is back near the middle. It stays for 24 seconds. The star for the red coins appears beside the pipe too.
+
+== Bowser in the Fire Sea ==
+
+{{picture|models/data/stage/koopa2_map/koopa2_map_all/preview.png|Bowser in the Fire Sea}}
+
+Platforms and lifts over a sea of lava. There are four [[Bullies]], three Goombas, three flame throwers and two hearts. The star of the switch stays for 20 seconds.
+
+== Bowser in the Sky ==
+
+{{picture|models/data/stage/koopa3_map/koopa3_map_all/preview.png|Bowser in the Sky}}
+
+The longest of the three, straight up into the sky. There are seven Goombas, four [[Bob-ombs]], five fire spitters, a [[Whomps and Thwomps|Whomp]], two fire-spitting plants, a heavy block to push and two hearts. The star of the switch stays for 20 seconds.
+
+== The battles ==
+
+The end of each level leads to the arena. See [[Bowser]] for the fights.
+
+* '''After the first two''' he leaves a key.
+* '''After the third''' he leaves the last star, and touching it begins the ending. He says something else if the player has all 150 stars.
+
+[[Category:Castle and stars]]

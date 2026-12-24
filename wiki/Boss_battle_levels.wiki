@@ -1,0 +1,50 @@
+The '''boss battle levels''' are three small levels where the keys to [[Mario]], [[Luigi]] and [[Wario]] are won. Each has two parts: a way with two [[Power Stars]], and the arena of a boss.
+
+{| class="wikitable"
+! Level !! Way in !! Boss !! Frees
+|-
+| Goomboss Battle || picture of Mario in the playroom of the [[Castle]], behind the door for 8 stars || [[Goomboss]] || Mario
+|-
+| Big Boo Battle || picture of Luigi on the top floor of [[Big Boo's Haunt]] || [[Big Boo]] || Luigi
+|-
+| Chief Chilly Challenge || picture of Wario behind the mirror, on the second floor of the castle || [[Chief Chilly]] || Wario
+|}
+
+The boss leaves a key. It opens the door of the character in the playroom, and only walking through that door sets him free. See [[Doors and keys]].
+
+== What is needed ==
+
+* '''Goomboss Battle:''' 8 stars. Anyone can enter.
+* '''Big Boo Battle:''' 15 stars for the way into Big Boo's Haunt.
+* '''Chief Chilly Challenge:''' the second key of [[Bowser]] for the second floor, and Luigi with a [[Power Flower]] to walk through the mirror. So Luigi normally comes before Wario.
+
+== Goomboss Battle ==
+
+{{picture|models/data/stage/ex_m_map/ex_m_map_all/preview.png|The way to Goomboss}}
+
+A way over a purple floor, stone slabs and tree trunks, with thirty [[Goombas]] and six [[Piranha Plants]].
+
+* '''Star 1:''' eight red coins.
+* '''Star 2:''' step on the star switch and reach the star within 15 seconds.
+
+== Big Boo Battle ==
+
+{{picture|models/data/stage/ex_l_map/ex_l_map_all/preview.png|The maze of Big Boo}}
+
+A maze of dark rooms. A wrong door leads back to the first room, and so does a fall through the floor. Ten [[Boos and ghosts|Boos]] float about.
+
+* '''Star 1:''' eight red coins.
+* '''Star 2''' lies in the last part, near the way to the boss.
+
+== Chief Chilly Challenge ==
+
+{{picture|models/data/stage/ex_w_map/ex_w_map_all/preview.png|The way to Chief Chilly}}
+
+Pillars of ice above cold water, with eight [[Bullies]] and five snowmen.
+
+* '''Star 1:''' eight red coins.
+* '''Star 2''' is inside a black block, which only [[Wario]] or a giant can break.
+
+Staying in the cold water costs health.
+
+[[Category:Castle and stars]]

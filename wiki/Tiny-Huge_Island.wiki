@@ -1,0 +1,62 @@
+'''Tiny-Huge Island''' is the thirteenth of the 15 [[Courses]]: one island in two sizes. On the huge one the enemies are giants, on the tiny one everything is small.
+
+{{picture|models/data/stage/tibi_deka_d/tibi_deka_d_all/preview.png|The huge island}}
+
+== Way in ==
+
+Two paintings hang opposite each other in one room on the second floor of the [[Castle]]. The large frame leads to the huge island, the small frame to the tiny one. No stars are needed, but the floor itself needs the second key of Bowser. See [[Doors and keys]].
+
+== The place ==
+
+The course has three levels.
+
+* '''The huge island:''' you arrive on the beach in the south-west. The island rises to a square top, 3,800 units high, with a pool on it.
+* '''The tiny island:''' the same island, about a third of the size. A very small island lies off it in the north.
+* '''The cave inside:''' it has two ways in, both from the huge island. One is a hole in the wall on the south side, the other is the top itself, once the pool is gone.
+
+{{picture|models/data/stage/tibi_deka_t/tibi_deka_t_all/preview.png|The tiny island}}
+
+'''The pipes:''' three pairs of green pipes join the two islands. They stand in the north-west, higher up in the north-west and in the north-east.
+
+'''The pool on the top:''' go to the top of the tiny island and do a ground pound. The bottom breaks and the water runs off. Now the top of the huge island is open too, and you can drop into the cave from there.
+
+== Stars ==
+
+* '''{{star|13|1}}:''' beat the five large fire-spitting plants in the north-west of the huge island. See [[Piranha Plants]].
+* '''{{star|13|2}}:''' in the "!" block at the top of the huge island, at the north-east corner.
+* '''{{star|13|3}}:''' only in act 3. A race against Koopa the Quick on the huge island. The flag is in the north-east. He only races against [[Mario]]. See [[Koopas and shells]].
+* '''{{star|13|4}}:''' only in act 4. [[Flying enemies|Klepto]] flies over the tiny island and carries the star. Hit him, and the star lands on the very small island in the north.
+* '''{{star|13|5}}:''' the eight red coins in the cave. The marker is on the west side of the cave.
+* '''{{star|13|6}}:''' beat [[Wiggler]] in the cave. He waits below the open top.
+* '''{{star|13|7}}:''' a star switch in the south-west of the cave. The star appears for 20 seconds in the north-west of it.
+
+== Red coins ==
+
+All eight are in the cave, spread along its path and ledges.
+
+== Characters and enemies ==
+
+* '''Huge island:''' five large fire-spitting plants, nine giant [[Goombas]], a Koopa, two [[Flying enemies|Fly Guys]], a Lakitu, a thrower near the top, and iron balls that roll down the path in the west. Two pink fish in the sea swallow swimmers whole. See [[Sea creatures]].
+* '''Tiny island:''' ten tiny Goombas, a tiny Koopa, one tiny plant, a [[Other enemies|fire spitter]], and small iron balls. Klepto steals caps here in every act but the fourth.
+* '''Cave:''' Wiggler and a fire spitter.
+* '''Owl:''' from act 3 on, in a tree on the west side of the huge island.
+* '''Pink Bob-ombs:''' the one on the tiny island opens the cannon on the huge one. In act 5 another one is in the cave.
+
+== Items ==
+
+* '''Caps:''' Mario's, [[Luigi]]'s and [[Wario]]'s cap each lie on both islands, at the same three places.
+* '''"?" block:''' one in the cave, with a [[Power Flower]].
+* '''"!" switch:''' on the tiny island in the north-west. For 13 seconds 30 blocks appear and make a bridge out to the north, towards the very small island.
+* '''Cannon:''' on the huge island in the south-east corner.
+* '''Blue coins:''' the switch in the cave makes two appear.
+* '''Extra lives:''' one in a block and one on a ledge in the west of the huge island, one in the cave, and one from pounding a post among the large plants.
+
+== Teleporter ==
+
+There is one, and it only works in one direction. It leads from the very small island in the north back to the tiny island.
+
+== Differences between releases ==
+
+The collision maps of both islands were corrected after the first USA release. See [[Versions]].
+
+[[Category:Courses]]

@@ -1,0 +1,55 @@
+'''House and cave creatures''' are the small enemies of [[Big Boo's Haunt]] and [[Hazy Maze Cave]], and the furniture of the haunted house. For the Boos themselves see [[Boos and ghosts]].
+
+== Spider ==
+
+{{picture|models/data/enemy/spider/spider/preview.png|The spider with its red shoes}}
+
+A black and yellow spider in red shoes. It sees a player who is straight ahead and up to 1500 units away, and charges past him. Touching it costs 1 damage. Any hit beats it, and it leaves 3 coins. Yoshi can make an egg of it. A giant kicks it away.
+
+Three are in [[Big Boo's Haunt]], six in [[Hazy Maze Cave]].
+
+== Bat ==
+
+A blue bat with purple wings hangs asleep until a player comes nearer than 1000 units. It chases him for up to 100 frames, but not further than 1500 units from its place. Touching it costs 1 damage. Any hit beats it, it leaves 1 coin, and Yoshi eats it at once.
+
+Seven live in [[Hazy Maze Cave]].
+
+== Masked ghost ==
+
+A small ghost in a red hood and a gas mask. When a player is nearer than 1000 units it spits three black balls in a row, 1 damage each. If he comes nearer than 500 units it backs away. Touching it costs 2. Any hit beats it, and it leaves 2 coins.
+
+Four are in [[Hazy Maze Cave]] and four Behind the Waterfall (see [[Secret levels]]).
+
+== Big eye ==
+
+{{picture|models/data/enemy/eyekun/eyekun/preview.png|The big eye}}
+
+A floating eye that turns to the player. If he is in front of it, it blinks twice and shoots a beam, 1 damage. Moving sideways avoids the beam. Touching the eye costs 2.
+
+Jumping and punching do nothing to it. Run round it instead: after one and a half turns in one go it gets dizzy, shrinks and leaves a blue coin. Yoshi's eggs and fire and explosions beat it at once.
+
+Three are in [[Big Boo's Haunt]], two in [[Lethal Lava Land]], one in [[Hazy Maze Cave]] and one on the way to the [[Big Boo]] battle. A much larger one in the secret room of the house gives {{star|5|6}}. It is beaten the same way.
+
+== Piano ==
+
+The piano in the house sleeps as long as the player is quiet. If he moves or rises faster than 20 units per frame within 500 units of it, it wakes up and hops after him. Touching it then costs 3 damage. It gives up when he is more than 939 units away. Nothing beats it.
+
+== Books ==
+
+Books fly out of the shelves at a player nearer than 400 units in front of them. They cost 2 damage. Any hit beats such a book, and it leaves a blue coin.
+
+Other shelves shoot a book every 41 frames while a player is nearer than 600 units in front of them. These cost 1 damage and leave nothing.
+
+If Yoshi catches a book with his tongue, it bites him for 1 damage.
+
+In one shelf three books can be pushed in. In the right order they open the way to {{star|5|3}}. A book pushed in the wrong order makes another one fly out.
+
+== Chairs ==
+
+A chair shakes when a player is nearer than 500 units, rises, and shoots at him. It costs 2 damage and breaks when it hits something.
+
+== Coffins ==
+
+A coffin stands up when a player comes nearer than 300 units, trembles, and falls back again. Some coffins never move.
+
+[[Category:Enemies]]

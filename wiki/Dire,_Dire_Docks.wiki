@@ -1,0 +1,56 @@
+'''Dire, Dire Docks''' is the ninth of the 15 [[Courses]]: two basins of deep water, joined by a tunnel. A submarine lies in the second one.
+
+{{picture|collision/stage/water_land/water_land.png|The two basins from above, with the round one in the west and the dock in the east}}
+
+== Way in ==
+
+The course is in the basement of the [[Castle]], behind a gate that opens with 30 [[Power Stars]].
+
+== The place ==
+
+The course is a single level.
+
+* '''The round basin''' in the west: you fall into its water. It is about 4,500 units deep, and a whirlpool turns at the bottom. It pulls from up to 1,100 units away, and whoever gets into its middle loses a life. Two ledges stand just above the surface.
+* '''The tunnel''' leads east, deep under water.
+* '''The dock''' in the east: a large hall with ledges along its walls. A tunnel under water at its north end leads out of the course, to the castle grounds.
+
+{{picture|models/data/stage/water_land/water_land_all/preview.png|The model of the course}}
+
+== The submarine ==
+
+The submarine lies in the dock, and a gate stands in the tunnel to the north, until you have won Bowser's second key. That is the key to the second floor of the castle. Afterwards both are gone for good. Seven poles that hang in the hall and move to and fro take their place. See [[Bowser levels]].
+
+== Stars ==
+
+* '''{{star|9|1}}:''' the star hangs in the air of the dock, about 850 units above the water, above the place of the submarine.
+* '''{{star|9|2}}:''' three treasure chests on the floor of the round basin, around the whirlpool. Open them in the right order. A wrong one gives a shock and all close again.
+* '''{{star|9|3}}:''' the eight red coins under the ceiling of the dock. They hang along the ways of the moving poles, which are only there when the submarine has left.
+* '''{{star|9|4}}:''' a jet of water on the floor of the dock sends up rings. Swim through five of them in the order they were made.
+* '''{{star|9|5}}:''' a star switch on the ledge in the north-east of the round basin, inside a black block that only [[Wario]] or a giant breaks. The star appears for less than 7 seconds on the opposite ledge, in the south-west. No other star switch gives so little time.
+* '''{{star|9|6}}:''' on the floor of the dock in a cage. Its bars are closed on all sides and at the top. Only an invisible [[Luigi]] can walk through them.
+* '''{{star|9|7}}:''' from act 2 on a manta ray swims round in the first basin and leaves rings behind. Swim through five of them in the order they were made.
+
+== Characters and enemies ==
+
+* '''[[Sea creatures]]:''' two sharks, two winged fish, the manta ray and four clams. One clam holds a Koopa shell.
+* '''Water striders:''' five in the round basin. See [[Other enemies]].
+* '''Bullets:''' three stands in the dock. They vanish together with the submarine. See [[Flying enemies]].
+* '''Fire spitter:''' one on a ledge of the dock.
+* '''Pink Bob-omb:''' in act 3 on the east ledge of the dock.
+
+== Items ==
+
+* '''Caps:''' [[Mario]]'s, Luigi's and Wario's cap all lie on the floor of the dock.
+* '''"?" block:''' one on the east ledge of the dock, between two sets of bars. It holds a [[Power Flower]].
+* '''"!" switch:''' on the east ledge. 14 blocks appear in the dock for 13 seconds.
+* '''Koopa shell:''' in a "!" block on the ledge in the north-east of the round basin, and in a clam in the dock.
+* '''Blue coins:''' the switch on the high platform in the west of the dock makes six appear.
+* '''Extra life:''' at the clam in the round basin.
+
+There are no teleporters.
+
+== Differences between acts ==
+
+The manta ray and its star are there from act 2 on. Apart from that only the submarine makes a difference, and it does not depend on the act.
+
+[[Category:Courses]]

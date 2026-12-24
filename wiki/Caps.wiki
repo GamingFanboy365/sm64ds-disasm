@@ -1,0 +1,50 @@
+'''Caps''' turn the player into the character they belong to: red ones into [[Mario]], green ones into [[Luigi]] and yellow ones into [[Wario]]. [[Yoshi]] has none.
+
+{{picture|models/ARCHIVE/arc0.narc/data/normal_obj/obj_mario_cap/mario_cap/preview.png|Mario's cap}}
+
+== Borrowed caps ==
+
+Touch a cap and the player becomes that character at once, for as long as the cap stays on.
+
+* '''A hit''' that costs health takes the cap off. The player is his old self again, and the cap flies away from the camera. It can be picked up again for 7 seconds, and blinks during the second half.
+* '''The same cap again:''' if Yoshi already is that character, another such cap gives an extra life instead.
+* '''Yoshi with a full mouth''' cannot take one.
+* '''The end of a power:''' changing the character ends every power, such as wings or metal. Things the player holds are dropped.
+* It does not matter whether the character has been freed yet.
+
+== Where they are ==
+
+* '''Lying around''' in most courses and secret levels. Some are only there under certain missions. The map on the lower screen marks them.
+* '''On enemies.''' Some wear a cap. It drops when they are beaten. A Goomba or Boo with the cap of the player's own character is not there at all.
+* '''When entering a course.''' Yoshi can put on the cap of any freed character there.
+
+== A character's own cap ==
+
+Mario, Luigi and Wario can also lose the cap that is their own. An ordinary hit never does that. It takes one of these:
+
+* the bird in [[Shifting Sand Land]] and [[Tiny-Huge Island]], also found in Sunshine Isles
+* the thieving monkey in [[Tall, Tall Mountain]]
+* the wind of the cloud on the same mountain
+* the breath of the big snowman in [[Snowman's Land]]
+
+Wind cannot take the cap of a player who has wings, is metal, is a giant or floats as a balloon.
+
+Without his own cap, a character
+
+* loses half as much [[Health and lives|health]] again whenever something hurts him,
+* gets no power from a [[Power Flower]]: it disappears,
+* finds a bob-omb in every "?" block. Only the one level with the "?" switch is an exception.
+
+The cap waits in the course where it was lost. A Toad in the castle may have found it, too, and gives it back.
+
+There are no lost caps in the [[Versus mode]].
+
+== Cap blocks ==
+
+Blocks with a cap in them, one for each character, exist only in a test level. See [[Unused content]].
+
+== In other versions ==
+
+In the first USA version, the bird could take a cap from Yoshi, who wears none, and the game then counted it as lost. See [[Bugs]].
+
+[[Category:Characters and items]]

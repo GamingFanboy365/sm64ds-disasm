@@ -1,0 +1,51 @@
+'''Jolly Roger Bay''' is the third of the 15 [[Courses]]: a deep bay with a beach around it, a pirate ship and a cave under water.
+
+{{picture|models/data/stage/kaizoku_irie/kaizoku_irie_all/preview.png|The bay from outside, without the ship}}
+
+== Way in ==
+
+The painting is on the first floor of the [[Castle]], on the east side. The door to its room opens with three [[Power Stars]].
+
+== The place ==
+
+The course has two levels.
+
+* '''The bay:''' you arrive on the beach in the west. The sea floor drops to about 6,000 units below the beach. A tunnel under water in the east leads to a large cave with air in the north.
+* '''Inside the ship:''' reached through an opening in the sunken ship. It starts out full of water.
+
+The ship is what changes most. In act 1, or as long as the first star is missing, it lies on the sea floor. Afterwards it floats on the surface and rocks with the waves, and there is no way inside.
+
+== Stars ==
+
+* '''{{star|3|1}}:''' go into the sunken ship. Its water runs off when the treasure chest in there is open. Then you can reach the block at the other end that holds the star. An eel looks out of the ship at the way in.
+* '''{{star|3|2}}:''' the star hangs on the tail of the eel. It lives in a hole in the east wall and comes out when somebody comes near. Swim up to the star and it comes off. This eel only exists after the first star.
+* '''{{star|3|3}}:''' four treasure chests in the cave. Open them in the right order. A wrong one gives a shock and all of them close again.
+* '''{{star|3|4}}:''' the star is on top of the tall stone pillar in the middle of the bay, 900 units above the water.
+* '''{{star|3|5}}:''' the eight red coins. The marker is on board the floating ship, so this star needs the first one.
+* '''{{star|3|6}}:''' a star switch at the north end of the cave. The star appears at the south-west end of the cave, for less than 8 seconds. Bars close off this corner from the floor to the ceiling. Only [[Luigi]] can walk through them, while a [[Power Flower]] makes him invisible.
+* '''{{star|3|7}}:''' the star lies on the sea floor in the east, where the ship was, in a strong jet of water. The jet pushes every swimmer away. Only a player made of metal is safe from it, which means [[Wario]] with a [[Power Flower]]. The jet and the star are there once the first star has been found, but not in act 1.
+
+== Red coins ==
+
+Three are on the floating ship and one is on top of the pole that stands in the south-west. The other four are inside clams on the sea floor. A fifth clam holds a Koopa shell.
+
+== Characters and enemies ==
+
+* '''Eel:''' it can be found in three forms. One looks out of the sunken ship, one carries the second star, and one swims about when that star has been found.
+* '''Goombas:''' two on the beach and four in the cave. One on the beach has [[Mario]]'s cap, one in the cave has Wario's.
+* '''Falling pillars:''' six in the cave. They tip over when a player comes near.
+* '''Pink Bob-omb:''' in the south-west, it opens the cannon on the beach. Not in act 1 and not before the first star is found. In acts 1 to 3 another one talks about Mario's cap, and in act 5 one sits in the south-east.
+* '''Clams''' that snap at swimmers.
+
+== Items ==
+
+* '''Caps:''' [[Luigi]]'s cap lies at the far end of the cave, on a rock under water in the bay and on the sea floor near the place of the sunken ship. Wario's cap lies in the cave, and Mario's on the sea floor in the east.
+* '''"?" blocks:''' one on the beach and two in the cave hold a [[Power Flower]]. One on the ledge in the south-east holds a bomb for Mario and a flower for the others.
+* '''"!" switch:''' on the ledge in the south-east. Eight blocks appear for 20 seconds and make a way towards the ship.
+* '''Blue coins:''' the switch on the beach makes eight of them appear in the air along the shore.
+* '''Koopa shell:''' in a breakable block on the beach, and in one of the clams.
+* '''Extra lives:''' one on top of a pole in the middle of the bay. Another one comes after swimming through a certain place in the east.
+
+There are no teleporters.
+
+[[Category:Courses]]

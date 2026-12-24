@@ -57,6 +57,20 @@ python3 tools/sound.py roms/us.nds      # music as MIDI, samples as WAV, banks, 
 
 The files go to `build/assets/<release>/`. See `docs/` for the formats.
 
+## Wiki
+
+`wiki/` is a wiki about the game and its program, written from what this
+project found. Most topics have a page for players and a technical one.
+
+```
+python3 tools/wiki.py roms/us.nds       # or without a ROM: no names, no pictures
+```
+
+Then open `build/wiki/html/index.html`. The same pages are in
+`build/wiki/import.xml` for a MediaWiki. Pictures and object tables need the
+files of the extractors above. How to write pages is in
+[wiki/README.md](wiki/README.md).
+
 ## Findings
 
 - [The releases compared](docs/releases.md)

@@ -1,0 +1,19 @@
+'''Wiggler''' is a big caterpillar of five parts. It lives in the cave inside [[Tiny-Huge Island]] and has a star that makes it feel strange. Beating it gives {{star|13|6}}.
+
+{{picture|models/data/enemy/hanachan/hanachan_head/preview.png|The head of Wiggler}}
+
+== The fight ==
+
+On the top of the tiny island a ground pound breaks a lid, and the water there runs off. After that the top of the huge island is open, and the player can drop into the cave. The fight begins when a player looks down on it from more than 300 units above.
+
+* Jump on its head, or on the part right behind it. This takes three jumps.
+* A jump on any other part only makes that part swell. The player bounces high.
+* Touching its front costs 2 damage. Its sides only push.
+
+After each jump it shouts, gets angry and runs faster. It goes after everybody within 1500 units of its place.
+
+== The end ==
+
+Its parts burst one after the other, and it leaves the star. A small Wiggler walks on. When the player comes close to it, it falls through the ground and is gone.
+
+[[Category:Enemies]]

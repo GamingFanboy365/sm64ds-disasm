@@ -1,0 +1,54 @@
+'''Boos''' are round white ghosts. They live in [[Big Boo's Haunt]], and some float about in the [[Castle]] and its courtyard.
+
+{{picture|models/data/enemy/teresa/teresa/preview.png|A Boo}}
+
+== Behaviour ==
+
+A Boo drifts after a player who comes within 1500 units. It is shy: when it and the player look at each other, it stops and turns nearly invisible. When the player turns his back it comes on. Touching it costs 2 damage.
+
+== How to beat a Boo ==
+
+* Hit it while it does not look: punch, kick, dive, slide kick or ground pound. One hit is enough.
+* Jumping on its head does not hurt it. The player only bounces off.
+* An enemy or shell spat out at it works too. Eggs and fire have no effect.
+* A giant player knocks most small Boos away. Those with a red coin in the courtyard have to be hit.
+* '''[[Yoshi]]''' cannot beat Boos with his own attacks. They only throw a Boo back. But a small Boo can be taken into the mouth.
+
+Boos in the house leave a blue coin. Those in the courtyard carry red coins.
+
+== Big Boos ==
+
+The bigger ones with a star take three hits, and get smaller with each. Touching them costs 3 damage. A giant player does not knock them away.
+
+{{picture|models/data/enemy/boss_teresa/boss_teresa/preview.png|A big Boo}}
+
+* '''{{star|5|1}}:''' beat five small Boos in the house. Then the big one appears. When it is beaten, stairs rise.
+* '''{{star|5|2}}:''' the same at the merry-go-round in the cellar. The Boos there only come out while the merry-go-round is running.
+* '''{{star|5|5}}:''' this one waits high up in the house, and no small Boos have to be beaten first.
+
+The fourth and largest is a boss of its own: [[Big Boo]].
+
+== Boos in and around the castle ==
+
+* In the courtyard eight Boos hold a red coin each. They are there once the player has three stars.
+* Two Boos inside the castle do not fight. They fly ahead and show the way, one from three stars on, the other from fifteen.
+* With fifteen stars one Boo in the courtyard carries a small house on its body. Hit it, and the house falls down. It is the way into [[Big Boo's Haunt]].
+* Also with fifteen stars, three more Boos with a yellow coin each join them in the courtyard.
+
+== Where to find them ==
+
+{| class="wikitable"
+! Place !! Boos
+|-
+| [[Big Boo's Haunt]] || 5 or 6 in each star, and more at the merry-go-round, 1 or 2 big ones
+|-
+| Courtyard of the castle || 8, with fifteen stars 12
+|-
+| Inside the castle || 1 at a time, to show the way
+|-
+| The way to the [[Big Boo]] battle || 10
+|}
+
+The other dangers of the house, such as the piano and the flying books, are on [[House and cave creatures]].
+
+[[Category:Enemies]]

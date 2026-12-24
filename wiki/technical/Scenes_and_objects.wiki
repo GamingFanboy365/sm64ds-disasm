@@ -1,0 +1,139 @@
+Everything that acts or is drawn is an '''object'''. A '''scene''' is an object too: the one that all others belong to, such as the title, a level or a minigame. Only one scene exists at a time.
+
+== Base classes ==
+
+{| class="wikitable"
+! Class !! What it adds
+|-
+| <code>fBase_c</code> || life of an object: creation, lists, tree, own heap, removal
+|-
+| <code>dBase_c</code> || takes itself away if creating it failed
+|-
+| <code>dScene_c</code> || fades in and out, change of the scene
+|-
+| <code>dActor_c</code> || place, angles, speed, area, collected or not, view of the camera
+|-
+| <code>dBgActor_c</code> || an actor that others can stand on, see [[Collision/Technical]]
+|-
+| <code>dEnemyBase_c</code> || an enemy, see [[Enemies/Technical]]
+|}
+
+=== Fields of fBase_c ===
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+04</code> || serial number, never used twice
+|-
+| <code>+08</code> || parameter
+|-
+| <code>+0c</code> || object type
+|-
+| <code>+0e</code> || state: 0 new, 1 running, 2 being removed
+|-
+| <code>+0f</code> || removal has been asked for
+|-
+| <code>+12</code> || kind: scene, actor or other
+|-
+| <code>+13</code> || flags: 1 its own execution is stopped, 2 stopped by its parent, 4 its own drawing is stopped, 8 drawing stopped by its parent
+|-
+| <code>+14</code> || place in the tree
+|-
+| <code>+28</code>, <code>+38</code> || places in the lists for executing and drawing
+|-
+| <code>+4c</code> || own heap
+|}
+
+=== Fields of dActor_c ===
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+5c</code>, <code>+68</code> || position, position in the last frame
+|-
+| <code>+74</code> || position seen from the camera, for sounds
+|-
+| <code>+8c</code>, <code>+92</code> || angles, angles of the movement
+|-
+| <code>+98</code> || forward speed
+|-
+| <code>+9c</code>, <code>+a0</code> || vertical acceleration, lowest vertical speed
+|-
+| <code>+a4</code> || velocity
+|-
+| <code>+b0</code> || flags
+|-
+| <code>+cc</code> || area of the level
+|-
+| <code>+ce</code> || number under which it is noted as collected
+|}
+
+Lengths have 12 bits behind the point: 0x1000 is one unit. Angles have 0x10000 for a full turn.
+
+== Creation ==
+
+A '''profile''' describes an object type. It holds the function that creates the object, a priority for executing and one for drawing. Actors have flags and distances for the view of the camera in it as well. {{func|CreateObject}} takes the type, the parent and a parameter. {{func|SpawnActor}} does this for actors, and also passes place, angles and area.
+
+The new object does not start at once. In the next pass its create function is called, and the result decides:
+
+* '''1:''' ready. It gets into the lists for executing and drawing.
+* '''-1:''' not finished. It is asked again in the next frame, so an object can load over several frames.
+* '''anything else:''' it failed. <code>dBase_c__createAfter</code> asks for the removal.
+
+An actor that is noted as collected is not created. {{func|dActor_c__isGone}} tells.
+
+== A frame ==
+
+{{func|RunObjects}} goes through all objects five times:
+
+# remove what waits for it
+# create what waits for it
+# execute, in order of priority
+# draw, in order of priority
+# go through the tree: pass stops on to the children, and move objects between the lists ({{func|UpdateObjectLists}})
+
+Every step has three functions, run by {{func|RunPhase}}: ''before'', the step itself, and ''after''. The ''before'' function can refuse. The step then does not happen, and ''after'' learns of it. This is how the base classes stop an object without the object having to know:
+
+* <code>dActor_c__executeBefore</code> stops actors during messages, menus and cutscenes, in areas that are not shown, and out of view if their flags say so
+* <code>dActor_c__drawBefore</code> leaves out what is hidden or out of view
+* <code>dScene_c__executeBefore</code> takes care of the fades
+
+=== Flags of an actor ===
+
+{| class="wikitable"
+! Flag !! Meaning
+|-
+| <code>0x2</code> || not drawn when out of view
+|-
+| <code>0x8</code> || is out of view
+|-
+| <code>0x10</code> || is far away
+|-
+| <code>0x20</code> || its area is not shown
+|-
+| <code>0x10000</code> || does not run when out of view
+|-
+| <code>0x8000000</code> || is created although it was collected
+|}
+
+== Priorities ==
+
+The priority for executing is the number of the object type, in every release. So a type with a lower number always runs first. The one for drawing is a separate number. See [[Object types/Technical]].
+
+== Finding objects ==
+
+* {{func|FindActorBySerial}}: by serial number. Objects remember others this way, because a serial number is never used again. If the other one is gone, nothing is found.
+* {{func|FindActorByProfile}}: by type. {{func|dActor_c__findNearestByProfile}} finds the nearest.
+* {{func|NextActor}}: one after the other through {{func|ActorList}}.
+
+Hits between objects do not go through these lists. Each object that can hit or be hit has a cylinder, and {{func|CheckCylinders}} compares all of them once per frame.
+
+== Removal ==
+
+{{func|RequestRemoval}} only notes the wish. The object and all its children are removed in the next pass. Its remove function gives back models and files. <code>fBase_c__removeAfter</code> takes it out of tree and lists, destroys its heap and frees its memory.
+
+== Change of the scene ==
+
+{{func|ChangeScene}} notes the next scene. The present one fades out over 30 frames and asks for its removal, and everything below it in the tree goes too. When none is left, {{func|CreateNextScene}} creates the next. It is held until all its children are created, and then it fades in.
+
+[[Category:Technical]]

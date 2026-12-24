@@ -1,0 +1,49 @@
+The '''credits''' follow the ending after the last fight with [[Bowser]]. They are not a film. The game goes through its own levels, and shows the names on the lower screen.
+
+{{picture|2d/screens/2D_cad/d_2d_staff_roll_cake_bright_nsc.png|The cake at the end}}
+
+== The ending before ==
+
+The [[Characters]] meet Peach on the castle grounds. On the lower screen stars fly in one after the other, one for each character that can be played, and begin to circle.
+
+== Upper screen ==
+
+The camera flies through 20 places. Each is shown for about 7 seconds, and Mario stands in it. All 15 [[Courses]] are there:
+
+# [[Bob-omb Battlefield]]
+# [[Whomp's Fortress]]
+# [[Jolly Roger Bay]]
+# the slide of [[Cool, Cool Mountain]]
+# [[Big Boo's Haunt]]
+# [[Hazy Maze Cave]]
+# the inside of [[Tiny-Huge Island]]
+# the volcano of [[Lethal Lava Land]]
+# [[Shifting Sand Land]]
+# [[Dire, Dire Docks]]
+# [[Snowman's Land]]
+# [[Wet-Dry World]]
+# [[Tall, Tall Mountain]]
+# [[Tiny-Huge Island]]
+# [[Tick Tock Clock]]
+# [[Rainbow Ride]]
+# the aquarium of the [[Secret levels]]
+# the level behind the waterfall
+# Dire, Dire Docks again, another part
+# Cool, Cool Mountain, outside
+
+After that the castle grounds are shown once more with all four characters.
+
+== Lower screen ==
+
+* '''The names''' come in two pages for each place. A page fades in, stays for about 2 seconds and fades out. That makes 40 pages.
+* '''A small window''' shows a cake on a table in a dark room. Small figures of the characters gather there, one more after every fourth place. Two of them only come if that character was set free.
+
+== The end ==
+
+The upper screen goes dark. Then the lower screen shows the whole room in bright light, and the upper one the words for the end, with a voice.
+
+The game waits. Any button or a touch leads back to the title. The file notes that the ending was seen.
+
+The names cannot be skipped. Until the last picture the buttons do nothing in the game.
+
+[[Category:Game]]

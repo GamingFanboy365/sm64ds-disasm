@@ -1,0 +1,47 @@
+'''Bowser''' has shut the princess and her friends into the walls of the castle and taken the stars. He is fought three times, at the end of each of the [[Bowser levels]].
+
+{{picture|models/data/enemy/koopa/koopa_model/preview.png|Bowser}}
+
+== How to beat him ==
+
+# Run round him and grab his tail.
+# Turn on the spot. The faster the turn, the further he flies.
+# Let go when he looks towards one of the mines at the edge of the arena.
+
+If he hits a mine he loses. In the first two fights one hit is enough. In the third he needs three. If he only falls off the arena, he jumps back up. Once he has been let go he cannot be grabbed for 30 frames.
+
+When all mines are used up, one of them comes back.
+
+In the first USA version the player can hold on to the tail for as long as he likes. In later releases it slips away when he stops turning. See [[Versions]].
+
+== What hurts ==
+
+{| class="wikitable"
+! Attack !! Damage !! In which fight
+|-
+| Touching him || 2 || all
+|-
+| Touching a mine || 2 || all
+|-
+| His fire || burning || all
+|-
+| Landing close by, within 850 units || 3 || first
+|-
+| Ring of fire when he lands || 1 || third
+|}
+
+== The three fights ==
+
+* '''Dark World:''' he walks, breathes fire and leaps forward. When he comes down from a jump, the ground shakes and the player falls over. There are eight mines.
+* '''Fire Sea:''' he vanishes and appears somewhere else, charges and slides, and spits fire. When he jumps, the whole arena tilts. There are eight mines.
+* '''Sky:''' he uses everything he has. He throws balls of fire into the air, spits, charges, and makes a ring of fire when he lands. There are five mines. When only one hit is left, pieces of the arena fall down one after the other.
+
+When the player has four segments or less, Bowser spits three balls of fire in a row instead of one or two.
+
+One flame in five leaves a coin when it goes out. That is the way to get health back. When [[Yoshi]] fights, a flame can leave the cap of a character who has been set free.
+
+== Reward ==
+
+The first two times he shrinks away and leaves a key. See [[Doors and keys]]. The third time he leaves the last star. What he says at the end depends on whether the player has 150 [[Power Stars]].
+
+[[Category:Enemies]]

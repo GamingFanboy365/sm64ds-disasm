@@ -1,0 +1,63 @@
+'''Doors and keys''' decide which parts of the [[Castle]] are open. Some doors need a number of [[Power Stars]], others a key.
+
+== Doors with a star ==
+
+{{picture|models/data/normal_obj/door/obj_door0_star3/preview.png|The sign on a door for 3 stars}}
+
+{| class="wikitable"
+! Stars !! Door !! Who can open it
+|-
+| 1 || [[Whomp's Fortress]] || anyone
+|-
+| 1 || playroom || anyone
+|-
+| 3 || [[Cool, Cool Mountain]] || anyone
+|-
+| 3 || [[Jolly Roger Bay]] || anyone
+|-
+| 8 || Goomboss Battle, in the playroom || anyone
+|-
+| 12 || Bowser in the Dark World || [[Mario]]
+|-
+| 30 || [[Dire, Dire Docks]] and Bowser in the Fire Sea || Mario
+|-
+| 50 || clock room || Mario
+|-
+| 80 || stairs to Bowser in the Sky || Mario
+|}
+
+A door that was opened once stays open. That is also true for the large ones for 12, 30 and 50 stars: after Mario has opened them, everyone can use them. The one for 80 stars is different. Only Mario gets in, each time, but anyone gets out. "Mario" means the character chosen in the rooms of the playroom.
+
+== Keys ==
+
+{| class="wikitable"
+! Key !! Who has it !! What it opens
+|-
+| Castle key || the first [[Rabbits|rabbit]], on the grounds || the front doors
+|-
+| First key of [[Bowser]] || Bowser in the Dark World || the basement
+|-
+| Second key of Bowser || Bowser in the Fire Sea || the second floor
+|-
+| Key of Mario || [[Goomboss]] || Mario's room in the playroom
+|-
+| Key of [[Luigi]] || [[Big Boo]] || Luigi's room
+|-
+| Key of [[Wario]] || [[Chief Chilly]] || Wario's room
+|-
+| Key of the white room || the eighth shining rabbit || the white room, with a star inside
+|-
+| 28 minigame keys || one rabbit each || a game in the playroom, see [[Minigames]]
+|}
+
+{{picture|models/data/normal_obj/koopa_key/koopa_key/preview.png|A key of Bowser}}
+
+{{picture|models/data/normal_obj/player_key/luigi_key/preview.png|The key of Luigi}}
+
+After the third battle Bowser leaves no key but the last star, and the ending begins.
+
+== Rooms of the characters ==
+
+A key frees the character when his door is opened for the first time. From then on the door changes whoever walks in into that character. If he is that character already, he comes out as [[Yoshi]]. The voices behind the locked doors ask for help.
+
+[[Category:Castle and stars]]

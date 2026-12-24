@@ -1,0 +1,266 @@
+This page lists the classes of the bosses with their states, hit points and most useful fields. What bosses share with small enemies is on [[Enemies/Technical]]. A few names of states come from the program itself. The others were chosen for this project after what the code does.
+
+== Overview ==
+
+{| class="wikitable"
+! Object type !! Class !! Overlay !! Level !! Hits !! Field
+|-
+| <code>KOOPA</code> (279) || <code>daKpa_c</code> || 60 || 36, 38, 40 || 1, 1, 3 || <code>+41e</code>
+|-
+| <code>KURIKING</code> (198) || <code>daKuriKing_c</code> || 74 || 45 || 3 || <code>+604</code>
+|-
+| <code>BOSS_TERESA</code> (210) || <code>daTrs_c</code> || 63 || 12, 47 || 3 || <code>+5ca</code>
+|-
+| <code>KING_DONKETU</code> (218) || <code>daKing_Donketu_c</code> || 73 || 49 || 3 falls || <code>+4cb</code>
+|-
+| <code>BOMBKING</code> (189) || <code>daBombking_c</code> || 78 || 6 || 3 || <code>+500</code>
+|-
+| <code>BATANKING</code> (165) || <code>daBtn_c</code> || 79 || 7 || 3 || <code>+401</code>
+|-
+| <code>BOSS_DONKETU</code> (216) || <code>daBDonketu_c</code> || 64 || 14 || the lava || none
+|-
+| <code>IWANTE</code> (176) || <code>daIwante_c</code> || 66 || 17 || 3 for each hand || <code>+4d8</code>
+|-
+| <code>HANACHAN</code> (248) || <code>daHanachan_c</code> || 34 || 26 || 3 || <code>+8db</code>, from 4 down to 1
+|}
+
+Most bosses that leave a star take its number from their parameter. The bits for it differ from class to class. The three bosses of the levels 45, 47 and 49 leave an <code>OBJ_KEY</code>, and so do the first two <code>KOOPA</code>.
+
+== KOOPA ==
+
+Bits 0 and 1 of the parameter choose which of the three it is, kept at <code>+414</code>. <code>KoopaHitCounts</code> gives the hits. The state at <code>+410</code> is 0 when he is free, 1 when he is held, and 2 or 3 when he was let go. While he is free, the action at <code>+40c</code> runs as well.
+
+{| class="wikitable"
+! Action !! Function !! What he does
+|-
+| 0 || {{func|daKpa_c__actChoose}} || picks the next action
+|-
+| 1 || {{func|daKpa_c__actLand}} || lands after a throw, and checks for a mine
+|-
+| 2 || {{func|daKpa_c__actJumpBack}} || returns to the arena after a fall
+|-
+| 3 || {{func|daKpa_c__actVex}} || is annoyed for one animation
+|-
+| 4 || {{func|daKpa_c__actDie}} || beaten, with the last talk
+|-
+| 5, 6 || {{func|daKpa_c__actWait}}, {{func|daKpa_c__actEnter}} || waits and walks up at the start
+|-
+| 7 || {{func|daKpa_c__actDash}} || charges
+|-
+| 8 || {{func|daKpa_c__actBreatheHigh}} || fireballs into the air
+|-
+| 9 || {{func|daKpa_c__actSpit}} || 1 to 3 fireballs straight ahead
+|-
+| 10, 11 || {{func|daKpa_c__actTeeter}}, {{func|daKpa_c__actTurn}} || stops at an edge and turns
+|-
+| 12 || {{func|daKpa_c__actStagger}} || hit by a mine, not beaten
+|-
+| 13 || {{func|daKpa_c__actJump}} || jumps
+|-
+| 14 || {{func|daKpa_c__actWalk}} || walks to the player
+|-
+| 15 || {{func|daKpa_c__actBreatheFire}} || a stream of fire
+|-
+| 16 || {{func|daKpa_c__actTeleport}} || fades out and appears elsewhere
+|-
+| 17 || {{func|daKpa_c__actLeap}} || jumps forward
+|-
+| 18 || {{func|daKpa_c__actFinishAnimation}} || never chosen
+|-
+| 19 || {{func|daKpa_c__actTiltArena}} || tilts the second arena by a list of steps
+|}
+
+The choice is made by {{func|daKpa_c__chooseFirst}}, {{func|daKpa_c__chooseSecond}} and {{func|daKpa_c__chooseThird}}.
+
+Other classes of the fight:
+
+* '''<code>daKpaTail_c</code>:''' the cylinder behind him that can be grabbed. After a release it cannot be grabbed for 30 frames. {{func|daKpaTail_c__stateHeld}} has a part that lets go after some time without turning. It cannot run, because its condition contradicts itself.
+* '''<code>daKpaFire_c</code>:''' all his fire, eight kinds at <code>+35c</code>. {{func|daKpaFire_c__burnOut}} leaves a coin one time in five, or a cap for character 3.
+* '''<code>daKirai_c</code>:''' the mines, object type <code>KIRAI</code>. {{func|daKirai_c__stateWait}} hurts a player by 2. Once all are gone, {{func|daKirai_c__stateHidden}} brings one back.
+* '''<code>daKpa2Bg_c</code>:''' the arena that tilts.
+* '''<code>daKpa3Bg_c</code>:''' ten pieces of the last arena. {{func|daKpa3Bg_c__stateWait}} lets them fall 20 frames apart once he has one hit left.
+* '''<code>daFRing_c</code>:''' the ring of fire of the third one.
+
+== KURIKING ==
+
+He walks on a ring with a radius of 1,350 units. <code>+5f4</code> is his angle on it, <code>+5f0</code> his direction. The table <code>KuriKingStates</code> has a function for the start and one for every frame.
+
+{| class="wikitable"
+! State !! Function !! Meaning
+|-
+| 0 || {{func|daKuriKing_c__stateWait}} || waits for the player
+|-
+| 1 || {{func|daKuriKing_c__stateTalk}} || talks
+|-
+| 2 || {{func|daKuriKing_c__stateCall}} || calls <code>KURIBO</code>
+|-
+| 3 || {{func|daKuriKing_c__stateWalk}} || walks on the ring
+|-
+| 4 || {{func|daKuriKing_c__stateStand}} || stands still
+|-
+| 5 || {{func|daKuriKing_c__stateHit}} || was hit
+|-
+| 6 || {{func|daKuriKing_c__stateGetAngry}} || grows and turns redder
+|-
+| 7 || {{func|daKuriKing_c__stateBurst}} || falls apart and leaves the key
+|-
+| 8 || {{func|daKuriKing_c__statePushed}} || slides back without losing a hit
+|}
+
+{| class="wikitable"
+! Hits left !! Size !! Angle per frame !! <code>KURIBO</code> called
+|-
+| 3 || 1.0 || <code>0x50</code> || 3
+|-
+| 2 || 1.67 || <code>0x80</code> || 6
+|-
+| 1 || 2.33 || <code>0xd0</code> || 9, one more unless the player is character 3
+|}
+
+{{func|daKuriKing_c__checkHits}} takes a hit only from a <code>KURIBO</code> with one of the bits <code>0x22000</code>: thrown, spat out, or flying away beaten. A kick (<code>0x80</code>) against the second cylinder changes between standing and calling, and gives character 0 one <code>SCALEUP_KINOKO</code>. At the end {{func|daKuriKing_c__makeParts}} makes 16 parts of the type <code>KURIKING_VANISH</code>. The messages are 0xd3 to 0xda.
+
+== BOSS_TERESA ==
+
+The class is that of the small Boos. The kind at <code>+5cf</code> is 12 plus the low bits of the parameter.
+
+{| class="wikitable"
+! Kind !! Where !! What is special
+|-
+| 12 || level 12, every act, star 5 || does not wait for the small ones, makes the stairs (<code>KAIDAN</code>) rise
+|-
+| 13 || level 12, from act 2 on, star 2 || at the merry-go-round, after five small ones
+|-
+| 14 || level 12, act 1, star 1 || after five small ones
+|-
+| 15 || level 47 || fire, mirror, key
+|}
+
+Kinds 12 to 14 run in {{func|daTrs_c__runBoss}}. Each has three hits and gets smaller with every one. A hit by character 3 only throws the ghost back, so {{func|daTrs_c__bossHurt}} is not reached.
+
+Kind 15 runs in {{func|daTrs_c__runKind15}}.
+
+* {{func|daTrs_c__bigTalkFirst}} waits for the player and starts the music.
+* {{func|daTrs_c__bigChase}} follows the player, {{func|daTrs_c__bigSpitFire}} shoots up to three times.
+* {{func|daTrs_c__bigVanish}} makes him disappear. {{func|daTrs_c__bigChoosePlace}} picks a place at least 800 units from the player. Bit 8 of <code>+5d4</code> says that he is seen on the other side of x = 0. {{func|daTrs_c__updateMatrixMirrored}} then also draws him there.
+* {{func|daTrs_c__bigHurt}} counts the hits, {{func|daTrs_c__bigTalkBeaten}} ends the fight. The messages are 0xdb to 0xe1.
+
+== KING_DONKETU ==
+
+His states are pairs of member functions, for the start and for every frame, kept at <code>+37c</code>.
+
+{| class="wikitable"
+! Function !! Meaning
+|-
+| {{func|daKing_Donketu_c__stateWait}}, {{func|daKing_Donketu_c__stateTalk}} || before the fight
+|-
+| {{func|daKing_Donketu_c__stateWalk}} || turns to the player, runs, stops
+|-
+| {{func|daKing_Donketu_c__stateTurnHome}} || turns back at the edge
+|-
+| {{func|daKing_Donketu_c__stateHit}} || slides back, and loses a fall at the edge
+|-
+| {{func|daKing_Donketu_c__stateFall}} || the first two falls
+|-
+| {{func|daKing_Donketu_c__stateJumpToEdge}}, {{func|daKing_Donketu_c__stateHop}} || goes round on the outer pieces, which sink
+|-
+| {{func|daKing_Donketu_c__stateJumpHome}}, {{func|daKing_Donketu_c__stateLand}} || back to the middle
+|-
+| {{func|daKing_Donketu_c__stateTotter}} || the third time, up to 90 frames at the edge
+|-
+| {{func|daKing_Donketu_c__stateKnockedOff}} || a hit while he totters
+|-
+| {{func|daKing_Donketu_c__stateBeaten}}, {{func|daKing_Donketu_c__stateLastTalk}}, {{func|daKing_Donketu_c__stateShrink}} || the end, with the key
+|}
+
+{{func|daKing_Donketu_c__checkHits}} sets the speed of the slide:
+
+{| class="wikitable"
+! Hit !! Speed in units per frame
+|-
+| any of <code>0x107e0</code> by a player whose byte <code>+703</code> is set (giant) || 65
+|-
+| dive (<code>0x400</code>) || 61
+|-
+| kicks, spat out objects, fire (<code>0x50380</code>) || 45
+|-
+| punch, ground pound, giant touch, jump on him, thrown object, explosion || 32
+|}
+
+Touching him without a hit throws the player back and takes no health. The ice is <code>daObjEwbIce_c</code>: one middle piece and two rings of eight.
+
+== BOMBKING ==
+
+{| class="wikitable"
+! Function !! Meaning
+|-
+| {{func|daBombking_c__stateWait}} || speaks within 300 units, starts within 600. After 200 frames without a player the fight is over and all hits are back
+|-
+| {{func|daBombking_c__stateChase}} || walks to the player, up to 1,600 units from the middle
+|-
+| {{func|daBombking_c__stateThrowBomb}} || only with star 1, one and two bombs by turns
+|-
+| {{func|daBombking_c__stateLift}}, {{func|daBombking_c__stateCarry}}, {{func|daBombking_c__stateThrowPlayer}} || the player in its hands. It carries for 50 frames
+|-
+| {{func|daBombking_c__stateHeld}}, {{func|daBombking_c__stateThrown}} || in the hands of the player. A landing inside the arena costs one hit
+|-
+| {{func|daBombking_c__stateLie}}, {{func|daBombking_c__stateGetUp}} || lies for 50 frames
+|-
+| {{func|daBombking_c__stateFallOut}}, {{func|daBombking_c__stateJumpBack}}, {{func|daBombking_c__stateScold}} || thrown out of the arena, no hit lost
+|-
+| {{func|daBombking_c__stateBlasted}} || an explosion costs one hit, then 200 frames of hopping
+|-
+| {{func|daBombking_c__stateDefeated}} || explodes after the message and leaves the star
+|}
+
+== BATANKING ==
+
+It shares <code>daBtn_c</code> with the small <code>BATAN</code>; <code>+414</code> is 1 for the big one. It speaks within 400 units (message 0xa4), chases, leans back, falls and lies for 120 frames, the small one for 100. {{func|daBtn_c__checkBackKing}} takes one hit for a stamp on the back. {{func|daBtn_c__stateDefeated}} shows message 0xa5 and leaves the star.
+
+{{func|daBtn_c__stateReel}} and {{func|daBtn_c__stateFallOver}} are never reached. Only {{func|daBtn_c__reactToTouch}} would lead to them, and nothing calls it.
+
+It is not made once star 1 is collected, unless star 1 is played.
+
+== BOSS_DONKETU ==
+
+The base class <code>daOts_c</code> has six states at <code>+398</code>: 0 goes home, 1 charges, 2 was pushed, 3 turned at an edge, 4 sinks in lava, 5 is removed. There are no hit points. {{func|daOts_c__checkFloor}} looks for lava, and {{func|daOts_c__sinkInLava}} takes 30 frames.
+
+One of the two in level 14 waits until three small ones that belong to it are beaten. <code>+3fe</code> counts them.
+
+== IWANTE ==
+
+Three actors of one class. <code>+49c</code> is 0 for the leader, which is also the picture on the wall, and 1 and 2 for the hands. The leader chooses the attack in {{func|daIwante_c__leadChoose}} and writes it to <code>IwantePhase</code>. The hands follow in {{func|daIwante_c__followPhase}}.
+
+{| class="wikitable"
+! Phase !! Hands !! Meaning
+|-
+| 1, 2 || {{func|daIwante_c__handWake}} || on the wall, then comes off it
+|-
+| 3 || {{func|daIwante_c__handRest}} || between attacks
+|-
+| 4 || {{func|daIwante_c__handTap}} || the player is out of reach
+|-
+| 5 || {{func|daIwante_c__handPound}} || one jumps where it is
+|-
+| 6 || {{func|daIwante_c__handSweep}} || one sweeps to the side
+|-
+| 7 || {{func|daIwante_c__handDrop}} || one falls on the player
+|-
+| 8 || {{func|daIwante_c__handHop}} || both hop across together
+|-
+| 9 || {{func|daIwante_c__handRush}} || only the last hand
+|}
+
+{{func|daIwante_c__checkEyeHits}} counts hits from the front while the eye is open. In the phases 5 to 7 the hand that does not attack stares. The messages are 0xb8 and 0xb9.
+
+== HANACHAN ==
+
+The names of its states stand in the program, in the table <code>HanachanStates</code>.
+
+* {{func|daHanachan_c__demoWait}}, {{func|daHanachan_c__demoCall}}: walks about, then speaks (message 0xc6) once the player is more than 300 units above it.
+* {{func|daHanachan_c__moveStart}}, {{func|daHanachan_c__move}}, {{func|daHanachan_c__moveStop}}: goes for the player within 1,500 units of its first position.
+* {{func|daHanachan_c__damage}}, {{func|daHanachan_c__damageTalk}}, {{func|daHanachan_c__damageStart}}, {{func|daHanachan_c__damageWait}}, {{func|daHanachan_c__damageStop}}: after a jump on the head, or after it has hurt a player. The messages 0xc7 to 0xc9 follow the lives left.
+* {{func|daHanachan_c__dead}}: the parts burst one after the other, then comes the star.
+
+{{func|daHanachan_c__checkHits}} counts a jump on the head or on the part behind it. {{func|daHanachan_c__enterDamage}} takes a life, but never the last one. With one life left it falls through the ground as soon as a player is within 200 units.
+
+[[Category:Technical]]

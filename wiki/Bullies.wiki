@@ -1,0 +1,39 @@
+'''Bullies''' are round, horned and green-footed. They do no damage at all, but they push, and they live next to lava.
+
+{{picture|models/data/enemy/donketu/donketu/preview.png|A Bully}}
+
+== Behaviour ==
+
+A Bully charges when a player comes within 800 units of its home. It goes on until he is 1000 units away from there. A touch pushes him back without damage. The danger is what is behind him.
+
+== How to beat a Bully ==
+
+Hits do not hurt it, they only push it. Push it into the lava. It sinks and leaves one coin.
+
+* Every kind of hit works: punches, kicks, dives, jumps, eggs, fire.
+* [[Wario]] pushes it a quarter faster than the others. [[Yoshi]]'s fire pushes hardest of all.
+* It turns round at an edge by itself, unless it has just been pushed.
+* A giant player kicks it away for good.
+* Yoshi cannot catch it with his tongue.
+
+== The others ==
+
+* '''[[Big Bully]]:''' a larger one with metal rings on its horns. There are two in [[Lethal Lava Land]].
+* '''Ice bully:''' made of ice, with one horn. It lives in [[Snowman's Land]] and gives {{star|10|2}} when it falls off its platform. A giant can kick this one away too, and still gets the star.
+* '''[[Chief Chilly]]:''' the boss of the [[Boss battle levels|Chief Chilly Challenge]].
+
+{{picture|models/data/enemy/donketu/ice_donketu/preview.png|The ice bully}}
+
+== Where to find them ==
+
+{| class="wikitable"
+! Place !! Bullies
+|-
+| [[Lethal Lava Land]] || 5 outside, 2 in the volcano, 3 more that belong to the second Big Bully
+|-
+| [[Bowser levels|Bowser in the Fire Sea]] || 4
+|-
+| The way to the [[Chief Chilly]] battle || 8
+|}
+
+[[Category:Enemies]]

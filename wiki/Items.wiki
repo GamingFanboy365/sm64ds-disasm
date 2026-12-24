@@ -1,0 +1,76 @@
+'''Items''' are the things the player collects or uses: coins, mushrooms, hearts, feathers, shells and eggs. [[Power Stars]], [[Caps]] and the [[Power Flower]] have pages of their own.
+
+{{picture|models/ARCHIVE/arc0.narc/data/normal_obj/coin/coin_poly32/preview.png|A yellow coin}}
+{{picture|models/ARCHIVE/ar1.narc/data/normal_obj/oneup_kinoko/oneup_kinoko/preview.png|A mushroom with an extra life}}
+{{picture|models/data/normal_obj/scale_up_kinoko/scale_up_kinoko/preview.png|A mega mushroom}}
+
+== Coins ==
+
+{| class="wikitable"
+! Colour !! Counts as !! Heals !! Special
+|-
+| Yellow || 1 || 1 segment || The common kind
+|-
+| Red || 2 || 2 segments || Eight in a level. The eighth makes a star appear
+|-
+| Blue || 5 || 5 segments || Many only appear for a while after the blue coin switch
+|}
+
+* '''100 coins''' in one of the 15 courses make a star appear, once in each visit. The counter goes up to 255.
+* Coins that drop out of something lie there for 7 seconds.
+* Some coins run or hop away when the player comes near. They give up after 15 or 10 seconds and are gone.
+* Some red coins are inside brick blocks. The block has to be broken first.
+* Every 50 coins counted at the end of a course give an extra life.
+
+== Mushrooms ==
+
+'''Green mushrooms''' give one extra life. They behave in different ways:
+
+* lie still and wait
+* jump out of a block, walk away slowly, and disappear after about 12 seconds
+* run or slide away from the player
+* follow the player, once a number of invisible points have been touched
+
+The '''mega mushroom''' makes the player a giant, three times as large, for 20 seconds. A giant
+
+* cannot be hurt by enemies and needs no air, but lava still burns,
+* breaks blocks of every kind, posts and signs by walking into them,
+* jumps higher, but has only the plain jump,
+* gets an extra life for the eighth thing run over, and for each one after that.
+
+One stands in [[Tall, Tall Mountain]]. Others are hidden in brick blocks in [[Bob-omb Battlefield]] and [[Whomp's Fortress]], there only from a later mission on, in Goomboss Battle, and in a brick and a black block in [[Hazy Maze Cave]]. In Tall, Tall Mountain and [[Tiny-Huge Island]], a ground pound on the right spot makes one appear.
+
+== Heart ==
+
+A spinning heart heals the player who runs through it. The faster, the more: one segment when walking, all eight when Mario runs at full speed. It can be used again after 3 seconds and never disappears. There are hearts in [[Bob-omb Battlefield]], [[Whomp's Fortress]], [[Cool, Cool Mountain]], [[Hazy Maze Cave]], [[Tick Tock Clock]], [[Rainbow Ride]], the insides of the volcano and the pyramid, two of the [[Bowser levels]] and Goomboss Battle.
+
+== Feather ==
+
+A feather gives [[Mario]] wings for 60 seconds. It floats down from a "?" block and lies there for 6 seconds. If somebody else is playing, it vanishes. In the [[Versus mode]] every player can use it.
+
+== Shells ==
+
+{{picture|models/data/enemy/nokonoko/shell_green/preview.png|A green shell}}
+
+* '''Green shells''' come out of some "!" blocks and of a brick block each in [[Jolly Roger Bay]] and [[Cool, Cool Mountain]]. Touch one without attacking to ride it over land, water, quicksand and even lava. When the ride ends, the shell is gone.
+* '''Shells under water''' in [[Jolly Roger Bay]] and [[Dire, Dire Docks]] are held in the hands. For 8 seconds they pull the player through the water.
+* '''A sliding shell''' costs the player it hits 1 segment, and breaks at a wall.
+
+== Eggs ==
+
+[[Yoshi]] makes them from enemies he swallows, and can have five at a time.
+
+== Under water ==
+
+* '''Air bubbles''' give back 3 segments of health.
+* '''Water rings''' give back 1.
+
+== Secret points ==
+
+[[Bob-omb Battlefield]], [[Wet-Dry World]] and [[Tall, Tall Mountain]] each have five invisible points. Touching all five makes a star appear.
+
+== In other versions ==
+
+In the first USA version, coins that go straight to the player heal next to nothing. See [[Bugs]].
+
+[[Category:Characters and items]]

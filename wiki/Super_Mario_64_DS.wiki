@@ -1,0 +1,39 @@
+'''Super Mario 64 DS''' is a 3D platform game for the Nintendo DS. The player explores the [[Castle]] of Princess Toadstool, enters other worlds through its paintings, and collects 150 [[Power Stars]] to free her from [[Bowser]].
+
+{{picture|models/data/stage/main_castle/main_castle_all/preview.png|The castle and its grounds}}
+
+== What there is to play ==
+
+* '''Adventure:''' the main part, with three [[Save files]]. It has 15 [[Courses]] with seven missions each, eight [[Secret levels]], three [[Bowser levels]] and three [[Boss battle levels]].
+* '''[[Minigames]]:''' 36 short games for the touch screen. Eight are open from the start. [[Rabbits]] in the castle have the keys to the others.
+* '''[[Versus mode]]:''' up to four players hunt for stars over a wireless connection. One card is enough.
+* '''[[Title screen]]:''' a face to pull at, and paper to draw on.
+
+== Four characters ==
+
+The game begins with [[Yoshi]]. [[Mario]], [[Luigi]] and [[Wario]] are locked up in the castle and have to be freed. Each of them can do something the others cannot, and some stars can only be reached by one of them. [[Characters]] compares all four.
+
+[[Caps]] make it possible to be somebody else for a while, even before that character is free. A [[Power Flower]] does something different for each of them.
+
+== The way through the adventure ==
+
+Nobody has to do everything, but some things have to come before others:
+
+# '''The first rabbit''' has the key to the castle. See [[Rabbits]].
+# '''8 stars''' open the door to [[Goomboss]], who has the key to Mario.
+# '''12 stars''', as Mario: the star door to the first level of Bowser. He leaves the key to the basement.
+# '''15 stars''' bring out the Boo that carries [[Big Boo's Haunt]]. [[Big Boo]] has the key to Luigi.
+# '''30 stars''', as Mario: the star door to [[Dire, Dire Docks]]. Behind it is the second level of Bowser, with the key to the second floor.
+# '''Behind the mirror''' on the second floor is the way to [[Chief Chilly]], who has the key to Wario. Only Luigi gets there.
+# '''50 stars''', as Mario: the clock room with the last courses.
+# '''80 stars''', as Mario: the last level of Bowser, and the ending.
+
+With all 150 stars, the cannon in front of the castle can be used. [[Power Stars]] lists what else happens at which number.
+
+== Versions ==
+
+Eight versions are known, from the first one for the USA in 2004 to the Korean one in 2007. They differ in language, corrected mistakes and a few things that were taken out or added. See [[Versions]].
+
+Not everything on the card can be seen while playing. See [[Unused content]].
+
+[[Category:Game]]

@@ -1,0 +1,97 @@
+'''Wireless play''' connects up to four consoles for the [[Versus mode/Technical|Versus mode]]. Each of them runs the whole game. They exchange only what the players press, 32 bytes per console and frame.
+
+== Exchange ==
+
+{{func|ExchangeInput}} runs in every frame, also when nobody is connected. {{func|SetConnectionMode}} chooses how:
+
+{| class="wikitable"
+! Mode !! What happens
+|-
+| 0 || {{func|ExchangeWithSelf}} copies the own packet to all four players
+|-
+| 1, 2 || {{func|ExchangeOverWireless}} as host or as child
+|-
+| 3 || {{func|UpdateDownloadHost}} hands out the program
+|}
+
+The rest of the game reads keys, touch and camera angle of a player from {{func|PlayerPackets}}, 0x24 bytes for each. So it does not have to know where they came from.
+
+On the air a packet has 32 bytes:
+
+{| class="wikitable"
+! Bytes !! Content
+|-
+| 2 || flags
+|-
+| 4 || frame number
+|-
+| 2 || keys
+|-
+| 3 || touch
+|-
+| 2 || camera angle
+|-
+| 1 || number of consoles
+|-
+| 18 || places for {{func|SendByte}}
+|}
+
+The first packets carry the name of a player instead. They have bit 0 of the flags set.
+
+A frame waits for the packets of all others. After 300 tries, one per vertical blank, the connection counts as broken. While it is being set up the limit is 1200.
+
+== Shared bytes ==
+
+{| class="wikitable"
+! Place !! Content
+|-
+| 0 || bit 3 ready, bits 4 to 6 step of a warp
+|-
+| 1 || course that the host has marked
+|-
+| 2 || bit 4 wants to go on, bit 5 the host lets all go on
+|-
+| 3 || choice of the host in a menu
+|-
+| 4 || kind of controls
+|-
+| 16 || check of the positions
+|-
+| 17 || one bit for each player with wings
+|}
+
+== Staying the same ==
+
+* The random numbers of a stage start from {{func|GetExchangeFrame}}, which is equal on all consoles.
+* The draw function of the stage sends in place 16 the low bytes of all players' coordinates, joined by exclusive or. If places 16 or 17 differ between consoles, the games have drifted apart. {{func|UpdateConnection}} then ends in {{func|ShowConnectionError}}, which never returns.
+* While one console loads, {{func|PauseExchange}} stops the exchange. {{func|WaitForAllPlayers}} brings all together again.
+
+== State of the connection ==
+
+{{func|ConnectionState}}: 0 none, 1 the host waits for consoles, 2 they receive the program, 3 they start, 4 all are there, 5 all are there and a lost one is only taken out. {{func|RenumberPlayers}} closes the gaps after somebody has left.
+
+== Program for the others ==
+
+{{func|OpenConnection}} with mode 3 opens the host for a download. {{func|UpdateDownloadHost}} goes through these steps:
+
+# take 0xb000 bytes and look for a channel with {{func|FindQuietestChannel}}
+# wait for the result
+# {{func|SetUpDownload}} and read the program from the card
+# accept up to three consoles and refuse any other
+# wait until all have it, {{func|HasStationLoadedProgram}}
+# start them with {{func|AnswerStation}}
+# stop the wireless part, and end
+
+A console that got the program this way starts in the scene <code>MULTIBOOT</code>, <code>dScMB_c</code>. {{func|dScMB_c__loadFiles}} fetches the common data, archives 0, 1, 6 and 7 and overlays 0x64 and 0x66. It gives up after 5400 frames. Then the scene <code>ENTRY</code> follows, as on the host.
+
+Such a console has no card. After {{func|InitAirFiles}} its files come over the air: {{func|ReadAirTables}} reads the file tables of the host, {{func|AskForFilePart}} asks for a piece, and {{func|AirReaderThread}} receives it.
+
+== Library ==
+
+{{func|InitLink}} takes the buffers. {{func|OpenLinkAsHost}} and {{func|OpenLinkAsChild}} open the connection, and {{func|StartLinkSharing}} begins to share data for four stations with 0x20 bytes each. {{func|LinkState}} is 0 off, 1 failed, 2 busy, 3 host, 4 child. {{func|DrawSignalStrength}} draws the bars for the signal.
+
+== Differences between releases ==
+
+A European console that received the program uses the language of the first player. See [[Versions/Technical]].
+
+[[Category:Technical]]

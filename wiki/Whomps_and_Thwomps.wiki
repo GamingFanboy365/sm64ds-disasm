@@ -1,0 +1,42 @@
+'''Whomps and Thwomps''' are the living stones of the game. They try to fall on the player. Being crushed costs 3 damage.
+
+== Whomp ==
+
+{{picture|models/data/enemy/battan/battan/preview.png|A Whomp}}
+
+A walking stone slab. It starts to walk when a player is nearer than 1000 units and turns back 700 units from its home. In [[Bowser levels|Bowser in the Sky]] it turns back after 200. When the player stands in front of it, nearer than 400 units, it leans back and drops flat on its face.
+
+It then lies there for 100 frames. Climb on its back and do a ground pound. One is enough, and it leaves five coins. Just landing on its back shakes out single coins.
+
+A giant player breaks it by touching it. Yoshi's tongue has no effect.
+
+Two are in [[Whomp's Fortress]], one in [[Bowser levels|Bowser in the Sky]]. The one at the top of the fortress is a boss: [[Big Whomp]].
+
+== Thwomp ==
+
+{{picture|models/data/enemy/dosune/dosune/preview.png|A Thwomp}}
+
+A green block with an angry face that rises 400 units, waits a moment and slams down. The wait is never the same, between 10 and 39 frames. Its top is safe to stand on.
+
+Only a giant player can break it.
+
+Two are in [[Whomp's Fortress]]. One is at the top of [[Tick Tock Clock]], close to {{star|14|4}}.
+
+== Stones of the pyramid ==
+
+The pyramid of [[Shifting Sand Land]] has relatives of the Thwomp:
+
+* '''Grinning stone cubes:''' three of them. They jump, one after the player and two to and fro.
+* '''Rolling stone log''' with a face, one.
+
+Nothing beats them.
+
+== Tox Box ==
+
+{{picture|models/data/enemy/onimasu/onimasu/preview.png|A Tox Box}}
+
+A big cube with a different face on each side. It rolls over from side to side along a fixed way. Being under it costs 3 damage.
+
+[[Wario]] can knock it away with a punch, a kick or a jump from below, but only while the right side is up. Three roll round in [[Shifting Sand Land]].
+
+[[Category:Enemies]]

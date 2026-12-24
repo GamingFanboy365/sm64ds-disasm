@@ -1,0 +1,56 @@
+'''Text''' in the game comes from one file with 711 messages. How the file is built is on [[Message files]]. This page is about finding a message and showing it.
+
+== Finding a message ==
+
+{{func|LoadMessages}} loads the file while the game starts, and it stays in memory. {{func|FindMessageTables}} notes where the list and the text begin.
+
+A message is known only by its number. {{func|ShowMessage}} looks up the number in the list and gets the start of the text, the width of the window and the rows of a page. It does nothing if the number is too high.
+
+Levels and signs do not hold this number but a code. {{func|MessageOfCode}} turns it into a number with a table of 97 ranges, and {{func|ShowMessageByCode}} does both.
+
+== The window ==
+
+{{func|UpdateMessage}} runs once per frame while a message is open, and all actors stand still.
+
+* {{func|OpenMessageWindow}} lets the window grow from its middle in 8 steps, and shrink in the same way. It is a window of the display hardware. Nothing is drawn for it.
+* Messages 42 to 130 are the signs. They have another look and another sound.
+* The width in the file is rounded up to whole tiles of 8 dots.
+
+== Printing ==
+
+{{func|StepMessage}} is a small machine:
+
+{| class="wikitable"
+! Step !! What happens
+|-
+| 1 || {{func|DrawMessageLine}} draws a whole line into a buffer
+|-
+| 2 || the line goes to the video memory
+|-
+| 3 || {{func|ScrollMessage}} moves the text up over 16 frames
+|-
+| 4, 5 || question with two answers, side by side or one above the other
+|-
+| 6 || question with three answers
+|-
+| 7 || waits for a button, then goes to the next page
+|-
+| 8 || end
+|}
+
+{{func|PutCharacter}} draws one character. Each is 8 dots wide and 16 high in the font, and a table holds the width that is really used. In cutscenes the lines are centred.
+
+Control codes in the text stand for a number of stars, keys or rabbits, the name of the owner of the console, answers, and pictures of buttons. {{func|MessageStarCount}}, {{func|MessageChoice}} and {{func|MessageSymbol}} handle them.
+
+== Questions ==
+
+The answer is chosen with the pad or by touch.
+
+== Around it ==
+
+* '''Music:''' it is turned down while a message is open. {{func|NeedsQuietMusic}} knows the exceptions, 15 messages and the whole ending. They belong to moments with their own music.
+* '''Saving:''' message 661 saves the game after a short wait, and message 662 follows by itself.
+* '''Versus menus''' have their own copy of the printing code, for example {{func|VersusScrollMessage}}.
+* '''Fonts:''' {{func|LoadFont}} brings the font to the upper or the lower screen, or to the buffer of a minigame.
+
+[[Category:Technical]]

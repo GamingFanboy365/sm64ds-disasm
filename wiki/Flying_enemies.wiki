@@ -1,0 +1,67 @@
+'''Flying enemies''' attack from the air or float about. Bats and ghosts have pages of their own: [[House and cave creatures]] and [[Boos and ghosts]].
+
+== Fly Guy ==
+
+{{picture|models/data/enemy/propeller_heyho/propeller_heyho/preview.png|A Fly Guy}}
+
+A small figure in a red coat and a white mask, with a propeller on its head. It flies about within 500 units of its place and sees a player nearer than 1000 units. Then it comes closer and swoops at his head. Some Fly Guys also spit a ball of fire.
+
+* A touch costs 2 damage, the ball 1.
+* Any hit beats it, and it leaves 2 coins.
+* Jump on it to be thrown up in a spin.
+* Yoshi eats it at once and can breathe a puff of fire.
+
+Three are in [[Shifting Sand Land]], three on the huge side of [[Tiny-Huge Island]], and one each in [[Snowman's Land]], [[Tall, Tall Mountain]] and [[Rainbow Ride]].
+
+== Lakitu ==
+
+{{picture|models/data/enemy/jugem/jugem/preview.png|Lakitu on his cloud}}
+
+A turtle with glasses on a small cloud. It notices a player 2000 units away or more, and stays 300 units above his head. When he is lower and near enough, it throws a spiny ball. There are never more than four of these at a time.
+
+* Touching it costs 2 damage.
+* Any hit beats it, and it leaves 5 coins. It does not come back.
+* Yoshi can make an egg of it. A giant knocks it away.
+
+Two are in [[Rainbow Ride]], one on the huge side of [[Tiny-Huge Island]] and one on the way to the [[Goomboss]] battle.
+
+The Lakitu who films the game is a friend. See [[Friendly characters]].
+
+=== Spiny balls ===
+
+{{picture|models/data/enemy/togezo/togezo/preview.png|What comes out of the ball}}
+
+The ball bounces until it is slow. Then a small red creature with spikes on its back gets up and walks about. A touch costs 2 damage. Punches and kicks only push it. A thrown object or an egg beats it, and it leaves one coin. Yoshi can make an egg of it.
+
+== Klepto ==
+
+{{picture|models/data/enemy/jango/jango/preview.png|Klepto}}
+
+A condor that steals caps. It flies about and dives at a player who is nearer than 700 units, or 1000 in [[Shifting Sand Land]]. Its dive takes the cap off his head and carries it away. Only when it carries a silver star does a touch cost 1 damage.
+
+Any hit, also a jump or an egg, makes it drop what it carries. It is never gone for good.
+
+* In {{star|8|1}} it carries the star. In the other stars of [[Shifting Sand Land]] it just steals. In {{star|8|5}} it is not there.
+* On the tiny side of [[Tiny-Huge Island]] it carries the star in {{star|13|4}}.
+
+== Blowing cloud ==
+
+{{picture|models/data/enemy/hyuhyu/hyuhyu/preview.png|The blowing cloud}}
+
+A white cloud with a face in [[Tall, Tall Mountain]]. When a player comes nearer than 1000 units it blows. The wind costs no health, but it pushes him off the mountain and takes his cap.
+
+Fire, a thrown object, metal [[Wario]] and a giant beat it. Yoshi can simply eat it.
+
+The game checks on which side of the cloud the player stands, but not which way the cloud looks. So there are sides from which it never blows. See [[Bugs]].
+
+== Bullets ==
+
+{{picture|models/data/enemy/killer/killer_body/preview.png|The body of a bullet}}
+
+Black bullets with eyes and arms come out of round stands. A bullet moves out slowly, shakes, and then flies off fast. It follows a player who is more than 300 units away, but it cannot turn when it is closer. After 150 frames or at a wall it explodes. A hit costs 3 damage.
+
+Punch or kick it, and it tumbles away backwards and explodes. A giant player knocks over the whole stand.
+
+Two stands are in [[Whomp's Fortress]], the higher one only after the first star. Three are in [[Dire, Dire Docks]], but only until the game has gone on for a while.
+
+[[Category:Enemies]]

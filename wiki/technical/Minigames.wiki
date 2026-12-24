@@ -1,0 +1,184 @@
+The '''minigames''' are 36 entries of one table that start 30 object types. All games derive from the scene class <code>dScMgBase_c</code>. The Korean release has neither the files nor the classes.
+
+== Modules ==
+
+* '''Overlay 5:''' the menu, scene <code>MINIGAME</code> with the class <code>dScMiniGm_c</code>.
+* '''Overlay 4:''' <code>dScMgBase_c</code> and what all games share: records, purse, messages, pause menu, sequences at the end of a round.
+* '''Overlay 6:''' the games themselves.
+
+{{func|OpenMinigames}} changes to the scene of the menu. {{func|LeaveMinigames}} goes back to the playroom or to the title screen.
+
+== The table ==
+
+{{func|MinigameTable}} has 36 records of 0x34 bytes.
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+00</code> || profile of the scene
+|-
+| <code>+04</code> || parameter: variant in the low byte, number of the record in the next, number of the rules text in the high half
+|-
+| <code>+08</code> || record kind: 0 none, 1 stars, 2 coins, 3 points, 4 not used by any game, 5 time in frames
+|-
+| <code>+0c</code> || highest value, 9999 or 999999
+|-
+| <code>+10</code> || 1 for a purse instead of a list of five
+|-
+| <code>+14</code> || five first records
+|-
+| <code>+28</code>, <code>+2c</code> || music and how it is treated
+|-
+| <code>+30</code> || level to begin with
+|}
+
+The number of a game is the column of its character plus four times its row. The columns are Mario, Luigi, Wario, Yoshi. The menu shows them in another order, from {{func|CharacterColumns}}.
+
+{| class="wikitable"
+! Game !! Name !! Object type !! Class !! Variant !! Record kind !! First value
+|-
+| 0 || Mario's Slides || <code>0x173</code> || <code>dScMgAmida_c</code> || 0 || stars || -
+|-
+| 1 || Memory Match || <code>0x16a</code> || <code>dScMgMemory_c</code> || 0 || coins || 12
+|-
+| 2 || Bob-omb Squad || <code>0x170</code> || <code>dScMgPachinko_c</code> || 0 || points || -
+|-
+| 3 || Wanted! || <code>0x16e</code> || <code>dScMgLuigi_c</code> || 0 || stars || -
+|-
+| 4 || Bounce and Pounce || <code>0x174</code> || <code>dScMgJump_c</code> || 0 || stars || -
+|-
+| 5 || Pair-a-Gone || <code>0x17d</code> || <code>dScMgMCarlo_c</code> || 0 || coins || 10
+|-
+| 6 || Snowball Slalom || <code>0x179</code> || <code>dScMgSnowball_c</code> || 0 || time || 1200
+|-
+| 7 || Loves Me...? || <code>0x186</code> || <code>dScMgFlower_c</code> || 0 || none || -
+|-
+| 8 || Sort or 'Splode || <code>0x172</code> || <code>dScMgBomroom_c</code> || 0 || points || -
+|-
+| 9 || Picture Poker || <code>0x17b</code> || <code>dScMgCard_c</code> || 0 || coins || 10
+|-
+| 10 || Bingo Ball || <code>0x178</code> || <code>dScMgSmartball_c</code> || 0 || points || -
+|-
+| 11 || Hide and Boo Seek || <code>0x183</code> || <code>dScMgTeresa_c</code> || 0 || stars || -
+|-
+| 12 || Trampoline Time || <code>0x180</code> || <code>dScMgTrampoline_c</code> || 0 || points || -
+|-
+| 13 || Mushroom Roulette || <code>0x17f</code> || <code>dScMgRoulette_c</code> || 0 || coins || 10
+|-
+| 14 || Coincentration || <code>0x17a</code> || <code>dScMgCoin_c</code> || 0 || points || -
+|-
+| 15 || Puzzle Panel || <code>0x17c</code> || <code>dScMgPanel_c</code> || 0 || stars || -
+|-
+| 16 || Shuffle Shell || <code>0x176</code> || <code>dScMgCurling_c</code> || 0 || points || -
+|-
+| 17 || Mario Slot || <code>0x16c</code> || <code>dScMgSlot1_c</code> || 0 || coins || 10
+|-
+| 18 || Psyche Out! || <code>0x185</code> || <code>dScMg3DEsp_c</code> || 0 || stars || -
+|-
+| 19 || Boom Box || <code>0x16f</code> || <code>dScMgSound_c</code> || 0 || stars || -
+|-
+| 20 || Bounce and Trounce || <code>0x175</code> || <code>dScMgJump2_c</code> || 0 || points || -
+|-
+| 21 || Lucky Stars || <code>0x184</code> || <code>dScMgBSC_c</code> || 0 || coins || 10
+|-
+| 22 || Slots Shot || <code>0x178</code> || <code>dScMgSmartball_c</code> || 1 || points || -
+|-
+| 23 || Tox Box Shuffle || <code>0x169</code> || <code>dScMgCup_c</code> || 0 || stars || -
+|-
+| 24 || Connect the Characters || <code>0x173</code> || <code>dScMgAmida_c</code> || 2 || stars || -
+|-
+| 25 || Pair-a-Gone And On || <code>0x17e</code> || <code>dScMgMCarlo2_c</code> || 0 || points || -
+|-
+| 26 || Lakitu Launch || <code>0x171</code> || <code>dScMgPachinko2_c</code> || 0 || points || -
+|-
+| 27 || Which Wiggler? || <code>0x182</code> || <code>dScMgHanachan_c</code> || 0 || stars || -
+|-
+| 28 || Shell Smash || <code>0x177</code> || <code>dScMgCurling2_c</code> || 0 || points || -
+|-
+| 29 || Memory Master || <code>0x16b</code> || <code>dScMgMemory2_c</code> || 0 || coins || 15
+|-
+| 30 || Intense Coincentration || <code>0x17a</code> || <code>dScMgCoin_c</code> || 1 || points || -
+|-
+| 31 || Mix-a-Mug || <code>0x16d</code> || <code>dScMgSlot3_c</code> || 0 || stars || -
+|-
+| 32 || Trampoline Terror || <code>0x181</code> || <code>dScMgTrampoline2_c</code> || 0 || points || -
+|-
+| 33 || Super Mario Slot || <code>0x16c</code> || <code>dScMgSlot1_c</code> || 1 || coins || 10
+|-
+| 34 || Giant Snowball Slalom || <code>0x179</code> || <code>dScMgSnowball_c</code> || 1 || time || 2400
+|-
+| 35 || Puzzle Panic || <code>0x17c</code> || <code>dScMgPanel_c</code> || 1 || stars || -
+|}
+
+The rules texts have the numbers from <code>0x224</code> on. Six of them belong to no game, see [[Unused content/Technical]].
+
+== Unlocking ==
+
+{{func|dScMiniGm_c__isUnlocked}} lets games 0 to 7 pass. For a game from 8 on it asks {{func|HasRabbitCaughtFlag}} for bit <code>game - 8</code>. The bit of a rabbit is its number times 4 plus the character, with the characters in the same order as the columns. The flags, the marks for played games and all records lie in the part of the save data that belongs to no file. They are written by {{func|dScMiniGm_c__saveIfNeeded}}.
+
+== Classes ==
+
+{| class="wikitable"
+! Class !! Used by
+|-
+| <code>dScMgBase_c</code> || base of all
+|-
+| <code>dScMgSingle3DBase_c</code> || games with 3D on the upper screen: Cup, Memory, Memory2, Slot3, Sound, Snowball, Card, MCarlo, MCarlo2, Roulette, BSC, 3DEsp, Flower
+|-
+| <code>dScMgD3DBase_c</code> || games with 3D on both screens: Jump, Jump2, Trampoline, Trampoline2. The screens take turns
+|}
+
+Fields of <code>dScMgBase_c</code>:
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+a8</code>, <code>+ac</code> || coins, and coins as shown
+|-
+| <code>+b4</code>, <code>+b8</code> || wins in a row, or the score in some games, and the best of it
+|-
+| <code>+bc</code> || level or round
+|-
+| <code>+cc</code> || sequence at the end of a round
+|-
+| <code>+f4</code> || options page of the pause menu
+|-
+| <code>+4628</code> || paused
+|-
+| <code>+464c</code>, <code>+4654</code> || score and high score
+|-
+| <code>+465c</code> || new record
+|}
+
+Virtual functions that the games can override are, among others, <code>startRound</code> (<code>+48</code>), <code>mayEndSequence</code> (<code>+4c</code>), <code>placeBet</code> (<code>+54</code>), <code>threeDMode</code> (<code>+68</code>), <code>openPauseMenu</code> (<code>+6c</code>) and <code>isVariant</code> (<code>+8c</code>).
+
+== Sequence of a round ==
+
+# The game calls {{func|StartMinigameSequence}} with a number when a round is over.
+# {{func|MinigameSequences}} holds the start functions: 0 round won, 4 win, 5 loss, 7 draw, 3 menu for a new game, 16 to 19 the end of a game with the list of records.
+# When the sequence ends, <code>startRound</code> gets its number. From it the game knows if it has to raise the level or to begin anew.
+
+The minigames set {{func|FrameLength}} to 1, so all counters in them run 60 times a second.
+
+== Score and records ==
+
+* {{func|SetMinigameScore}} limits the score to the highest value of the table and takes the high score along.
+* {{func|dScMgBase_c__rankOf}} finds the place among the five records. For times less is better, and 0 means no time.
+* {{func|dScMgBase_c__enterScore}} moves the worse ones down.
+* In a game for coins, record 0 is the purse and record 1 the wins in a row. {{func|RecordCoinsAndSecond}} writes both and stops at 9999. A value of 0 stands for the default of the table, so nobody stays without coins.
+
+== Bets ==
+
+* {{func|StartBet}} begins with some coins, and {{func|UpdateBetCoins}} raises them up to five at each touch into the upper left corner. Picture Poker and Lucky Stars use it.
+* {{func|PlaceFixedBet}} takes a fixed number, or all coins if there are fewer. Memory Match (3) and Memory Master (5) use it.
+* The slot machine, the roulette and Pair-a-Gone have their own code.
+
+== Some details ==
+
+* '''Mario's Slides:''' {{func|dScMgAmida_c__startLevel}} reads ten records of 28 bytes. From level 10 on it draws one of records 4 to 8, and takes 9 if that was the last one. From level 20 on the speed grows by 5 every ten levels, up to 100.
+* '''Tox Box Shuffle:''' from level 7 on {{func|dScMgCup_c__chooseMove}} marks one move in eight by chance. In level 7 itself it also marks one of the last ten. {{func|dScMgCup_c__updateMove}} then turns it back halfway.
+* '''Psyche Out!:''' the sign is the alpha value of the big card, 30 instead of 31. {{func|dScMg3DEsp_c__setDifficulty}} picks the kind: 0 none, 1 short, 2 long. From level 5 on kind 2 is left out.
+* '''Slot machine:''' picture 5 fits all. {{func|dScMgSlot1_c__checkLine}} also counts how many of it are in the line.
+* '''Trampolines:''' <code>+31c</code> counts the 600 frames of a drawn one, <code>+324</code> the jumps that are left: 1 for a drawn one, 3 for the one that is there at the start.
+
+[[Category:Technical]]

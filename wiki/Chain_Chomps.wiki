@@ -1,0 +1,26 @@
+A '''Chain Chomp''' is a big iron ball with teeth on a chain. It guards a gate in [[Bob-omb Battlefield]].
+
+{{picture|models/ARCHIVE/ar1.narc/data/enemy/wanwan/wanwan/preview.png|A Chain Chomp}}
+
+== On the chain ==
+
+It hops towards the player as far as the chain lets it. When he is nearer than 1280 units and in front of it, it jumps at him. Its bite costs 3 damage.
+
+* An explosion stops it for a moment. So throw a [[Bob-ombs|Bob-omb]] at it.
+* A giant player throws it away, but it comes back.
+* Nothing beats it, and Yoshi cannot catch it.
+
+== Setting it free ==
+
+Do a ground pound on the post that holds the chain, until the post is all the way in the ground. The Chain Chomp gets loose, jumps round, breaks the gate behind it, and leaves. Behind the gate is {{star|1|7}}.
+
+== The one that drags a star ==
+
+In {{star|1|3}} there is no Chain Chomp on the post. Another one runs round the course instead, with one of the five silver stars at the end of its chain. Follow it and take the star from the chain.
+
+* Touching it costs 2 damage.
+* An explosion, an egg or a giant stuns it for 90 frames. That makes it easier to catch up.
+
+One also runs round in a course of the [[Versus mode]]. There it drags a [[Power Stars|star]].
+
+[[Category:Enemies]]

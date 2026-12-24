@@ -1,0 +1,66 @@
+'''Friendly characters''' talk, help, race or give a star. For the four heroes see [[Characters]], for the rabbits [[Rabbits]].
+
+== Toad ==
+
+{{picture|models/data/enemy/kinopio/kinopio/preview.png|A Toad}}
+
+Toads stand about in the [[Castle]]: four on the first floor, two in the basement, three on the second floor and one in the playroom. They give advice. Some give a star when enough stars have been collected. Some keep a cap that the player has lost and give it back. See [[Caps]].
+
+== Bob-omb Buddies ==
+
+{{picture|models/data/enemy/bombhei/red_bombhei/preview.png|A Bob-omb Buddy}}
+
+Red [[Bob-ombs]] that give hints. Some prepare the cannon of the course.
+
+== Lakitu ==
+
+The cameraman on his cloud shows up at the start of the game and explains the camera. Later he can be seen in mirrors, holding the camera: in the mirror room on the second floor and in the battle with [[Big Boo]]. His relatives with the spiny balls are on [[Flying enemies]].
+
+== Koopa the Quick ==
+
+He races [[Mario]] for a star in [[Bob-omb Battlefield]] and [[Tiny-Huge Island]]. See [[Koopas and shells]].
+
+== Owl ==
+
+{{picture|models/data/enemy/owl/owl/preview.png|The owl}}
+
+An owl sleeps in a tree. Climb the tree, and it comes out. Hold on to its feet, and it carries the player where he steers. It climbs up to a height of 6200 units, in [[Tall, Tall Mountain]] 4500. Then it gets tired. It is in [[Whomp's Fortress]], [[Snowman's Land]], [[Tall, Tall Mountain]], [[Cool, Cool Mountain]] and [[Tiny-Huge Island]], often only from the second or third star on.
+
+== Penguins ==
+
+{{picture|models/data/enemy/penguin/penguin_child/preview.png|A small penguin}}
+
+* '''The mother''' at the foot of [[Cool, Cool Mountain]] has lost her child. Bring it to her and she gives {{star|4|2}}. There are two small penguins, and only one is hers. If the player takes the child away again, she chases him.
+* '''The small ones''' slide along when the player slides, and can be carried. If Yoshi takes one into his mouth, it begs, and he lets it go.
+* '''The racer''' waits at the top of the slide in [[Cool, Cool Mountain]] from the second star on. Beat him to the finish for {{star|4|3}}. Taking the short cut or falling far counts as cheating. With 150 stars he is much wider.
+* '''The large one''' in [[Snowman's Land]] shields the player from the wind. See [[Snow and ice enemies]].
+
+== Monkeys ==
+
+{{picture|models/data/enemy/monkey/monkey/preview.png|A monkey}}
+
+Two monkeys live on [[Tall, Tall Mountain]].
+
+* One is a thief. When the player catches it, it takes his cap and runs. Catch it again to get the cap back.
+* The other one is there in {{star|12|2}}. It keeps away from the player. Catch it and let it go, and it opens the hanging cage with the star.
+
+Yoshi can also catch them with his tongue.
+
+== The snowman's head ==
+
+{{picture|models/data/enemy/big_snowman/big_snowman_head/preview.png|The head}}
+
+In {{star|4|5}} of [[Cool, Cool Mountain]] a head looks for a body, and higher up a body looks for a head. Speak to the body. It rolls down the hill and grows. Be there before it, near the head, and it finds the right place. If it does not, it rolls away and starts again. Once the star has been found, the whole snowman stands there in the other stars.
+
+== The swimming beast ==
+
+{{picture|models/data/enemy/dossy/dossy/preview.png|The swimming beast}}
+
+It swims round in the lake of [[Hazy Maze Cave]] and carries whoever stands on it. A ground pound on its back makes it lower its head. Get on the head to be lifted up.
+
+== Small animals ==
+
+* '''Butterflies''' follow a player nearer than 1000 units. Some change when he comes close: into a 1-up mushroom, or into a bomb that chases him and costs 2 damage.
+* '''Fish''' swim in the waters of the courses and round the castle. They are harmless.
+
+[[Category:Enemies]]

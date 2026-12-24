@@ -1,0 +1,102 @@
+The '''minigames of Mario''' need a quick hand. Two are open from the start, seven need a key. [[Minigames]] tells which rabbit has it. They are missing in the Korean release.
+
+{{picture|2d/screens/MG/d_2d_mg_bg_curling1_nsc.png|Shuffle Shell: the target in the middle}}
+
+== Mario's Slides ==
+
+One to three Marios come down four slides. Draw lines between the slides so that each of them ends at a star.
+
+* '''Score:''' one star for each round in which all Marios arrive. Five stars lead to the next stage.
+* '''Harder:''' the first ten stages are fixed. After that one of the last six is drawn, never the same twice in a row. From the 21st stage on the speed grows every ten stages, up to a limit.
+* '''Hurry up:''' hold an arrow at the left or right edge to make him run.
+
+== Bounce and Pounce ==
+
+Mario is falling. Touch him on his way down and he jumps up again, away from the side where the stylus is. Hit all Fly Guys with him.
+
+* A touch counts up to 24 dots beside him and 38 above or below.
+* '''Score:''' one star for each group of Fly Guys that is cleared.
+* '''Lives:''' three Marios. The game ends when all of them have fallen. After every five rounds the missing ones come back.
+* '''Harder:''' three Fly Guys in the first 15 rounds, then four, five from round 21 and six from round 26. Mario also falls faster within each five rounds.
+
+== Sort or 'Splode ==
+
+Bob-ombs walk into the room. Drag the pink ones to the red carpet on the left and the black ones to the black carpet on the right.
+
+* A Bob-omb explodes about eight and a half seconds after it came in. It warns during the last second. One explosion ends the game, and so does one Bob-omb on the wrong side.
+* '''Score:''' one point for each sorted Bob-omb. Those on a carpet where a wrong one was put down are lost. The other side still counts.
+* Forty on one side end a round. They are taken away and counted, and the game goes on.
+* '''Harder:''' at first they come one by one, later in groups of two, three, four and at last six.
+
+{{picture|2d/screens/MG/d_2d_mg_bg_bomroom_down_nsc.png|Sort or 'Splode: pink ones to the left, black ones to the right}}
+
+== Trampoline Time ==
+
+Draw lines on the lower screen. They become trampolines that throw Mario to the open window on the right.
+
+* '''Score:''' one point for each Mario who gets in. The game ends when all Marios are lost.
+* There are two windows, and only one is open. It changes every 12 to 24 seconds, with a warning one second before.
+* The next Mario comes after 6 seconds. This gets shorter with every one that is saved, down to 3 seconds.
+* '''Harder:''' every ten Marios the windows move up a little and Mario gets faster, up to a limit.
+
+=== About the trampolines ===
+
+These rules also hold for Trampoline Terror.
+
+* Three drawn lines can be there at once.
+* A drawn trampoline works for '''one''' jump. Unused, it disappears after 10 seconds.
+* The one that is there at the start holds for three jumps.
+* Lines may not cross. Very short lines are made longer, and steep ones are not possible.
+* '''The highest jumps''' come from landing near the middle. On a short trampoline every jump is a high one.
+
+== Shuffle Shell ==
+
+Push five shells up the ice with a paddle. They should stop as near as possible to the middle of the target on the upper screen.
+
+{| class="wikitable"
+! Distance from the middle !! Points
+|-
+| up to 8 dots || 1000
+|-
+| up to 24 dots || 500
+|-
+| up to 40 dots || 300
+|-
+| up to 56 dots || 100
+|}
+
+The first target is always in the middle. After that it is in one of three places, and never in the same place twice in a row.
+
+== Bounce and Trounce ==
+
+Like Bounce and Pounce, but the Fly Guys never stop coming.
+
+* '''Score:''' one point for each Fly Guy.
+* Three Fly Guys are there at a time. This grows to four after 3 points, five after 10 and six after 20.
+* New ones come after 4 seconds at first, and after 1 second in the end. Mario falls a little faster with every hit, up to a limit.
+* The game ends when all three Marios are lost.
+
+== Connect the Characters ==
+
+Four heads and four bodies have to be matched. Draw lines so that every head slides to its own body, then press the button to start them. All four move at once.
+
+* Every head must arrive. One at a wrong body ends the game.
+* '''Score:''' one star for each round.
+* '''Harder:''' there are eight stages. After that the last one is repeated.
+
+== Shell Smash ==
+
+Six shells lie on the ice. Hit them with five shells of your own.
+
+* The first hit of a shell gives 10 points, the second 20, the third 30 and so on.
+* A hit between two of the player's own shells gives ten times as much.
+
+== Trampoline Terror ==
+
+Mario jumps through rings high in the clouds. The trampolines work as in Trampoline Time.
+
+* '''Score:''' the first ring of a jump gives 100 points. Every further ring in the same jump gives twice as much as the one before, up to 6400.
+* '''Marios:''' three at the start. One more comes at 1000, 5000, 10000 and 20000 points, up to five.
+* '''Harder:''' six fixed arrangements of rings come first. Later there are random ones, too. The game gets faster every ten rings.
+
+[[Category:Minigames and versus mode]]

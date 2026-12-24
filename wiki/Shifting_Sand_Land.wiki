@@ -1,0 +1,67 @@
+'''Shifting Sand Land''' is the eighth of the 15 [[Courses]]: a desert with a pyramid, quicksand and a maze of rolling stones.
+
+{{picture|models/data/stage/desert_land/desert_land_all/preview.png|The desert with the pyramid}}
+
+== Way in ==
+
+The way in is in the basement of the [[Castle]], in a room behind a plain door. No stars are needed, but the basement needs its key. See [[Doors and keys]].
+
+== The place ==
+
+The course has two levels.
+
+* '''The desert:''' you arrive in the south. The pyramid stands west of the middle, with a tall pillar off each of its four corners. The maze lies in the north, and a stone platform on posts in the east.
+* '''Inside the pyramid:''' a hole at the foot of its south side leads in at the bottom. Its open top leads in from above, but only after the pyramid has been opened.
+
+{{picture|models/data/stage/desert_py/desert_py_all/preview.png|The inside of the pyramid}}
+
+'''Opening the pyramid:''' stand on top of all four pillars. The tip of the pyramid shakes, turns, rises and bursts. Now you can drop in from the top. A lift below the tip takes you down, and it does not come up again.
+
+There is quicksand in many places. Whoever sinks in completely loses a life, as a sign near the maze warns.
+
+== Stars ==
+
+* '''{{star|8|1}}:''' in act 1 [[Flying enemies|Klepto]] carries the star around the pyramid. Hit him and it drops, and lands in the west.
+* '''{{star|8|2}}:''' high up on the outside of the pyramid, below its tip.
+* '''{{star|8|3}}:''' inside the pyramid, at the top.
+* '''{{star|8|4}}:''' the two [[Stone hands]] in the room below the pyramid.
+* '''{{star|8|5}}:''' a star switch in the north-east corner, inside a black block that only [[Wario]] or a giant breaks. The star appears for 25 seconds at the other end of the desert, in the north-west. The teleporter joins just these two corners.
+* '''{{star|8|6}}:''' only in act 6. Collect five silver stars inside the pyramid. The star waits there in a glass ball on the ledge in the south.
+* '''{{star|8|7}}:''' the eight red coins outside. The marker is on the stone platform in the east.
+
+== Silver stars ==
+
+All five are inside the pyramid. Two are on the first ledge, one in the west and one in the south-west. The other three are one above the other near the middle, on the steps of the upper half.
+
+== Red coins ==
+
+Four hang in the air, 1,600 units above the sand, one off each corner of the pyramid. One is on the edge of the maze, one in the sand in the north-west, one in the far south-west and one inside a block below the stone platform.
+
+== Characters and enemies ==
+
+* '''Klepto:''' he steals caps in acts 2, 3, 4, 6 and 7. In act 5 he is away.
+* '''[[Desert enemies]]:''' four stacked cactuses and three whirlwinds.
+* '''[[Whomps and Thwomps|Tox Boxes]]:''' three in the maze. Inside the pyramid grinning stone cubes jump around and a log rolls to and fro.
+* '''[[Goombas]]:''' the three outside wear caps, one of each brother and one of Wario. Nine without caps are inside the pyramid.
+* '''Others:''' two [[Bob-ombs]] at the start, three [[Flying enemies|Fly Guys]], two [[Other enemies|fire spitters]], and electric balls inside the pyramid.
+* '''Pink Bob-ombs:''' one in the west opens the cannon. In act 7 a second one is on the stone platform.
+
+== Items ==
+
+* '''Caps:''' Mario's cap lies in the west and Wario's by the maze. Inside the pyramid all three can be found.
+* '''"?" blocks:''' three outside with wings for Mario and a [[Power Flower]] for the others. One inside the pyramid has a Power Flower for everybody.
+* '''Koopa shell:''' in a "!" block on the stone platform.
+* '''Cannon:''' in the far north-east corner.
+* '''Blue coins:''' the switch inside the pyramid makes four appear.
+* '''Spinning heart:''' inside the pyramid, on the second ledge.
+* '''Extra lives:''' two outside and two inside lie around, and one is in a block on the pyramid. One runs away when you climb the tree in the north-west. Another comes inside the pyramid when you walk along the bottom in the east.
+
+== Teleporter ==
+
+One pair joins the north-east with the oasis in the north-west.
+
+== Differences between releases ==
+
+Klepto can take a cap from [[Yoshi]] only in the first USA release. See [[Versions]].
+
+[[Category:Courses]]

@@ -1,0 +1,84 @@
+The '''minigames of Wario''' are about aiming, rolling and luck. Two are open from the start, seven need a key. [[Minigames]] tells which rabbit has it. They are missing in the Korean release.
+
+{{picture|2d/screens/MG/d_2d_mg_bg_pachinko_down_nsc.png|The slingshot of Bob-omb Squad}}
+
+== Bob-omb Squad ==
+
+Bob-ombs float down on parachutes. Shoot them with the slingshot before they reach the four flowers.
+
+* Pull the ball back with the stylus and let go.
+* One ball can hit several Bob-ombs. They give 100, 200, 400, 800, 1600 and 3200 points, in that order.
+* A hit on Lakitu blows up all Bob-ombs on the screen. He comes by every 8 to 13 seconds.
+* '''Harder:''' the Bob-ombs come faster after every ten. Later ones swing or dive.
+* The game ends when all flowers are gone.
+
+== Snowball Slalom ==
+
+Roll the head of a snowman to the finish by rubbing the touch screen.
+
+* The time limit is 20 seconds. A sound marks each of the last ten.
+* '''Record:''' the shortest time.
+* Rolling makes the ball bigger. Rocks make it smaller, and a ball that is too small breaks. Rocks also slow it down, and so does touching the head of the snowman.
+
+== Bingo Ball ==
+
+Thirteen balls are shot into the field with a spring.
+
+{{picture|2d/screens/MG/d_2d_mg_bg_smart_ball_lay00_1_nsc.png|The upper half of the field, without its moving parts}}
+
+{| class="wikitable"
+! What !! Points
+|-
+| Ball hits a mushroom || 300
+|-
+| Ball falls into the hole || 2000, and one more ball
+|-
+| Ball goes into the pipe || 3000
+|-
+| Number lit || 100
+|-
+| Three numbers in a line || 500
+|-
+| All numbers lit || 10000, and 2000 for each ball left
+|}
+
+== Coincentration ==
+
+Coins fall from the sky into three rows of eight blocks. Remember which ones, and touch them afterwards.
+
+* 40 coins fall, at most three into one block. Two blocks of each row always stay empty.
+* A touch lets out all coins of a block.
+* '''Score:''' one point for each coin. Touching an empty block ends the game.
+
+== Psyche Out! ==
+
+The upper screen shows the back of a big card. Touch the card on the lower screen that has the same picture.
+
+* There are two cards at first, three after 5 right guesses in a row, four after 10 and five after 15.
+* '''Look closely:''' the big card can be a tiny bit see-through. In the first five rounds it is so all the time, for a short while, or not at all, each equally often. After that it is so for a short while or not at all.
+* '''When it is not''', a wrong guess is turned into a right one in half of all cases.
+* '''Score:''' one star for each right guess. One mistake ends the game.
+
+== Slots Shot ==
+
+A field much like that of Bingo Ball, with a slot machine instead of the numbers. Mushrooms, hole and pipe give the same as there. The pipe also starts the slot machine. A ball in a Piranha Plant opens the bars.
+
+* Three equal pictures give 5000, 8000 or 10000 points.
+
+== Lakitu Launch ==
+
+Shoot balls into the tubs that pairs of Lakitus carry.
+
+* There are three tubs and 30 seconds. The clock starts with the first shot.
+* '''Score:''' one point for each ball. A tub sinks for a moment after every fourth ball.
+* The Lakitus fly one of six courses, never the same twice in a row.
+
+== Intense Coincentration ==
+
+As Coincentration, but only 16 coins fall, and up to six may be in one block. So more blocks are empty.
+
+== Giant Snowball Slalom ==
+
+As Snowball Slalom on a course about twice as long. The time limit is 40 seconds.
+
+[[Category:Minigames and versus mode]]

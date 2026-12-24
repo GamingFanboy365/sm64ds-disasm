@@ -1,0 +1,64 @@
+'''Tall, Tall Mountain''' is the twelfth of the 15 [[Courses]]: a steep mountain with waterfalls, giant mushrooms and a slide inside.
+
+{{picture|models/data/stage/high_mt/high_mt_all/preview.png|The mountain}}
+
+== Way in ==
+
+The way in is on the second floor of the [[Castle]], in the hall itself. It needs no stars, but the floor needs the second key of Bowser. See [[Doors and keys]].
+
+== The place ==
+
+The course has two levels.
+
+* '''The mountain:''' you arrive at the foot in the south. The path climbs around the mountain, 6,500 units up to the flat top. Giant mushrooms stand around it.
+* '''The slide:''' a picture hangs in the rock on the east side, a little below the top. Jump in, and you are on a long slide through a night sky. At its end you fall into a small cave on the south-west side of the mountain.
+
+{{picture|models/data/stage/high_slider/high_slider_all/preview.png|The slide}}
+
+== Stars ==
+
+* '''{{star|12|1}}:''' only in act 1. The star is on the very top.
+* '''{{star|12|2}}:''' only in act 2. A monkey sits on the top. Pick it up, and it asks to be let go. Say yes, and it runs to the cage that hangs from the cliff and opens it. The cage falls and breaks, and the star appears down there.
+* '''{{star|12|3}}:''' the eight red coins, among the mushrooms in the north and north-west. The marker is on the big mushroom in the north-west.
+* '''{{star|12|4}}:''' in the small cave where the slide ends. Bars close its mouth. An invisible [[Luigi]] can walk in through them without using the slide.
+* '''{{star|12|5}}:''' on the lonely mushroom far in the east.
+* '''{{star|12|6}}:''' five secret places hang in the air around the mountain, all at the height of the top. The star appears on the top.
+* '''{{star|12|7}}:''' inside a black block in a hollow on the south side, 1,200 units below the top. Only [[Wario]] or a giant can break it.
+
+== Characters and enemies ==
+
+* '''Monkeys:''' one on the south side steals the player's cap when he picks it up. Catch it again, and it gives the cap back. It is there in every act. The other one is the helper of the second star.
+* '''Blowing cloud:''' on the east side. A sign promises that a cap lost to the wind can be found again on the mountain. See [[Flying enemies]].
+* '''Moles:''' five in the north-west, see [[Other enemies]].
+* '''[[Bob-ombs]]:''' five.
+* '''[[Goombas]]:''' nine without caps, and one each with [[Mario]]'s and Luigi's cap.
+* '''Others:''' a [[Flying enemies|Fly Guy]], a thrower in the south-west, iron balls that roll down the path near the top, and a big log to walk on.
+* '''Owl:''' from act 2 on, in a tree near the start. Here it climbs only to 4,500 units.
+* '''Pink Bob-ombs:''' one in the south opens the cannon. In act 3 a second one is in the south-east.
+
+== Items ==
+
+* '''Caps:''' Mario's and Luigi's cap lie near the start, Wario's higher up on the south side.
+* '''"?" block:''' on the top, with wings for Mario and a [[Power Flower]] for the others.
+* '''Mega mushroom:''' inside a black block on the ledge in the north.
+* '''Cannon:''' at the foot of the mountain in the north-east.
+* '''Blue coins:''' only on the slide.
+* '''Extra lives:''' three lie on the mountain and one is in a block. Pounding a post in the south-east brings another one. One lies at the start of the slide, and two more run along it.
+
+== Teleporter ==
+
+One pair joins a mushroom in the north with the path on the north side.
+
+== Differences between acts ==
+
+* '''Act 1:''' the star is on the top, and the owl is missing.
+* '''Act 2:''' the monkey and its cage are there.
+
+== Differences between releases ==
+
+* The model of the mountain was changed after the first USA release.
+* In Europe a player who is metal, invisible or has wings cannot pick up a monkey. A player who carries the thief cannot take a Power Flower.
+
+See [[Versions]].
+
+[[Category:Courses]]

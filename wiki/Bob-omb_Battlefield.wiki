@@ -1,0 +1,70 @@
+'''Bob-omb Battlefield''' is the first of the 15 [[Courses]]: a wide field of grass with a high mountain in the north-east. The Big Bob-omb waits on top of it.
+
+{{picture|models/data/stage/bombhei_map/bombhei_map_all/preview.png|Bob-omb Battlefield. Only the ground, without the objects.}}
+
+== Way in ==
+
+The painting is on the first floor of the [[Castle]], in a room on the west side of the hall. The door to it asks for no stars.
+
+== The place ==
+
+The course is a single level. You arrive in the south-west corner, among friendly pink Bob-ombs. A bridge that tips like a seesaw leads over the low ground. The chain chomp has its post on the hill in the centre, and a path winds up the mountain to a flat top, 4,200 units above the start.
+
+== Stars ==
+
+* '''{{star|1|1}}:''' the Big Bob-omb stands on the top of the mountain in act 1. It can be grabbed from behind. Throw it down on the arena three times, or hit it with bombs, and it leaves the star in the middle. Here it also throws bombs itself. See [[Bosses]].
+* '''{{star|1|2}}:''' in act 2 a Koopa near the start asks for a race to the flag on the mountain. It gives the star if you get there first.
+* '''{{star|1|3}}:''' five silver stars, only in act 3. The star itself waits in a glass ball near the start.
+* '''{{star|1|4}}:''' the Big Bob-omb is back on the mountain in act 4, with a star of its own.
+* '''{{star|1|5}}:''' five rings of coins hang in a row high above the middle of the course. Each has an invisible point in its centre. Pass through all five points and the star appears in the west, near the red coin marker.
+* '''{{star|1|6}}:''' the eight red coins. The star appears on the marker on the raised field in the west.
+* '''{{star|1|7}}:''' the star stands behind the gate beside the chain chomp. If its post is pounded all the way into the ground, the chomp breaks the gate and leaps away.
+
+Stars 5, 6 and 7 can be taken in every act, but the chomp is not at its post in act 3.
+
+== Silver stars ==
+
+They exist in act 3 only.
+
+* above a tree in the south
+* above the middle of the mushroom ring in the north-west
+* on a Goomba at the foot of the mountain
+* on a Goomba on the raised field in the west
+* on the chain chomp that runs around freely in this act
+
+== Red coins ==
+
+* two on the raised field in the west, between the posts
+* one in the low passage in the north-west, where a "!" switch and its two gates are
+* one above the post of the chain chomp
+* one above the two lifts in the south
+* one on the slope behind the mountain, in the north
+* one on the slope below the island in the sky
+* one on top of the tree on that island
+
+== Characters and enemies ==
+
+* '''Pink Bob-ombs:''' two or three near the start. From act 2 on, one of them opens the cannons.
+* '''Bob-ombs''' and '''[[Enemies|Goombas]]''' all over the field, '''iron balls''' that roll down the mountain path.
+* '''Chain chomp:''' on its post, except in act 3. It can also be thrown and hurt with bombs, and it takes three units of health.
+* '''Koopas:''' from act 4 on, one in the south-east.
+* '''Goombas with caps:''' two with [[Luigi]]'s cap and two with [[Wario]]'s cap in every act, and two with [[Mario]]'s cap. In act 2 Mario's cap also lies on the ledge below the top of the mountain.
+
+== Items ==
+
+* '''"?" blocks:''' three, one in the south, one in the north-west and one on the island in the sky. They hold wings for Mario and a [[Power Flower]] for the others.
+* '''Cannons:''' six for the player. One is near the start, beside the pink Bob-omb that opens them all.
+* '''Spinning heart:''' on the ledge near the top of the mountain.
+* '''Extra lives:''' climb the tree in the south-east for one. Another appears after running through all eight markers of the flower ring in the north-west, and it flees. One stands in the low passage with the "!" switch. From act 4 on, two blocks hold one each.
+
+== Teleporters ==
+
+There are two pairs. One joins two ledges on the mountain path, 1,100 units of height apart. The other joins the field in the west with the south-east.
+
+== Differences between acts ==
+
+* '''Act 1:''' two cannons fire water bombs, one on the mountain and one near the start, and more of them fall from the sky at two places. The cannons for the player are still shut. From act 2 on the war is over: nothing falls, and the pink Bob-omb lends the cannons.
+* '''Act 3:''' the silver stars, and the chain chomp off its chain.
+* '''Act 4 and later:''' Koopas, a few more blocks, and in act 4 Bob-ombs that drop on the way up.
+
+[[Category:Courses]]

@@ -1,0 +1,74 @@
+'''Power Stars''' are what the player collects. There are 150. They open doors in the [[Castle]] and, for [[Mario]], the way to [[Bowser]].
+
+{{picture|models/ARCHIVE/arc0.narc/data/normal_obj/star/obj_star/preview.png|A Power Star}}
+
+== Where the 150 come from ==
+
+{| class="wikitable"
+! Place !! Stars
+|-
+| 15 [[Courses]], 7 each || 105
+|-
+| 100 coins in each of the 15 courses || 15
+|-
+| 3 [[Bowser levels]], 2 each || 6
+|-
+| 3 [[Boss battle levels]], 2 each || 6
+|-
+| 8 [[Secret levels]] || 12
+|-
+| [[Castle]] itself || 6
+|-
+| Together || 150
+|}
+
+== Kinds ==
+
+* '''Open star.''' It hangs somewhere, or a boss or a friend gives it.
+* '''Silver stars.''' Five of them make one Power Star. Its place is marked by a clear ball, and the star grows inside when the player has all five. A player who is hurt drops one. It flies off to another place in the level.
+* '''Red coins.''' Each course and many small levels have eight. The eighth makes a star appear.
+* '''100 coins.''' The star appears above the player as soon as 100 coins are collected, once per visit. Only the 15 courses have it.
+* '''Star switch.''' The star is there only while the switch is down. The time is different in each level.
+* '''Secret stars.''' Those of the castle, and of the levels that are not courses.
+
+{{picture|models/ARCHIVE/arc0.narc/data/normal_obj/star/obj_star_silver/preview.png|A silver star}}
+
+== Taking one ==
+
+* '''In a course or a secret level''' the visit ends. The game counts the coins, gives one life for every 50, keeps the best number of coins of the course, and asks whether to save.
+* '''The star for 100 coins''', and all stars in the castle, the Bowser levels and the boss battle levels, let the player go on. The game only asks whether to save.
+* '''A star that was taken before''' is see-through. It can be taken again, but does not count twice. In the castle it does not appear again.
+
+== Numbers that matter ==
+
+{| class="wikitable"
+! Stars !! What happens
+|-
+| 1 || the doors to [[Whomp's Fortress]] and to the playroom
+|-
+| 3 || the doors to [[Cool, Cool Mountain]] and [[Jolly Roger Bay]]; Boos in the courtyard
+|-
+| 8 || the door to the Goomboss Battle
+|-
+| 12 || star door to Bowser in the Dark World
+|-
+| 14 || light in the hall, the way to the "? Switch"
+|-
+| 15 || the Boo with the basket, the way to [[Big Boo's Haunt]]
+|-
+| 20, 40, 60 || a Toad in the castle gives a star at each number
+|-
+| 30 || star door to [[Dire, Dire Docks]] and Bowser in the Fire Sea
+|-
+| 40 || shining [[Rabbits]] can appear, from 81 on twice as often
+|-
+| 50 || star door to the clock room
+|-
+| 80 || star door to Bowser in the Sky
+|-
+| 150 || the cannon in front of the castle is free, and Bowser says something else at the end
+|}
+
+Mario has to open the four star doors himself. See [[Doors and keys]]. The game tells the player when 1, 3, 8, 12, 30, 50 and 80 stars are reached.
+
+[[Category:Castle and stars]]

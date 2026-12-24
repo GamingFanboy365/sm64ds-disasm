@@ -1,0 +1,392 @@
+Each of the 15 [[Courses]] is made of one to three levels, the levels 6 to 28. All seven stars of a course are described in the same level files. The program picks out what belongs to the star that was chosen.
+
+== Levels ==
+
+{| class="wikitable"
+! Course !! Name !! Levels !! Files in <code>data/stage</code>
+|-
+| 1 || [[Bob-omb Battlefield]] || 6 || <code>bombhei_map</code>
+|-
+| 2 || [[Whomp's Fortress]] || 7 || <code>battan_king_map</code>
+|-
+| 3 || [[Jolly Roger Bay]] || 8, 9 || <code>kaizoku_irie</code>, <code>kaizoku_ship</code>
+|-
+| 4 || [[Cool, Cool Mountain]] || 10, 11 || <code>snow_mt</code>, <code>snow_slider</code>
+|-
+| 5 || [[Big Boo's Haunt]] || 12 || <code>teresa_house</code>
+|-
+| 6 || [[Hazy Maze Cave]] || 13 || <code>cave</code>
+|-
+| 7 || [[Lethal Lava Land]] || 14, 15 || <code>fire_land</code>, <code>fire_mt</code>
+|-
+| 8 || [[Shifting Sand Land]] || 16, 17 || <code>desert_land</code>, <code>desert_py</code>
+|-
+| 9 || [[Dire, Dire Docks]] || 18 || <code>water_land</code>
+|-
+| 10 || [[Snowman's Land]] || 19, 20 || <code>snow_land</code>, <code>snow_kama</code>
+|-
+| 11 || [[Wet-Dry World]] || 21 || <code>water_city</code>
+|-
+| 12 || [[Tall, Tall Mountain]] || 22, 23 || <code>high_mt</code>, <code>high_slider</code>
+|-
+| 13 || [[Tiny-Huge Island]] || 24, 25, 26 || <code>tibi_deka_d</code>, <code>tibi_deka_t</code>, <code>tibi_deka_in</code>
+|-
+| 14 || [[Tick Tock Clock]] || 27 || <code>clock_tower</code>
+|-
+| 15 || [[Rainbow Ride]] || 28 || <code>rainbow_cruise</code>
+|}
+
+{{func|CourseOfLevel}} gives the course of a level, counted from 0. The save data keep one byte of stars for each course. {{func|HasStarOfLevel}} and {{func|SetStarOfLevel}} take a level, {{func|HasStar}} and {{func|SetStar}} a course.
+
+== Acts and layers ==
+
+* The star select scene offers all stars of the course that are in the save data, and the first one that is missing.
+* The chosen star, 1 to 7, goes to {{func|SetNextLevelAndReturn}} with the next level. A negative number keeps the present star, for a way between two levels of one course. The scene <code>dScStage_c</code> then copies it, when it is created, to {{func|MissionNumber}}.
+* Each list of records in a level file has a layer in bits 5 to 7 of its first byte. {{func|LoadLevelRecords}} reads a list only if its layer is 0 or equal to {{func|MissionNumber}}.
+* So layer 0 is there in every act, and layers 1 to 7 only in one. An object for the acts 2 to 7 stands in the file six times.
+* Lists of all kinds can have a layer. In the courses only lists of objects use it.
+
+Some objects look at the save data as well, for example <code>BATANKING</code>, <code>KI_FUNE</code>, <code>MORAY</code> and <code>BIG_SNOWMAN</code>. Level 7 has its star 2, and level 8 its star 7, only when star 1 of the course is in the save data and is not being played.
+
+== From a star number to its object ==
+
+A star is an actor <code>STAR</code> of class <code>daStar_c</code>. Its parameter says:
+
+* bits 0 to 3: the number of the star
+* bits 4 to 7: the kind
+
+{| class="wikitable"
+! Kind !! Meaning
+|-
+| 0 || there from the start
+|-
+| 1 || rolls away
+|-
+| 2, 4 || appears and goes to its marker
+|-
+| 3 || waits in a marker
+|-
+| 6 || shown in a glass ball while silver stars are collected
+|-
+| 7 || not a star, only a place for the map
+|}
+
+Most stars are not in the level file as such. A boss, a block or a switch has the number in its parameter and makes the star. It then goes to the <code>STARBASE</code> with the same number:
+
+* bits 0 to 3 of its parameter: the number of the star
+* kind 0: a visible marker for red coins, see {{func|daStarBase_c__checkRedCoins}}
+* kind 2: an invisible place where a star lands, see {{func|daStar_c__goToMarker}}
+* kind 6: the place of the star of a switch
+
+Where other objects keep the number:
+
+* <code>RED_COIN</code>: bits 4 to 6. A 7 in the lowest four bits means it is hidden in something. {{func|daCoin_c__collectRed}} counts them.
+* <code>TREASURE_BOX</code>: bits 8 to 15. The low byte is the place in the order.
+* <code>STAR_CAMERA</code>: bits 0 to 3. It shows a star that appears far away.
+* {{func|MakeHundredCoinStar}} makes the star for 100 coins. No level file has it.
+
+== Star switches ==
+
+The high byte of the parameter of <code>STAR_SWITCH</code>, times ten, is the time in frames. The values 0 and ff stand for 400. The same holds for the "!" switch <code>HANSWITCH</code>. Levels run at 30 frames per second.
+
+{| class="wikitable"
+! Level !! Star !! Frames
+|-
+| 7 || 7 || 900
+|-
+| 8 || 6 || 230
+|-
+| 10 || 7 || 400
+|-
+| 12 || 7 || 320
+|-
+| 13 || 7 || 450
+|-
+| 16 || 5 || 750
+|-
+| 18 || 5 || 200
+|-
+| 26 || 7 || 600
+|-
+| 27 || 2 || 300
+|-
+| 28 || 7 || 840
+|}
+
+== The levels of each course ==
+
+The first list of each course names the object that gives each star. The tables count all objects, in all layers together. An object that is there in several acts is counted once for each.
+
+=== Bob-omb Battlefield ===
+
+* Star 1: <code>BOMBKING</code>, act 1
+* Star 2: <code>RACE_NOKO</code>, act 2
+* Star 3: <code>SILVER_STAR</code>, act 3
+* Star 4: <code>BOMBKING</code>, act 4
+* Star 5: <code>SECRET_COIN</code>
+* Star 6: <code>RED_COIN</code>
+* Star 7: <code>STAR</code> behind the gate of <code>WANWAN</code>
+
+Level 6 differs most between the acts. Layer 4 alone has 22 objects.
+
+Level 6, <code>bombhei_map</code>:
+
+{{objects|6}}
+
+=== Whomp's Fortress ===
+
+* Star 1: <code>BATANKING</code>, act 1 or while the star is missing
+* Star 2: <code>STAR</code>, only after star 1 and not in act 1
+* Star 3: <code>STAR</code>
+* Star 4: <code>RED_COIN</code>
+* Star 5: <code>STAR</code>
+* Star 6: <code>BK_KABE00</code>
+* Star 7: <code>STAR_SWITCH</code>
+
+The parts of the tower are in layer 0. {{func|LoadLevelRecords}} does not keep them away in act 1. The objects do that themselves.
+
+Level 7, <code>battan_king_map</code>:
+
+{{objects|7}}
+
+=== Jolly Roger Bay ===
+
+* Star 1: <code>ITEM_BLOCK</code> in level 9
+* Star 2: <code>MORAY</code> kind 1
+* Star 3: <code>TREASURE_BOX</code>
+* Star 4: <code>STAR</code>
+* Star 5: <code>RED_COIN</code>
+* Star 6: <code>STAR_SWITCH</code>
+* Star 7: <code>STAR</code>, only after star 1 and not in act 1
+
+The ship follows star 1, not a layer. <code>KI_FUNE</code> is the one on the ground, <code>KI_FUNE_UP</code> the one that floats.
+
+Level 8, <code>kaizoku_irie</code>:
+
+{{objects|8}}
+
+Level 9, <code>kaizoku_ship</code>:
+
+{{objects|9}}
+
+=== Cool, Cool Mountain ===
+
+* Star 1: <code>STAR_CREATE</code>, act 1
+* Star 2: <code>PENGUIN_MOTHER</code>
+* Star 3: <code>PENGUIN_RACER</code> in level 11, acts 2 to 7
+* Star 4: <code>RED_COIN</code>
+* Star 5: <code>BIG_SNOWMAN_HEAD</code>
+* Star 6: <code>STAR</code>
+* Star 7: <code>STAR_SWITCH</code>
+
+<code>BIG_SNOWMAN</code> looks for star 5 itself. As long as it is missing, it puts a <code>BIG_SNOWMAN_HEAD</code> in its place.
+
+Level 10, <code>snow_mt</code>:
+
+{{objects|10}}
+
+Level 11, <code>snow_slider</code>:
+
+{{objects|11}}
+
+=== Big Boo's Haunt ===
+
+* Star 1: <code>BOSS_TERESA</code> kind 14, act 1
+* Star 2: <code>BOSS_TERESA</code> kind 13, acts 2 to 7
+* Star 3: <code>STAR</code> behind the <code>BOOKSHELF</code>
+* Star 4: <code>RED_COIN</code>
+* Star 5: <code>BOSS_TERESA</code> kind 12
+* Star 6: <code>EYEKUN_BOSS</code>
+* Star 7: <code>STAR_SWITCH</code>
+
+The level has seven areas. <code>KAIDAN</code> has bit 0 of its parameter set in layer 1. Such stairs begin 600 units below their place and not drawn, until a boss with the ending 0 in {{func|TeresaEndings}} is beaten. That is kind 14, the boss of star 1.
+
+Level 12, <code>teresa_house</code>:
+
+{{objects|12}}
+
+=== Hazy Maze Cave ===
+
+* Star 1: <code>GORO_ROCK</code> kind 4
+* Star 2: <code>RED_COIN</code>
+* Star 3: <code>STAR</code>
+* Star 4: <code>STAR</code>
+* Star 5: <code>STAR</code>
+* Star 6: <code>GORO_ROCK</code> kind 1
+* Star 7: <code>STAR_SWITCH</code>
+
+The level has eight areas.
+
+Level 13, <code>cave</code>:
+
+{{objects|13}}
+
+=== Lethal Lava Land ===
+
+* Star 1: <code>BOSS_DONKETU</code>
+* Star 2: <code>BOSS_DONKETU</code> with <code>DONKETU</code>
+* Star 3: <code>RED_COIN</code>
+* Star 4: <code>STAR</code>
+* Star 5: <code>STAR</code> in level 15
+* Star 6: <code>STAR</code> in level 15
+* Star 7: <code>SILVER_STAR</code>, act 7
+
+Level 15 has no records outside layer 0.
+
+Level 14, <code>fire_land</code>:
+
+{{objects|14}}
+
+Level 15, <code>fire_mt</code>:
+
+{{objects|15}}
+
+=== Shifting Sand Land ===
+
+* Star 1: <code>JANGO</code>, act 1
+* Star 2: <code>STAR</code>
+* Star 3: <code>STAR</code> in level 17
+* Star 4: <code>IWANTE</code> in level 17
+* Star 5: <code>STAR_SWITCH</code>
+* Star 6: <code>SILVER_STAR</code> in level 17, act 6
+* Star 7: <code>RED_COIN</code>
+
+<code>DL_PYRAMID_DUMMY</code> stands on each of the four pillars. {{func|daObjDlPyramidDummy_c__execute}} counts a player who touches it, and {{func|daObjDlPyramid_c__execute}} waits for all four.
+
+Level 16, <code>desert_land</code>:
+
+{{objects|16}}
+
+Level 17, <code>desert_py</code>:
+
+{{objects|17}}
+
+=== Dire, Dire Docks ===
+
+* Star 1: <code>STAR</code>
+* Star 2: <code>TREASURE_BOX</code>
+* Star 3: <code>RED_COIN</code>
+* Star 4: <code>WATER_HAKIDASI</code>
+* Star 5: <code>STAR_SWITCH</code>
+* Star 6: <code>STAR</code>
+* Star 7: <code>MANTA</code>, acts 2 to 7
+
+<code>WL_SUBMARINE</code>, <code>WL_KOOPA_SHUTTER</code> and <code>BK_KILLER_DAI</code> are made only until bit 2 or 9 of <code>SaveData+4</code> is set, and <code>WL_POLELIFT</code> only afterwards. Bit 2 is set by the second key, see {{func|daObjKey_c__collect}}.
+
+Level 18, <code>water_land</code>:
+
+{{objects|18}}
+
+=== Snowman's Land ===
+
+* Star 1: <code>STAR</code>
+* Star 2: <code>ICE_DONKETU</code>
+* Star 3: <code>STAR</code> in ICE_BLOCK_LL
+* Star 4: <code>ITEM_BLOCK</code>
+* Star 5: <code>SILVER_STAR</code>, act 5
+* Star 6: <code>STAR</code> in level 20
+* Star 7: <code>RED_COIN</code> in level 20
+
+The floor above star 6 of level 20 is made of surfaces with effect 0x11, which an invisible player passes.
+
+Level 19, <code>snow_land</code>:
+
+{{objects|19}}
+
+Level 20, <code>snow_kama</code>:
+
+{{objects|20}}
+
+=== Wet-Dry World ===
+
+* Star 1: <code>ITEM_BLOCK</code>
+* Star 2: <code>STAR</code>
+* Star 3: <code>SECRET_COIN</code>
+* Star 4: <code>STAR</code>
+* Star 5: <code>RED_COIN</code>
+* Star 6: <code>STAR</code>
+* Star 7: <code>SILVER_STAR</code>, act 7
+
+The byte {{func|ClockHandPosition}} chooses the first height of the water from {{func|WaterStartHeights}}: 45, 1000 or 2750 units. An exit writes it in {{func|daChScene_c__goToLevel}}. The value is 0 when the player goes in up to 96 units above the lower edge of the painting, 1 up to 256 units, and 2 above that. Each <code>WC_OBJ03</code> sends its water to its own height.
+
+Level 21, <code>water_city</code>:
+
+{{objects|21}}
+
+=== Tall, Tall Mountain ===
+
+* Star 1: <code>STAR</code>, act 1
+* Star 2: <code>MONKEY_STAR</code> and <code>HM_BASKET</code>, act 2
+* Star 3: <code>RED_COIN</code>
+* Star 4: <code>STAR</code>
+* Star 5: <code>STAR</code>
+* Star 6: <code>SECRET_COIN</code>
+* Star 7: BLOCK_LL
+
+The <code>BLOCK_LL</code> of star 7 has the number of the star in the low bits of its parameter. The other two in level 22 have none.
+
+Level 22, <code>high_mt</code>:
+
+{{objects|22}}
+
+Level 23, <code>high_slider</code>:
+
+{{objects|23}}
+
+=== Tiny-Huge Island ===
+
+* Star 1: <code>FIREPAKUN</code>
+* Star 2: <code>ITEM_BLOCK</code>
+* Star 3: <code>RACE_NOKO</code>, act 3
+* Star 4: <code>JANGO</code> in level 25, act 4
+* Star 5: <code>RED_COIN</code> in level 26
+* Star 6: <code>HANACHAN</code> in level 26
+* Star 7: <code>STAR_SWITCH</code> in level 26
+
+Level switch 14 links the two islands. {{func|daObjTtFuta_c__onGroundPound}} sets it, and then <code>TD_FUTA</code> and <code>TD_WATER</code> are not made any more in level 24. The levels 24 and 25 are joined by three pairs of <code>DOKAN</code>.
+
+Level 24, <code>tibi_deka_d</code>:
+
+{{objects|24}}
+
+Level 25, <code>tibi_deka_t</code>:
+
+{{objects|25}}
+
+Level 26, <code>tibi_deka_in</code>:
+
+{{objects|26}}
+
+=== Tick Tock Clock ===
+
+* Star 1: <code>STAR</code>
+* Star 2: <code>STAR_SWITCH</code>
+* Star 3: <code>STAR</code>
+* Star 4: <code>STAR</code>
+* Star 5: <code>STAR</code>
+* Star 6: <code>RED_COIN</code>
+* Star 7: <code>SILVER_STAR</code>, act 7
+
+All moving parts read {{func|ClockHandPosition}}, which the long hand writes in {{func|daObjClock_c__execute}}: 0 slow, 1 fast, 2 changing at random, 3 stopped.
+
+Level 27, <code>clock_tower</code>:
+
+{{objects|27}}
+
+=== Rainbow Ride ===
+
+* Star 1: <code>STAR</code>
+* Star 2: <code>STAR</code>
+* Star 3: <code>RED_COIN</code>
+* Star 4: <code>STAR</code>
+* Star 5: <code>STAR</code>
+* Star 6: <code>ITEM_BLOCK</code>
+* Star 7: <code>STAR_SWITCH</code>
+
+Only one object is outside layer 0, a <code>RED_BOMBHEI</code> in layer 3.
+
+Level 28, <code>rainbow_cruise</code>:
+
+{{objects|28}}
+
+[[Category:Technical]]

@@ -1,0 +1,18 @@
+The '''Big Bully''' is a larger [[Bullies|Bully]] with metal rings on its horns. There are two in [[Lethal Lava Land]].
+
+{{picture|models/data/enemy/donketu/boss_donketu/preview.png|A Big Bully}}
+
+== How to beat it ==
+
+It works like a small Bully. It does no damage, but it pushes hard. Push it over the edge into the lava, and it leaves a star when it has sunk.
+
+* Every hit pushes it as fast as a small one. [[Wario]] and [[Yoshi]]'s fire push hardest. See [[Bullies]].
+* When it has only bumped into the player it bounces back twice as fast as the small ones.
+* A giant player can kick away small Bullies and the ice bully, but not this one.
+
+== The two of them ==
+
+* '''{{star|7|1}}:''' the Big Bully is on its platform from the start.
+* '''{{star|7|2}}:''' three small Bullies guard an empty platform. Push all three into the lava, and the Big Bully comes down from above.
+
+[[Category:Enemies]]

@@ -1,0 +1,56 @@
+The '''title screen''' shows the face of a character that can be pulled out of shape, and leads to everything else in the game. It also has a place for drawing.
+
+{{picture|models/data/DSMT/face_demo_mario/preview.png|Mario's face}}
+
+== Two titles ==
+
+There is one title with [[Mario]] and one with [[Yoshi]]. If nothing is touched, they take turns.
+
+{{picture|models/data/DSMT/face_demo_yoshi/preview.png|Yoshi's face}}
+
+== Buttons ==
+
+Four buttons appear together once the title is there:
+
+* '''Adventure:''' the three files. See [[Save files]].
+* '''Versus:''' the [[Versus mode]].
+* '''Minigames:''' the [[Minigames]]. The button is there from the start, because eight of the games are open without any key.
+* '''Options'''
+
+When nobody touches them, they hop one after the other. The buttons can also be chosen with a cursor, without the stylus.
+
+== Stretching ==
+
+Touch the screen beside the buttons. The view moves up to the face, and it becomes a line picture on the touch screen.
+
+* Pull at any point with the stylus. Let go and it swings back like rubber.
+* Up and down (or X and B) squeeze the picture, left and right (or Y and A) turn it, and L and R shake it.
+* Each of the two titles has three pictures that follow each other. There are five ways for them to come into view.
+* Left alone for four seconds, the picture begins to move by itself.
+
+== Drawing ==
+
+A button leads from the stretching to the drawing and back. The button for leaving goes back to the title. In the title, the B button leads straight to the drawing.
+
+{| class="wikitable"
+! Button !! What it does
+|-
+| Up, down (or X, B) || line thicker or thinner
+|-
+| Left (or Y) || takes back the last line
+|-
+| Right (or A) || brings it back
+|-
+| L or R || fades the paper out or in
+|}
+
+== Options ==
+
+* '''Sound:''' surround, headphones or stereo.
+* '''Backlight:''' on or off.
+
+== In other versions ==
+
+In the demo version for shops the buttons for Versus and options do nothing. The Korean release has no [[Minigames|minigames]].
+
+[[Category:Game]]

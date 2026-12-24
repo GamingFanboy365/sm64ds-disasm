@@ -1,0 +1,58 @@
+'''Rainbow Ride''' is the last of the 15 [[Courses]]: platforms, a house and a ship high in the sky, joined by flying carpets.
+
+{{picture|models/data/stage/rainbow_cruise/rainbow_cruise_all/preview.png|The course with its house and its ship}}
+
+== Way in ==
+
+A hole high up on the second floor of the [[Castle]], in a niche on the west side. It is behind a gate that opens with 50 [[Power Stars]].
+
+== The place ==
+
+The course is a single level. There is no ground: whoever falls off loses a life. You arrive on a round platform in the middle of the east side, on the lower level.
+
+* '''The house''' stands in the north-west, the highest part of the course.
+* '''The ship''' floats in the north-east, with its tip to the west.
+* '''The maze''' is a tall upright wall with shelves in the west.
+* '''The long platforms''' lie low down in the south.
+
+{{picture|collision/stage/rainbow_cruise/rainbow_cruise.png|The course from above}}
+
+'''The carpets:''' four carpets wait at different places. Step on one, and it flies along its way. It flickers before it disappears.
+
+== Stars ==
+
+* '''{{star|15|1}}:''' at the tip of the ship.
+* '''{{star|15|2}}:''' on the roof of the house, near its front.
+* '''{{star|15|3}}:''' the eight red coins in the maze. The marker is at the bottom of the maze.
+* '''{{star|15|4}}:''' on a small round platform in the south-west, above the long platform.
+* '''{{star|15|5}}:''' on a platform in the south-east, above the "!" switch. The switch makes a stair unfold for 8 seconds.
+* '''{{star|15|6}}:''' in the "!" block on the high round platform in the east.
+* '''{{star|15|7}}:''' a star switch on the small platform west of the house. The star appears for 28 seconds on the roof of the house, near its back.
+
+== Red coins ==
+
+All eight are in the maze, on its shelves from the bottom to the top.
+
+== Characters and enemies ==
+
+* '''[[Flying enemies|Lakitu]]:''' two, one among the turning platforms in the middle and one over the ship.
+* '''[[Bob-ombs]]:''' two at the bottom of the maze and one on the ship.
+* '''[[Goombas]]:''' three, one of them with [[Luigi]]'s cap at the foot of the maze.
+* '''Others:''' two [[Other enemies|fire spitters]] in the maze, a Fly Guy, a thrower on the high platform in the east, and two electric balls.
+* '''Flame throwers:''' five, one of them in the fireplace of the house.
+* '''Pink Bob-ombs:''' one in the upper part of the maze opens the cannon. In act 3 a second one is at the start.
+
+== Items ==
+
+* '''Caps:''' [[Mario]]'s cap lies on the porch of the house, Luigi's at the bottom of the maze and [[Wario]]'s on the ship.
+* '''"?" blocks:''' two with a [[Power Flower]], one on the ship and one in the house.
+* '''Cannon:''' on the ship.
+* '''Blue coins:''' the switch at the bottom of the maze makes six appear, for 15 seconds.
+* '''Spinning hearts:''' one in the maze and one between the four turning platforms.
+* '''Extra lives:''' three in blocks, five in the open, and two more that appear at certain places. One of those in the open is in the fireplace of the house, behind bars that an invisible Luigi can pass.
+
+== Teleporter ==
+
+One pair joins the top of the maze with the porch of the house.
+
+[[Category:Courses]]

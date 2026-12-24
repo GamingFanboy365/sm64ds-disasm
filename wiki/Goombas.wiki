@@ -1,0 +1,68 @@
+'''Goombas''' are brown mushrooms on two feet. They are the most common [[Enemies|enemy]] of the game, and come in three sizes.
+
+{{picture|models/data/enemy/kuribo/kuribo_model/preview.png|A Goomba}}
+
+== Behaviour ==
+
+A Goomba walks about near its home. When a player comes nearer than 500 units it jumps up in surprise and then runs at him, twice as fast as it walks. It does not go further than 1000 units from home. After that it turns back.
+
+Water, lava and other deadly floors remove it.
+
+== Sizes ==
+
+{| class="wikitable"
+! Size !! Touching it !! What beats it !! Yoshi's tongue
+|-
+| Tiny, a third as large || pushes a little, no damage, and the Goomba bursts || everything || eaten at once
+|-
+| Normal || 1 damage || any hit || kept in the mouth, makes an egg
+|-
+| Huge, two and a third times as large || 2 damage || a jump on its head, a ground pound, Yoshi's fire || cannot be caught
+|}
+
+Punches and kicks do nothing to a huge Goomba. A ground pound is the best way to beat it, because it then leaves a blue coin instead of a yellow one.
+
+A normal Goomba that is punched, kicked or spat out flies away and beats other enemies it hits. That is also the way to hurt [[Goomboss]].
+
+A giant player knocks every Goomba away, even the huge ones.
+
+== Caps and stars ==
+
+A Goomba leaves one coin. Some carry more:
+
+* '''Caps:''' many Goombas wear the cap of Mario, Luigi or Wario. Such a Goomba does not show up while the player already is that character. Beat it or catch it with the tongue, and the cap falls off. If the cap is not used, the Goomba comes back at its home, wearing it again. See [[Caps]].
+* '''Silver stars:''' in {{star|1|3}} two Goombas hold a silver star each.
+
+== Where to find them ==
+
+{| class="wikitable"
+! Place !! Goombas
+|-
+| [[Bob-omb Battlefield]] || 13, and 2 to 4 more in each star
+|-
+| [[Tall, Tall Mountain]] || 11
+|-
+| [[Shifting Sand Land]] || 3 outside, 9 in the pyramid
+|-
+| [[Jolly Roger Bay]] || 8
+|-
+| [[Whomp's Fortress]] || 6 or 7
+|-
+| [[Tick Tock Clock]] || 5
+|-
+| [[Hazy Maze Cave]] || 5 to 7
+|-
+| [[Cool, Cool Mountain]], [[Snowman's Land]], [[Rainbow Ride]] || 3 each
+|-
+| [[Wet-Dry World]] || 1
+|-
+| [[Tiny-Huge Island]] || 9 huge ones on the huge island, 10 tiny ones on the tiny island
+|-
+| [[Bowser levels]] || 6 in the Dark World, 3 in the Fire Sea, 7 in the Sky
+|-
+| The way to the [[Goomboss]] battle || 30
+|}
+
+There are also some in the [[Versus mode]].
+
+[[Category:Enemies]]

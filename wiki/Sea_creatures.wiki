@@ -1,0 +1,56 @@
+'''Sea creatures''' live in [[Jolly Roger Bay]], [[Dire, Dire Docks]] and the sea round [[Tiny-Huge Island]]. Most of them cannot be beaten. The best answer is to swim round them.
+
+== Shark ==
+
+{{picture|models/data/enemy/hojiro/hojiro/preview.png|A shark}}
+
+Two blue sharks swim along fixed ways in [[Dire, Dire Docks]]. They do not hunt the player. Touching one costs 3 damage. Nothing beats them.
+
+== Eel ==
+
+{{picture|models/data/enemy/moray/moray/preview.png|The eel}}
+
+The big eel of [[Jolly Roger Bay]] does something different each time:
+
+* For the first star it looks out of the sunken ship when somebody comes near.
+* For {{star|3|2}} it hides in a hole in the rock, with the star at its tail. Swim in front of the hole and it comes out. The star comes loose when a player gets within 250 units of it.
+* When both stars are collected, it just swims about.
+
+Touching any part of it costs 3 damage. It cannot be beaten.
+
+== Manta ray ==
+
+{{picture|models/data/enemy/manta/manta/preview.png|The manta ray}}
+
+It swims round in [[Dire, Dire Docks]] from the second star on, and leaves a ring in the water every 39 frames. Swim through five rings in the order they were made, and {{star|9|7}} appears. Touching the ray costs 1 damage.
+
+== Winged fish ==
+
+{{picture|models/data/enemy/pukupuku/pukupuku/preview.png|The winged fish}}
+
+A round orange fish with small wings swims to and fro near its place in [[Dire, Dire Docks]]. There are two. A touch costs 1 damage. They cannot be beaten.
+
+== Swallowing fish ==
+
+{{picture|models/data/enemy/bakubaku/bakubaku/preview.png|The swallowing fish}}
+
+Two huge pink fish live in the sea on the huge side of [[Tiny-Huge Island]]. They are the most dangerous animals of the game: such a fish opens its mouth, swallows the player, and a life is lost, however full the power meter is.
+
+* It hunts a player who is in the water, within 1200 units of its place, where the water is at least 180 units deep.
+* It also leaps out of the water at a player above it.
+* Its body costs 2 damage while it does not attack.
+* Only a giant player beats it, for good.
+
+== Clams ==
+
+Clams on the sea floor open and close. A touch costs 2 damage. Five are in [[Jolly Roger Bay]], four in [[Dire, Dire Docks]].
+
+== The swimming beast ==
+
+{{picture|models/data/enemy/dossy/dossy/preview.png|The beast in the cavern}}
+
+The big blue animal in the lake of [[Hazy Maze Cave]] is friendly. The player can stand on its back and steer it by looking in a direction. A ground pound on its back makes it dip its head. A player on the head is lifted up. See [[Friendly characters]].
+
+See also [[Traps and moving obstacles]] for whirlpools and jets of water.
+
+[[Category:Enemies]]

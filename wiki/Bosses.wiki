@@ -1,0 +1,43 @@
+The '''bosses''' are the big opponents who guard a star or a key. There are three kinds: [[Bowser]], who is fought three times, the three bosses who hold the keys to the other characters, and the bosses of the courses.
+
+{| class="wikitable"
+! Boss !! Where !! How to win !! Hits !! Reward
+|-
+| [[Bowser]] || [[Bowser levels|Bowser in the Dark World]] || swing him by the tail into a mine || 1 || key
+|-
+| [[Bowser]] || [[Bowser levels|Bowser in the Fire Sea]] || the same || 1 || key
+|-
+| [[Bowser]] || [[Bowser levels|Bowser in the Sky]] || the same || 3 || the last star
+|-
+| [[Goomboss]] || [[Boss battle levels|Goomboss Battle]] || knock Goombas into him || 3 || key to [[Mario]]
+|-
+| [[Big Boo]] || [[Boss battle levels|Big Boo Battle]] || hit him from behind || 3 || key to [[Luigi]]
+|-
+| [[Chief Chilly]] || [[Boss battle levels|Chief Chilly Challenge]] || push him off the ice || 3 || key to [[Wario]]
+|-
+| [[Big Bob-omb]] || [[Bob-omb Battlefield]] || lift him from behind and throw him || 3 || {{star|1|1}} and {{star|1|4}}
+|-
+| [[Big Whomp]] || [[Whomp's Fortress]] || ground pound on his back || 3 || {{star|2|1}}
+|-
+| [[Big Bully]] || [[Lethal Lava Land]] || push it into the lava || 1 || {{star|7|1}} and {{star|7|2}}
+|-
+| [[Stone hands|Two stone hands]] || [[Shifting Sand Land]] || hit the open eye || 3 each || {{star|8|4}}
+|-
+| [[Wiggler]] || [[Tiny-Huge Island]] || jump on its head || 3 || {{star|13|6}}
+|}
+
+Smaller fights for a star:
+
+* The big Boos of [[Big Boo's Haunt]], three hits each. See [[Boos and ghosts]].
+* The large eye in the secret room of [[Big Boo's Haunt]]. See [[House and cave creatures]].
+* The ice bully of [[Snowman's Land]]. See [[Bullies]].
+* The five fire-spitting plants of [[Tiny-Huge Island]]. See [[Piranha Plants]].
+
+== What they have in common ==
+
+* Yoshi's tongue cannot catch a boss.
+* The bosses who hold a key, and [[Big Bob-omb]], say something different to each character.
+* A giant player cannot simply kick a boss away, as he does with most enemies.
+* [[Wario]] helps most where something has to be pushed, thrown or punched.
+
+[[Category:Enemies]]

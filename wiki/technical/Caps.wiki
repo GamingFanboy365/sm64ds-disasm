@@ -1,0 +1,68 @@
+A '''cap''' is an object of type <code>OBJ_MARIO_CAP</code>, class <code>daObjMarioCap_c</code> in overlay 2. Enemies that wear one are based on <code>dCapEnemy_c</code>. How the player changes is on [[Player/Technical]].
+
+== The parameter ==
+
+* Bits 0 to 7 are the kind, bits 8 to 11 the character: 0 Mario, 1 Luigi, 2 Wario. With a higher number the object is not created. Two caps with character 15 are in the data of level 27, so they never exist.
+* Bits 12 to 15 say how the icon on the map behaves.
+
+{| class="wikitable"
+! Kind !! Cap
+|-
+| 0 || held by the bird <code>JANGO</code>, then free
+|-
+| 1, 3 || blown off by <code>HYUHYU</code> or the snowman, only to be seen flying away
+|-
+| 2 || taken by the monkey
+|-
+| 4, 0xe, 0x11 || placed in a level. 0xe turns itself into 4
+|-
+| 5 || knocked off by a hit
+|-
+| 6, 7 || makes the player invisible
+|-
+| 8, 9 || makes the player metal
+|-
+| 0xc || on the head of a snowman
+|-
+| 0xd || kept by a Toad
+|-
+| 0x12 || a copy that stays for a while
+|}
+
+The levels only contain kind 4, one cap of kind 0x11 in level 6, and the two broken ones.
+
+== States ==
+
+The state is at <code>+3bc</code>, two functions to enter and to run. {{func|daObjMarioCap_c__enterLie}} sets how long a cap stays: 210 frames for the kinds 5, 7 and 9, or 120 in a versus game, 300 for 0x12 and 180 for 0xb. {{func|daObjMarioCap_c__lie}} counts it down and lets the cap blink from half the time on. Placed caps have no time.
+
+== Taking one ==
+
+{{func|daObjMarioCap_c__checkTaken}}:
+
+# Nothing happens while the player is in the first steps of a change, or if Yoshi has something in his mouth.
+# Kinds 6 to 9 start the power and are gone.
+# If the player's own cap is lost, this counts as finding it. {{func|daObjMarioCap_c__taken}} starts an event, changes the character and calls {{func|ClearCapLost}}.
+# Otherwise it starts event 8 and calls {{func|daPly_c__changeCharacter}}.
+
+{{func|daObjMarioCap_c__enterTaken}} gives an extra life if the character does not change, but only to a player whose own character is Yoshi, and not in a versus game. A placed cap makes a new one of itself at its place when the animation is over.
+
+== Losing the own cap ==
+
+{{func|SetCapLost}} notes it in the save file. These call it:
+
+* {{func|daJango_c__checkHits}}, the bird
+* {{func|daMky_c__thiefCarried}}, the monkey
+* {{func|SnowmanPuff__checkHits}} and {{func|daHyuhyu_c__checkHits}}, wind
+* {{func|daObjMarioCap_c__onSnowman}} and {{func|daObjMarioCap_c__stolenByBird}}, when the cap falls out of the level
+
+{{func|CanLoseCap}} is never true for Yoshi or in a versus game. {{func|SetCapWithKinopio}} notes that a Toad has the cap. {{func|daPly_c__hasLostCap}} asks for the player.
+
+== Enemies with caps ==
+
+{{func|dCapEnemy_c__initCap}} takes a number from 0 to 5. Its remainder by 3 is the character. {{func|dCapEnemy_c__mayExist}} says no if that is the player's own character, and then goombas and Boos are not created at all. {{func|dCapEnemy_c__dropCap}} makes the cap when the enemy is beaten.
+
+== In other releases ==
+
+From the first Japanese release on, a cap that was taken disappears after a set time at the latest, and the bird leaves Yoshi alone. See [[Versions/Technical]].
+
+[[Category:Technical]]

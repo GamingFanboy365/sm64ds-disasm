@@ -1,0 +1,66 @@
+'''Big Boo's Haunt''' is the fifth of the 15 [[Courses]]: a haunted house on an island at night, with a yard around it and a small shed.
+
+{{picture|models/data/stage/teresa_house/teresa_house_all/preview.png|The house and the shed}}
+
+== Way in ==
+
+There is no painting. As soon as you own 15 [[Power Stars]], one of the Boos in the courtyard of the [[Castle]] carries a small house around. Hit it, and the house falls down. Step on it and you shrink and drop into the course. Inside the castle a Boo floats ahead and shows the way.
+
+See [[Boos and ghosts]] for the ghosts in and around the castle.
+
+== The place ==
+
+The course is a single level with several floors.
+
+* '''The yard:''' you arrive here, in front of the house. The shed stands in the south-west.
+* '''The ground floor:''' a hall in the middle, with rooms on all sides.
+* '''The first floor:''' a gallery around the hall, and more rooms.
+* '''The top floor:''' small rooms under the roof. A door leads from here to the balcony at the front.
+* '''The cellar:''' a lift in the shed leads down. A corridor runs around the merry-go-round.
+
+{{picture|collision/stage/teresa_house/teresa_house.png|The house, the shed and the yard from above}}
+
+== Stars ==
+
+* '''{{star|5|1}}:''' only in act 1. Beat the five small Boos in the rooms of the ground floor. Then a big one appears in the hall. It takes three hits.
+* '''{{star|5|2}}:''' from act 2 on, at the merry-go-round in the cellar. Beat five Boos while it runs, and the big one comes. The merry-go-round stops when it is beaten.
+* '''{{star|5|3}}:''' in a hidden room behind a bookshelf on the first floor, in the west. Three books stick out next to it. Push them in the right order and the shelf slides aside.
+* '''{{star|5|4}}:''' the eight red coins. The marker is on the west side of the gallery.
+* '''{{star|5|5}}:''' a big Boo waits on the balcony. No small ones have to be beaten before. The star appears on the roof.
+* '''{{star|5|6}}:''' in the north-east room on the top floor, which has no door. Its only way in is a secret wall, and only an invisible [[Luigi]] can walk through that. A very large eye lives in there. Run around it until it is gone.
+* '''{{star|5|7}}:''' a star switch in the cellar, inside a black block that only [[Wario]] or a giant can break. The star appears for almost 11 seconds in the corridor south of the merry-go-round. Bars stand across the corridor next to it, and an invisible Luigi can walk through them.
+
+== Red coins ==
+
+Two are on the bookshelves of the room in the middle of the west side. One is beside the piano. One hangs high above the middle of the hall, and one is upstairs in the room north of the hall. Two are in the south-east room, one on each floor. The last one is inside a coffin in the north-east room on the first floor.
+
+== Characters and enemies ==
+
+* '''Boos:''' five in the rooms, more at the merry-go-round and one on the top floor.
+* '''[[House and cave creatures]]:''' three big eyes, three spiders in the yard, flying books, flying chairs, coffins that stand up, and the piano that wakes up when somebody is loud.
+* '''Hopping crate:''' in the yard.
+* '''Pink Bob-ombs:''' from act 2 on one in the hall talks about Luigi's cap, and in act 4 another one sits in the north-east room on the ground floor.
+
+== Traps ==
+
+* A piece of the floor on the first floor in the south-east tips over under your feet.
+* Part of the floor in the north-east room on the ground floor falls down.
+* From act 2 on a flame thrower burns in the cellar.
+
+== Items ==
+
+* '''Caps:''' Mario's cap and Wario's cap lie in the cellar.
+* '''"?" blocks:''' five, all with a [[Power Flower]]. One is outside on the balcony, one in the hall, one in the east on the first floor, one in the room of the big eye and one in the west on the ground floor.
+* '''Blue coins:''' the switch on the top floor makes four of them appear.
+* '''Extra lives:''' one in a block on the roof, one in the shed above the lift, and one that comes out on top of the roof.
+
+== The secret level ==
+
+A picture on the top floor, at the east side, leads to a small level of its own. See [[Secret levels]].
+
+== Differences between acts ==
+
+* '''Act 1:''' no stairs lead up in the hall. They rise when the big Boo is beaten. From act 2 on they are always there.
+* '''Act 1:''' no Boos at the merry-go-round, and no flame thrower.
+
+[[Category:Courses]]

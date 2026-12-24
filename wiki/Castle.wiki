@@ -1,0 +1,133 @@
+The '''castle''' of Princess Toadstool joins all levels of the adventure. Its paintings, holes and doors lead to the [[Courses]], and more of it opens as the player collects [[Power Stars]] and [[Doors and keys|keys]].
+
+{{picture|models/data/stage/main_castle/main_castle_all/preview.png|The castle and its grounds}}
+
+== Grounds ==
+
+The game begins here, with [[Yoshi]]. The front doors are locked. Trying them makes Lakitu come and point to a rabbit, which has the key. See [[Rabbits]].
+
+* '''The moat''' is full of water at first. It can be emptied from the basement, see below. Two gratings then disappear, and the way to a hole in its floor is open. The hole leads to [[Secret levels|The Secret Under the Moat]].
+* '''The side door''' at the edge of the moat leads to the water room in the basement.
+* '''The cannon''' lies under a grating. The grating goes away when the player has all 150 stars.
+* '''On the roof''' are a "?" block, which has a feather for [[Mario]] and a flower for the others, and three extra lives.
+
+== First floor ==
+
+{| class="wikitable"
+! Way !! Needs !! Leads to
+|-
+| Door on the first floor || nothing || [[Bob-omb Battlefield]]
+|-
+| Door || 1 star || [[Whomp's Fortress]]
+|-
+| Door || 1 star || the playroom
+|-
+| Door || 3 stars || [[Cool, Cool Mountain]]
+|-
+| Door || 3 stars || [[Jolly Roger Bay]], and a hole high in the wall to The Secret Aquarium
+|-
+| Large star door || 12 stars, as [[Mario]] || Bowser in the Dark World
+|-
+| Double door || first key of Bowser || the basement
+|-
+| Double door || second key of Bowser || the second floor
+|-
+| Door at the back || nothing || the courtyard
+|-
+| Light on the floor of the hall || 14 stars || the "? Switch" level. Stand in the light and look up
+|}
+
+* '''Behind the 12-star door''' hangs a picture of the princess. It fades as the player comes nearer, and the floor in front of it opens.
+* '''The light''' is gone once the switch in that level has been pressed.
+
+== Playroom ==
+
+The rooms of the characters open from here.
+
+* '''Three doors''' with the keys of Mario, [[Luigi]] and [[Wario]]. Going in changes the character, see [[Characters]].
+* '''The white room''' needs the key that the shining rabbits bring together. The first time it is opened, the player gets a star.
+* '''The door with the 8''' leads to the picture of [[Mario]], the way to the Goomboss Battle.
+* '''Pictures''' lead to The Princess's Secret Slide and to Sunshine Isles.
+* '''The closet''' is the way to the [[Minigames]]. The Toad beside it looks for the keys, and the ordinary rabbits come out only after a first talk with him.
+
+{{picture|models/data/picture/for_ex_mario/preview.png|The picture that leads to the Goomboss Battle}}
+
+== Courtyard ==
+
+Boos float around the fountain.
+
+* '''From 3 stars on''' there are eight Boos, and each has a red coin inside. All eight bring a star.
+* '''From 15 stars on''' there is also a Boo with a basket. Hit it, and the basket falls down. Jump in to get to [[Big Boo's Haunt]]. A Boo in the hall of the castle shows the way to the courtyard. After a visit the basket is already there. In the middle, another Boo turns into three.
+* '''A hole''' in a corner, with three brick blocks around it, leads to The Secret of Battle Fort.
+
+== Basement ==
+
+{| class="wikitable"
+! Way !! Leads to
+|-
+| Picture || [[Lethal Lava Land]]
+|-
+| Picture || [[Shifting Sand Land]]
+|-
+| Shimmering pool in a small room || [[Hazy Maze Cave]]
+|-
+| Star door for 30 stars, as Mario || [[Dire, Dire Docks]] and the hole to Bowser in the Fire Sea
+|-
+| Water room || the moat, through the side door
+|}
+
+* '''The hole''' is covered by the moving picture that leads to Dire, Dire Docks. Once {{star|9|1}} has been collected, the picture moves aside for good.
+* '''To empty the moat''', pound both pillars in the water room into the ground. The water in the room and in the moat goes down for good.
+
+== Second floor ==
+
+{| class="wikitable"
+! Way !! Leads to
+|-
+| Pictures in the hall || [[Wet-Dry World]] and [[Tall, Tall Mountain]]
+|-
+| Door on one side || [[Tiny-Huge Island]]. One picture makes the island huge, the other tiny
+|-
+| Door on the other side || the mirror room, with [[Snowman's Land]]
+|-
+| Star door for 50 stars, as Mario || the clock room
+|}
+
+'''The mirror room''' hides two things. The flowers in it only appear for [[Luigi]] with his cap on. While he is invisible he can walk through the mirror. On the other side are a door to a white room with a star, and the picture that leads to the Chief Chilly Challenge. The mirror gives a hint: on this side hangs a picture of Luigi, but its reflection shows [[Wario]]. The other pictures look the same on both sides.
+
+== Clock room and stairs ==
+
+* '''The clock''' leads to [[Tick Tock Clock]]. The position of its long hand at that moment decides how things move in there. One turn takes less than six seconds.
+* '''A hole on the left''' leads to [[Rainbow Ride]], '''a hole on the right''' to Over the Rainbows.
+* '''The star door for 80 stars''', as Mario, leads to the stairs and to Bowser in the Sky. The game also has endless stairs here for a player with fewer stars or for somebody else, but the door does not let them in.
+
+== Toads ==
+
+Toads stand in many rooms and give hints. Some choose their words by who asks. Some do more:
+
+{| class="wikitable"
+! Place !! What this Toad does
+|-
+| Hall on the first floor || may keep a cap that the player lost, see [[Caps]]
+|-
+| Room with the pool in the basement || gives a star, from 20 stars on
+|-
+| Hall on the second floor || gives a star, from 40 stars on
+|-
+| Clock room || gives a star, from 60 stars on
+|-
+| Playroom || misses the keys of the [[Rabbits]]
+|}
+
+== Secret stars of the castle ==
+
+There are six:
+
+# Collect the eight red coins of the Boos in the courtyard.
+# Talk to the Toad in the basement with 20 stars.
+# Talk to the Toad on the second floor with 40 stars.
+# Talk to the Toad in the clock room with 60 stars.
+# Go through the mirror as invisible Luigi, into the white room behind it.
+# Open the white room in the playroom with the key of the shining rabbits.
+
+[[Category:Castle and stars]]

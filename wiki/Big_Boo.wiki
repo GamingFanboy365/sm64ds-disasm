@@ -1,0 +1,24 @@
+'''Big Boo''' is the largest of the [[Boos and ghosts|Boos]]. It holds the key to the room of [[Luigi]], and waits in the [[Boss battle levels|Big Boo Battle]].
+
+{{picture|models/data/enemy/boss_teresa/boss_teresa/preview.png|Big Boo}}
+
+== The fight ==
+
+The fight takes place in a hall with a large mirror.
+
+* Like all Boos it stops and nearly vanishes when the player looks at it. Hit it from behind.
+* It disappears and comes back somewhere else, at least 800 units away. Sometimes it is only seen on the other side of the mirror.
+* It spits up to three balls of fire in a row. They set the player alight.
+* Touching it costs 3 damage.
+
+It takes three hits. After each one it is a little smaller and turns faster.
+
+Punches, kicks, dives and ground pounds count. A jump on its head only makes the player bounce off. Fire and eggs do nothing. The hits of [[Yoshi]] only throw it back. For him something spat out of his mouth is the way.
+
+== The end ==
+
+It leaves the key to [[Luigi]]. What it says depends on the character who beat it.
+
+Smaller Big Boos with a star are in [[Big Boo's Haunt]].
+
+[[Category:Enemies]]

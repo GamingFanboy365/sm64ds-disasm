@@ -1,0 +1,131 @@
+The '''minigames of Luigi''' are played at his casino tables, nearly all of them for coins. Two are open from the start, seven need a key. [[Minigames]] tells which rabbit has it, and how the coins are kept. They are missing in the Korean release.
+
+{{picture|2d/screens/MG/d_2d_mg_bg_slot_up_nsc.png|The table of prizes of the slot machine}}
+
+== Memory Match ==
+
+Find pairs among cards that lie face down.
+
+* '''Stake:''' three coins. Every mistake takes one of them, even when both cards had never been seen before. The third mistake loses the round.
+* '''Prize:''' 18 coins without a mistake, 12 with one, 6 with two.
+* '''Harder:''' four pairs at first, five from 5 wins in a row and six from 10.
+
+== Pair-a-Gone ==
+
+Touch two equal cards that lie next to each other. Diagonal counts, too. They disappear and the cards behind them move up.
+
+* The round is won when all cards are gone. It is lost when no pair is left.
+* There are 20 cards on the table at a time, in rows of five.
+
+{| class="wikitable"
+! Wins in a row !! Cards !! Prize
+|-
+| 0 to 4 || 30 || 5 coins
+|-
+| 5 to 9 || 56 || 8 coins
+|-
+| 10 and more || 80 || 10 coins
+|}
+
+A loss costs one coin for every card that is left. In the earlier releases it can happen that the cards are dealt without any pair. Later ones deal again in that case. See [[Versions]].
+
+== Picture Poker ==
+
+Five cards each for Luigi and the player. Any cards may be exchanged once. The better hand wins.
+
+{{picture|2d/screens/MG/d_2d_yaku_nsc.png|The six pictures on the cards}}
+
+* '''Cards:''' 30 in all, five of each picture. From high to low: star, Mario, Luigi, flower, mushroom, cloud.
+* '''Bet:''' the first coin is set by the game. With 5, 10 and 15 wins in a row it sets two, three and four. Touch the upper left corner of the lower screen to raise the bet, up to five coins.
+* '''A draw''' gives the bet back. Of two equal hands, the one with the higher picture wins. Two hands without any pair are a draw.
+* '''How Luigi plays:''' he keeps what belongs to a pair or better and exchanges every single card, even a star.
+
+{| class="wikitable"
+! Hand !! Coins given back for each coin of the bet
+|-
+| One pair || 2
+|-
+| Two pairs || 3
+|-
+| Three of a kind || 4
+|-
+| Full house || 6
+|-
+| Four of a kind || 8
+|-
+| Five of a kind || 16
+|}
+
+== Mushroom Roulette ==
+
+Place up to five coins on the table and watch the ball. It can fall into twelve pockets.
+
+{{picture|2d/screens/MG/d_2d_mg_bg_roulette_nsc.png|The table for the coins}}
+
+* There are 10 seconds to place the coins. A sound marks each of the last three. Coins that were not placed go back into the purse.
+
+{| class="wikitable"
+! A coin on !! Coins given back
+|-
+| one pocket || 12
+|-
+| two pockets || 6
+|-
+| four pockets || 3
+|-
+| half of all pockets || 2
+|}
+
+The fewer pockets, the higher the prize: number of pockets times prize is always 12.
+
+== Mario Slot ==
+
+A slot machine with three reels. Touch a reel to stop it.
+
+* The first coin goes in by itself. A button adds more, up to three.
+* '''The shining Mario''' fits every picture. He also wins alone: one of him gives 2 coins and two give 4 for each coin of the bet. The ordinary star does not have this power.
+* The three reels are the same. Each has 21 pictures.
+* '''Harder:''' the reels turn faster after a win, in two steps.
+
+{| class="wikitable"
+! Three in a line !! Coins for each coin of the bet !! On each reel in Mario Slot !! In Super Mario Slot
+|-
+| Shining Mario || 20 || 1 || 4
+|-
+| Star || 15 || 2 || 2
+|-
+| Flower, mushroom || 10 || 3 of one, 4 of the other || 4 of each
+|-
+| Feather, egg || 5 || 5 of one, 6 of the other || 3 of one, 4 of the other
+|}
+
+A line that is completed with the shining Mario gets both: the prize for the picture and 2 coins more for each of him.
+
+== Lucky Stars ==
+
+Two cards show different numbers of stars, from none to four. Touch the one that has more, without knowing what is on them.
+
+* A win gives the bet back twice, a loss takes it.
+* The bet is set and raised as in Picture Poker.
+
+== Pair-a-Gone And On ==
+
+Pair-a-Gone without coins and nearly without end.
+
+* 40 cards lie ready. When 20 or fewer are left, 20 come back with new pictures.
+* '''Score:''' two points for each pair.
+* The game ends when no pair is left.
+
+== Memory Master ==
+
+A harder Memory Match. Some of the cards are shown for a moment before the round.
+
+* '''Stake:''' five coins. Every mistake takes one of them, and the fifth loses the round.
+* '''Prize:''' 25 coins without a mistake, and 5 less for each one.
+* '''Harder:''' eight pairs at first with four cards shown, nine from 5 wins in a row with six shown, ten from 10 wins with eight shown.
+
+== Super Mario Slot ==
+
+The same machine as Mario Slot with other reels. The shining Mario, who fits everything and pays most, is there four times on each reel instead of once.
+
+[[Category:Minigames and versus mode]]
