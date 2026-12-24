@@ -45,6 +45,11 @@ The light in the previews is the tool's own and follows the camera. The camera i
 to the side and 25 above; it moves to another side if a model shows (nearly)
 nothing there, because some have no back.
 
+The file of the Goomba (`kuribo_model.bmd`) gives its only material a light
+blue diffuse colour, which is never seen: a material animation in the program
+(ov084:02125dfc, bound in `daKrb_c__create`) makes it white. The extractor does
+the same; `diffuse_in_file` in `model.json` keeps the colour of the file.
+
 The program prints a line for every file that fails, and a summary; the exit
 code is 0 only if nothing failed.
 

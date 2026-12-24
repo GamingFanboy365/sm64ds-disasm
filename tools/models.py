@@ -262,12 +262,22 @@ class Palette:
         self.colours = colours(data[start:start + size])
 
 
+# Materials whose diffuse colour in the file is never seen, because the program
+# sets another one before it draws. The Goomba: material animation at
+# ov084:02125dfc, frame 0.
+REPAINTED = {"kuribo_all": 0x7FFF}
+
+
 class Material:
     def __init__(self, data, at):
         (name, self.texture, self.palette, sx, sy, rotation, _, tx, ty,
          self.texture_bits, self.polygon_bits, self.diffuse_ambient,
          self.specular_emission) = unpack("I2i2iHH2i4I", data, at, "material")
         self.name = name_at(data, name)
+        self.diffuse_in_file = png.rgb555(self.diffuse_ambient)
+        if self.name in REPAINTED:
+            self.diffuse_ambient = (self.diffuse_ambient & ~0x7FFF
+                                    | REPAINTED[self.name])
         self.scale = sx / 4096, sy / 4096
         self.rotation = rotation
         self.shift = tx / 4096, ty / 4096
@@ -718,7 +728,8 @@ def describe(model):
             "wrap": m.wrap(), "alpha": m.alpha, "lights": m.lights,
             "polygon_bits": m.polygon_bits,
             "show_front": bool(m.show_front), "show_back": bool(m.show_back),
-            "diffuse": m.diffuse, "ambient": m.ambient,
+            "diffuse": m.diffuse, "diffuse_in_file": m.diffuse_in_file,
+            "ambient": m.ambient,
             "specular": m.specular, "emission": m.emission,
             "diffuse_is_vertex_colour": bool(m.diffuse_is_vertex_colour),
         } for m in model.materials],
