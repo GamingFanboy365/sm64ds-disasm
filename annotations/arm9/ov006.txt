@@ -1275,7 +1275,7 @@ ov006:020f1784 ArePairCardsResting
 ov006:020f1804 ArePairCardsBusy
 ov006:020f1884 IsPairLeft
 ov006:020f1904 PreparePairCards
-    r0 array. 30, 56 or 80 cards: from 0, 5 and 10 wins.
+    r0 array. 36, 56 or 80 cards: from 0, 5 and 10 wins.
 ov006:020f1e44 dMgMCarloCardObj_c__isTouched
 ov006:020f1f14 dMgMCarloCardObj_c__isPairWith
     The same picture and next to each other, also diagonally.
@@ -1398,7 +1398,7 @@ ov006:020f8870 dScMgPachinko_c__reset
 
 # ==== dScMgPachinko2_c: Lakitu Launch ======================================
 # +4660 48 balls of 40h bytes with their state at +39: they become Spinies on
-# the ground. +5260 three shells of 40h bytes, each carried by two Lakitus:
+# the ground. +5260 room for three shells of 40h bytes (every course has two), each carried by two Lakitus:
 # +2c how it moves in the course, +32 timer, +36 state, +39 balls inside,
 # +3c balls since the last dip. +5320 16 clouds of 18h bytes, +54a0 16
 # numbers of 18h bytes, +5620 two Toads of 20h bytes with their state at +15.
@@ -1533,7 +1533,8 @@ ov006:020ff338 dScMgPanel_c__turnAllForSolution
 ov006:020ff3f8 dScMgPanel_c__waitForSolutionTouch
     The corner of the lower screen at (232, 16).
 ov006:020ff4b8 dScMgPanel_c__updateSolution
-    Not in variant 1.
+    Not in variant 1. Only runs in state 5, and only the touch it waits
+    for selects state 5, so the game never gets here.
 ov006:020ff51c dScMgPanel_c__undoNextPress
 ov006:020ff77c dScMgPanel_c__drawPanels
 ov006:020ff8e4 dScMgPanel_c__blinkWrongPanels
@@ -1633,7 +1634,7 @@ ov006:0210487c dScMgSlot3_c__updateUnusedState
 ov006:02104880 dScMgSlot3_c__updateResult
     Three or six coins won one by one, or three lost.
 ov006:021049f0 dScMgSlot3_c__checkFace
-    Two matching parts pay 3, all three 6.
+    The complete face in the middle pays 6, at the left or right 3.
 ov006:02104ba8 dScMgSlot3_c__updateStrips
     Touching a row stops it.
 ov006:02104e40 dScMgSlot3_c__updateIntro
@@ -1665,7 +1666,7 @@ ov006:02106254 dScMgSlot1_c__startGame
 
 # ==== dScMgSmartball_c: Bingo Ball (+8 is 0) and Slots Shot (1) ============
 # +4660 step (0 game, 1 results, 2 end), +4664 ball at the spring, +4668 to
-# +4680 how many balls (13), holes (8), mushrooms (25), propellers (3), pipes
+# +4680 how many balls (13; Bingo Ball uses 12), holes (8), mushrooms (25), propellers (3), pipes
 # (6), piranha plants (3) and switches (2), pointers to them at +4688, +4720,
 # +46bc, +4740, +474c, +4764 and +4770, +4684 spring, +4778 slot machine,
 # +477c bingo board, +4780 wings, +4784 and +4788 lights of the two stars.
@@ -1978,8 +1979,8 @@ ov006:02117e94 dScMgTeresa_c__drawBoos
 ov006:02117f40 dScMgTeresa_c__releaseHiddenBoos
     The ones not found come out laughing.
 ov006:02118010 dScMgTeresa_c__checkBooFound
-    Looks at five points of the darkness (background 0): found when at
-    least two are clear.
+    Looks at five points of the darkness (background 0): found when the
+    first, its middle, and at least one other are clear.
 ov006:021181d8 dScMgTeresa_c__turnBooAtLight
 ov006:021182f8 dScMgTeresa_c__moveHiddenBoo
 ov006:02118344 dScMgTeresa_c__updateBooFleeing
@@ -2109,7 +2110,7 @@ ov006:0211df90 Ring__ctor
 # ==== dScMgBSC_c: Lucky Stars ==============================================
 # +4f38 dealer, +51a8 places of the two cards, +51b8 state, +51bc timer,
 # +51c0 card of the player, +51c4 the other, +51c8 cards dealt, +51ca stars
-# (0 to 4), +51cc how far they are turned.
+# (0 to 4, one less than the card shows), +51cc how far they are turned.
 ov006:0211e0ec dScMgBSC_c__updateNothing
     States 0ch and 0dh.
 ov006:0211e0f0 dScMgBSC_c__updateCardsAway

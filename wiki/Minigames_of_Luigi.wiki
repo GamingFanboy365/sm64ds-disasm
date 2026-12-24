@@ -6,7 +6,7 @@ The '''minigames of Luigi''' are played at his casino tables, nearly all of them
 
 Find pairs among cards that lie face down.
 
-* '''Stake:''' three coins. Every mistake takes one of them, even when both cards had never been seen before. The third mistake loses the round.
+* '''Stake:''' three coins. Every mistake takes one of them, even when both cards had never been seen before. The third mistake loses the round. Who has fewer coins plays with those, and can make fewer mistakes. The prize is the same.
 * '''Prize:''' 18 coins without a mistake, 12 with one, 6 with two.
 * '''Harder:''' four pairs at first, five from 5 wins in a row and six from 10.
 
@@ -20,14 +20,16 @@ Touch two equal cards that lie next to each other. Diagonal counts, too. They di
 {| class="wikitable"
 ! Wins in a row !! Cards !! Prize
 |-
-| 0 to 4 || 30 || 5 coins
+| 0 to 4 || 36 || 5 coins
 |-
 | 5 to 9 || 56 || 8 coins
 |-
 | 10 and more || 80 || 10 coins
 |}
 
-A loss costs one coin for every card that is left. In the earlier releases it can happen that the cards are dealt without any pair. Later ones deal again in that case. See [[Versions]].
+A loss costs one coin for every card that is left. Quitting in the middle costs nothing.
+
+In the first USA release it can happen, very rarely, that the cards are dealt without any pair. Then the game waits forever, and only quitting from the pause menu helps. Later releases deal again. See [[Bugs]].
 
 == Picture Poker ==
 
@@ -83,14 +85,14 @@ The fewer pockets, the higher the prize: number of pockets times prize is always
 A slot machine with three reels. Touch a reel to stop it.
 
 * The first coin goes in by itself. A button adds more, up to three.
-* '''The shining Mario''' fits every picture. He also wins alone: one of him gives 2 coins and two give 4 for each coin of the bet. The ordinary star does not have this power.
+* '''The Superstar''', a star with a red and blue ball behind it, fits every picture. It also wins alone: one gives 2 coins and two give 4 for each coin of the bet. The ordinary star does not have this power.
 * The three reels are the same. Each has 21 pictures.
-* '''Harder:''' the reels turn faster after a win, in two steps.
+* '''Harder:''' the reels turn faster after a win, in two steps. They stay fast until the game is left. A win with a single Superstar does not count for this.
 
 {| class="wikitable"
 ! Three in a line !! Coins for each coin of the bet !! On each reel in Mario Slot !! In Super Mario Slot
 |-
-| Shining Mario || 20 || 1 || 4
+| Superstar || 20 || 1 || 4
 |-
 | Star || 15 || 2 || 2
 |-
@@ -99,11 +101,11 @@ A slot machine with three reels. Touch a reel to stop it.
 | Feather, egg || 5 || 5 of one, 6 of the other || 3 of one, 4 of the other
 |}
 
-A line that is completed with the shining Mario gets both: the prize for the picture and 2 coins more for each of him.
+A line that is completed with a Superstar gets both: the prize for the picture and 2 coins more for each Superstar.
 
 == Lucky Stars ==
 
-Two cards show different numbers of stars, from none to four. Touch the one that has more, without knowing what is on them.
+Two cards show different numbers of stars, from one to five. Touch the one that has more, without knowing what is on them. The two are never equal, and the right one has more a little more often.
 
 * A win gives the bet back twice, a loss takes it.
 * The bet is set and raised as in Picture Poker.
@@ -113,6 +115,7 @@ Two cards show different numbers of stars, from none to four. Touch the one that
 Pair-a-Gone without coins and nearly without end.
 
 * 40 cards lie ready. When 20 or fewer are left, 20 come back with new pictures.
+* '''Harder:''' there are five kinds of pictures at first, and up to nine later.
 * '''Score:''' two points for each pair.
 * The game ends when no pair is left.
 
@@ -126,6 +129,6 @@ A harder Memory Match. Some of the cards are shown for a moment before the round
 
 == Super Mario Slot ==
 
-The same machine as Mario Slot with other reels. The shining Mario, who fits everything and pays most, is there four times on each reel instead of once.
+The same machine as Mario Slot with other reels. The Superstar, which fits everything and pays most, is there four times on each reel instead of once.
 
 [[Category:Minigames and versus mode]]

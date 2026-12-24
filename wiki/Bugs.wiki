@@ -1,4 +1,4 @@
-'''Bugs''' on this page are places where the game does something it was evidently not meant to do. They were found by reading the program. None of them was tested by changing it.
+'''Bugs''' on this page are places where the game does something it was evidently not meant to do. Nearly all were found by reading the program. [[Tests in the running game/Technical|Another page]] lists what was also watched.
 
 == In every release ==
 
@@ -20,6 +20,7 @@
 * '''Coins from enemies:''' coins that go straight to the player heal next to nothing.
 * '''Cap thief:''' the bird of [[Shifting Sand Land]] and [[Tiny-Huge Island]] can take a cap from Yoshi, who wears none.
 * '''Falling plank:''' it keeps counting as hit while a giant player touches it, which can give extra lives.
+* '''Pair-a-Gone:''' very rarely the cards are dealt without any pair. The game then waits forever, and only the pause menu leads out. See [[Minigames of Luigi]].
 * '''Flattened player:''' a character who was squashed and healed at the wrong moment stays flat.
 
 [[Versions]] has more about what later releases corrected.

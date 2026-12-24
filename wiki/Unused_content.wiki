@@ -32,6 +32,7 @@ Next to the hall on the first floor of the [[Castle]] is a small room without a 
 * A red "?" switch and a model named after a power-up item.
 * A door with a mark for five stars.
 * An older, flatter set of the four faces in the minigame where Luigi has to be found, and small running figures of Mario and Luigi in a memory game.
+* A solution for [[Minigames of Yoshi|Puzzle Panel]]. The game can show which panels to touch, but nothing starts it.
 * A label for a trial version. It is in most releases, but only the kiosk demo shows it.
 
 == Messages ==

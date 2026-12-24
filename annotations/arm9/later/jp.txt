@@ -46,8 +46,8 @@ ov002:020dde34 daStar_c__endAppearMusic
 ov002:020dde44 daStar_c__playAppearMusic
     As a sound object of kind 6, once; +49e is 0xff until then.
 ov006:020f02a0 PreparePairCards
-    r0 cards. Columns, rows and number of kinds by the stage: 6, 6, 5 up to the
-    fifth, 8, 7, 8 up to the tenth, then 10, 8, 10.
+    r0 cards. Columns, rows and prize by the wins in a row: 6, 6, 5 below
+    five, 8, 7, 8 below ten, then 10, 8, 10.
   +1d0 deals again until there is a pair
 ov006:020f1de4 PrepareEndlessCards
   +128 deals again until there is a pair

@@ -7,33 +7,28 @@ The '''minigames of Wario''' are about aiming, rolling and luck. Two are open fr
 Bob-ombs float down on parachutes. Shoot them with the slingshot before they reach the four flowers.
 
 * Pull the ball back with the stylus and let go.
-* One ball can hit several Bob-ombs. They give 100, 200, 400, 800, 1600 and 3200 points, in that order.
-* A hit on Lakitu blows up all Bob-ombs on the screen. He comes by every 8 to 13 seconds.
-* '''Harder:''' the Bob-ombs come faster after every ten. Later ones swing or dive.
+* One ball can hit several Bob-ombs. They give 100, 200, 400, 800, 1600 and 3200 points, in that order. Every further one gives 3200 too.
+* A hit on Lakitu blows up all Bob-ombs on the screen, for 100 points each. He comes back 8 to 13 seconds after he has left.
+* '''Harder:''' the Bob-ombs come faster after every ten, until 120 have come. Some swing from the start. After the first ten some also dive in from the sides.
 * The game ends when all flowers are gone.
 
 == Snowball Slalom ==
 
 Roll the head of a snowman to the finish by rubbing the touch screen.
 
-* The time limit is 20 seconds. A sound marks each of the last ten.
+* The time limit is 20 seconds. A sound marks each second, twice a second during the last ten and four times during the last three.
 * '''Record:''' the shortest time.
-* Rolling makes the ball bigger. Rocks make it smaller, and a ball that is too small breaks. Rocks also slow it down, and so does touching the head of the snowman.
+* Rolling makes the ball bigger. Rocks slow it down and make it smaller, but never smaller than at the start. Rubbing backwards slows it too. Without a touch it keeps its speed.
+* The ball breaks only when the time is up.
 
 == Bingo Ball ==
 
-Thirteen balls are shot into the field with a spring.
+Twelve balls are shot into the field with a spring. They fall into the numbers at the lower edge and light them on the board.
 
 {{picture|2d/screens/MG/d_2d_mg_bg_smart_ball_lay00_1_nsc.png|The upper half of the field, without its moving parts}}
 
 {| class="wikitable"
 ! What !! Points
-|-
-| Ball hits a mushroom || 300
-|-
-| Ball falls into the hole || 2000, and one more ball
-|-
-| Ball goes into the pipe || 3000
 |-
 | Number lit || 100
 |-
@@ -61,16 +56,34 @@ The upper screen shows the back of a big card. Touch the card on the lower scree
 
 == Slots Shot ==
 
-A field much like that of Bingo Ball, with a slot machine instead of the numbers. Mushrooms, hole and pipe give the same as there. The pipe also starts the slot machine. A ball in a Piranha Plant opens the bars.
+A field much like that of Bingo Ball, with a slot machine instead of the numbers. There are nine balls.
 
-* Three equal pictures give 5000, 8000 or 10000 points.
+{| class="wikitable"
+! What !! Points
+|-
+| Ball hits a mushroom || 300
+|-
+| Ball falls into one of the four holes || 2000, and one more ball
+|-
+| Ball goes into the pipe || 3000
+|-
+| Three flowers || 5000
+|-
+| Three stars || 8000
+|-
+| Three sevens || 10000
+|}
+
+* A hole closes after one ball.
+* Bars keep the balls out of the pipe. A ball that a Piranha Plant swallows opens them.
+* Below the pipe is a red button. A ball that comes out of the pipe presses it and starts the slot machine.
 
 == Lakitu Launch ==
 
 Shoot balls into the tubs that pairs of Lakitus carry.
 
-* There are three tubs and 30 seconds. The clock starts with the first shot.
-* '''Score:''' one point for each ball. A tub sinks for a moment after every fourth ball.
+* There are two tubs and 30 seconds. The clock runs from the beginning, not from the first shot.
+* '''Score:''' one point for each ball. After the fourth ball a tub sags for a moment. After the eighth it drops to the ground for about four seconds, and so on in turn.
 * The Lakitus fly one of six courses, never the same twice in a row.
 
 == Intense Coincentration ==

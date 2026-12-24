@@ -139,8 +139,9 @@ All games are played with the stylus. None of them uses the microphone. Start op
 
 Eight of Luigi's games are played for coins. Every one of them has a purse of its own, and none has to do with the coins of the adventure.
 
-* Where there is a stake, it is taken and saved as soon as it is fixed. Leaving in the middle of such a round loses it.
-* A win adds one to the wins in a row. A loss takes away only one, not all of them. Many games get harder with that number.
+* Where there is a stake, it is taken and saved at a certain moment: with the first card in the memory games, with the choice of the cards in Picture Poker, after the ten seconds in the roulette and with the first reel in the slot machines. Leaving after that loses it, leaving before does not.
+* An empty purse is filled up again. The wins in a row are gone then.
+* A win adds one to the wins in a row, except in the roulette and the slot machines. A loss takes away only one, not all of them. Many games get harder with that number.
 * With no coins left the game is over and goes back to the menu. The next time it begins with the first number of coins again.
 * A purse holds at most 9999 coins.
 

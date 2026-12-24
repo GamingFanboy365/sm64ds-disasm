@@ -272,6 +272,10 @@ goes through main:02011c98, and none of its callers can have this number.
 - **`dScMgCoin_c`:** `d_2d_mg_wrecking_crew_ncg.bin` has six small pictures of
   Mario and Luigi running, two tiles wide, from tile 18 on. No sprite list has
   them either.
+- **`dScMgPanel_c`:** after a touch at the upper right corner of the lower screen
+  the game can show which panels lead to the picture, and then ends. But the touch
+  is only waited for in state 5 (ov006:02100b80), and only the touch itself
+  selects state 5 (ov006:020ff3f8). With the state written into memory it works.
 
 ## Functions without a caller
 
