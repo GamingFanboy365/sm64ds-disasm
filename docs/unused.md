@@ -27,10 +27,16 @@ type number in main:0209020c, and none of its callers passes the number of
 program by wireless download, `MULTIBOOT`; `BOOT` goes on to `DSMT` or
 `ENTRY`.
 
-When the emulator was made to open the menu at boot, the menu and the star
-select worked, but the levels tried (0, 6 and 41) did not start: 0 and 6 ended
-on the crash screen below, 41 stayed white. The reason is not known, and it
-may be the emulator, so nothing should be concluded from it about the levels.
+One number is enough to see it. `StartGame` asks for scene 3 when a file is
+chosen (main:02029e00, `mov r0, #3`). With 2 there instead, starting a file
+opens the menu. (Tested.)
+
+On a new file most levels then end on the crash screen below, which names the
+object type `DEMO`. This is not a fault of the levels. As long as bit 7 of the
+word at SaveData+8 is not set, `PopulateLevel` (ov002:020f3f8c) starts the
+opening (main:0200ee5c) in whatever level comes first, and its actors only work
+in front of the castle. With the bit set, the levels 0, 6, 41 and 42 start and
+can be played, so both test levels below do work. (Tested.)
 
 ## Crash screen
 
@@ -71,6 +77,32 @@ than the stage select. All releases have them.
 
 Level 0 is the only one with the object types `CAP_BLOCK_M`, `CAP_BLOCK_W` and
 `CAP_BLOCK_L`.
+
+## A closed room in the castle
+
+The model of the first floor of the castle (level 2) has a small room, area 6,
+at x 540 to 2060 and z -2870 to -1420. It holds the picture of the princess
+that belongs to the slide (material `mat_peach_a`), a sign, and an exit to the
+slide, level 29, with its way back. But the collision map has nothing there,
+and no door or entrance uses area 6. The door in front of the room is an exit
+to the playroom, level 50, and the slide is entered from a picture in there.
+All releases are the same.
+
+## Entrances without a way in
+
+The first four entrances of most levels belong together: exits use only number
+0, and the others are for more players. Apart from these, nothing was found
+that leads to the entrances below. Looked at were all exits, the table of ways
+back (main:02073304), the level changes in the scripts of cutscenes and all
+calls that change the level.
+
+| level | entrance | position |
+|---|---|---|
+| 1, castle grounds | 8 | 0, 962, 700 |
+| 3 | 4 | -300, 0, 200 |
+| 5 | 14 | 1463, 1175, -2215 |
+| 18 | 4 | 8859, 1353, 5537 |
+| 50, playroom | 1 and 5 | 494, 850, -2195 and 1490, 1300, -2310 |
 
 ## Object types nobody creates
 
@@ -118,6 +150,13 @@ and no code uses that value (the same in all releases):
   path of the level; only the boxes of test level 41 have it.
 - **Power flower** (`POWER_UP_ITEM`, ov002:020b04d8). With parameter 1, Mario
   would get what the feather gives him instead of being blown up.
+- **Picture for the battle fort** (`PICTURE_GATE`, ov080:0211c200). Bits 8 to 12
+  of the parameter choose one of 19 pictures (table ov080:0211ccbc). Number 17,
+  `for_vs_cross.bmd`, stands in no level; 18, `for_vs_island.bmd`, is in the
+  playroom.
+- **Rabbits** (`MIP`, ov085:02121d5c). `mip.bmd` has six sets of colours. 0 to 3
+  go by the character a rabbit belongs to and 5 is for the shining ones. Nothing
+  picks number 4, a pale green.
 
 ## Free flight of the player
 
@@ -171,6 +210,8 @@ never created.
 
 The textures `wario_eye_4` (both heads of Wario) and `peach_eye_3`, `5` and `6`
 (`peach_low.bmd`) are in no material that is drawn and in no texture animation.
+The material `lambert1_1` of `water_city_all.bmd` is drawn by no part of the
+model.
 
 The other releases have the same files left over; `jp` and `jp1` have the other
 language's versions of two of them, and `eu`, `cn` and `kr` have more (33, 34
@@ -189,16 +230,21 @@ Numbers in the message file that no object, script, table or function asks for
 | 0xdb | what Big Boo says to Mario; the table has 0xeb instead |
 | 0x164-0x166 | ghost voices, one calls Luigi |
 | 0x175, 0x176 | Yoshi's controls |
-| 0x18a | whether to save and go to the title |
+| 0x18a, 0x18b | whether to save and go to the title, or on to the minigames |
 | 0x194, 0x195 | finding a green and a yellow cap |
 | 0x21e | a name for the star for 100 coins |
 | 0x21f-0x223 | notices that a part of the castle has opened |
 | 0x23c, 0x23e, 0x242, 0x243, 0x245, 0x248 | instructions for minigames, replaced by others |
+| 0x289, 0x28a, 0x298 | a small yes and no, the words for a record |
 | 0x2a7-0x2ae | wireless play |
 | 0x2b5, 0x2b6 | touching to start, going back to the title |
 | 0x2bb-0x2bd, 0x2c1-0x2c6 | versus mode |
 
-More than 40 others are blank.
+Forty others are blank.
+
+The European release supports this list. Its French file leaves 37 messages
+empty that have a text in English, the Spanish one 24, and every one of them is
+in the table.
 
 ## Sound
 
@@ -212,6 +258,13 @@ goes through main:02011c98, and none of its callers can have this number.
 - **`dScMgSmartball_c`:** the game keeps separate counts for one to four lines
   filled by the same ball, but always counts a line as a single one
   (ov006:021087dc). The bonus for more never appears.
+- **`dScMgLuigi_c`:** `d_2d_mg_luigi_ncg.bin` has the four faces twice. The game
+  shows the shaded ones, which start at the tiles 128, 132, 136 and 140 and have
+  the palettes 4 to 7. A flatter set starts at the tiles 0, 4, 8 and 12, with
+  the palettes 0 to 3, and is in no sprite list.
+- **`dScMgCoin_c`:** `d_2d_mg_wrecking_crew_ncg.bin` has six small pictures of
+  Mario and Luigi running, two tiles wide, from tile 18 on. No sprite list has
+  them either.
 
 ## Functions without a caller
 
