@@ -81,3 +81,22 @@ fallen too, and there the distance and the time do not matter.
 `daKing_Donketu_c__emitHitEffect` (ov073:021149f4) places the effect of a hit on
 the side of an actor it is given. All four calls give it the object that was
 hit, not the one that hit it.
+
+## Button named for the wall jump
+
+Message 0x193 comes up when Yoshi wears the first cap of Mario before Mario is
+free. In English it names the A button for the wall jump, twice.
+`daPly_c__againstWall` (ov002:020c76d0) asks for action bit 2, the jump, which is
+B in the standard controls. The French, German, Italian and Spanish texts of `eu`
+name B. The Japanese, Chinese and Korean ones do not speak of a wall jump.
+
+## Floors with the wrong sound
+
+The collision map gives each surface a kind of ground for the footsteps
+(`sound` in [formats-collision.md](formats-collision.md)). In two places it does
+not fit the picture on the floor:
+
+- `teresa_house`, the library: the boards are kind 5 (wood) in one part and kind
+  0 in the rest. Steps on kind 0 use the instrument and note of rock.
+- `castle_2f`, in front of the door for 50 stars: tiles with kind 1, which the
+  carpets have. The same tiles behind the door have kind 4 (rock).

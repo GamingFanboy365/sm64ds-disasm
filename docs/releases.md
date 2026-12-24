@@ -88,6 +88,9 @@ Changes in what happens:
 
 - No jump out of the water if something is above the player (ov002:020c4d00,
   020c4390).
+- Bouncing off an enemy starts the state of a new jump. Before, only the upward
+  speed was set and the player stayed in the state he was in, for example a
+  long jump or a fall (`daPly_c__bounce`, ov002:020cfb2c).
 - No bouncing off walls while flying with wings (ov002:020b88f0, 020b7dd4).
 - A cap that was taken disappears after a set time at the latest
   (ov002:020ae1b0, 020ad67c).
