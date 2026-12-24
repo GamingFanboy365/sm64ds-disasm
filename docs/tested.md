@@ -39,6 +39,56 @@ no other is named. Heights are in units, 30 frames are a second.
 | tail of Bowser, a direction held | still held after 27 seconds in both |
 | snowman of kind 2, level 19 | wears a cap only when the own cap is lost |
 
+## Bosses
+
+A hit "by the game's own test" means that a touch was written into the cylinder
+of the boss and the game decided what follows from it.
+
+| What | Result |
+|---|---|
+| Koopa, first two fights | one mine ends them, a key is left; eight mines each |
+| Koopa, third fight | 3, 2, 1, 0 with three mines; five mines; leaves the last star |
+| Koopa thrown past the edge | jumps back, no hit lost |
+| Koopa touched | 2 segments |
+| third arena, one hit left, tail taken | all ten pieces fall, 20 frames apart |
+| `KURIKING`, hits by the game's own test | size 1, 1.67, 2.33; speed 0x50, 0x80, 0xd0; then a key |
+| `KURIBO` he calls | 3, 6, 9 for Yoshi; 6 and 10 seen with Mario |
+| `KURIKING` kicked by Mario while he stands | calls again, one mega mushroom |
+| `BOSS_TERESA` in level 47 | three punches from behind; size 1, 0.85, 0.71; touch costs 3; leaves a key |
+| the same, a jump on the head or a touch | no hit |
+| `KING_DONKETU`, speed after a hit | 32 punch and ground pound, 45 kicks, 61 dive, each less 1 in the first frame |
+| `KING_DONKETU` pushed over the edge | falls twice, totters the third time; after 91 frames he is back; a hit in that time ends it |
+| `KING_DONKETU` touched | 0 segments |
+| `BOMBKING` | three throws, then the star |
+| `BOMBKING` thrown off the mountain | jumps back and scolds, no hit lost |
+| `BOMBKING`, player far away | walks home, has all three hits again 202 frames later |
+| `BATANKING` | three ground pounds, one each time it lies down, then the star; under it 3 segments |
+
+## Rabbits, minigames and versus mode
+
+| What | Result |
+|---|---|
+| shining rabbits, 39 stars | none of 60 |
+| 40 stars, Mario and Yoshi | 61 and 35 of 900; expected 56 and 28 |
+| 81 stars, Mario and Yoshi | 119 and 61 of 900; expected 113 and 56 |
+| random numbers of the minigames | start at 1234, whenever the title is reached |
+| menu of the minigames, no keys | two games open for Yoshi |
+| versus, a step of the clock | 180 vertical blanks, 30 steps, 90 seconds |
+| versus, damage and a fall from 3200 | cost nothing |
+| versus, stars on the slide | all five there from the start |
+| versus, item block | gives a feather |
+
+## Ending and credits
+
+| What | Result |
+|---|---|
+| nobody freed | Mario and Yoshi in the ending and on the cake |
+| Luigi and Wario freed | all four there |
+| credits | 20 places of 6.8 seconds, the same as in `wiki/Credits.wiki` |
+| buttons and touches all the time | nothing is skipped; back at the title about 30 seconds after the last script begins |
+| no button | the last picture stays, watched for over four minutes |
+| save bits `0x204` | gone during the ending, back when it is left; the title then clears the file in memory |
+
 ## Other releases
 
 | What | Result |
