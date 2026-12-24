@@ -2,7 +2,7 @@
 
 Places where the code does something other than it was evidently meant to do.
 Found while reading; addresses are those of the first USA release. None of them
-has been tested by changing it. Slips that a later release corrected are in
+has been tested by changing it, but some were watched, see [the tests](tested.md). Slips that a later release corrected are in
 [the releases compared](releases.md).
 
 ## Heading of an eel
@@ -65,9 +65,13 @@ iron ball at the end of its path and then asks whether the state is 4.
 `daKpaTail_c__stateHeld` (ov060:0210b1f4) has a part that lets go of the tail
 when the player has not turned for 150 frames. It can only be reached if a
 counter (+116) is zero, and then asks for the same counter not to be zero
-(ov060:0210b29c and on). So the player can hold on for as long as they like.
-Only the first USA release has this; from `jp` on (ov060:0210aa64 there) the tail
-slips away.
+(ov060:0210b29c and on). So the tail never slips away.
+Only the first USA release has this; it is put right from `jp` on
+(ov060:0210aa64 there).
+
+The difference is hard to see. `daPly_c__swingBowser` throws Bowser after 120
+frames without a direction in every release, and as long as a direction is held
+the player normally goes on turning.
 
 ## The way home of the small penguin
 

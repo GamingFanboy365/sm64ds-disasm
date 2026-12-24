@@ -35,7 +35,7 @@ Many topics have two pages. '''Overview''' is for playing: what something is, wh
 
 == The program ==
 
-* [[Program structure/Technical|Program structure]], [[Memory map/Technical|Memory map]], [[Starting up/Technical|Starting up]]
+* [[Program structure/Technical|Program structure]], [[Memory map/Technical|Memory map]], [[Starting up/Technical|Starting up]], [[Tests in the running game/Technical|Tests in the running game]]
 * [[Scenes and objects/Technical|Scenes and objects]], [[Object types/Technical|Object types]]
 * [[Player/Technical|Player]], [[Camera/Technical|Camera]], [[Cutscenes/Technical|Cutscenes]], [[Collision/Technical|Collision]]
 * [[Drawing/Technical|Drawing]], [[Text/Technical|Text]], [[Wireless play/Technical|Wireless play]]

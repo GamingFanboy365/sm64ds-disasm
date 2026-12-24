@@ -76,6 +76,7 @@ files of the extractors above. How to write pages is in
 - [The releases compared](docs/releases.md)
 - [Left over in the ROM](docs/unused.md): stage select, crash screen, test
   levels, objects nobody creates
+- [Tried in the running game](docs/tested.md)
 - [Slips in the program](docs/bugs.md)
 
 ## License

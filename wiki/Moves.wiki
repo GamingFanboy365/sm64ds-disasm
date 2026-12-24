@@ -15,22 +15,22 @@ Heights are in units, for [[Mario]] with the jump button held. A character is ab
 {| class="wikitable"
 ! Jump !! How !! Height
 |-
-| Jump || jump button || 250, more from a run
+| Jump || jump button || 242, more from a run
 |-
-| Double jump || jump again right after landing || 542 at full speed
+| Double jump || jump again right after landing || 529 at full speed
 |-
-| Triple jump || a third time, while moving fast || 897 at full speed
+| Triple jump || a third time, while moving fast || 880 at full speed
 |-
-| Backflip || crouch, stand still, jump || 560, for [[Luigi]] 851
+| Backflip || crouch, stand still, jump || 547, for [[Luigi]] 834
 |-
-| Side jump || jump while skidding around || 560
+| Side jump || jump while skidding around || 547
 |-
 | Long jump || crouch while running, jump || 210, but far
 |-
-| Wall jump || jump again at a wall, only Mario || 560
+| Wall jump || jump again at a wall, only Mario || 547
 |}
 
-* The longer the button is held, the higher the jump. A mere tap reaches about a third of the height.
+* The longer the button is held, the higher the jump. A mere tap reaches between a quarter and 40% of the height.
 * A normal, double or triple jump gets higher the faster the player runs.
 * The long jump makes the player half as fast again, up to 60 units per frame.
 
@@ -75,6 +75,6 @@ How hard a hit is depends on the character. Enemies hit by [[Wario]] fly away mu
 
 == In other versions ==
 
-In the first USA version the player can jump out of the water even with something right above. Later that is no longer possible. After jumping on an enemy the player begins a new jump in all versions but the first USA one. There the player only gets the speed upward, and stays in the long jump, backflip or fall that came before, without being able to attack. From the European version on, the attack button always throws what the player is holding. See [[Versions]].
+In the first USA version the player can jump out of the water even with something right above. Later that is no longer possible. After jumping on an enemy the player begins a new jump in all versions but the first USA one. There the player only gets the speed upward, and stays in the long jump, backflip or fall that came before, without being able to attack. He also rises two to almost five times as high. From the European version on, the attack button always throws what the player is holding. See [[Versions]].
 
 [[Category:Characters and items]]

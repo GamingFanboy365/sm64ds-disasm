@@ -14,7 +14,7 @@ Some enemies are never named in the game's own text. They are described here ins
 * Invisible [[Luigi]] passes most enemies unharmed. See [[Power Flower]].
 * A giant player is not hurt either. Most enemies fly away at his touch. The pages name the exceptions.
 
-Distances are in the units the game counts in. For comparison: Mario's triple jump rises 897 units.
+Distances are in the units the game counts in. For comparison: Mario's triple jump rises 880 units.
 
 == What Yoshi's tongue does ==
 

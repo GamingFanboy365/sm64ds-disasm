@@ -7,7 +7,7 @@ He becomes available with a key that Chief Chilly leaves behind. See [[Boss batt
 == Compared with the others ==
 
 * '''Speed:''' he runs at 83% of [[Mario]]'s speed.
-* '''Jumps:''' the standing jump rises 166 units against Mario's 250, the triple jump 574 against 897. Backflip, side jump and long jump are the same as Mario's.
+* '''Jumps:''' the standing jump rises 158 units against Mario's 242, the triple jump 560 against 880. Backflip, side jump and long jump are the same as Mario's.
 * '''Swimming:''' the slowest, at 65% of Mario's speed. When he does nothing he sinks or rises faster than anybody else.
 * '''Hits:''' he is thrown back about half as far as Mario.
 

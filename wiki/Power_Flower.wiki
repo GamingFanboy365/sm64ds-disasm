@@ -39,7 +39,7 @@ The attack button breathes fire. It burns enemies, wooden crates and signs, and 
 * '''Out of "?" blocks.''' They work once the "?" switch has been pressed. What comes out can depend on the character. See [[Blocks and switches]].
 * '''Four flowers on the second floor of the castle.''' They only appear for Luigi with his cap on, and grow back. Two are in front of the mirror and two behind it. They are not reflections, each can be taken.
 
-A flower from a block stays for 6 seconds after it has landed. Taking another one starts the 20 seconds anew. A flower ends the power that was there before. A feather does not: Mario as a balloon who touches one has both.
+During the last 2 seconds the player blinks between both looks. A flower from a block stays for 6 seconds after it has landed. Taking another one starts the 20 seconds anew. A flower ends the power that was there before. A feather does not: Mario as a balloon who touches one has both.
 
 A character who has lost his own cap cannot use flowers. They vanish. See [[Caps]].
 

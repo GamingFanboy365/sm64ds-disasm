@@ -57,6 +57,7 @@ DOCS = {
     "releases": "Versions" + TECHNICAL,
     "unused": "Unused content" + TECHNICAL,
     "bugs": "Bugs" + TECHNICAL,
+    "tested": "Tests in the running game" + TECHNICAL,
     "formats-2d": "2D graphics files",
     "formats-3d": "3D model files",
     "formats-collision": "Collision files",

@@ -16,7 +16,7 @@
 
 == Only in the first USA release ==
 
-* '''Bowser's tail:''' the player can hold on for as long as they like. In later releases the tail slips away when the player stops turning.
+* '''Bowser's tail:''' it was meant to slip away when the player has not turned for 5 seconds. That never happens. It is hardly noticed, because in every version the player throws Bowser after 4 seconds without a direction. Later releases have the slip as well.
 * '''Coins from enemies:''' coins that go straight to the player heal next to nothing.
 * '''Cap thief:''' the bird of [[Shifting Sand Land]] and [[Tiny-Huge Island]] can take a cap from Yoshi, who wears none.
 * '''Falling plank:''' it keeps counting as hit while a giant player touches it, which can give extra lives.

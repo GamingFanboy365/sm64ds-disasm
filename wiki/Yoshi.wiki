@@ -5,7 +5,7 @@
 == Compared with the others ==
 
 * He runs at 89% of [[Mario]]'s speed.
-* His standing jump is as high as Mario's. His triple jump is lower, 704 units against 897.
+* His standing jump is a little lower than Mario's, 230 units against 242, but the flutter takes him to about 370. His triple jump rises 689 units against 880.
 * He swims at 90% of Mario's speed, and turns faster in water.
 * A hit throws him back further than anybody else.
 * He has no cap that could be lost. Only while he is somebody else, a hit takes the borrowed cap away. See [[Caps]].

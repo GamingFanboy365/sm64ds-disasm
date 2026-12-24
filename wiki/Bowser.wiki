@@ -12,7 +12,7 @@ If he hits a mine he loses. In the first two fights one hit is enough. In the th
 
 When all mines are used up, one of them comes back.
 
-In the first USA version the player can hold on to the tail for as long as he likes. In later releases it slips away when he stops turning. See [[Versions]].
+A player who presses no direction for 4 seconds throws Bowser by himself. While a direction is held he can hold on. The tail was also meant to slip away when the turning stops, which does not work in the first USA version. See [[Bugs]].
 
 == What hurts ==
 

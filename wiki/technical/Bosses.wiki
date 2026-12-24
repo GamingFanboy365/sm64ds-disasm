@@ -74,7 +74,7 @@ The choice is made by {{func|daKpa_c__chooseFirst}}, {{func|daKpa_c__chooseSecon
 
 Other classes of the fight:
 
-* '''<code>daKpaTail_c</code>:''' the cylinder behind him that can be grabbed. After a release it cannot be grabbed for 30 frames. {{func|daKpaTail_c__stateHeld}} has a part that lets go after some time without turning. It cannot run, because its condition contradicts itself.
+* '''<code>daKpaTail_c</code>:''' the cylinder behind him that can be grabbed. After a release it cannot be grabbed for 30 frames. {{func|daKpaTail_c__stateHeld}} has a part that lets go after some time without turning. It cannot run, because its condition contradicts itself. {{func|daPly_c__swingBowser}} has a limit of its own that works in every release: after 120 frames without a direction it throws him.
 * '''<code>daKpaFire_c</code>:''' all his fire, eight kinds at <code>+35c</code>. {{func|daKpaFire_c__burnOut}} leaves a coin one time in five, or a cap for character 3.
 * '''<code>daKirai_c</code>:''' the mines, object type <code>KIRAI</code>. {{func|daKirai_c__stateWait}} hurts a player by 2. Once all are gone, {{func|daKirai_c__stateHidden}} brings one back.
 * '''<code>daKpa2Bg_c</code>:''' the arena that tilts.

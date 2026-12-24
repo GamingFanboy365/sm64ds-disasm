@@ -19,13 +19,13 @@ There are three ways to be somebody else:
 |-
 | Running speed || 100% || 89% || 83% || 89%
 |-
-| Standing jump || 250 || 250 || 166 || 246
+| Standing jump || 242 || 242 || 158 || 230
 |-
-| Running double jump || 542 || 524 || 342 || 513
+| Running double jump || 529 || 511 || 331 || 488
 |-
-| Running triple jump || 897 || 874 || 574 || 704
+| Running triple jump || 880 || 857 || 560 || 689
 |-
-| Backflip || 560 || 851 || 560 || 560
+| Backflip || 547 || 834 || 547 || 547
 |-
 | Swimming speed || 100% || 150% || 65% || 90%
 |-
@@ -50,7 +50,7 @@ There are three ways to be somebody else:
 | [[Power Flower]] || balloon || invisible || metal || fire
 |}
 
-* '''Heights''' are in units, worked out from the numbers in the program with the jump button held all the way. A standing character counts as 150 units tall.
+* '''Heights''' are in units, with the jump button held all the way. They were measured in the running game or follow from the same numbers. Yoshi's flutter comes on top and takes his standing jump to about 370. A standing character counts as 150 units tall.
 * '''Carrying speeds''' are the most units per frame. There are 30 frames in a second. Mario runs 36 units per frame, which is more than twice what he manages with something in his hands. Wario loses nothing.
 
 Their [[Health and lives|health]] is the same. So is the damage they take.

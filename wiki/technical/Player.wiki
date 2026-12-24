@@ -100,7 +100,7 @@ Other differences are plain comparisons in the code:
 
 The upward speed of a normal jump starts at 42, 52 or 69 and gets a quarter of the forward speed on top. The third needs a forward speed of more than 20 times the scale of the character. A giant gets 1.25 times the speed and only the first jump, see {{func|daPly_c__checkMegaJump}}.
 
-{{func|daPly_c__controlJump}} chooses the gravity in each frame. On the way up it is 8, and 3.25 while the jump button is held. On the way down it is 4 up to a speed of 75. Luigi falls with 1 if the button is held, Mario with wings with 2 up to 37.5.
+{{func|daPly_c__controlJump}} chooses the gravity in each frame. On the way up it is 8, and 3.25 while the jump button is held, for Yoshi 2.7 in the first and second jump. The first frame always takes 4. On the way down it is 4 up to a speed of 75. Luigi falls with 1 if the button is held, Mario with wings with 2 up to 37.5.
 
 {{func|daPly_c__checkFallDamage}} compares the height with <code>+684</code>. More than 1150 units cost 0x200 of health, more than 3000 cost 0x400. {{func|daPly_c__checkStuckInGround}} comes first. In levels 10, 16, 19 and 34 it lets the player get stuck from 1000 units on, unless the floor is too steep, is part of an object or is of effect 1 or 14.
 

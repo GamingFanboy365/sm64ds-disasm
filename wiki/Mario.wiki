@@ -16,7 +16,7 @@ The table on [[Characters]] has all of them side by side.
 
 == Wall jump ==
 
-If Mario meets a wall on the way down, he slides along it. The wall does not slow his fall. Pressing the jump button at any time during that sends him off in the other direction, up to 560 units higher. Everyone else bounces off and falls.
+If Mario meets a wall on the way down, he slides along it. The wall does not slow his fall. Pressing the jump button at any time during that sends him off in the other direction, up to 547 units higher. Everyone else bounces off and falls.
 
 * He has to meet the wall fairly straight, at most 45 degrees to the side.
 * After a dive, a long jump or a cannon shot it only works when he has become slow. At high speed he bumps his head and falls, which costs no health.

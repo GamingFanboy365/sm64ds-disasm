@@ -90,7 +90,9 @@ Changes in what happens:
   020c4390).
 - Bouncing off an enemy starts the state of a new jump. Before, only the upward
   speed was set and the player stayed in the state he was in, for example a
-  long jump or a fall (`daPly_c__bounce`, ov002:020cfb2c).
+  long jump or a fall (`daPly_c__bounce`, ov002:020cfb2c). In `us` the old state also
+  goes on with its own gravity, so the bounce goes higher: from a fall 180 units
+  against 80, from a long jump 380. (Tested, see [the tests](tested.md).)
 - No bouncing off walls while flying with wings (ov002:020b88f0, 020b7dd4).
 - A cap that was taken disappears after a set time at the latest
   (ov002:020ae1b0, 020ad67c).

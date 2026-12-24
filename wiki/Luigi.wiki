@@ -15,7 +15,7 @@ The table on [[Characters]] has all of them side by side.
 
 == Backflip ==
 
-Crouch, stand still and jump. Luigi rises about 850 units. The others reach 560. On the way down he twirls and sinks slowly, and even more slowly with the jump button held.
+Crouch, stand still and jump. Luigi rises 834 units. The others reach 547. On the way down he twirls and sinks slowly, and even more slowly with the jump button held.
 
 == Scuttle ==
 
