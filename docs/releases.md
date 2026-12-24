@@ -15,6 +15,9 @@ with `tools/match.py`, levels with the output of `tools/levels.py`.
 | `cn` | China | 2007-05-16 11:41:10 |
 | `kr` | Korea | 2007-05-18 22:30:30 |
 
+The company logo at boot is red in most releases, blue in `jp` and `jp1`, and
+black in `kr`.
+
 ## Program
 
 ARM9 functions, by `python3 tools/match.py A B`:
@@ -71,6 +74,15 @@ those of `jp`. Faults that the older code shows:
   dealt again (ov006:020f3444, 020f1de4).
 - **Carrying and mouth:** several states of the player used what is held
   without asking whether it still exists (ov002:020c8014, 020c7728 and others).
+
+- **Falling plank** (`daObjBk_Botaosi_c`): a mega player who kept touching it got
+  the hit counted again and again, and such hits earn extra lives. Now only the
+  first one counts (ov015:021069e0, 02106220).
+- **Koopas:** one that landed after being spat out kept the last position from
+  before it was swallowed (ov062:0210e64c, 0210deec).
+- **Racing koopa:** whether it talks to Mario is noted when the talk begins.
+  Before, the character was looked up again at the answer
+  (ov062:0210fc70, 0210f540).
 
 Changes in what happens:
 
