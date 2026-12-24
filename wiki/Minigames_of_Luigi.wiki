@@ -29,7 +29,7 @@ Touch two equal cards that lie next to each other. Diagonal counts, too. They di
 
 A loss costs one coin for every card that is left. Quitting in the middle costs nothing.
 
-In the first USA release it can happen, very rarely, that the cards are dealt without any pair. Then the game waits forever, and only quitting from the pause menu helps. Later releases deal again. See [[Bugs]].
+In the first USA release it can happen that the cards are dealt without any pair, about once in 55,000 deals of the first level. Then the game waits forever, and only quitting from the pause menu helps. Later releases deal again. See [[Bugs]].
 
 == Picture Poker ==
 

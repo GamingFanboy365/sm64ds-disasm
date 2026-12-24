@@ -4,8 +4,9 @@ The '''Versus mode''' is a wireless game for up to four players. They collect [[
 
 == Starting ==
 
-* One player opens the game, the others join. Those without a card receive the program over the air first.
-* The one who opened it chooses the course.
+* One player opens the game with the versus button of the title screen. The others receive the program over the air, with '''DS Download Play''' in the menu of their console. That goes for players with a card of their own, too: the game itself cannot join another one.
+* When all are there, everybody is told his own colour.
+* The one who opened it chooses the course. The others see the pictures but cannot touch them.
 * '''Select''' shows the kinds of controls. Everybody has their own.
 * '''Start''' shows options for sound and backlight.
 * With four players it begins by itself. With fewer the one who opened it says when.
@@ -83,7 +84,7 @@ Nobody loses health. Falling off the course costs no star. The player drops in a
 
 == Leaving ==
 
-After the result all are asked if they want to go on. If somebody stops, the others can play on together. If the connection breaks, the game stops with a message.
+After the result all are asked if they want to go on. If somebody stops, the others can play on together. If the connection breaks, the game stops with a message about four seconds later, and the power has to be turned off and on.
 
 == See also ==
 

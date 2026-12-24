@@ -86,8 +86,8 @@ of the boss and the game decided what follows from it.
 | versus, item block | gives a feather |
 
 For the following a round with two or four players was started on one console, by
-writing the number of players. Only the first one listened to the keys. What
-passes between linked consoles was not tried.
+writing the number of players. Only the first one listened to the keys. Linked
+consoles come after it.
 
 | What | Result |
 |---|---|
@@ -101,6 +101,26 @@ passes between linked consoles was not tried.
 | Yoshi's tongue at a Yoshi, at Mario | in the mouth for about 3 seconds, then one star is lost; nothing |
 | crouching with him in the mouth | no egg |
 | falling out of a course with three stars | back at the start with three stars |
+
+## Linked consoles
+
+Two and four emulated consoles were joined over an emulated radio link, and each
+player pressed other keys. The download itself was not tried, because the program
+of the console does it. What it leaves behind was written by hand: the host's
+address and session on the guests, the list and number of guests on the host. The
+guests then ran the scene of the host instead of `dScMB_c`, with archive 7 loaded
+and the exchange paused as `dScMB_c` does it.
+
+| What | Result |
+|---|---|
+| the versus button of the title | opens a host; nothing in that menu joins another console |
+| two and four consoles | all find each other; everybody is told his own colour: green, red, blue, yellow |
+| choosing the course | only the host can; the guest is shown "One moment please..." |
+| two consoles, a whole round on the slide | 30 steps of the clock; places, speeds, states, stars and clock equal in all 2879 frames read on both |
+| four consoles on the castle grounds | the same in 287 frames |
+| result | the same on both; one is told that he wins, the other that he loses |
+| one console switched off in the round | the other stands still and shows a message about 4 seconds later: the power must be turned off and on |
+| a console that is not on the host's list | is sent away again |
 
 ## The 36 minigames
 
@@ -121,6 +141,7 @@ wrong in the wiki has been corrected.
 | Mix-a-Mug | 23 rounds; 6 coins in the middle, 3 at a side, a loss of 3 otherwise |
 | Bob-omb Squad | 100 to 3200 points, then 3200 again; Lakitu begins his visits 14.5 to 18 seconds apart; a Bob-omb every 1.35 seconds at first, every 0.55 after 120 |
 | Snowball Slaloms | finished in 17.5 and 36.1 seconds; held against a rock the ball stays at its first size |
+| their five best times | ten times entered in each: the shortest is first, equal ones follow each other, one worse than all five is left out |
 | Bingo Ball | 12 balls; 100, 500, 10000 and 2000 for each ball left |
 | Slots Shot | 9 balls and one for each of 4 holes; 14 of 150 spins won |
 | Coincentration, Intense Coincentration | 20 rounds; 40 coins, at most 3 in a block, and 16 coins, at most 6; two blocks of each row empty |
@@ -130,6 +151,7 @@ wrong in the wiki has been corrected.
 | Bounce and Pounce, Bounce and Trounce | four rounds and 38 points; the third fall ends the game, the Marios come back until then |
 | Sort or 'Splode | 40 on one side are counted and the game goes on; a fuse of 512 frames |
 | Trampoline Time, Trampoline Terror | six Marios saved, five sets of rings cleared; the third fall ends Terror even with five Marios |
+| Trampoline Time, change of the windows | the open one blinks for the last 60 frames, 10 on and 10 off; seen before four changes |
 | short trampoline | 280 dots high from its middle, 170 from 10 dots beside it; 235 from there on a long one |
 | Shuffle Shell | 1000, 500, 300 and 100 at 8, 24, 40 and 56 dots; 400 targets, no repeat |
 | Connect the Characters | stages 8 and 9 have the same characters |
@@ -137,6 +159,7 @@ wrong in the wiki has been corrected.
 | Memory Match, Memory Master | 18, 12, 6 and 25, 20, 15, 10, 5 coins; one coin is enough to play for the full prize |
 | Pair-a-Gone | 36, 56 and 80 cards; a loss with 4 cards left costs 4 coins |
 | Pair-a-Gone without any pair at the start (written into memory) | `us` neither ends the round nor takes a touch; watched for 55 seconds |
+| the same, dealt by the game itself from two chosen random states | `us` waits forever, `jp` deals again and goes on; about 1 of 55000 deals of 36 cards has no pair (11 of 600000 computed) |
 | Pair-a-Gone And On | 51 pairs; 20 cards come back when 20 are left |
 | Picture Poker | all six prizes; 200 hands exchanged by Luigi as described |
 | Mushroom Roulette | 12, 6, 3 and 2 coins; all 37 places for a coin |

@@ -36,7 +36,7 @@ Bob-ombs walk into the room. Drag the pink ones to the red carpet on the left an
 Draw lines on the lower screen. They become trampolines that throw Mario to the open window on the right.
 
 * '''Score:''' one point for each Mario who gets in. The game ends when all Marios are lost.
-* There are two windows, and only one is open. It changes every 12 to 24 seconds, with a warning one second before. A Mario at the closed one is not lost: he lands on the ledge and jumps back down.
+* There are two windows, and only one is open. It changes every 12 to 24 seconds. For one second before, the open window blinks. A Mario at the closed one is not lost: he lands on the ledge and jumps back down.
 * The next Mario comes after 6 seconds. This gets shorter with every one that is saved, down to 3 seconds.
 * '''Harder:''' every ten Marios the windows move up a little and Mario gets faster, up to a limit.
 

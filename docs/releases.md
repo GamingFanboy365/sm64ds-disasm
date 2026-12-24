@@ -71,7 +71,8 @@ those of `jp`. Faults that the older code shows:
   none, and noted it as lost (ov062:02110a2c, 0211031c).
 - **Tail of Bowser:** see [slips](bugs.md) (ov060:0210b1f4, 0210aa64).
 - **Card minigame:** the cards could be dealt without any pair, and then the game
-  waited forever; now they are dealt again (ov006:020f3444, 020f1de4).
+  waited forever; now they are dealt again (ov006:020f3444, 020f1de4). (Tested
+  in `us` and `jp`, see [the tests](tested.md).)
 - **Carrying and mouth:** several states of the player used what is held
   without asking whether it still exists (ov002:020c8014, 020c7728 and others).
 
