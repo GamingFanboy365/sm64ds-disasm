@@ -62,6 +62,10 @@ of the boss and the game decided what follows from it.
 | `BOMBKING` | three throws, then the star |
 | `BOMBKING` thrown off the mountain | jumps back and scolds, no hit lost |
 | `BOMBKING`, player far away | walks home, has all three hits again 202 frames later |
+| Koopa, all eight mines gone | the one nearest to the player is back as soon as it is out of view |
+| Koopa lands from a leap, first fight | 3 segments at 800 units, nothing at 900 |
+| Koopa jumps, third fight | ring of fire, 1 segment |
+| fireballs of the third Koopa, 16 and 8 tries | 1 to 3 with more than 4 segments, always 3 with 4 or fewer |
 | `BATANKING` | three ground pounds, one each time it lies down, then the star; under it 3 segments |
 
 ## Rabbits, minigames and versus mode
@@ -71,12 +75,74 @@ of the boss and the game decided what follows from it.
 | shining rabbits, 39 stars | none of 60 |
 | 40 stars, Mario and Yoshi | 61 and 35 of 900; expected 56 and 28 |
 | 81 stars, Mario and Yoshi | 119 and 61 of 900; expected 113 and 56 |
+| a rabbit sees the player | runs at 980 units, the one with the key of the castle at 740; stops at 1200 |
+| the player 150 units above | the one with the key of the castle stays where it is, an ordinary one runs |
+| rabbit caught by Yoshi, by Mario | talks, then leaves the key; its bit is set in the save data |
 | random numbers of the minigames | start at 1234, whenever the title is reached |
 | menu of the minigames, no keys | two games open for Yoshi |
 | versus, a step of the clock | 180 vertical blanks, 30 steps, 90 seconds |
 | versus, damage and a fall from 3200 | cost nothing |
 | versus, stars on the slide | all five there from the start |
 | versus, item block | gives a feather |
+
+For the following a round with two or four players was started on one console, by
+writing the number of players. Only the first one listened to the keys. What
+passes between linked consoles was not tried.
+
+| What | Result |
+|---|---|
+| start | green, red and yellow Yoshi seen, each at an entrance of its own |
+| speed of a player who is hit | all 16 pairs as in the table of `wiki/technical/Versus_mode.wiki` |
+| knocked down with two stars | one is lost |
+| Wario knocked down | Yoshi again; the cap is gone 7 seconds later |
+| the same in the adventure | the cap has a time of 4 seconds |
+| hit by Mario, by Wario | up again after 42 and 128 frames |
+| Wario throws, Wario swings | speed 48; 26, 33 and 47 with slow to fast turns |
+| Yoshi's tongue at a Yoshi, at Mario | in the mouth for about 3 seconds, then one star is lost; nothing |
+| crouching with him in the mouth | no egg |
+| falling out of a course with three stars | back at the start with three stars |
+
+## The 36 minigames
+
+All were played with the stylus in `us`, with the places of cards and figures read
+from memory. For late rounds the number of the round or of the wins was written
+first. "Drawn" means that the function that draws was called many times. What was
+wrong in the wiki has been corrected.
+
+| Game | Result |
+|---|---|
+| Wanted! | 40 rounds: 10 seconds, +5 up to 50, -10; at most 110 faces |
+| Loves Me...? | 24 flowers; 560 drawn ones with 8 to 15 petals, one in ten with 20 or 21 |
+| Hide and Boo Seek | 22 rounds; 1, 2, 3, 2, 3, 4, 3, 5, 4, 2, 5, 4, 6, 4 and 8 Boos, then 4 to 6 |
+| Puzzle Panel, Puzzle Panic | 28 and 22 rounds as in the tables; the touch for the solution does nothing |
+| Boom Box | 13 rounds |
+| Tox Box Shuffle | 20 rounds; two mistakes in different rounds do not end it, two in one round do |
+| Which Wiggler? | 13 rounds; the third wrong touch makes all angry |
+| Mix-a-Mug | 23 rounds; 6 coins in the middle, 3 at a side, a loss of 3 otherwise |
+| Bob-omb Squad | 100 to 3200 points, then 3200 again; Lakitu begins his visits 14.5 to 18 seconds apart; a Bob-omb every 1.35 seconds at first, every 0.55 after 120 |
+| Snowball Slaloms | finished in 17.5 and 36.1 seconds; held against a rock the ball stays at its first size |
+| Bingo Ball | 12 balls; 100, 500, 10000 and 2000 for each ball left |
+| Slots Shot | 9 balls and one for each of 4 holes; 14 of 150 spins won |
+| Coincentration, Intense Coincentration | 20 rounds; 40 coins, at most 3 in a block, and 16 coins, at most 6; two blocks of each row empty |
+| Psyche Out! | 15 right guesses; a wrong one turned right 13 of 30 times without a clue, 0 of 12 with one |
+| Lakitu Launch | two tubs in all six courses; the clock runs without a shot |
+| Mario's Slides | 11 rounds; 400 drawn stages, no repeat |
+| Bounce and Pounce, Bounce and Trounce | four rounds and 38 points; the third fall ends the game, the Marios come back until then |
+| Sort or 'Splode | 40 on one side are counted and the game goes on; a fuse of 512 frames |
+| Trampoline Time, Trampoline Terror | six Marios saved, five sets of rings cleared; the third fall ends Terror even with five Marios |
+| short trampoline | 280 dots high from its middle, 170 from 10 dots beside it; 235 from there on a long one |
+| Shuffle Shell | 1000, 500, 300 and 100 at 8, 24, 40 and 56 dots; 400 targets, no repeat |
+| Connect the Characters | stages 8 and 9 have the same characters |
+| Shell Smash | 9410 points in one game; shells of one's own count ten times |
+| Memory Match, Memory Master | 18, 12, 6 and 25, 20, 15, 10, 5 coins; one coin is enough to play for the full prize |
+| Pair-a-Gone | 36, 56 and 80 cards; a loss with 4 cards left costs 4 coins |
+| Pair-a-Gone without any pair at the start (written into memory) | `us` neither ends the round nor takes a touch; watched for 55 seconds |
+| Pair-a-Gone And On | 51 pairs; 20 cards come back when 20 are left |
+| Picture Poker | all six prizes; 200 hands exchanged by Luigi as described |
+| Mushroom Roulette | 12, 6, 3 and 2 coins; all 37 places for a coin |
+| Mario Slot, Super Mario Slot | all prizes of the first; the reels of both |
+| Lucky Stars | one to five stars; the right card has more in 1372 of 2500 deals |
+| purse and wins | still there after a reset; an empty purse is filled up again, the wins are 0 then |
 
 ## Ending and credits
 

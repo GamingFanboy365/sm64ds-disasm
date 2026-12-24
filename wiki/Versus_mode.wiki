@@ -64,15 +64,15 @@ The numbers compare the speeds at which a player is sent off.
 
 == Catching each other ==
 
-* '''Wario''' can pick up a player who lies dazed. He throws him, or turns round on the spot and swings him first, which hits others too and sends the thrown one further. Players hit by Wario stay dazed about three seconds longer. Pressing buttons shortens that.
-* '''Yoshi''' can take another player into his mouth, but only one who is a Yoshi too. A borrowed cap protects from it. The caught one is spat out after three seconds and loses a star, or sits in an egg for up to seven seconds.
+* '''Wario''' can pick up a player who lies dazed. He throws him, or turns round on the spot and swings him first, which hits others too. The faster he turns, the further the other one flies. Only a fast turn beats a plain throw, by up to a quarter more speed. Players hit by Wario stay dazed about three seconds longer. Pressing buttons shortens that.
+* '''Yoshi''' can take another player into his mouth, but only one who is a Yoshi too. A borrowed cap protects from it. The caught one is spat out after three seconds and loses a star. An egg cannot be made of him.
 
 == What a hit costs ==
 
 A player who is knocked down loses:
 
 * '''one star'''. It bounces away and anybody can take it. If it gets lost, it goes back into one of the free markers.
-* '''the borrowed cap'''. The player is Yoshi again. The cap flies off and lies there for four seconds.
+* '''the borrowed cap'''. The player is Yoshi again. The cap flies off and lies there for seven seconds.
 
 Nobody loses health. Falling off the course costs no star. The player drops in again at the start.
 

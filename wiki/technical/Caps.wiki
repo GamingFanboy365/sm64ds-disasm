@@ -33,7 +33,7 @@ The levels only contain kind 4, one cap of kind 0x11 in level 6, and the two bro
 
 == States ==
 
-The state is at <code>+3bc</code>, two functions to enter and to run. {{func|daObjMarioCap_c__enterLie}} sets how long a cap stays: 210 frames for the kinds 5, 7 and 9, or 120 in a versus game, 300 for 0x12 and 180 for 0xb. {{func|daObjMarioCap_c__lie}} counts it down and lets the cap blink from half the time on. Placed caps have no time.
+The state is at <code>+3bc</code>, two functions to enter and to run. {{func|daObjMarioCap_c__enterLie}} sets how long a cap stays: 120 frames for the kinds 5, 7 and 9, or 210 in a versus game, 300 for 0x12 and 180 for 0xb. {{func|daObjMarioCap_c__lie}} counts it down and lets the cap blink from half the time on. Placed caps have no time.
 
 == Taking one ==
 

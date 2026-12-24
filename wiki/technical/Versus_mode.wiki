@@ -42,7 +42,7 @@ The '''Versus mode''' consists of the scene <code>ENTRY</code> for everything be
 == Players ==
 
 * {{func|daPly_c__takeDamage}} returns at once in this mode.
-* {{func|daPly_c__dropStar}} drops one star when the player is knocked down. {{func|daPly_c__loseCap}} throws the borrowed cap away. It lies 120 frames instead of 210.
+* {{func|daPly_c__dropStar}} drops one star when the player is knocked down. {{func|daPly_c__loseCap}} throws the borrowed cap away. It lies 210 frames instead of the 120 of the adventure.
 * The strength of a hit is a table of 16 halfwords at <code>ov002:020f5098</code>, by attacker times 4 plus victim, with the characters in the order Mario, Luigi, Wario, Yoshi.
 
 {| class="wikitable"
@@ -61,8 +61,8 @@ The '''Versus mode''' consists of the scene <code>ENTRY</code> for everything be
 
 === Holding other players ===
 
-* {{func|daPly_c__checkPickedUp}}: character 2 can pick up a player in {{func|PlayerStateStunned}}, or in {{func|PlayerStateKnockedBack}} while its timer runs. {{func|daPly_c__checkSwing}} wants 5 quarter turns in one direction within 60 frames.
-* {{func|daPly_c__checkTongue}} only catches a player whose character is 3. {{func|daPly_c__catchPlayer}} holds him for 90 frames, {{func|daPly_c__becomeEgg}} for up to 210.
+* {{func|daPly_c__checkPickedUp}}: character 2 can pick up a player in {{func|PlayerStateStunned}}, or in {{func|PlayerStateKnockedBack}} while its timer runs. {{func|daPly_c__checkSwing}} wants 5 quarter turns in one direction within 60 frames. A plain throw has the speed 48. {{func|daPly_c__throwSwungPlayer}} takes 40 times the turn per frame divided by <code>0x1000</code>, and the turn ends at <code>0x1800</code>, so 60 is the most.
+* {{func|daPly_c__checkTongue}} only catches a player whose character is 3. {{func|daPly_c__catchPlayer}} holds him for 90 frames. The program could also make an egg of him for up to 210 frames, with {{func|daPly_c__becomeEgg}}, but no round comes to that: {{func|daPly_c__canSwallow}} wants kind 6 and his virtual function <code>getTongueKind</code> always says 1.
 * {{func|AddVersusStars}} has no upper limit. A course has five stars.
 
 == Items ==

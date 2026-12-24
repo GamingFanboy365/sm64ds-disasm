@@ -6,7 +6,7 @@
 
 Touch a cap and the player becomes that character at once, for as long as the cap stays on.
 
-* '''A hit''' that costs health takes the cap off. The player is his old self again, and the cap flies away from the camera. It can be picked up again for 7 seconds, and blinks during the second half.
+* '''A hit''' that costs health takes the cap off. The player is his old self again, and the cap flies away from the camera. It can be picked up again for 4 seconds, and blinks during the second half. In the [[Versus mode]] it lies there for 7 seconds.
 * '''The same cap again:''' if Yoshi already is that character, another such cap gives an extra life instead.
 * '''Yoshi with a full mouth''' cannot take one.
 * '''The end of a power:''' changing the character ends every power, such as wings or metal. Things the player holds are dropped.

@@ -8,7 +8,7 @@ At the beginning the front doors are locked. After trying them the player learns
 
 == How to catch them ==
 
-A rabbit runs when the player is nearer than 1000 units, and rests when he is more than 1200 away. The first one lets the player come up to 750. It follows a fixed path. [[Yoshi]] uses his tongue, then lets the rabbit talk. The others grab it.
+A rabbit runs when the player is nearer than 1000 units, and rests when he is more than 1200 away. The first one lets the player come up to 750. It and a few others do not notice somebody who is more than 100 units above them, so a jump or a ledge helps. It follows a fixed path. [[Yoshi]] uses his tongue, then lets the rabbit talk. The others grab it.
 
 == The 28 ordinary ones ==
 
