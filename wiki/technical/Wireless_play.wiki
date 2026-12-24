@@ -84,7 +84,7 @@ A frame waits for the packets of all others. After 300 tries, one per vertical b
 
 A console that got the program this way starts in the scene <code>MULTIBOOT</code>, <code>dScMB_c</code>. {{func|dScMB_c__loadFiles}} fetches the common data, archives 0, 1, 6 and 7 and overlays 0x64 and 0x66. It gives up after 5400 frames. Then the scene <code>ENTRY</code> follows, as on the host.
 
-This is the only way to become a guest. {{func|InitExchange}} chooses mode 2 only if the halfword at <code>0x27ffc40</code> is 2, as after a download, and of all calls of {{func|OpenConnection}} only the one in {{func|dScMB_c__create}} asks for mode 2. The host keeps the addresses of the consoles that got the program, and {{func|LinkParentEvent}} sends any other away.
+This is the only way to become a guest. {{func|InitExchange}} chooses mode 2 only if the halfword at <code>0x27ffc40</code> is 2, as after a download, and of all calls of {{func|OpenConnection}} only the one in the function that makes <code>dScMB_c</code> asks for mode 2. The host keeps the addresses of the consoles that got the program, and {{func|LinkParentEvent}} sends any other away.
 
 Such a console has no card. After {{func|InitAirFiles}} its files come over the air: {{func|ReadAirTables}} reads the file tables of the host, {{func|AskForFilePart}} asks for a piece, and {{func|AirReaderThread}} receives it.
 
