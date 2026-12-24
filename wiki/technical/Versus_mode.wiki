@@ -59,6 +59,12 @@ The '''Versus mode''' consists of the scene <code>ENTRY</code> for everything be
 
 * {{func|UpdateCapIconsVersus}} and {{func|WantsCapIconVersus}} keep a cap on the course only while no player is that character.
 
+=== Holding other players ===
+
+* {{func|daPly_c__checkPickedUp}}: character 2 can pick up a player in {{func|PlayerStateStunned}}, or in {{func|PlayerStateKnockedBack}} while its timer runs. {{func|daPly_c__checkSwing}} wants 5 quarter turns in one direction within 60 frames.
+* {{func|daPly_c__checkTongue}} only catches a player whose character is 3. {{func|daPly_c__catchPlayer}} holds him for 90 frames, {{func|daPly_c__becomeEgg}} for up to 210.
+* {{func|AddVersusStars}} has no upper limit. A course has five stars.
+
 == Items ==
 
 <code>VS_ITEM_BLOCK</code> takes its content from {{func|vsBlockContents}}. All entries lead to {{func|daObjHatenaBlock_c__dropFeather}}. The block fills up again after 300 frames if the player is more than 100 units away. The wings last 1800 frames.

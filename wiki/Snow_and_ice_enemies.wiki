@@ -15,7 +15,7 @@ Ways to beat it:
 
 Yoshi's tongue has no effect.
 
-One snowman in each course can wear a lost cap: when the player has lost his cap there, it may turn up on a snowman's head. Beat him to get it back. See [[Caps]]. One snowman in [[Cool, Cool Mountain]] does not hide but hops along a path.
+One snowman in [[Snowman's Land]] wears the player's own cap if it was lost, no matter where. Beat it to get the cap back. It returns whenever a cap is missing. See [[Caps]]. Two of the three snowmen in [[Cool, Cool Mountain]] do not hide but hop along a path.
 
 There are three in [[Cool, Cool Mountain]], four in [[Snowman's Land]] and five on the way to [[Chief Chilly]].
 

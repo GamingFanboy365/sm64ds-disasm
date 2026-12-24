@@ -9,7 +9,7 @@ The game begins here, with [[Yoshi]]. The front doors are locked. Trying them ma
 * '''The moat''' is full of water at first. It can be emptied from the basement, see below. Two gratings then disappear, and the way to a hole in its floor is open. The hole leads to [[Secret levels|The Secret Under the Moat]].
 * '''The side door''' at the edge of the moat leads to the water room in the basement.
 * '''The cannon''' lies under a grating. The grating goes away when the player has all 150 stars.
-* '''On the roof''' are a "?" block, which has a feather for [[Mario]] and a flower for the others, and three extra lives.
+* '''On the roof''', which the cannon reaches, are a "?" block, which has a feather for [[Mario]] and a flower for the others, and three extra lives.
 
 == First floor ==
 
@@ -45,7 +45,7 @@ The game begins here, with [[Yoshi]]. The front doors are locked. Trying them ma
 The rooms of the characters open from here.
 
 * '''Three doors''' with the keys of Mario, [[Luigi]] and [[Wario]]. Going in changes the character, see [[Characters]].
-* '''The white room''' needs the key that the shining rabbits bring together. The first time it is opened, the player gets a star.
+* '''The white room''' needs the key that the shining rabbits bring together. The first time it is opened, the player gets a star. After that the door shuts behind the player, a sound is heard, and he comes out again with a complaint.
 * '''The door with the 8''' leads to the picture of [[Mario]], the way to the Goomboss Battle.
 * '''Pictures''' lead to The Princess's Secret Slide and to Sunshine Isles.
 * '''The closet''' is the way to the [[Minigames]]. The Toad beside it looks for the keys, and the ordinary rabbits come out only after a first talk with him.

@@ -12,7 +12,7 @@ A rabbit runs when the player is nearer than 1000 units, and rests when he is mo
 
 == The 28 ordinary ones ==
 
-They come out after the player has talked to the Toad in the playroom for the first time. Each character has seven, and sees only his own. What counts is the character chosen in the castle. A rabbit that was caught stays in its place. It can be caught again, but has no more keys.
+They come out after the player has talked to the Toad in the playroom for the first time. Each character has seven, and sees only his own. The colour tells whose they are: yellow for [[Yoshi]], pink for [[Mario]], green for [[Luigi]] and orange for [[Wario]]. The first rabbit with the key of the castle is yellow too. What counts is the character chosen in the castle. A rabbit that was caught stays in its place. It can be caught again, but has no more keys.
 
 {| class="wikitable"
 ! Character !! Where !! Minigame
@@ -80,7 +80,7 @@ A minigame stays open even if the file is erased, because all files share the ga
 
 == Shining rabbits ==
 
-A rabbit that the character has already caught can turn up shining. The game draws lots each time it puts the rabbit in its place.
+A rabbit that the character has already caught can turn up shining. Then it is white. The game draws lots each time it puts the rabbit in its place.
 
 {| class="wikitable"
 ! Stars !! Mario, Luigi, Wario !! Yoshi

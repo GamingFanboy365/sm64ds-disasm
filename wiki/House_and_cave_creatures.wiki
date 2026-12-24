@@ -26,7 +26,7 @@ Four are in [[Hazy Maze Cave]] and four Behind the Waterfall (see [[Secret level
 
 A floating eye that turns to the player. If he is in front of it, it blinks twice and shoots a beam, 1 damage. Moving sideways avoids the beam. Touching the eye costs 2.
 
-Jumping and punching do nothing to it. Run round it instead: after one and a half turns in one go it gets dizzy, shrinks and leaves a blue coin. Yoshi's eggs and fire and explosions beat it at once.
+Jumping and punching do nothing to it. Run round it instead: after one and a half turns in one go it gets dizzy. Do not be too slow, and keep in mind that a shot makes it start again. In the end it shrinks and leaves a blue coin. Yoshi's eggs and fire and explosions beat it at once.
 
 Three are in [[Big Boo's Haunt]], two in [[Lethal Lava Land]], one in [[Hazy Maze Cave]] and one on the way to the [[Big Boo]] battle. A much larger one in the secret room of the house gives {{star|5|6}}. It is beaten the same way.
 

@@ -8,6 +8,7 @@ The '''Versus mode''' is a wireless game for up to four players. They collect [[
 * The one who opened it chooses the course.
 * '''Select''' shows the kinds of controls. Everybody has their own.
 * '''Start''' shows options for sound and backlight.
+* With four players it begins by itself. With fewer the one who opened it says when.
 * It can also be played alone, to practise. Only then can it be paused.
 
 == Courses ==
@@ -15,16 +16,18 @@ The '''Versus mode''' is a wireless game for up to four players. They collect [[
 {| class="wikitable"
 ! Course !! What is special
 |-
-| Castle Grounds || One star is tied to the Chain Chomp, the only enemy in the whole mode. No coins lie about, but the Chomp drops one now and then.
+| Castle Grounds || One star is tied to the Chain Chomp, the only enemy in the whole mode. The way into the castle and the cannon are missing, and there is a moving lift. No coins lie about, but the Chomp drops one now and then.
 |-
 | Sunshine Isles || Eight red coins, one item block.
 |-
 | The Princess's Secret Slide || All five stars lie there from the start, together with many coins.
 |-
-| The Secret of Battle Fort || Eight red coins, two item blocks.
+| The Secret of Battle Fort || Eight red coins, two item blocks. The iron balls of the adventure are still there.
 |}
 
 {{picture|models/ARCHIVE/vs4.narc/data/stage/vs_cross/vs_cross_all/preview.png|The battle fort}}
+
+Three of the four are the places of the adventure without their enemies. The castle grounds are a separate copy. The music is the same everywhere.
 
 == Rules ==
 
@@ -41,7 +44,7 @@ The first and the last of the five places are the same in every round of a cours
 
 == Characters and caps ==
 
-Everybody starts as [[Yoshi]]. The caps of [[Mario]], [[Luigi]] and [[Wario]] lie on the course, each in two places. A cap is only there while nobody is that character. So there is never more than one of each.
+Everybody starts as [[Yoshi]]: the first player is green, the second red, the third blue and the fourth yellow. The caps of [[Mario]], [[Luigi]] and [[Wario]] lie on the course, each in two places. A cap is only there while nobody is that character. So there is never more than one of each.
 
 Changing pays, because the strength of a hit depends on both characters:
 
@@ -58,6 +61,11 @@ Changing pays, because the strength of a hit depends on both characters:
 |}
 
 The numbers compare the speeds at which a player is sent off.
+
+== Catching each other ==
+
+* '''Wario''' can pick up a player who lies dazed. He throws him, or turns round on the spot and swings him first, which hits others too and sends the thrown one further. Players hit by Wario stay dazed about three seconds longer. Pressing buttons shortens that.
+* '''Yoshi''' can take another player into his mouth, but only one who is a Yoshi too. A borrowed cap protects from it. The caught one is spat out after three seconds and loses a star, or sits in an egg for up to seven seconds.
 
 == What a hit costs ==
 

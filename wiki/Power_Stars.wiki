@@ -37,7 +37,7 @@
 
 * '''In a course or a secret level''' the visit ends. The game counts the coins, gives one life for every 50, keeps the best number of coins of the course, and asks whether to save.
 * '''The star for 100 coins''', and all stars in the castle, the Bowser levels and the boss battle levels, let the player go on. The game only asks whether to save.
-* '''A star that was taken before''' is see-through. It can be taken again, but does not count twice. In the castle it does not appear again.
+* '''A star that was taken before''' is see-through. It can be taken again, but does not count twice. The stars that the eel, [[Flying enemies|Klepto]], the cage of the monkey and the stake of the Chain Chomp hold always look new. In the castle it does not appear again.
 
 == Numbers that matter ==
 

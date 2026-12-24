@@ -4,7 +4,7 @@ The '''credits''' follow the ending after the last fight with [[Bowser]]. They a
 
 == The ending before ==
 
-The [[Characters]] meet Peach on the castle grounds. On the lower screen stars fly in one after the other, one for each character that can be played, and begin to circle.
+The [[Characters]] meet Peach on the castle grounds. Mario and [[Yoshi]] are always there, [[Luigi]] and [[Wario]] only if they were set free. On the lower screen stars fly in one after the other, one for each character that can be played, and begin to circle.
 
 == Upper screen ==
 
@@ -31,7 +31,7 @@ The camera flies through 20 places. Each is shown for about 7 seconds, and Mario
 # Dire, Dire Docks again, another part
 # Cool, Cool Mountain, outside
 
-After that the castle grounds are shown once more with all four characters.
+After that the castle grounds are shown once more with the characters who were set free.
 
 == Lower screen ==
 
@@ -42,7 +42,13 @@ After that the castle grounds are shown once more with all four characters.
 
 The upper screen goes dark. Then the lower screen shows the whole room in bright light, and the upper one the words for the end, with a voice.
 
-The game waits. Any button or a touch leads back to the title. The file notes that the ending was seen.
+After 20 seconds any button or a touch leads back to the title. Until then, and for as long as nobody presses anything, the picture stays. Nothing is saved.
+
+== What depends on the file ==
+
+* The '''characters''', in the ending and on the cake.
+* The '''moat''' of the castle is full or empty, as the player left it.
+* The '''big snowman''' of [[Cool, Cool Mountain]] is only a head as long as {{star|4|5}} is missing.
 
 The names cannot be skipped. Until the last picture the buttons do nothing in the game.
 

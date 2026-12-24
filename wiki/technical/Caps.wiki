@@ -55,6 +55,8 @@ The state is at <code>+3bc</code>, two functions to enter and to run. {{func|daO
 * {{func|SnowmanPuff__checkHits}} and {{func|daHyuhyu_c__checkHits}}, wind
 * {{func|daObjMarioCap_c__onSnowman}} and {{func|daObjMarioCap_c__stolenByBird}}, when the cap falls out of the level
 
+The bit is for the whole save file. No course is stored with it.
+
 {{func|CanLoseCap}} is never true for Yoshi or in a versus game. {{func|SetCapWithKinopio}} notes that a Toad has the cap. {{func|daPly_c__hasLostCap}} asks for the player.
 
 == Enemies with caps ==

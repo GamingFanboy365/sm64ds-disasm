@@ -32,7 +32,10 @@
 * '''Enemies''' take away different amounts. After being knocked down the player cannot be hurt until back on both feet, and for 1.2 seconds after that.
 * '''Without his own cap''' a character loses half as much again, even to falls and lack of air. This does not apply to a borrowed cap that is knocked off, nor while [[Mario]] has wings. See [[Caps]].
 * '''Lava''' costs 3 segments and throws the player up. Even a giant is burnt. Only metal [[Wario]] and somebody riding a shell are safe.
-* '''Falling''' more than 1150 units costs 2 segments, more than 3000 units costs 4. Twirling, bouncing and being a giant protect from it.
+* '''Falling''' more than 1150 units costs 2 segments, more than 3000 units costs 4. A steep slope takes some of it away.
+** Nothing happens after a dive, a slide kick, a flight with wings, or Luigi's twirl, and nothing happens to a giant.
+** The height is counted anew from water, from a ledge or pole, and from a wall that [[Mario]] slides down.
+** Falling more slowly does not help: holding the jump button with wings, Luigi's slow fall and Yoshi's flutter change nothing.
 * '''Soft ground:''' in [[Shifting Sand Land]], [[Cool, Cool Mountain]], [[Snowman's Land]] and Over the Rainbows a deep fall can leave the player stuck in the ground instead, without any harm.
 * '''Under water''' the air costs 1 segment every 8 seconds. A full meter lasts about a minute.
 * '''Cold water''' in [[Snowman's Land]] and Chief Chilly Challenge costs 1 segment every 2.7 seconds, even at the surface.
@@ -57,6 +60,6 @@ An extra life comes from:
 
 In the first USA version, coins that go straight to the player, for example from enemies eaten by Yoshi, heal next to nothing. Coins picked up by hand heal as in the table. See [[Bugs]].
 
-In the Korean version, a block in front of the castle gives a life for every hit, without end. See [[Versions]].
+In the Korean version, a block on the roof of the castle gives a life for every hit, without end. See [[Versions]].
 
 [[Category:Characters and items]]

@@ -8,7 +8,7 @@
 # Turn on the spot. The faster the turn, the further he flies.
 # Let go when he looks towards one of the mines at the edge of the arena.
 
-If he hits a mine he loses. In the first two fights one hit is enough. In the third he needs three. If he only falls off the arena, he jumps back up. Once he has been let go he cannot be grabbed for 30 frames.
+If he hits a mine he loses. In the first two fights one hit is enough. In the third he needs three, and turns more slowly after each one. If he only falls off the arena, he jumps back up. Once he has been let go he cannot be grabbed for 30 frames.
 
 When all mines are used up, one of them comes back.
 

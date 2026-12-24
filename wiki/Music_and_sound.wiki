@@ -70,6 +70,8 @@ Short pieces mark a star that appears, a star that is taken, the end of a course
 
 * Footsteps depend on the ground: earth, grass, shallow water, rock, wood, snow, ice, sand, flowers and wire mesh. So do landing and skidding.
 * A sound is softer the farther away it is, and comes from the left or the right. During some fights sounds can be heard from farther away.
+* Going into a level has three sounds: one for pictures that hang on a wall, one for holes in the floor, and one for pipes. [[Hazy Maze Cave]] is entered through the floor, but sounds like a picture.
+* Closing the console plays a sound before it goes to sleep, and opening it plays another one.
 
 == Options ==
 

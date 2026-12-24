@@ -36,7 +36,7 @@ There are four, three of them in a pile. Fire melts them. Two open flames burn c
 == Characters and enemies ==
 
 * '''Penguins:''' the mother, the two small ones and the racer.
-* '''Snowmen:''' small ones that come up out of the snow and throw snowballs. One hops along a path. One in the south stays hidden until a player has lost his cap, and then comes up with that cap on its head.
+* '''Snowmen:''' three small ones that throw snowballs. One comes up out of the snow, the other two hop along a path.
 * '''Spindrifts:''' five flowers that float after the player. Jump on one and you twirl up into the air.
 * '''Goombas with caps:''' one with [[Mario]]'s cap, one with [[Luigi]]'s and one with Wario's, all three at the foot in the east.
 * '''Owl:''' in a tree at the foot in the south, in every act.

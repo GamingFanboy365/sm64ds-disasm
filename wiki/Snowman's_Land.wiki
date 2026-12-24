@@ -31,7 +31,7 @@ One is on the ice bully's platform, one in the north-east and one in the north-w
 
 == Characters and enemies ==
 
-* '''[[Snow and ice enemies]]:''' four snowmen, 21 flowers (10 of them in the igloo) and two frogs that look like coins. One snowman near the start only shows up with a lost cap on his head.
+* '''[[Snow and ice enemies]]:''' four snowmen, 21 flowers (10 of them in the igloo) and two frogs that look like coins. One of the snowmen wears the player's own cap if it was lost.
 * '''[[Goombas]]:''' three in the north-east corner, by the fire. One has [[Mario]]'s cap, one Luigi's and one [[Wario]]'s.
 * '''Penguin:''' the big one on the way to the face.
 * '''[[Flying enemies|Fly Guy]]''' and an electric ball, both in the north-east.

@@ -20,7 +20,7 @@
 * Coins that drop out of something lie there for 7 seconds.
 * Some coins run or hop away when the player comes near. They give up after 15 or 10 seconds and are gone.
 * Some red coins are inside brick blocks. The block has to be broken first.
-* Every 50 coins counted at the end of a course give an extra life.
+* Every 50 coins counted at the end of a course give an extra life. Leaving through the pause menu does not count them, and neither does dying.
 
 == Mushrooms ==
 

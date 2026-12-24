@@ -47,6 +47,8 @@ What the ground is made of. The number is added to the numbers of the sounds: fo
 {| class="wikitable"
 ! Value !! Ground
 |-
+| 0 || no kind of its own; the footstep uses the same instrument and note as rock
+|-
 | 1 || earth
 |-
 | 2 || grass

@@ -82,12 +82,12 @@ What is in a "?" block depends on who hits it:
 == Posts and signs ==
 
 * '''Posts''' go into the ground after three ground pounds, or one from Wario or a giant. They then give 5 coins. Running around a post three times gives 5 coins, too.
-* '''Signs''' are read from the front. Wario can pull one out from behind and throw it. A ground pound drives it into the ground. Fire burns it. It is back when the player returns from far away.
+* '''Signs''' are read from the front. Wario can pull one out from behind and throw it. Two ground pounds drive it into the ground, or one from Wario or a giant, and then nobody can read it any more. The player can stand on top of a sign. Fire burns it. It is back when the player returns from far away.
 
 == In other versions ==
 
 * In the first USA and the first Japanese version, a "?" block with a star stayed empty if the star came out but was not taken.
-* The Korean version has a block in front of the castle that gives an extra life with every hit.
+* The Korean version has a block on the roof of the castle that gives an extra life with every hit.
 
 See [[Versions]].
 

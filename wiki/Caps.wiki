@@ -35,7 +35,13 @@ Without his own cap, a character
 * gets no power from a [[Power Flower]]: it disappears,
 * finds a bob-omb in every "?" block. Only the one level with the "?" switch is an exception.
 
-The cap waits in the course where it was lost. A Toad in the castle may have found it, too, and gives it back.
+The game does not remember the course, only that the cap is gone. It turns up with every thief who could have it:
+
+* on the head of one snowman in [[Snowman's Land]]
+* with the thieving monkey in [[Tall, Tall Mountain]]
+* with the bird, in all of its three places, unless it carries a star there
+
+If the player leaves a course with a star while the cap is missing, the Toad in the first hall of the castle has it, too. Getting it back in one place settles it for all.
 
 There are no lost caps in the [[Versus mode]].
 

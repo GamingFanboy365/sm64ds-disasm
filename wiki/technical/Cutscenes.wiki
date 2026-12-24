@@ -177,6 +177,6 @@ The number of the actor chooses its model. 46 is the lower screen of the [[Credi
 * '''Opening:''' {{func|StartOpeningCutscene}}. Three scripts in a row with 400, 820 and 1250 frames, then level 1 with Yoshi. It runs when a file is new.
 * '''After a star:''' {{func|StartCutsceneByNumber}} chooses from a table of six, two of which are the same. {{func|GetStarCutscene}} gives the number: four bits per star from a word of the level (kind 14 in [[Level files]]). Without such a word it is 4 for all.
 * '''Ending:''' starts when the player takes off after the last fight. A row of 14 scripts, all but the first two in level 1. {{func|GameMode}} is 2.
-* '''Credits:''' 20 scripts of 204 frames, one level each, and a last one. The end sets two bits in the save data, <code>0x204</code> at <code>+4</code>.
+* '''Credits:''' 20 scripts of 204 frames, one level each, and a last one. {{func|StartNextCutscene}} takes the bits <code>0x204</code> out of <code>SaveData+4</code> when the ending begins, and {{func|EndCutscene}} puts them back. Nothing is written to the card.
 
 [[Category:Technical]]

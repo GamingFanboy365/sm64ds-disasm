@@ -4,9 +4,9 @@
 
 == The fight ==
 
-He walks round in a wide circle and calls [[Goombas]] who march with him. Only they can hurt him: send a Goomba flying into him.
+He walks round in a wide circle and calls [[Goombas]] who march with him. They are the usual way to hurt him: send a Goomba flying into him.
 
-* '''[[Yoshi]]''' takes one with his tongue and spits it at him.
+* '''[[Yoshi]]''' takes one with his tongue and spits it at him. A thrown egg works too.
 * The others punch or kick a Goomba so that it flies into him.
 
 It takes three hits. After each one he gets bigger, redder and faster, and calls more Goombas.
@@ -21,7 +21,7 @@ It takes three hits. After each one he gets bigger, redder and faster, and calls
 | 1 || two and a third || 9, or 10 if the player is not Yoshi
 |}
 
-When all of them are gone he calls new ones.
+If the player is Yoshi, the Goombas line up behind him. Against the others half of them walk in front. When all of them are gone he calls new ones.
 
 == What hurts ==
 
@@ -29,7 +29,7 @@ When all of them are gone he calls new ones.
 * Being under his foot while he walks costs 2 and flattens the player.
 * The Goombas cost 1.
 
-A giant player only pushes him along his circle. [[Mario]] can get a mega mushroom here: kick Goomboss in the body. It works once.
+A normal kick in the body makes him stop, and a second one makes him call again. The first time [[Mario]] does this, a mega mushroom appears. A giant's punches and kicks count as hits. If the giant only runs into him, he is pushed along his circle.
 
 == The end ==
 

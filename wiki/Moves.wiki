@@ -3,6 +3,7 @@ The '''moves''' are what the player can do with the four [[Characters]]. Most of
 == On the ground ==
 
 * '''Run:''' speed depends on the character, from 30 to 36 units per frame.
+* '''Quick start:''' hold the run button while standing still. The feet go faster and faster, and after a second there is dust. Now choose a direction without letting go, and the player starts at once, for up to a second a fifth faster than the normal top speed. Giants cannot do it.
 * '''Turn around:''' pulling back at a fast run makes the player skid. A jump out of that is a side jump.
 * '''Crouch''' and '''crawl:''' some low passages can only be entered crawling.
 * '''Pick up:''' the punch grabs a thing that can be carried. [[Yoshi]] uses his tongue instead.
@@ -66,10 +67,14 @@ How hard a hit is depends on the character. Enemies hit by [[Wario]] fly away mu
 
 == Standing still ==
 
-Left alone, the characters fall asleep.
+* After 30 seconds the characters fall asleep on their feet. A minute later they lie down.
+* Any move wakes them. [[Yoshi]] also wakes by himself after a while, when the bubble at his nose bursts.
+* In shallow water nobody stays asleep. As soon as they lie down they wake up.
+* In [[Cool, Cool Mountain]], [[Snowman's Land]] and the [[Boss battle levels|Chief Chilly Challenge]] they shiver instead.
+* With two segments of [[Health and lives|health]] or less they do not sleep. They do not in the [[Versus mode]] either.
 
 == In other versions ==
 
-In the first USA version the player can jump out of the water even with something right above. Later that is no longer possible. From the European version on, the attack button always throws what the player is holding. See [[Versions]].
+In the first USA version the player can jump out of the water even with something right above. Later that is no longer possible. After jumping on an enemy the player begins a new jump in all versions but the first USA one. There the player only gets the speed upward, and stays in the long jump, backflip or fall that came before, without being able to attack. From the European version on, the attack button always throws what the player is holding. See [[Versions]].
 
 [[Category:Characters and items]]

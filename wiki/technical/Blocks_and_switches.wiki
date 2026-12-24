@@ -75,7 +75,7 @@ A pressed switch sets one of the level switches, which other objects ask with {{
 == In other releases ==
 
 * Before revision 1, a <code>HATENA_BLOCK</code> with a star was ticked off as soon as the star came out.
-* The Korean release has a kind 8 for <code>ITEM_BLOCK</code>, an extra life for every hit, and one such block in front of the castle.
+* The Korean release has a kind 8 for <code>ITEM_BLOCK</code>, an extra life for every hit, and one such block on the roof of the castle, in level 1. The "?" block that stands in the middle in other releases is moved to the side.
 
 See [[Versions/Technical]].
 

@@ -9,6 +9,8 @@
 * '''[[Wiggler]]:''' with all its lives left it takes the time until it turns from the wrong place, and gets about two seconds.
 * '''Eel''' of [[Jolly Roger Bay]]: the one that swims about freely should look towards the first point of its path when it appears. It looks somewhere by chance.
 * '''Iron ball:''' a check at the end of its path can never be true.
+* '''Wrong button:''' the first time Yoshi puts on Mario's cap, a message explains the wall jump. In English it names the A button, but in Standard mode jumping is on B. The French, German, Italian and Spanish texts have it right, and the Japanese, Chinese and Korean ones leave the wall jump out.
+* '''Floors that sound wrong:''' part of the wooden floor in the library of [[Big Boo's Haunt]] sounds like stone. In the [[Castle]] the tiles in front of the 50-star door sound like carpet.
 * '''Hit effects:''' the flash of a hit on [[Chief Chilly]] is placed as if the hit had come from the one who was hit.
 * '''Clouds:''' in the level of the red "?" switch they are sorted by a distance that is measured between two unrelated points.
 

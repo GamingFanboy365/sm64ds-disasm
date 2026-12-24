@@ -85,7 +85,8 @@ Small tables in overlay 2 have one entry per character. These are their readers.
 
 Other differences are plain comparisons in the code:
 
-* {{func|daPly_c__hitWallInAir}} gives only Mario {{func|PlayerStateAgainstWall}}, from which the wall jump starts. All others bounce back at speed 18.
+* {{func|daPly_c__hitWallInAir}} gives only Mario {{func|PlayerStateAgainstWall}}, from which the wall jump starts. All others bounce back at speed 18. {{func|daPly_c__enterAgainstWall}} sets the forward speed to 0 and leaves the gravity alone.
+* {{func|daPly_c__chooseIdleAnimation}} counts <code>+6e5</code> up to 30 while the run button is held, then sets <code>+6ed</code> to 30 for the quick start. It also begins the sleep, or animation 0x95 in levels 10, 19, 48 and 49.
 * {{func|daPly_c__scaleAirControl}}, {{func|daPly_c__flutterAsLuigi}}, {{func|daPly_c__runOverWater}} and {{func|daPly_c__runOverQuicksand}} are for Luigi. The last two set a timer of 60 or 30 frames.
 * {{func|daPly_c__flutterAsYoshi}} is for Yoshi. {{func|PlayerAirControls}} has the function to call for each character.
 * {{func|daPly_c__attack}} sends Yoshi to the tongue, unless he is a giant.

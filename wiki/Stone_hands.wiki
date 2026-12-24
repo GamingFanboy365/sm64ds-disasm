@@ -16,7 +16,8 @@ The hands take turns with these attacks:
 While one hand attacks, the other opens its eye and stares. That is the moment: hit the open eye from the front. Each hand takes three hits. The punches of [[Wario]] count twice.
 
 * Punches, kicks, dives, ground pounds, eggs, and [[Yoshi]]'s fire count.
-* The touch of a giant counts as a hit.
+* The touch of a giant or of metal Wario counts as a hit.
+* Yoshi's tongue does nothing.
 * A closed eye cannot be hurt.
 * Being crushed costs 3 damage.
 

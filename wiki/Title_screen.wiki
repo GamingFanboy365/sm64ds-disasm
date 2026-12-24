@@ -4,7 +4,7 @@ The '''title screen''' shows the face of a character that can be pulled out of s
 
 == Two titles ==
 
-There is one title with [[Mario]] and one with [[Yoshi]]. If nothing is touched, they take turns.
+There is one title with [[Mario]] and one with [[Yoshi]]. If nothing is touched, they take turns. Mario comes first after switching on.
 
 {{picture|models/data/DSMT/face_demo_yoshi/preview.png|Yoshi's face}}
 
@@ -25,7 +25,7 @@ Touch the screen beside the buttons. The view moves up to the face, and it becom
 
 * Pull at any point with the stylus. Let go and it swings back like rubber.
 * Up and down (or X and B) squeeze the picture, left and right (or Y and A) turn it, and L and R shake it.
-* Each of the two titles has three pictures that follow each other. There are five ways for them to come into view.
+* Each of the two titles has three pictures that follow each other. The third one with Mario shows [[Luigi]]. There are five ways for them to come into view.
 * Left alone for four seconds, the picture begins to move by itself.
 
 == Drawing ==

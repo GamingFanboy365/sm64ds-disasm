@@ -4,11 +4,11 @@
 
 {{picture|models/data/enemy/sanbo/sanbo_head/preview.png|The head of the cactus}}
 
-A tower of round prickly balls with a smiling face on top. It follows a player who is within 1000 units of its home and walks round him. Touching it costs 2 damage.
+A tower of round prickly balls with a smiling face on top. It follows a player who is within 1000 units of its home and walks round him. Touching it costs 2 damage, and jumping on it counts as touching. A ground pound works.
 
 * Every hit knocks out one ball, and the ones above fall down.
 * The lowest ball grows a new one below itself every 90 frames, until there are four above it. So be quick.
-* The tower is beaten when the head is hit. An egg, a thrown object or an explosion that hits the head brings a blue coin.
+* The tower is beaten when the head is hit. It leaves a blue coin.
 * Yoshi can eat it ball by ball.
 * A giant player knocks it away.
 

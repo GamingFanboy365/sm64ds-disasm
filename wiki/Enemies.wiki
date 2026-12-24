@@ -23,9 +23,10 @@ Distances are in the units the game counts in. For comparison: Mario's triple ju
 * '''Makes an egg:''' the enemy stays in the mouth. Yoshi can spit it out at something, or swallow it and get an egg. Examples are the Goomba, the Koopa, the spider and Lakitu.
 * '''Swallowed without an egg:''' the Bob-omb and the walking coin block.
 * '''Eaten at once:''' the enemy is gone and its coins go to the player. Examples are the bat, the cactus and the water strider.
+* '''Only held:''' small Boos can be spat out again, but not swallowed.
 * '''Gives a puff of fire:''' lava bubbles, the Fly Guy, and the black fire spitter with its fire balls. Yoshi can breathe fire for a moment.
 * '''Hurts:''' the flying books cost Yoshi 1 segment.
-* '''Cannot be caught:''' everything big or heavy, among them all bosses, Bullies, Chain Chomps, Piranha Plants, snowmen and sharks.
+* '''Cannot be caught:''' everything big or heavy, among them all bosses, Bullies, Chain Chomps, snowmen, sharks and all but the smallest Piranha Plants.
 
 An enemy that is spat out rolls on and beats what it hits.
 
@@ -86,7 +87,7 @@ An enemy that is spat out rolls on and beats what it hits.
 |-
 | [[Sea creatures|Swallowing fish]] || 2, swallows || only a giant || nothing || [[Tiny-Huge Island]]
 |-
-| [[Desert enemies|Stacked cactus]] || 2 || any hit, one part at a time || coins || [[Shifting Sand Land]]
+| [[Desert enemies|Stacked cactus]] || 2 || any hit but a jump, one part at a time || coins || [[Shifting Sand Land]]
 |-
 | [[Snow and ice enemies|Flower]] || 2 || any hit || 3 coins || [[Cool, Cool Mountain]], [[Snowman's Land]]
 |-

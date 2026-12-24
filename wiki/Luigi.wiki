@@ -23,7 +23,7 @@ In an ordinary jump, holding the jump button on the way down lets Luigi fall muc
 
 == Running over water ==
 
-If Luigi reaches water at a run, he stays on top of it. It lasts for 2 seconds at a fast run and 1 second otherwise. At full speed he also crosses quicksand for 1 second. As a giant he can do neither.
+If Luigi reaches water at a run, he stays on top of it. It lasts for 2 seconds if he keeps his full speed and 1 second otherwise. During the last second he gets slower and sinks. A jump ends it. At full speed he also crosses quicksand for 1 second. As a giant he can do neither.
 
 == Power Flower ==
 

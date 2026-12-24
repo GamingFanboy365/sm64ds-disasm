@@ -24,6 +24,8 @@ The dates are the ones stored in the game itself.
 
 == First USA version ==
 
+After jumping on an enemy the player does not begin a new jump here, but goes on with the old move. See [[Moves]].
+
 This version was finished before all others, and some of its [[Bugs]] are found nowhere else. The levels changed a little afterwards too:
 
 * The way into the first Bowser level is larger in the later versions.
@@ -58,7 +60,7 @@ The game checks whether the console is an iQue DS, the one sold in China. If not
 
 * There are no [[Minigames]], and the character Toad and the closet that led to them are gone from the playroom.
 * The only [[Rabbits]] left are the shining ones and the one with a key of the castle.
-* A new block in front of the castle gives an extra life every time it is hit, without end.
+* A new block on the roof of the castle gives an extra life every time it is hit, without end.
 * If the game cannot read its save memory, it says so and stops.
 * The screen lights cannot be switched off in the options.
 

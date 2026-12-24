@@ -22,7 +22,7 @@ Mario sinks slowly. Each press of the jump button puffs him up a bit, and quick 
 
 === Luigi: invisible ===
 
-Enemies, fire and poison gas cannot hurt Luigi. Lava, deep falls and lack of air still can. He walks through many enemies, for example Goombas, Boos and Piranha Plants. He also passes through some fences, grates and secret walls. There are such places in [[Jolly Roger Bay]], [[Big Boo's Haunt]], [[Hazy Maze Cave]], [[Lethal Lava Land]], [[Shifting Sand Land]], [[Dire, Dire Docks]], [[Wet-Dry World]], [[Tall, Tall Mountain]], [[Tick Tock Clock]], [[Rainbow Ride]], on the second floor of the [[Castle]] and in several smaller levels.
+Enemies, fire and poison gas cannot hurt Luigi. Lava, quicksand, deep falls and lack of air still can. He walks through many enemies, for example Goombas, Boos and Piranha Plants. He also passes through some fences, grates and secret walls. There are such places in [[Jolly Roger Bay]], [[Big Boo's Haunt]], [[Hazy Maze Cave]], [[Lethal Lava Land]], [[Shifting Sand Land]], [[Dire, Dire Docks]], [[Wet-Dry World]], [[Tall, Tall Mountain]], [[Tick Tock Clock]], [[Rainbow Ride]], on the second floor of the [[Castle]] and in several smaller levels.
 
 === Wario: metal ===
 
@@ -37,9 +37,9 @@ The attack button breathes fire. It burns enemies, wooden crates and signs, and 
 == Where it comes from ==
 
 * '''Out of "?" blocks.''' They work once the "?" switch has been pressed. What comes out can depend on the character. See [[Blocks and switches]].
-* '''Four flowers on the second floor of the castle.''' They only appear for Luigi with his cap on, and grow back.
+* '''Four flowers on the second floor of the castle.''' They only appear for Luigi with his cap on, and grow back. Two are in front of the mirror and two behind it. They are not reflections, each can be taken.
 
-A flower from a block stays for 6 seconds after it has landed. Taking another one starts the 20 seconds anew. Any new power ends the one before it.
+A flower from a block stays for 6 seconds after it has landed. Taking another one starts the 20 seconds anew. A flower ends the power that was there before. A feather does not: Mario as a balloon who touches one has both.
 
 A character who has lost his own cap cannot use flowers. They vanish. See [[Caps]].
 

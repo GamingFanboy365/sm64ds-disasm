@@ -13,7 +13,7 @@ The fight takes place in a hall with a large mirror.
 
 It takes three hits. After each one it is a little smaller and turns faster.
 
-Punches, kicks, dives and ground pounds count. A jump on its head only makes the player bounce off. Fire and eggs do nothing. The hits of [[Yoshi]] only throw it back. For him something spat out of his mouth is the way.
+Punches, kicks, dives and ground pounds count, and so does the touch of metal [[Wario]]. A jump on its head only makes the player bounce off. Fire and eggs do nothing. The hits of [[Yoshi]] only throw it back. For him something spat out of his mouth is the way.
 
 == The end ==
 

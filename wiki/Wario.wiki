@@ -18,7 +18,7 @@ The table on [[Characters]] has all of them side by side.
 * His punches, kicks and dives reach further to the sides and to the front than those of the others.
 * Enemies he hits fly away almost three times as fast.
 * He alone breaks '''black blocks''', with a punch, a kick or a ground pound.
-* One ground pound drives a post or a sign all the way into the ground. The others need several.
+* One ground pound drives a post or a sign all the way into the ground. The others need three for a post and two for a sign.
 * He pushes blocks twice as fast.
 * He can pull a sign out of the ground from behind and throw it.
 * He carries things as fast as he runs. Large things slow him down only a little, while the others can hardly move.
